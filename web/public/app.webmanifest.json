@@ -68,7 +68,7 @@
       "purpose": "maskable"
     },
     {
-      "src": "/icons/apple-touch-icon.png",
+      "src": "/icons/apple_touch_icon.png",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
