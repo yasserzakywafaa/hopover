@@ -49,6 +49,8 @@ export interface CapturedSection {
   height: number;
   background: string;
   backgroundImage?: string;
+  /** Background image/video/slideshow layer behind the content. */
+  hasBackgroundMedia?: boolean;
   headings: string[];
   paragraphs: string[];
   buttons: { label: string; href: string }[];

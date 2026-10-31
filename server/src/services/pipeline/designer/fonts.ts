@@ -37,6 +37,10 @@ const SWAPS: Record<string, string> = {
   "orpheuspro": "cormorant",
   "le-monde-livre-classic-byol": "lora",
   "helvetica neue": "helvetica",
+  "cormorant garamond": "cormorant",
+  "galano grotesque": "montserrat",
+  "aktiv-grotesk-extended": "montserrat",
+  "roc-grotesk": "inter",
   "-apple-system": "helvetica",
   "system-ui": "helvetica",
 };
@@ -59,7 +63,8 @@ export const toShopifyFont = (family: string, weight: number, role: "heading" | 
   let swapped = false;
 
   if (!LIBRARY.has(target)) {
-    swapped = true;
+    // System fonts and near-identical families are equivalents, not swaps worth reporting.
+    swapped = !/^(helvetica neue|-apple-system|system-ui|cormorant garamond)$/.test(key);
     target =
       SWAPS[key] ??
       SWAPS[key.replace(/\s+/g, "-")] ??

@@ -5,6 +5,9 @@ import { EXTRACT_SCRIPT } from "./extractScript";
 import { USER_AGENT } from "../http/politeFetch";
 import { putObject } from "../../storage/objectStore";
 
+/** Images we produced ourselves (e.g. a captured SVG logo) live in object storage. */
+export const OBJECT_URL_PREFIX = "object://";
+
 const DESKTOP = { width: 1440, height: 900 };
 const MOBILE = { width: 390, height: 844 };
 const MAX_SHOT_HEIGHT = { desktop: 9000, mobile: 12000 };
@@ -82,6 +85,16 @@ export const captureSite = async (
       const dPage = await desktop.newPage();
       await open(dPage, target.url);
       const extracted = (await dPage.evaluate(EXTRACT_SCRIPT)) as Omit<CapturedPage, "role" | "url" | "screenshots">;
+      // Inline SVG or CSS logos have no image URL: capture the rendered logo itself.
+      if (target.role === "home" && !extracted.header.logoUrl) {
+        const logo = dPage.locator("header .header-title-logo, header #site-title svg, header .site-title svg, header .logo svg, header .header-title svg").first();
+        if (await logo.isVisible().catch(() => false)) {
+          const logoKey = `${storagePrefix}/logo.png`;
+          await putObject(logoKey, await logo.screenshot({ omitBackground: true, type: "png" }), "image/png");
+          extracted.header.logoUrl = `${OBJECT_URL_PREFIX}${logoKey}`;
+          extracted.header.logoWidthPx = Math.round((await logo.boundingBox())?.width ?? 120);
+        }
+      }
       const desktopKey = `${storagePrefix}/screens/${target.role}-desktop.jpg`;
       await putObject(desktopKey, await screenshot(dPage, MAX_SHOT_HEIGHT.desktop), "image/jpeg");
       await dPage.close();

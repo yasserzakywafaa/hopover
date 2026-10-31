@@ -81,7 +81,8 @@ export const buildDawnTheme = (capture: DesignCapture, mainCollectionHandle?: st
   // Fonts
   const headingFont: FontChoice = toShopifyFont(home.fonts.heading.family, home.fonts.heading.weight, "heading");
   const bodyFont: FontChoice = toShopifyFont(home.fonts.body.family, home.fonts.body.weight, "body");
-  for (const f of [headingFont, bodyFont]) {
+  const fontsToReport = headingFont.sourceFamily === bodyFont.sourceFamily ? [headingFont] : [headingFont, bodyFont];
+  for (const f of fontsToReport) {
     if (f.swapped && f.sourceFamily) notes.push(`Font "${f.sourceFamily}" is not in Shopify's library${home.usesAdobeFonts && /-/.test(f.sourceFamily) ? " (Adobe Fonts)" : ""}: using ${f.handle.replace(/_n\d$/, "")}.`);
   }
 

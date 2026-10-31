@@ -72,6 +72,7 @@ export const EXTRACT_SCRIPT = String.raw`(() => {
     const lists = [
       "#sections > section",
       "#sections > .page-section",
+      "section.page-section",
       ".Index-page",
       ".Main-content .sqs-layout > .row",
       "main .sqs-layout > .row",
@@ -110,6 +111,16 @@ export const EXTRACT_SCRIPT = String.raw`(() => {
       });
       if (big) backgroundImage = abs(imgSrc(big));
     }
+    // 7.1 gives every section a .section-background layer; only count it when it holds media.
+    const bgMedia = all(".section-background, .section-background-content, .sqs-video-background, .section-background-video, .banner-thumbnail-wrapper")
+      .find((el) => el.querySelector("img, video, [data-image], .sqs-video-background, iframe"));
+    if (!backgroundImage && bgMedia) {
+      const poster = bgMedia.querySelector("video[poster]");
+      const anyImg = bgMedia.querySelector("img");
+      const dataImg = bgMedia.querySelector("[data-image]");
+      backgroundImage = abs((poster && poster.getAttribute("poster")) || (anyImg && imgSrc(anyImg)) || (dataImg && dataImg.getAttribute("data-image")) || "") || undefined;
+    }
+    const hasBackgroundMedia = !!bgMedia && bgMedia.getBoundingClientRect().height > r.height * 0.6;
     const contentImgs = imgs
       .map((img) => ({ img, ir: img.getBoundingClientRect() }))
       .filter(({ img, ir }) => ir.width > 60 && ir.height > 60 && abs(imgSrc(img)) !== backgroundImage);
@@ -129,6 +140,7 @@ export const EXTRACT_SCRIPT = String.raw`(() => {
       height: Math.round(r.height),
       background: bgOf(node),
       backgroundImage,
+      hasBackgroundMedia,
       headings,
       paragraphs,
       buttons,
@@ -146,9 +158,12 @@ export const EXTRACT_SCRIPT = String.raw`(() => {
   // Fluid Engine (7.1) and long 7.0 pages often put everything in one section:
   // split tall sections into bands of blocks separated by gaps or rules.
   const bands = (node) => {
+    const rows = [...node.querySelectorAll(".sqs-layout > .row")]
+      .filter((row) => visible(row) && row.getBoundingClientRect().height > 60 && !row.parentElement.closest(".row"));
+    if (rows.length > 1) return rows.map((row) => [row]);
     const blocks = [...node.querySelectorAll(".fe-block, .sqs-block")]
       .filter((b) => visible(b) && !b.parentElement.closest(".fe-block, .sqs-block"))
-      .map((b) => ({ b, r: b.getBoundingClientRect(), rule: b.matches(".sqs-block-horizontalrule") || !!b.querySelector("hr, .sqs-block-horizontalrule") }))
+      .map((b) => ({ b, r: b.getBoundingClientRect(), rule: b.matches(".sqs-block-horizontalrule, .sqs-block-spacer") || !!b.querySelector("hr, .sqs-block-horizontalrule") }))
       .sort((a, b) => a.r.top - b.r.top);
     const groups = [];
     let current = null;
@@ -164,8 +179,17 @@ export const EXTRACT_SCRIPT = String.raw`(() => {
     return groups.map((g) => g.els).filter((els) => els.length);
   };
 
+  // If the listed sections cover little of the page, fall back to every top-level <section>.
+  const pageHeight = document.documentElement.scrollHeight;
+  const covered = sectionNodes.reduce((sum, n) => sum + n.getBoundingClientRect().height, 0);
+  let nodes = sectionNodes;
+  if (covered < pageHeight * 0.5) {
+    const all = [...document.querySelectorAll("main section, #sections section, #page section, .Main-content section")]
+      .filter((n) => visible(n) && n.getBoundingClientRect().height > 60 && !n.parentElement.closest("section"));
+    if (all.reduce((sum, n) => sum + n.getBoundingClientRect().height, 0) > covered) nodes = all;
+  }
   const regions = [];
-  for (const node of sectionNodes.slice(0, 25)) {
+  for (const node of nodes.slice(0, 25)) {
     const h = node.getBoundingClientRect().height;
     const split = h > innerHeight * 1.6 ? bands(node) : [];
     if (split.length > 1) split.forEach((els) => regions.push(els));
