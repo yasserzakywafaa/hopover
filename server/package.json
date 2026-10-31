@@ -21,7 +21,8 @@
     "docker:logs": "docker compose logs -f server",
     "docker:deploy": "docker compose up --build -d",
     "read-store": "ts-node scripts/read-store.ts",
-    "test": "node --require ts-node/register/transpile-only --test test/*.test.ts"
+    "test": "node --require ts-node/register/transpile-only --test test/*.test.ts",
+    "design-store": "ts-node scripts/design-store.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "3.1079.0",
@@ -46,6 +47,7 @@
     "nodemon": "3.1.14",
     "openai": "6.45.0",
     "path": "0.12.7",
+    "playwright-core": "1.63.0",
     "robots-parser": "3.0.1",
     "stripe": "^22.3.0",
     "tslib": "2.8.1"

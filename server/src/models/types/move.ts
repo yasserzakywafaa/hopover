@@ -42,6 +42,11 @@ export interface Move {
   steps: Record<MoveStepName, MoveStep>;
   /** S3 key of the Reader snapshot (never the blob in Mongo). */
   snapshotKey?: string;
+  /** Designer outputs: capture (design.json) and Dawn theme files (theme/manifest.json). */
+  designKey?: string;
+  themeKey?: string;
+  /** Font swaps and other things a person should know about the design. */
+  designNotes?: string[];
   shopify?: { storeDomain: string; previewPassword: string };
   metrics: MoveMetrics;
   requestIp?: string;
