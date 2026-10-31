@@ -2,6 +2,7 @@ import { updateUserInDb } from "../models/mongoDb/index";
 import { SubscriptionPlanEnum, User } from "../models/types";
 import { createStripePaymentsService } from "@yasserzakywafaa/server-core";
 import Stripe from "stripe";
+import type { RequestHandler } from "express";
 
 import CONFIG from "../config";
 import { getUserDataById } from "../utils/fetchData";
@@ -26,9 +27,16 @@ const webhookSecret = IS_DEV
   : STRIPE_LIVE_WEBHOOK_SECRET;
 const publishableKey = IS_DEV ? STRIPE_TEST_PUB_KEY : STRIPE_LIVE_PUB_KEY;
 
-const stripe = new Stripe(secretKey ?? "", {
-  typescript: true,
-});
+/** Stripe is optional: without a secret key the API boots with payments disabled. */
+export const isStripeConfigured = Boolean(secretKey);
+
+const stripe: Stripe | null = secretKey
+  ? new Stripe(secretKey, { typescript: true })
+  : null;
+
+if (!stripe) {
+  console.warn("⚠️ Stripe not configured: payments disabled");
+}
 
 const handleUpdateUserSubscription = async (
   invoice: Stripe.Invoice,
@@ -39,6 +47,7 @@ const handleUpdateUserSubscription = async (
     console.error(`❌  'subscriptionId' is required!`);
     return;
   }
+  if (!stripe) return;
 
   try {
     const subscription = (await stripe.subscriptions.retrieve(
@@ -152,9 +161,16 @@ const buildMetrizCancelUserUpdate = async ({
   };
 };
 
-const paymentsService = createStripePaymentsService({
+type PaymentsService = ReturnType<typeof createStripePaymentsService>;
+
+const notConfigured: RequestHandler = (_req, res) => {
+  res.status(503).json({ error: "payments_not_configured" });
+};
+
+const createPaymentsService = (key: string): PaymentsService =>
+  createStripePaymentsService({
   stripe: {
-    secretKey: secretKey ?? "",
+    secretKey: key,
     webhookSecret: webhookSecret ?? "",
     publishableKey: publishableKey ?? "",
   },
@@ -180,6 +196,15 @@ const paymentsService = createStripePaymentsService({
   },
 });
 
+const paymentsService: PaymentsService | null = secretKey
+  ? createPaymentsService(secretKey)
+  : null;
+
+const handler = (name: keyof PaymentsService): RequestHandler =>
+  paymentsService
+    ? (paymentsService[name] as unknown as RequestHandler)
+    : notConfigured;
+
 export const {
   config,
   webhook,
@@ -190,7 +215,17 @@ export const {
   getSubscriptionDetails,
   cancelSubscription,
   handleWebhookEvents,
-} = paymentsService;
+} = {
+  config: handler("config"),
+  webhook: handler("webhook"),
+  getPricesList: handler("getPricesList"),
+  getProductsListWithPrices: handler("getProductsListWithPrices"),
+  createCheckoutSession: handler("createCheckoutSession"),
+  getCheckoutSessionData: handler("getCheckoutSessionData"),
+  getSubscriptionDetails: handler("getSubscriptionDetails"),
+  cancelSubscription: handler("cancelSubscription"),
+  handleWebhookEvents: handler("handleWebhookEvents"),
+};
 
 const PaymentsController = {
   config,

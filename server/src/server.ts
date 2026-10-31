@@ -95,8 +95,20 @@ if (rateLimitMax > 0) {
   expressApp.use(limiter);
 }
 
-// Initialize Passport
-initializePassport();
+// OAuth strategies throw without client IDs, so only start Passport when configured.
+if (CONFIG.GOOGLE_OAUTH_CLIENT_ID || CONFIG.LINKEDIN_CLIENT_ID) {
+  initializePassport();
+}
+
+// Health check (Railway healthcheck path)
+let isDatabaseUp = false;
+expressApp.get("/health", (_req: Request, res: Response) => {
+  res.status(200).json({
+    ok: true,
+    db: isDatabaseUp ? "up" : "down",
+    env: CONFIG.NODE_ENV,
+  });
+});
 
 // Mount API routes
 expressApp.use(testRoutes);
@@ -125,11 +137,7 @@ expressApp.use(
 
 const startServer = async () => {
   try {
-    // Await MongoDB database connection initialization
-    await databaseInit();
-    // Await Agenda initialization
-    await agendaInit();
-
+    // Listen first so /health answers even when a dependency is down.
     const server = expressApp.listen(PORT, (): void => {
       console.log("🎯 Server running on:>>>", {
         PORT,
@@ -151,6 +159,14 @@ const startServer = async () => {
     // Handle graceful shutdown
     process.on("SIGINT", shutdown);
     process.on("SIGTERM", shutdown);
+
+    try {
+      await databaseInit();
+      isDatabaseUp = true;
+      await agendaInit();
+    } catch (error) {
+      console.error("❌ Database/Agenda init failed:", error);
+    }
   } catch (error) {
     console.error("🤓  Server startup error:", error);
   }
