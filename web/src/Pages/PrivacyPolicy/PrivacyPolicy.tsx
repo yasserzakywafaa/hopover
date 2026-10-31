@@ -115,7 +115,7 @@ const PrivacyPolicyPage = () => {
               />
             </ListItem>
             <ListItem>
-              <ListItemText primary="Company" secondary="Refers to Metriz." />
+              <ListItemText primary="Company" secondary="Refers to Hopover, a product of Swissli (Swiss Lab of Intelligence)." />
             </ListItem>
             <ListItem>
               <ListItemText

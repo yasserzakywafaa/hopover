@@ -21,9 +21,6 @@ export interface ContactAdminPlainTextData {
   message: string;
 }
 
-export interface RegistrationWelcomePlainTextData {
-  userName: string;
-}
 
 /**
  * Generate plain text for project ready email
@@ -42,7 +39,7 @@ Great news! Your project "${projectTitle}" has been successfully generated and i
 Read your project here: ${projectUrl} 
 
 Best regards,
-The Metriz.ai Team
+The Hopover team (by Swissli)
   `.trim();
 };
 
@@ -65,7 +62,7 @@ Thank you for reaching out to us. We have received your message and our team wil
     text += `\n\nYour Message:\n${message}`;
   }
 
-  text += `\n\nBest regards,\nThe Metriz.ai Team`;
+  text += `\n\nBest regards,\nThe Hopover team (by Swissli)`;
 
   return text;
 };
@@ -91,31 +88,7 @@ ${message}
 Reply to: ${email}
 
 Best regards,
-The Metriz.ai Team
+The Hopover team (by Swissli)
   `.trim();
 };
 
-/**
- * Generate plain text for registration welcome email
- */
-export const generateRegistrationWelcomePlainText = (
-  data: RegistrationWelcomePlainTextData,
-): string => {
-  const { userName } = data;
-  return `
-Welcome to Metriz.ai! 🎉
-
-Hello ${userName},
-
-We're thrilled to have you join the Metriz.ai community! You're now ready to create stunning, AI-powered projects in seconds.
-
-Getting Started:
-1. Enter your project topic or URL
-2. Let our AI generate your content
-3. Review and customize your project
-4. Publish and share with the world!
-
-Best regards,
-The Metriz.ai Team
-  `.trim();
-};

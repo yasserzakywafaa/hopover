@@ -1,46 +1,32 @@
 {
   "close": "Close",
   "cancel": "Cancel",
-  "delete": "Delete",
   "emailSentSuccess": "Email sent successfully",
-  "noResults": "No Results Found",
-  "account": "Account",
-  "loggedOut": "Logged out",
   "nav": {
-    "features": "Features",
-    "howItWorks": "How It Works",
+    "howItWorks": "How it works",
+    "whatMoves": "What moves",
+    "compare": "Compare",
     "pricing": "Pricing",
-    "contact": "Contact Us",
-    "register": "Register",
-    "login": "Log in",
-    "createProject": "Create Project"
+    "contact": "Contact",
+    "cta": "Get a free preview",
+    "ctaShort": "Free preview",
+    "openMenu": "Open menu"
   },
   "settings": {
-    "menu": "Settings",
-    "profile": "Profile",
-    "dashboard": "Dashboard",
-    "logout": "Logout",
-    "theme": "Theme",
-    "themeSystem": "System",
-    "themeLight": "Light",
-    "themeDark": "Dark",
-    "themeToggle": "Theme toggle button",
-    "install": "Install",
-    "refreshApp": "Refresh App",
-    "languageLabel": "Language"
+    "title": "Settings",
+    "language": "Language",
+    "refresh": "Refresh"
   },
   "footer": {
-    "taglineIntro": "At <brand>metriz.ai</brand>, we're built for companies that need to streamline their tendering process. Our AI-powered platform helps businesses manage smart tendering processes and generate Bill of Quantities (BOQ) in minutes.",
-    "taglineAudience": "Perfect for businesses, procurement teams, and project managers that need to generate high volumes of accurate BOQs. Create campaigns that automatically generate hundreds of BOQs, manage multiple client projects, and integrate seamlessly with your existing workflows.",
-    "taglineScale": "Scale your company's tendering operations with automated BOQ generation. Reduce manual work, increase output, and deliver consistent quality at scale for all your clients.",
+    "tagline": "Hopover moves your Squarespace store to Shopify, design included. You see the finished store before you pay.",
     "product": "Product",
     "company": "Company",
-    "privacyPolicy": "Privacy Policy",
-    "termsAndConditions": "Terms and Conditions",
-    "copyright": "Copyright ©"
+    "privacyPolicy": "Privacy policy",
+    "termsAndConditions": "Terms and conditions",
+    "productOf": "A product of"
   },
   "cookiePolicy": {
-    "message": "By continuing to use this website, you agree to our use of cookies to improve your experience and analyze site traffic. See our <privacyLink>Privacy Policy</privacyLink> for more information.",
+    "message": "We use cookies to measure site traffic. See our <privacyLink>privacy policy</privacyLink>.",
     "ok": "OK"
   }
 }

@@ -36,7 +36,6 @@ export const Notification = (props: NotificationProps) => {
       onClick={props.onClick}
       stacked={props.stacked}
       className={props.className}
-      bodyStyle={props.bodyStyle}
       draggable={props.draggable}
       theme={props.theme || "dark"}
       toastStyle={props.toastStyle}
@@ -45,8 +44,6 @@ export const Notification = (props: NotificationProps) => {
       containerId={props.containerId}
       closeOnClick={props.closeOnClick}
       autoClose={props.autoClose || 1500}
-      bodyClassName={props.bodyClassName}
-      progressStyle={props.progressStyle}
       toastClassName={props.toastClassName}
       hideProgressBar={props.hideProgressBar}
       position={props.position || "top-right"}

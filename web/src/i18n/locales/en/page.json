@@ -1,143 +1,338 @@
 {
   "features": {
-    "pageTitle": "Metriz: Smart Tendering & BOQ",
-    "heroTitle": "Smart Tendering & BOQ for",
-    "heroTitleHighlight": "Construction Companies",
-    "heroSubtitle": "Generate accurate Bill of Quantities (BOQ) in minutes with AI-powered logic and streamline your tendering process.",
-    "heroCta": "Try For free",
-    "heroNote": "No credit card required.",
-    "faqSchemaQuestion": "What is Metriz.ai?",
-    "faqSchemaAnswer": "Metriz is a smart tendering and BOQ (Bill of Quantity) management tool for marketing agencies."
+    "pageTitle": "Squarespace to Shopify, design included",
+    "seoDescription": "Move your Squarespace store to Shopify with your design, products, reviews, blog and SEO redirects. See your new Shopify store before you pay.",
+    "hero": {
+      "label": "Squarespace → Shopify",
+      "title": "Move your Squarespace store to Shopify. <accent>Your design comes too.</accent>",
+      "subtitle": "Paste your store URL. In about 15 minutes you get a private link to a Shopify store that looks like yours. Pay only if you like it.",
+      "points": [
+        "No login, no API key",
+        "Reviews, alt text and blog included",
+        "Fixed price, shown before checkout"
+      ]
+    },
+    "form": {
+      "label": "Start a free preview",
+      "urlLabel": "Your Squarespace store URL",
+      "urlPlaceholder": "https://yourstore.com",
+      "emailLabel": "Email for your private link",
+      "emailPlaceholder": "you@yourstore.com",
+      "ownsSite": "I own this site, or I have the owner's permission to copy it.",
+      "submit": "Build my preview",
+      "submitting": "Starting…",
+      "note": "We only read public pages: home, shop, three products and about. Nothing is changed on your Squarespace site.",
+      "errors": {
+        "url": "Enter your store's web address, for example https://yourstore.com",
+        "email": "Enter a valid email address",
+        "ownsSite": "Please confirm you own this site",
+        "notSquarespace": "This doesn't look like a Squarespace site. Hopover only moves Squarespace stores for now.",
+        "rateLimited": "Too many previews from this address. Try again in an hour.",
+        "generic": "Something went wrong. Try again, or contact us."
+      }
+    },
+    "steps": {
+      "label": "How it works",
+      "title": "See it first. Pay after.",
+      "items": [
+        {
+          "title": "Paste your URL",
+          "body": "No account, no API key, no exports. We read your public site the way a visitor does."
+        },
+        {
+          "title": "Preview in ~15 minutes",
+          "body": "A private Shopify store with your home page, shop, three products and about page, in your design."
+        },
+        {
+          "title": "Pay and we move the rest",
+          "body": "Every product, page, post and image, plus 301 redirects for every old URL. Within 24 hours."
+        },
+        {
+          "title": "Hand over",
+          "body": "We transfer the store to you. You pick a Shopify plan and connect your domain."
+        }
+      ]
+    },
+    "moves": {
+      "label": "What moves",
+      "title": "Including what Squarespace's exports leave out.",
+      "subtitle": "Squarespace's product export skips reviews, featured and variant images, alt text and blog posts. We read them from your live site.",
+      "columns": {
+        "item": "Item",
+        "switch": "Switch",
+        "standard": "Standard"
+      },
+      "rows": [
+        {
+          "item": "Your design: colours, fonts, logo, header, footer, page layouts",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "Products, variants, prices, sale prices",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "All product images, in order, with alt text",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "Product reviews shown on your site",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "Categories and tags as collections",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "Pages, blog posts and galleries",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "SEO titles, descriptions and URL slugs",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "301 redirects for every old URL",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "Customers",
+          "switch": "optional",
+          "standard": "yes"
+        },
+        {
+          "item": "Order history",
+          "switch": "no",
+          "standard": "yes"
+        },
+        {
+          "item": "Stock counts, SKUs, weights",
+          "switch": "table",
+          "standard": "yes"
+        },
+        {
+          "item": "Discount codes",
+          "switch": "no",
+          "standard": "yes"
+        }
+      ],
+      "legend": {
+        "yes": "Included",
+        "optional": "Upload one customer CSV (1 minute)",
+        "table": "You fill a short pre-filled table",
+        "no": "Not included"
+      },
+      "notMoved": "Not moved in any plan: digital download files, gift cards, member areas, Scheduling/Acuity, courses, subscriptions, saved payment methods and multilingual sites. We flag these before you pay."
+    },
+    "compare": {
+      "label": "Compare",
+      "title": "The only option that shows you the result first.",
+      "columns": {
+        "option": "Option",
+        "price": "Price",
+        "time": "Time",
+        "design": "Moves the design",
+        "preview": "See it before paying"
+      },
+      "rows": [
+        {
+          "option": "Data apps (Cart2Cart, LitExtension…)",
+          "price": "$49–299",
+          "time": "Minutes to hours",
+          "design": "No",
+          "preview": "No"
+        },
+        {
+          "option": "Do it yourself (Shopify CSV import)",
+          "price": "Free",
+          "time": "Days",
+          "design": "No, pick a theme",
+          "preview": "No"
+        },
+        {
+          "option": "Freelancer (Fiverr)",
+          "price": "$50–250",
+          "time": "3–5 days",
+          "design": "Basic, by hand",
+          "preview": "No"
+        },
+        {
+          "option": "Agency",
+          "price": "$1,000–25,000",
+          "time": "1–10 weeks",
+          "design": "Yes, by hand",
+          "preview": "After a sales call"
+        },
+        {
+          "option": "Hopover",
+          "price": "From CHF 49",
+          "time": "24–48 hours",
+          "design": "Yes",
+          "preview": "Yes, free"
+        }
+      ]
+    },
+    "faq": {
+      "label": "Questions",
+      "title": "Before you start",
+      "items": [
+        {
+          "q": "Do I need to give you my Squarespace login?",
+          "a": "No. The preview and the Switch move are built only from your public site. Standard can use a read-only API key (Commerce Advanced) or three CSV exports."
+        },
+        {
+          "q": "Will I lose my Google rankings?",
+          "a": "We build 301 redirects from your sitemap and every URL we find, then check that each old URL lands on a working page. Standard includes a 90-day SEO watch with a weekly report."
+        },
+        {
+          "q": "What does the preview include?",
+          "a": "Your home page, shop page, three products and about page, rebuilt on Shopify in your design. It is private and password-protected."
+        },
+        {
+          "q": "How exact is the design?",
+          "a": "Clearly the same brand and layout: colours, fonts, logo, header, footer and section order. It is not pixel-perfect. If your site uses Adobe Fonts, we use the closest licensed font and tell you."
+        },
+        {
+          "q": "Who owns the Shopify store?",
+          "a": "You do. We build it as a development store and transfer it to you. You then choose any Shopify plan."
+        },
+        {
+          "q": "What if I don't like the preview?",
+          "a": "You don't pay. The preview is deleted after 14 days."
+        }
+      ]
+    },
+    "closing": {
+      "title": "See your store on Shopify in 15 minutes.",
+      "subtitle": "Free, private, no login.",
+      "cta": "Get a free preview"
+    }
+  },
+  "pricing": {
+    "pageTitle": "Pricing",
+    "seoDescription": "Fixed prices for moving a Squarespace store to Shopify with its design. CHF 49 for up to 100 products, $649 for up to 1,000 products with a person checking.",
+    "label": "Pricing",
+    "title": "Fixed price. Shown before checkout.",
+    "subtitle": "Price depends on store size. You see your finished store before you pay.",
+    "freeBanner": "Our first 10 moves are free, in exchange for a review and a before-and-after case study.",
+    "plans": [
+      {
+        "name": "Switch",
+        "price": "CHF 49",
+        "limit": "Up to 100 products",
+        "time": "Within 24 hours",
+        "summary": "Shop-front move, built from your live site. Fully automated.",
+        "features": [
+          "Your design on every template",
+          "Products, images, alt text and reviews",
+          "Pages, blog and galleries",
+          "301 redirects for every old URL",
+          "Optional customer list (one CSV)"
+        ],
+        "cta": "Start with a free preview"
+      },
+      {
+        "name": "Standard",
+        "price": "$649",
+        "limit": "Up to 1,000 products",
+        "time": "Within 48 hours",
+        "summary": "Full move with a person checking the result.",
+        "features": [
+          "Everything in Switch",
+          "Customers and order history",
+          "Stock, SKUs, weights and discount codes",
+          "One round of design changes",
+          "90-day SEO watch with weekly report"
+        ],
+        "cta": "Start with a free preview",
+        "highlight": "Most complete"
+      },
+      {
+        "name": "Larger stores",
+        "price": "Quote",
+        "limit": "Over 1,000 products",
+        "time": "We'll tell you",
+        "summary": "Or anything outside the standard scope.",
+        "features": [
+          "A person reviews your store",
+          "Fixed quote before any work"
+        ],
+        "cta": "Contact us"
+      }
+    ],
+    "anchors": "For reference: data apps cost $49–299 and don't move the design. Fiverr freelancers charge around $250 for 20 products with basic design. Agencies charge $1,000–25,000 and take 1–10 weeks.",
+    "breadcrumbHome": "Home",
+    "breadcrumbPricing": "Pricing"
   },
   "contact": {
-    "pageTitle": "Contact Us | Metriz",
-    "title": "Contact Us",
+    "pageTitle": "Contact",
+    "label": "Contact",
+    "title": "Talk to a person",
+    "subtitle": "Questions about your store, a quote for a large store, or anything else. We answer within one working day.",
     "name": "Name",
     "email": "Email",
     "subject": "Subject",
     "message": "Message",
-    "sendMessage": "Send Message",
+    "sendMessage": "Send message",
     "breadcrumbHome": "Home",
     "breadcrumbContact": "Contact"
   },
-  "pricing": {
-    "pageTitle": "Pricing for Agencies | Metriz",
-    "title": "Pricing",
-    "subtitle": "We have a wide range of packages for you to choose from",
-    "plans": "Plans",
-    "popular": "Popular",
-    "perMonth": "/month",
-    "tableAriaLabel": "pricing table",
-    "breadcrumbHome": "Home",
-    "breadcrumbPricing": "Pricing",
-    "cta": {
-      "createProjects": "Create Projects",
-      "registerSubscribe": "Register & Subscribe",
-      "upgrade": "Upgrade",
-      "currentPlan": "Current Plan"
-    },
-    "features": {
-      "freeTrial": "Free trial",
-      "saveTime": "Save time on project creation",
-      "generateUpToFree_one": "Generate up to {{count}} project",
-      "generateUpToFree_other": "Generate up to {{count}} projects",
-      "generateUpToMonthly_one": "Generate up to {{count}} project/month",
-      "generateUpToMonthly_other": "Generate up to {{count}} projects/month",
-      "basicCustomization": "Basic project customization",
-      "publicProjects": "Projects are public",
-      "exportPdf": "Export Project to PDF",
-      "limitedBrandVoice": "Limited brand voice customization",
-      "limitedCustomization": "Limited project customization",
-      "publishWordpressGhost": "Publish to WordPress & Ghost",
-      "singleProjectCreation": "Single project creation",
-      "advancedCustomization": "Advanced project customization",
-      "privateProjects": "Private projects",
-      "topicsKeywordsRelated": "Topics & Keywords related recommendations",
-      "seoOptimizedContent": "SEO-optimized content with keyword and interlinking",
-      "apiAccess": "Access to Metriz API",
-      "campaignBulk": "Campaign creation for bulk generation",
-      "multiClientManagement": "Multi-client campaign management",
-      "enhancedBrandVoice": "Enhanced brand voice customization",
-      "customizableParameters": "Customizable project parameters",
-      "highQualityInterlinking": "High-quality Interlinking for SEO",
-      "advancedCampaignAutomation": "Advanced campaign automation",
-      "bulkGenerationScale": "Bulk project generation at scale",
-      "multiClientWorkflows": "Multi-client campaign workflows",
-      "fullBrandVoice": "Full brand voice customization",
-      "personalizedTopics": "Personalized project topic recommendations",
-      "advancedCustomizableParameters": "Advanced Customizable project parameters",
-      "priorityGeneration": "Priority content generation",
-      "automatedScheduling": "Automated project scheduling",
-      "fullApiAccess": "Full Access to Metriz API",
-      "enterpriseCampaignAutomation": "Enterprise campaign automation",
-      "unlimitedBulkGeneration": "Unlimited bulk project generation",
-      "advancedMultiClient": "Advanced multi-client management",
-      "scheduledCampaignExecution": "Scheduled campaign execution"
-    },
-    "table": {
-      "rowSaveTime": "Save time on project creation",
-      "rowNumberOfProjects": "Number of projects",
-      "rowProjectCustomization": "Project customization",
-      "rowVisibility": "Visibility of Projects",
-      "rowExportPdf": "Export Project to PDF",
-      "rowBrandVoice": "Brand voice customization",
-      "rowCustomizableParameters": "Customizable project parameters",
-      "rowInterlinking": "Interlinking for SEO",
-      "rowTopicsKeywords": "Topics & Keywords recommendations",
-      "rowPriorityGeneration": "Priority content generation",
-      "rowAutoPublish": "Auto Publish to WordPress & Ghost",
-      "rowScheduling": "Automated project scheduling",
-      "rowApiAccess": "Access to Metriz API",
-      "valuePublic": "Public",
-      "valuePrivate": "Private",
-      "valueBasic": "Basic",
-      "valueLimited": "Limited",
-      "valueFlexible": "Flexible",
-      "valueRelaxed": "Relaxed",
-      "valueAdvanced": "Advanced",
-      "valueEnhanced": "Enhanced",
-      "valueHighQuality": "High-quality",
-      "valueFull": "Full"
-    }
-  },
   "notFound": {
-    "pageTitle": "Not Found | Metriz",
-    "title": "Page Not Found",
-    "goToMain": "Go to main page"
+    "pageTitle": "Page not found",
+    "title": "This page didn't make the hop.",
+    "goToMain": "Go to the home page"
   },
   "legal": {
-    "privacyPageTitle": "Privacy Policy | Metriz",
-    "privacyTitle": "Privacy Policy",
-    "termsPageTitle": "Terms and Conditions | Metriz",
-    "termsTitle": "Terms and Conditions for Metriz",
-    "lastUpdated": "Last updated:"
+    "privacyPageTitle": "Privacy policy",
+    "privacyTitle": "Privacy policy",
+    "termsPageTitle": "Terms and conditions",
+    "termsTitle": "Terms and conditions",
+    "lastUpdated": "Last updated"
   },
-  "paymentStatus": {
-    "pageTitle": "Payment Success | Metriz",
-    "processing": "Please wait while we securely process your payment...",
-    "successTitle": "Payment Successful",
-    "successMessage": "Hooray, {{name}}! 🎉 <br />Your payment process of <bold>{{amount}}</bold> has been completed successfully!",
-    "subscriptionEnd": "Your subscription will end on <b>{{date}}</b>.",
-    "goToProfile": "Go to Profile",
-    "createPlanProjects": "Create {{plan}} Projects"
-  },
-  "installApp": {
-    "fromBrowser": "From",
-    "browserWord": "browser",
-    "tapIconAndThen": "simply tap the",
-    "clickIconAndThen": "simply click the",
-    "iconAndThen": "icon and then",
-    "iosDescription": "Install this app on your iPhone or iPad and enjoy the mobile application functionality.",
-    "iosStep1": "Safari",
-    "iosStep2": "Add to Home Screen",
-    "androidDescription": "Install this app on your device and enjoy the native application functionality",
-    "androidButton": "Install App",
-    "macDescription": "Install this app on your Mac and enjoy the native application functionality.",
-    "macStep1": "Safari",
-    "macStep2": "Add to Dock",
-    "windowsDescription": "Install this app on your Windows computer and enjoy the desktop application functionality.",
-    "windowsStep1": "Chrome",
-    "windowsFromChrome": "at the top next to the URL,",
-    "windowsButton": "Install"
+  "move": {
+    "pageTitle": "Your move",
+    "label": "Private move link",
+    "title": "Your store, moving to Shopify",
+    "keepLink": "Keep this link. It is the only way to see your move, and we also emailed it to you.",
+    "source": "Source",
+    "status": {
+      "queued": "Queued",
+      "running": "In progress",
+      "done": "Done",
+      "failed": "Needs a person",
+      "skipped": "Skipped"
+    },
+    "steps": {
+      "reader": {
+        "title": "Reading your site",
+        "body": "Pages, products, images and reviews from your public site."
+      },
+      "designer": {
+        "title": "Rebuilding your design",
+        "body": "Colours, fonts, logo, header, footer and layouts on a Shopify theme."
+      },
+      "mover": {
+        "title": "Building the Shopify store",
+        "body": "Products, collections and pages in a private Shopify store."
+      },
+      "checker": {
+        "title": "Checking the result",
+        "body": "Side-by-side screenshots against your current site."
+      }
+    },
+    "previewReady": "Your preview is ready",
+    "previewOpen": "Open preview",
+    "previewPassword": "Store password",
+    "failed": "Something needs a person's attention. We've been notified and will email you.",
+    "notFound": "We couldn't find this move. Check the link in your email.",
+    "refreshing": "This page updates by itself."
   }
 }

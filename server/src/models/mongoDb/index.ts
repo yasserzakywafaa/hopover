@@ -1,4 +1,4 @@
-import { AggregationResult, BaseFilters, User } from "../types";
+import { AggregationResult, BaseFilters } from "../types";
 import {
   Collection,
   Db,
@@ -22,15 +22,12 @@ import {
 import CONFIG from "../../config";
 
 export enum DBNamesEnum {
-  metriz_dev = "metriz_dev",
-  metriz_prod = "metriz_prod",
+  hopover_dev = "hopover_dev",
+  hopover_prod = "hopover_prod",
 }
 
 export enum DBCollectionsEnum {
-  projects = "projects",
-  users = "users",
-  mobileOAuthCodes = "mobileOAuthCodes",
-  mobileOAuthRedirects = "mobileOAuthRedirects",
+  moves = "moves",
 }
 
 const { IS_DEV, MONGODB_URI_DEV, IS_PROD, MONGODB_URI_PROD, MONGODB_URI } =
@@ -47,7 +44,7 @@ export const getMongoDbUri = (): string => {
 };
 
 export const getDatabaseName = (): DBNamesEnum =>
-  IS_DEV ? DBNamesEnum.metriz_dev : DBNamesEnum.metriz_prod;
+  IS_DEV ? DBNamesEnum.hopover_dev : DBNamesEnum.hopover_prod;
 
 export let dbClient: MongoClient;
 export let database: Db;
@@ -67,33 +64,16 @@ const createCollections = async (db: Db): Promise<void> => {
 };
 
 const createIndexes = async (db: Db): Promise<void> => {
-  const collectionsToSearch = [
-    DBCollectionsEnum.projects,
-    DBCollectionsEnum.users,
-  ];
-
   try {
-    for (const collectionName of collectionsToSearch) {
-      const collection = db.collection(collectionName);
-      await collection.createIndex({ _id: 1 });
-      await collection.createIndex({ userId: 1 });
-      await collection.createIndex({ createdAt: -1 });
-    }
-
-    const projects = db.collection(DBCollectionsEnum.projects);
-    await projects.createIndex({ slug: 1 });
-    await projects.createIndex({ "projectParams.hyperlinks": 1 });
-
-    const users = db.collection(DBCollectionsEnum.users);
-    await users.createIndex({ email: 1 });
-    await users.createIndex({ createdAt: 1 });
-    await users.createIndex({ picture: 1 });
-    await users.createIndex({ projectCount: 1 });
-    await users.createIndex({ projects: 1 });
-    await users.createIndex({ status: 1 });
-    await users.createIndex({ role: 1 });
-    await users.createIndex({ isPaidUser: 1 });
-    await users.createIndex({ phoneNumber: 1 }, { unique: true, sparse: true });
+    const moves = db.collection(DBCollectionsEnum.moves);
+    await moves.createIndex({ tokenHash: 1 }, { unique: true });
+    await moves.createIndex({ email: 1 });
+    await moves.createIndex({ createdAt: -1 });
+    // Personal data expiry (brief §6): documents are removed once this date passes.
+    await moves.createIndex(
+      { personalDataExpiresAt: 1 },
+      { expireAfterSeconds: 0 },
+    );
   } catch (error) {
     console.error("❌ Error creating index:", error);
   }
@@ -314,42 +294,6 @@ export const deleteDocumentByQuery = async (
         error instanceof Error ? error.message : String(error)
       }`,
     );
-  }
-};
-
-export const saveUserDataToDb = async (
-  user: User,
-): Promise<ObjectId | undefined> => {
-  try {
-    const newUserId = await createDocument(
-      user as OptionalUnlessRequiredId<Document>,
-      DBCollectionsEnum.users,
-    );
-    console.log("✅ User saved to DB successfully");
-    return newUserId as ObjectId;
-  } catch (error) {
-    throw new Error("❌ Error saving user data to DB", { cause: error });
-  }
-};
-
-export const updateUserInDb = async (
-  userDocId: string,
-  updatedUserData: Partial<User>,
-): Promise<WithId<Document> | undefined> => {
-  try {
-    const updatedUser = await updateDocument(
-      userDocId,
-      updatedUserData,
-      DBCollectionsEnum.users,
-    );
-    if (!updatedUser) {
-      throw new Error("User not found or update failed");
-    }
-    console.log("✅ User updated in DB successfully!");
-    return updatedUser;
-  } catch (error) {
-    console.error("❌ Error updating user data in DB", error);
-    throw new Error("❌ Error updating user data in DB", { cause: error });
   }
 };
 

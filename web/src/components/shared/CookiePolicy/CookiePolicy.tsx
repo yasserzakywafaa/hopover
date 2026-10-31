@@ -26,38 +26,24 @@ const CookiePolicy = () => {
     <Snackbar
       open={visible}
       anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
-      sx={{ maxWidth: { xs: "100%", sm: 480 }, mb: { xs: 8, sm: 2 } }}
+      sx={{ maxWidth: { xs: "100%", sm: 420 }, left: { xs: 0 }, right: { xs: 0, sm: "auto" }, bottom: { xs: 0, sm: 16 } }}
     >
       <Paper
-        elevation={6}
         sx={{
           p: 2,
-          overflow: "hidden",
-          position: "relative",
-          bgcolor: "background.paper",
+          display: "flex",
+          alignItems: "center",
+          gap: 2,
+          width: "100%",
+          bgcolor: "background.default",
           border: "1px solid",
           borderColor: "divider",
-          borderRadius: 2,
+          borderTop: "3px solid var(--red)",
         }}
       >
-        <Box
-          component="span"
-          sx={{
-            zIndex: 1,
-            opacity: 0.25,
-            top: "-2.5rem",
-            right: "-5rem",
-            fontSize: "11rem",
-            position: "absolute",
-            pointerEvents: "none",
-          }}
-        >
-          🍪
-        </Box>
-
         <Typography
           variant="body2"
-          sx={{ position: "relative", zIndex: 2, color: "text.secondary" }}
+          sx={{ color: "text.secondary" }}
         >
           <Trans
             t={t}
@@ -75,7 +61,7 @@ const CookiePolicy = () => {
           />
         </Typography>
 
-        <Box mt={2} sx={{ position: "relative", zIndex: 2 }}>
+        <Box sx={{ flexShrink: 0 }}>
           <Button
             variant="contained"
             color="primary"

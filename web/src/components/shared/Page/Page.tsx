@@ -1,29 +1,19 @@
 import "./Page.scss";
 
 import { CSSProperties, useEffect } from "react";
-import { Container, ContainerTypeMap, Divider } from "@mui/material";
-import {
-  black,
-  darkTheme,
-  lightTheme,
-  white,
-} from "src/application/shared/themes";
-import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { PageSeoConfig, usePageSeo } from "@yasserzakywafaa/client-core/web/seo";
 
 import APP_CONSTANTS from "src/application/shared/app_constants";
 import ApplicationBar from "../ApplicationBar/ApplicationBar";
+import { Box } from "@mui/material";
 import Footer from "../Footer/Footer";
 import LoaderSpinner from "../Loader/LoaderSpinner";
 import { Notification } from "../Notification/Notification";
-import { OverridableComponent } from "@mui/material/OverridableComponent";
 import ScrollToTopButton from "../ScrollToTopButton";
 import classNames from "classnames";
-import { PageSeoConfig, usePageSeo } from "@yasserzakywafaa/client-core/web/seo";
-import { routes } from "src/application/routes";
 import { scrollToTop } from "@yasserzakywafaa/client-core/web";
-import { trackEvent } from "src/shared/utils/ga4";
 import { useApplicationContext } from "src/application/store/Provider";
-import { useAppResolvedThemeMode } from "src/application/hooks/useAppResolvedThemeMode";
+import { useLocation } from "react-router-dom";
 
 export interface PageProps {
   title: string;
@@ -35,114 +25,38 @@ export interface PageProps {
   seo?: PageSeoConfig;
   style?: CSSProperties;
   children?: React.ReactNode;
-  containerProps?: OverridableComponent<ContainerTypeMap<{}, "div">>;
 }
 
+/**
+ * Page shell: sticky header, then the Swissli hairline frame (a centre column
+ * bounded by 1px rules), then the footer.
+ */
 const Page = (params: PageProps) => {
-  const {
-    id,
-    title,
-    style,
-    children,
-    isLoading,
-    noIndex = false,
-    seo,
-    className = "",
-    containerProps = {},
-  } = params;
+  const { id, title, style, children, isLoading, noIndex = false, seo, className = "" } =
+    params;
   const {
     store: {
-      state: { isFetching, themePreference },
+      state: { isFetching },
       setPreviousUrl,
     },
-    manager: { handleFetchUserInfo, handleSetAuthInfo },
   } = useApplicationContext();
-  const resolvedThemeMode = useAppResolvedThemeMode();
-
   const location = useLocation();
-  const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const authStatus = searchParams.get("authStatus");
-  const provider = searchParams.get("provider");
-  const userId = searchParams.get("userId");
-  // const hasCallback = sessionStorage.getItem("oauthCallback");
 
   const isPageLoading = isLoading || isFetching;
-  const pageClassNames = classNames({
-    container: true,
-    [className]: className,
-  });
-
-  const handleAuthSuccess = async () => {
-    console.log("🔐 GoogleAuth: OAuth successful, executing callback");
-
-    if (!userId) {
-      throw new Error("User ID is required");
-    }
-
-    // Set authentication state immediately - cookies are already set by server
-    localStorage.setItem(APP_CONSTANTS.LOCAL_STORAGE.AUTHENTICATED, "true");
-
-    // Fetch user info using the authenticated endpoint (which uses cookies)
-    try {
-      const fetchedUser = await handleFetchUserInfo(userId);
-      handleSetAuthInfo({
-        isAuthenticated: true,
-        user: fetchedUser,
-      });
-      if (provider) {
-        trackEvent("login", { method: provider });
-      }
-      navigate(routes.dashboard.base);
-    } catch (error) {
-      console.error("❌ Failed to fetch user info after OAuth:", error);
-      // Still set authenticated state but with null user
-      handleSetAuthInfo({
-        isAuthenticated: true,
-        user: null,
-      });
-    }
-
-    // Clean up
-    window.history.replaceState({}, "", window.location.pathname);
-  };
 
   useEffect(() => {
-    // Update page color
-    localStorage.setItem(
-      APP_CONSTANTS.DESIGN.LOCAL_STORAGE_APP_THEME,
-      themePreference,
-    );
-    const themeColorMetaTag = document.getElementById("theme-color");
-    themeColorMetaTag &&
-      themeColorMetaTag.setAttribute(
-        "content",
-        resolvedThemeMode === "dark" ? black : white,
-      );
-
     if (!location.hash) scrollToTop();
-
-    return () => {
-      setPreviousUrl(location.pathname);
-    };
+    return () => setPreviousUrl(location.pathname);
   }, []);
 
   useEffect(() => {
-    if (authStatus && provider && userId) {
-      handleAuthSuccess();
-    }
-  }, [authStatus, provider, userId]);
-
-  useEffect(() => {
-    if (location.hash) {
-      const id = location.hash.replace("#", "");
-      setTimeout(() => {
-        const element = document.getElementById(id);
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      }, 500);
-    }
+    if (!location.hash) return;
+    const timer = setTimeout(() => {
+      document
+        .getElementById(location.hash.replace("#", ""))
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 400);
+    return () => clearTimeout(timer);
   }, [location.hash]);
 
   usePageSeo({
@@ -152,44 +66,31 @@ const Page = (params: PageProps) => {
     getAppUrl: () => APP_CONSTANTS.APP_URL,
   });
 
-  useEffect(() => {
-    // Prevent scrolling while page is loading
-    const htmlNode = document.getElementsByTagName("html")[0];
-    if (isPageLoading) htmlNode.style.overflow = "hidden";
-    else htmlNode.removeAttribute("style");
-  }, [isPageLoading]);
-
   return (
     <>
-      <div
-        style={{
-          background:
-            resolvedThemeMode === "dark"
-              ? darkTheme.palette.background.default
-              : lightTheme.palette.background.default,
-        }}
-      />
+      <Notification />
+      <ApplicationBar />
 
-      <Container
-        // maxWidth={false}
+      <Box
+        component="main"
         id={id}
         style={style}
-        className={pageClassNames}
-        {...containerProps}
+        className={classNames("page", className)}
+        sx={{
+          maxWidth: "calc(var(--col) + 2px)",
+          mx: "auto",
+          borderLeft: { md: "1px solid var(--line)" },
+          borderRight: { md: "1px solid var(--line)" },
+          minHeight: "calc(100svh - var(--header-h))",
+        }}
       >
-        <Notification />
+        {children}
+      </Box>
 
-        <ApplicationBar />
+      <Footer />
+      <ScrollToTopButton />
 
-        <ScrollToTopButton />
-
-        <>{children}</>
-
-        {isPageLoading && <LoaderSpinner position="fixed" />}
-
-        <Divider sx={{ my: 4 }} />
-        <Footer />
-      </Container>
+      {isPageLoading && <LoaderSpinner position="fixed" />}
     </>
   );
 };

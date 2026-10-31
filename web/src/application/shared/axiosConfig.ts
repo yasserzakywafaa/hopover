@@ -1,26 +1,22 @@
-import APP_CONSTANTS from "./app_constants";
-import END_POINTS from "src/application/shared/endpoints";
 import axios from "axios";
-import { routes } from "../routes";
-import { setupAuthAxios } from "@yasserzakywafaa/client-core/web";
 
-const { AUTHENTICATED, USER, TOKEN } = APP_CONSTANTS.LOCAL_STORAGE;
+/**
+ * No login in v1, so no auth interceptors. Vercel preview deployments
+ * (*.vercel.app other than production) send the preview secret so the API's
+ * CORS rule accepts them.
+ */
+const previewSecret = import.meta.env.REACT_APP_PREVIEW_SECRET as
+  | string
+  | undefined;
 
-setupAuthAxios({
-  instance: axios,
-  refreshUrl: END_POINTS.AUTH.REFRESH_TOKEN,
-  logoutUrl: END_POINTS.AUTH.LOGOUT,
-  loginUrl: routes.auth.login,
-  storage: {
-    clearAuth: () => {
-      localStorage.setItem(AUTHENTICATED, "false");
-      localStorage.setItem(USER, "null");
-      localStorage.setItem(TOKEN, "null");
-    },
-  },
-  preview: {
-    secret: () => import.meta.env.REACT_APP_PREVIEW_SECRET as string | undefined,
-  },
+axios.interceptors.request.use((config) => {
+  if (previewSecret && typeof window !== "undefined") {
+    const host = window.location.hostname;
+    if (host.endsWith(".vercel.app") && host !== "hopover.vercel.app") {
+      config.headers.set("x-preview-secret", previewSecret);
+    }
+  }
+  return config;
 });
 
 export default axios;

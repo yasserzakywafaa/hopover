@@ -1,48 +1,40 @@
-# React PWA / React Native / Node.js
+# Hopover
 
-Boilerplate for a Vite React web app, an Expo React Native mobile app, and an Express API. Shared client logic lives in `@yasserzakywafaa/client-core` (GitHub Packages). App-specific API URLs and types are duplicated in `web/` and `mobile/` following the same pattern as web vs `server/`.
+Hopover moves a Squarespace store to Shopify, **design included**, and shows the merchant the finished Shopify store **before they pay**. A product of [Swissli](https://swissli.ch).
 
----
+| Part | Stack | Hosting |
+|---|---|---|
+| `web/` | React + Vite + MUI, pre-rendered landing pages | Vercel (`hopover.vercel.app`, root `web/`) |
+| `server/` | Node + Express + TypeScript, MongoDB, Agenda jobs | Railway (`hopover-api`, root `/server`, `server/Dockerfile`) |
 
-## Quick Start
+Both use `@yasserzakywafaa/*` packages from GitHub Packages: set `GITHUB_PACKAGES_TOKEN`.
 
-### Web client (Vite)
+## Run locally
 
-- `cd web && yarn install && yarn start`
-- Production bundle: `cd web && yarn build` → `web/dist/`
-- Preview production build: `cd web && yarn preview`
-- Env: copy `web/.env.example` → `web/.env`
+```bash
+# API (http://localhost:16000)
+cd server && cp .env.example .env && yarn install && yarn start:watch
 
-### Mobile (Expo)
+# Web (http://localhost:1600)
+cd web && cp .env.example .env && yarn install && yarn start
+```
 
-- `cd mobile && yarn install && yarn start`
-- Scan the QR code with **Expo Go** (iOS/Android) or press `a` / `i` for emulators.
-- Env: copy `mobile/.env.example` → `mobile/.env`
-- Set `EXPO_PUBLIC_API_URL` or `EXPO_PUBLIC_SERVER_PORT` for local API access.
-- On a **physical device**, use your machine’s **LAN IP** (not `localhost`) for the API URL.
-Mobile uses **React Native Paper** (not MUI — `@mui/material` is web-only). Theme colors match the web dark theme (`#76d6b6` primary). After `yarn install`, clear Metro cache once: `yarn start --clear`.
+- Health check: `GET /health` → `{ ok, db, env }`.
+- Stripe, email and S3 keys are optional: without them the API boots and those features are disabled.
 
-### Server
+## Build
 
-- `cd server && yarn install && yarn start:watch`
-- Env: copy `server/.env.example` → `server/.env`
+```bash
+cd web && yarn build      # dist/ with pre-rendered HTML for every locale × public page
+cd server && yarn build   # build/
+```
 
-### GitHub Packages
+Pre-rendering uses Puppeteer: `@sparticuz/chromium` on Vercel, local Chrome otherwise (`PUPPETEER_EXECUTABLE_PATH`).
 
-`web/`, `mobile/`, and `server/` use `@yasserzakywafaa/*` packages. Set `GITHUB_PACKAGES_TOKEN` in your environment (see each app’s `.npmrc`).
+## Run a move end to end
 
----
+1. Open the landing page, paste a Squarespace URL and an email, tick "I own this site".
+2. `POST /api/v1/moves` creates the move and returns a private token; the browser goes to `/m/<token>`.
+3. The pipeline jobs (Reader → Designer → Mover → Checker) run on Agenda and update the move; the status page polls every 10 s.
 
-## Web vs mobile
-
-| Layer | Web (`web/`) | Mobile (`mobile/`) |
-|--------|------------------|---------------------|
-| UI | MUI + React Router | **React Native Paper** (Material on native) + React Navigation **drawer** (marketing menu right, dashboard sidebar left) |
-| Shared package | `@yasserzakywafaa/client-core` + `/web` | `@yasserzakywafaa/client-core` + `/native` (e.g. `useResolvedThemeMode`) |
-| App config | `application/shared/endpoints.ts`, `app_constants.ts` | Same layout under `mobile/src/application/shared/` |
-| Auth | HTTP-only cookies + `setupAuthAxios` | AsyncStorage + Bearer `Authorization` header |
-| State pattern | `store/` + `manager` + `Provider` | Same pattern (subset of providers for MVP) |
-
-Theme preference (`system` / `light` / `dark`) is shared from `@yasserzakywafaa/client-core` — see the client-core README theme section.
-
-Future RN helpers (`setupAuthAxios`, AsyncStorage auth) will ship from `@yasserzakywafaa/client-core/native`.
+See [`PLAN.md`](PLAN.md) for the build plan and [`DECISIONS.md`](DECISIONS.md) for decisions taken along the way.

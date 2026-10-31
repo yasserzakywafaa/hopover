@@ -1,182 +1,104 @@
-import { AppBar, Container, Theme, Toolbar } from "@mui/material";
-import { useLocation, useMatch, useNavigate } from "react-router-dom";
+import { AppBar, Container, Toolbar } from "@mui/material";
+import { useMatch, useNavigate } from "react-router-dom";
 
 import ApplicationBarDesktopView from "./features/ApplicationBarDesktopView";
 import ApplicationBarMobileView from "./features/ApplicationBarMobileView";
-import { InstallAppModal } from "src/components/Modals/InstallAppModal/InstallAppModal";
-import { LoginModal } from "src/components/Modals/LoginModal/LoginModal";
-import { PricingModal } from "src/components/Modals/PricingModal/PricingModal";
-import { RegisterModal } from "src/components/Modals/RegisterModal/RegisterModal";
+import { alpha } from "@mui/material/styles";
 import { routes } from "src/application/routes";
 import { scrollToSection } from "@yasserzakywafaa/client-core/web";
-import { useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
-import { useApplicationContext } from "src/application/store/Provider";
-import { useAppResolvedThemeMode } from "src/application/hooks/useAppResolvedThemeMode";
-import { useDetectScroll, useDeviceSize } from "@yasserzakywafaa/client-core/web";
-import { useLoginModalContext } from "src/components/Modals/LoginModal/store/Provider";
-import { useRegisterModalContext } from "src/components/Modals/RegisterModal/store/Provider";
-import { useState } from "react";
 import { trackEvent } from "src/shared/utils/ga4";
+import { useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
+import { useState } from "react";
 
 export interface PagesMatch {
   isFeaturesPage: boolean;
-  isProjectsPage: boolean;
   isPricingPage: boolean;
   isContactPage: boolean;
-  isPrivacyPolicy: boolean;
-  isTermsOfService: boolean;
-  isDashboardPage: boolean;
 }
+
+/** Nav items, in order. `section` ids scroll on the landing page. */
+export const NAV_ITEMS = [
+  { id: "how-it-works", labelKey: "nav.howItWorks", section: true },
+  { id: "what-moves", labelKey: "nav.whatMoves", section: true },
+  { id: "compare", labelKey: "nav.compare", section: true },
+  { id: "pricing", labelKey: "nav.pricing", section: false },
+  { id: "contact", labelKey: "nav.contact", section: false },
+] as const;
+
+export const PREVIEW_SECTION_ID = "start";
 
 const ApplicationBar = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [isInstallAppDialogOpen, setIsInstallAppDialogOpen] =
-    useState<boolean>(false);
-
   const navigate = useNavigate();
-  const location = useLocation();
   const localizedPath = useLocalizedPath();
-  const { isDesktop } = useDeviceSize();
-  const { isScrolledFromTop } = useDetectScroll();
 
-  const {
-    store: {
-      state: { auth },
-    },
-  } = useApplicationContext();
-  const resolvedThemeMode = useAppResolvedThemeMode();
-
-  const {
-    store: { handleToggleLoginModal },
-  } = useLoginModalContext();
-
-  const {
-    store: { handleToggleRegisterModal },
-  } = useRegisterModalContext();
-
-  const isAppBarVisible = true;
   const pagesMatch: PagesMatch = {
     isFeaturesPage: !!useMatch({ path: "/:locale", end: true }),
     isPricingPage: !!useMatch("/:locale/pricing"),
     isContactPage: !!useMatch("/:locale/contact"),
-    isPrivacyPolicy: !!useMatch("/:locale/privacy-policy"),
-    isTermsOfService: !!useMatch("/:locale/terms-and-conditions"),
-    isProjectsPage: !!useMatch(routes.dashboard.projects.base),
-    isDashboardPage: location.pathname.startsWith(routes.dashboard.base),
   };
 
-  const handleSetDrawer = (isOpen: boolean) => () => {
-    setIsDrawerOpen(isOpen);
-  };
+  const handleSetDrawer = (isOpen: boolean) => () => setIsDrawerOpen(isOpen);
 
-  const handleOnMenuItemClick = (sectionId: string) => () => {
-    const navLinkNames: Record<string, string> = {
-      features: "home",
-      create: "create",
-      pricing: "pricing",
-      contact: "contact",
-      "my-projects": "my_projects",
-      install: "install",
-    };
+  const handleOnMenuItemClick = (id: string) => () => {
+    trackEvent("nav_click", { link_name: id });
+    setIsDrawerOpen(false);
 
-    const linkName = navLinkNames[sectionId];
-    if (linkName) {
-      trackEvent("nav_click", { link_name: linkName });
-    }
-
-    switch (sectionId) {
-      case "features":
+    switch (id) {
+      case "home":
         navigate(localizedPath(routes.features));
-        break;
+        return;
       case "pricing":
         navigate(localizedPath(routes.pricing));
-        break;
+        return;
       case "contact":
         navigate(localizedPath(routes.contact));
-        break;
-      case "install":
-        setIsInstallAppDialogOpen(true);
-        return;
-      case "my-projects":
-        auth.user &&
-          navigate(routes.dashboard.projects.projectsByUserId(auth.user._id));
         return;
       default:
-        scrollToSection(sectionId);
+        // Landing-page sections: scroll if we are there, otherwise go there first.
+        if (pagesMatch.isFeaturesPage) scrollToSection(id);
+        else navigate(`${localizedPath(routes.features)}#${id}`);
     }
-    setIsDrawerOpen(false);
   };
 
   return (
-    <>
-      {isAppBarVisible && (
-        <AppBar
-          position="fixed"
+    <AppBar
+      position="sticky"
+      sx={{
+        top: 0,
+        backgroundColor: (theme) => alpha(theme.palette.background.default, 0.72),
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
+        borderBottom: "1px solid",
+        borderColor: "divider",
+        color: "text.primary",
+        zIndex: (theme) => theme.zIndex.appBar,
+      }}
+    >
+      <Container maxWidth="lg">
+        <Toolbar
+          disableGutters
           sx={{
-            boxShadow: 0,
-            bgcolor: "transparent",
-            backgroundImage: "none",
-            mt: 1,
-            zIndex: (theme) => theme.zIndex.appBar,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            width: "100%",
+            minHeight: { xs: 56, md: 64 },
           }}
         >
-          <Container maxWidth="lg" className="application-bar-container">
-            <Toolbar
-              variant="regular"
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                flexShrink: 0,
-                width: "100%",
-                minHeight: { xs: 56, md: 64 },
-                py: 1,
-                backdropFilter: "blur(24px)",
-                borderColor: "divider",
-                boxShadow: isDesktop
-                  ? (theme: Theme) =>
-                      resolvedThemeMode === "light"
-                        ? `0 0 1px ${theme.palette.primary.light}`
-                        : `0 0 1px ${theme.palette.primary.dark}`
-                  : undefined,
-              }}
-            >
-              {isDesktop ? (
-                <ApplicationBarDesktopView
-                  auth={auth}
-                  pagesMatch={pagesMatch}
-                  handleToggleLoginModal={handleToggleLoginModal}
-                  handleToggleRegisterModal={handleToggleRegisterModal}
-                  setIsInstallAppDialogOpen={setIsInstallAppDialogOpen}
-                  handleOnMenuItemClick={handleOnMenuItemClick}
-                />
-              ) : (
-                <ApplicationBarMobileView
-                  auth={auth}
-                  pagesMatch={pagesMatch}
-                  isDrawerOpen={isDrawerOpen}
-                  isScrolledFromTop={isScrolledFromTop}
-                  handleSetDrawer={handleSetDrawer}
-                  handleToggleLoginModal={handleToggleLoginModal}
-                  handleToggleRegisterModal={handleToggleRegisterModal}
-                  setIsInstallAppDialogOpen={setIsInstallAppDialogOpen}
-                  handleOnMenuItemClick={handleOnMenuItemClick}
-                />
-              )}
-            </Toolbar>
-          </Container>
-        </AppBar>
-      )}
-
-      {/* Modals */}
-      <LoginModal />
-      <RegisterModal />
-      <InstallAppModal
-        isInstallAppDialogOpen={isInstallAppDialogOpen}
-        setIsInstallAppDialogOpen={setIsInstallAppDialogOpen}
-      />
-      <PricingModal />
-    </>
+          <ApplicationBarDesktopView
+            pagesMatch={pagesMatch}
+            handleOnMenuItemClick={handleOnMenuItemClick}
+          />
+          <ApplicationBarMobileView
+            pagesMatch={pagesMatch}
+            isDrawerOpen={isDrawerOpen}
+            handleSetDrawer={handleSetDrawer}
+            handleOnMenuItemClick={handleOnMenuItemClick}
+          />
+        </Toolbar>
+      </Container>
+    </AppBar>
   );
 };
 

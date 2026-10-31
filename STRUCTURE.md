@@ -1,34 +1,27 @@
 # Repository layout
 
 ```
-reactjs-nodejs-boilerplate/
-├── web/             # Vite + React web PWA
-├── mobile/          # Expo + React Native app
-├── server/          # Express + MongoDB API
+hopover/
+├── web/             # Vite + React landing, status page (Vercel)
+├── server/          # Express + MongoDB API and pipeline jobs (Railway)
 ├── README.md
+├── PLAN.md
+├── DECISIONS.md
 └── STRUCTURE.md
 ```
 
 ## `web/`
 
-- `src/application/` — routes, axios, global store, layouts
-- `src/Pages/` — route-level screens and feature stores
-- `src/components/` — shared UI
+- `src/application/` — routes, theme (Swissli brand system), axios, global store
+- `src/Pages/` — route-level screens, each with an optional `store/` (state, store, manager, Provider)
+- `src/components/shared/` — header, footer, page shell, section, pricing
+- `src/i18n/` — locales (EN, DE, FR) and locale routing config
 - `src/shared/` — types and utilities
-
-## `mobile/`
-
-- `src/application/` — navigation, API client, global store, shared constants/endpoints
-- `src/screens/` — Login (phone OTP), Home (dashboard overview)
-- `src/features/` — feature stores (e.g. dashboard overview)
-- `src/shared/` — types, AsyncStorage auth helpers
 
 ## `server/`
 
 - `src/routes/` — Express routers (`/api/v1/...`)
 - `src/controllers/` — HTTP handlers
-- `src/services/` — domain logic, auth tokens, integrations
-- `src/middleware/` — cookie/Bearer auth, API keys
+- `src/services/` — domain logic: moves, pipeline steps, email, payments, S3, Agenda
+- `src/middleware/` — admin API key guard
 - `src/models/` — MongoDB access and types
-
-Mobile clients send `X-Client-Platform: mobile` to receive JWTs in JSON and use `Authorization: Bearer` instead of cookies.
