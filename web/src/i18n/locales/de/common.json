@@ -2,6 +2,7 @@
   "close": "Schliessen",
   "cancel": "Abbrechen",
   "emailSentSuccess": "E-Mail gesendet",
+  "emailSentError": "Deine Nachricht konnte nicht gesendet werden. Bitte versuche es gleich noch einmal.",
   "nav": {
     "howItWorks": "So funktioniert's",
     "whatMoves": "Was umzieht",

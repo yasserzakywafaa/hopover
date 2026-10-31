@@ -16,6 +16,7 @@ export const contactSupport = async (
 
     response.status(200).send("✅ Emails sent successfully");
   } catch (error: any) {
+    console.error("❌ Contact form email failed:", error?.message ?? error);
     response.status(400).json({
       message: `❌ Failed to send email!`,
       error: error?.message || "Unknown error occurred",

@@ -1,5 +1,5 @@
 import CONFIG from "./config";
-import { Express } from "express";
+import { Express, RequestHandler } from "express";
 import { createCors } from "@yasserzakywafaa/server-core";
 
 const getAllowedOrigins = (): string[] => {
@@ -26,8 +26,10 @@ const getAllowedOrigins = (): string[] => {
   return ["https://hopover.vercel.app"];
 };
 
+const allowedOrigins = getAllowedOrigins();
+
 const corsConfig = createCors({
-  allowedOrigins: getAllowedOrigins(),
+  allowedOrigins,
   allowRequestsWithoutOrigin: true,
   vercelPreview: {
     enabled: true,
@@ -50,12 +52,24 @@ const corsConfig = createCors({
   },
 });
 
-export const verifyPreviewSecret = corsConfig.verifyPreviewSecret;
+/**
+ * server-core treats every *.vercel.app origin as a preview, including our
+ * production host (hopover.vercel.app). Explicitly allowed origins skip the
+ * preview-secret check; only unlisted preview hosts must send the secret.
+ */
+export const verifyPreviewSecret: RequestHandler = (request, response, next) => {
+  const origin = request.headers.origin;
+  if (typeof origin === "string" && allowedOrigins.includes(origin)) {
+    next();
+    return;
+  }
+  corsConfig.verifyPreviewSecret(request, response, next);
+};
 
 const handleCorsConfig = (expressApp: Express): void => {
   expressApp.use(corsConfig.middleware);
   expressApp.options("*", corsConfig.preflightMiddleware);
-  expressApp.use(corsConfig.verifyPreviewSecret);
+  expressApp.use(verifyPreviewSecret);
 };
 
 export default handleCorsConfig;

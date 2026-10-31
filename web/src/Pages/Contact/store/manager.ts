@@ -47,17 +47,14 @@ export const useContactManager = (store: ContactStore): ContactManager => {
 
       store.resetFormState();
     } catch (error) {
-      if (axios.isAxiosError(error) && error.response) {
-        Notify({
-          content: error.response.data.message,
-          type: ToastTypes.Error,
-        });
-      } else {
-        Notify({
-          content: `Oops! Something went wrong.\n${error}`,
-          type: ToastTypes.Error,
-        });
+      const data = axios.isAxiosError(error) ? error.response?.data : undefined;
+      if (axios.isAxiosError(error)) {
+        console.error("Contact form failed", error.response?.status, data);
       }
+      Notify({
+        content: t("emailSentError"),
+        type: ToastTypes.Error,
+      });
       throw new Error(`❌  Failed to send email!  ${error}`);
     } finally {
       store.handleIsFetching(false);
