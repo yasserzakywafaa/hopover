@@ -1,0 +1,14 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GITHUB_PACKAGES_TOKEN: ${GITHUB_PACKAGES_TOKEN}
+    ports:
+      - "16002:16002"
+    env_file:
+      - ./.env
+    environment:
+      - PORT=16002
+    restart: unless-stopped
