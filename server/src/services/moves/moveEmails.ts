@@ -38,7 +38,15 @@ export const sendMoveFailedAdminEmail = async (move: Move, step: string, error: 
   return sendMail({
     to,
     subject: `[Hopover] Move failed at ${step}: ${host(move.sourceUrl)}`,
-    html: `<pre style="font-family:monospace;white-space:pre-wrap">${text.replace(/</g, "&lt;")}</pre>`,
+    html: renderEmailTemplate("moveFailedAdmin", {
+      appUrl: CONFIG.APP_URL,
+      moveId: String(move._id),
+      step,
+      storeHost: host(move.sourceUrl),
+      sourceUrl: move.sourceUrl,
+      merchantEmail: move.email,
+      error,
+    }),
     text,
   });
 };

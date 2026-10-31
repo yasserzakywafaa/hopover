@@ -21,6 +21,7 @@ export interface ProjectReadyEmailData extends BaseEmailData {
  */
 export interface ContactUserEmailData extends BaseEmailData {
   name: string;
+  subject?: string;
   message?: string;
 }
 

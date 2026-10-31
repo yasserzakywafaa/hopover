@@ -14,7 +14,7 @@
     "start": "ts-node src/server.ts",
     "start:watch": "nodemon src/server.ts",
     "start:prod": "NODE_ENV=production node build/server.js",
-    "build": "node -e \"require('fs').rmSync('build',{recursive:true,force:true})\" && tsc && node -e \"require('fs').cpSync('src/services/email/templates','build/services/email/templates',{recursive:true})\"",
+    "build": "node -e \"require('fs').rmSync('build',{recursive:true,force:true})\" && tsc",
     "docker:build": "docker compose build",
     "docker:up": "docker compose up -d",
     "docker:down": "docker compose down",
