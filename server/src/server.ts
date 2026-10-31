@@ -8,6 +8,7 @@ import contactRoutes from "./routes/contactRoutes";
 import cookieParser from "cookie-parser";
 import handleCorsConfig from "./cors-config";
 import helmet from "helmet";
+import movesRoutes from "./routes/movesRoutes";
 import paymentsRoutes from "./routes/paymentsRoutes";
 import rateLimit from "express-rate-limit";
 
@@ -93,6 +94,7 @@ expressApp.get("/health", (_req: Request, res: Response) => {
 // Mount API routes
 expressApp.use(contactRoutes);
 expressApp.use(paymentsRoutes);
+expressApp.use(movesRoutes);
 
 // 404 Handler
 expressApp.use((req: Request, res: Response) => {

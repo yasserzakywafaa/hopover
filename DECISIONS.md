@@ -13,3 +13,9 @@
 | 2026-10-31 | No custom domain: `https://hopover.vercel.app` is the canonical URL (overridable with `APP_URL` / `REACT_APP_APP_URL`). | Test phase; approved by Yasser. |
 | 2026-10-31 | Object storage: AWS S3 (existing account, `HOST_AWS_*` keys). | Approved by Yasser instead of Cloudflare R2. |
 | 2026-10-31 | Jobs run on Agenda (MongoDB) inside `hopover-api` for week 1, no Redis/BullMQ. | Zero extra cost. Revisit at paid launch. |
+| 2026-10-31 | Squarespace's default robots.txt disallows `?format=json` for every user agent, so the Reader respects it and reads HTML: JSON-LD `Product`, the inline `Static.SQUARESPACE_CONTEXT` (variants, SKUs, prices, stock, weights) and the gallery. `?format=json` is used only where robots allows it. | Brief: respect robots.txt; the HTML parser must do the whole job alone. If Saeed/Yasser want an owner-authorised exception, that is a scope decision for them. |
+| 2026-10-31 | Alt text that looks like a filename (`IMG_1234.jpg`) is treated as missing. | Squarespace stores the upload filename as alt by default; moving it would hurt SEO. Most test stores have no real alt text. |
+| 2026-10-31 | Private move token: 32 random bytes (base64url); only its sha256 is stored. | Unguessable link without login; a DB leak does not expose the links. |
+| 2026-10-31 | `POST /api/v1/moves`: 5 per IP per hour, 5 per email per day; public hostnames only. | Protects crawl time and model budget; basic SSRF guard. |
+| 2026-10-31 | Preview moves get `personalDataExpiresAt` = +14 days (Mongo TTL index). | Unpaid previews are deleted after 14 days (brief §5). |
+| 2026-10-31 | Test stores for the week-1 gate: `server/scripts/test-stores.json` (5 × 7.0, 5 × 7.1, found and verified with `yarn read-store`). | Brief §13. No merchant is contacted. |

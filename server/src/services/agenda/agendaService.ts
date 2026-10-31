@@ -9,12 +9,22 @@ let agenda: Agenda | undefined;
 
 const agendaInit = async (): Promise<void> => {
   if (agenda) return;
+  if (!getMongoDbUri()) {
+    console.warn("⚠️ No MongoDB URI: background jobs disabled");
+    return;
+  }
   try {
     agenda = new Agenda({
       db: { address: getMongoDbUri(), collection: "agenda_jobs" },
       processEvery: "5 seconds",
+      maxConcurrency: 4,
     });
-    await agenda.start();
+    // Imported here to avoid a require cycle (orchestrator uses getAgenda()).
+    const { registerPipelineJobs } = await import("../pipeline/orchestrator");
+    registerPipelineJobs();
+    if (process.env.RUN_JOBS !== "false") {
+      await agenda.start();
+    }
     console.log("✅  Agenda has been initialized!");
   } catch (error) {
     console.error("❌  Error initializing Agenda:", error);

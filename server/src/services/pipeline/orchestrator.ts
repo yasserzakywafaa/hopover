@@ -1,0 +1,97 @@
+import { MOVE_STEPS, MoveStepName } from "../../models/types";
+import { PipelineStep, StepError } from "./types";
+import { getMoveById, setStepStatus, updateMove } from "../moves/moveService";
+
+import { Job } from "agenda";
+import { ObjectId } from "mongodb";
+import { checkerStep } from "./steps/checker";
+import { designerStep } from "./steps/designer";
+import { getAgenda } from "../agenda/agendaService";
+import { moverStep } from "./steps/mover";
+import { readerStep } from "./steps/reader";
+import { sendMoveFailedAdminEmail } from "../moves/moveEmails";
+
+const STEPS: Record<MoveStepName, PipelineStep> = {
+  reader: readerStep,
+  designer: designerStep,
+  mover: moverStep,
+  checker: checkerStep,
+};
+
+const MAX_ATTEMPTS = 3;
+const jobName = (step: MoveStepName) => `move:${step}`;
+
+interface StepJobData {
+  moveId: string;
+}
+
+export const enqueueMoveStep = async (moveId: ObjectId, step: MoveStepName): Promise<void> => {
+  // unique() makes enqueueing idempotent: one pending job per move and step.
+  await getAgenda()
+    .create(jobName(step), { moveId: moveId.toHexString() } satisfies StepJobData)
+    .unique({ "data.moveId": moveId.toHexString(), name: jobName(step) })
+    .schedule(new Date())
+    .save();
+};
+
+const nextStep = (step: MoveStepName): MoveStepName | undefined =>
+  MOVE_STEPS[MOVE_STEPS.indexOf(step) + 1];
+
+const runStep = (step: MoveStepName) => async (job: Job<StepJobData>) => {
+  const moveId = new ObjectId(job.attrs.data.moveId);
+  const move = await getMoveById(moveId);
+  if (!move || move.status === "failed") return;
+  if (move.steps[step].status === "done" || move.steps[step].status === "skipped") return;
+
+  const log = (message: string, extra?: Record<string, unknown>) =>
+    console.log(`[move ${moveId} · ${step}] ${message}`, extra ?? "");
+
+  await setStepStatus(moveId, step, "running");
+  log("started");
+
+  try {
+    const result = await STEPS[step].run({ move, log });
+
+    if (result.outcome === "blocked") {
+      await setStepStatus(moveId, step, "failed", result.reason);
+      await updateMove(moveId, { status: "failed" });
+      await sendMoveFailedAdminEmail(move, step, result.reason);
+      log("blocked", { reason: result.reason });
+      return;
+    }
+
+    if (result.set) await updateMove(moveId, result.set);
+    await setStepStatus(
+      moveId,
+      step,
+      result.outcome,
+      result.outcome === "skipped" ? result.reason : undefined,
+    );
+    log(result.outcome);
+
+    const next = nextStep(step);
+    if (next) await enqueueMoveStep(moveId, next);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    const retryable = !(error instanceof StepError) || error.retryable;
+    const attempts = (move.steps[step].attempts ?? 0) + 1;
+    log("error", { message, attempts });
+
+    if (retryable && attempts < MAX_ATTEMPTS) {
+      await setStepStatus(moveId, step, "queued", message);
+      await getAgenda().schedule(`in ${attempts * 30} seconds`, jobName(step), job.attrs.data);
+      return;
+    }
+    await setStepStatus(moveId, step, "failed", message);
+    await updateMove(moveId, { status: "failed" });
+    await sendMoveFailedAdminEmail(move, step, message);
+  }
+};
+
+/** Registers the step jobs. Set RUN_JOBS=false on a service that should only serve HTTP. */
+export const registerPipelineJobs = (): void => {
+  const agenda = getAgenda();
+  for (const step of MOVE_STEPS) {
+    agenda.define(jobName(step), { concurrency: 2, lockLifetime: 20 * 60 * 1000 }, runStep(step));
+  }
+};

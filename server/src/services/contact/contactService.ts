@@ -68,7 +68,7 @@ export const handleContactSupport = async (props: ContactSupportParams) => {
   const userTextContent = generateContactUserPlainText(userEmailData);
 
   const mailOptionsAdmin = {
-    from: `"Move-eti" <${sender}>`,
+    from: `"Hopover" <${sender}>`,
     to: adminEmail,
     subject: `New Contact Form Submission: ${subject}`,
     text: adminTextContent,
@@ -77,7 +77,7 @@ export const handleContactSupport = async (props: ContactSupportParams) => {
   };
 
   const mailOptionsUser = {
-    from: `"Move-eti" <${sender}>`,
+    from: `"Hopover" <${sender}>`,
     to: email,
     subject: "Thank you for contacting us!",
     text: userTextContent,

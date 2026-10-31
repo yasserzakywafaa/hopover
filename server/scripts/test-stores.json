@@ -1,0 +1,10 @@
+{
+  "_comment": "Public Squarespace stores for the week-1 preview gate (brief §13). Verified with `yarn read-store` on 2026-10-31. Read-only, robots.txt respected, ≤1 req/s. Never contact these merchants.",
+  "v7.0": ["jarsofdust.com", "malve.dk", "littleclayland.com", "melula.com", "thefancyfriend.com"],
+  "v7.1": ["sebastiancox.co.uk", "diosa.jewelry", "soilboy.sg", "aaksonline.com", "grainandknot.com"],
+  "spares": {
+    "v7.0": ["supernaturalkitchen.com", "washiarts.com", "lisamaltby.com"],
+    "v7.1": ["themindfulpotter.com", "frutapop.com"],
+    "digitalOnly": ["samanthawills.com"]
+  }
+}
