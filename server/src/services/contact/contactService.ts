@@ -34,6 +34,7 @@ export const handleContactSupport = async (props: ContactSupportParams) => {
   // Prepare user email data
   const userEmailData: ContactUserEmailData = {
     name,
+    subject,
     message,
     appUrl: CONFIG.APP_URL,
   };
