@@ -19,3 +19,9 @@
 | 2026-10-31 | `POST /api/v1/moves`: 5 per IP per hour, 5 per email per day; public hostnames only. | Protects crawl time and model budget; basic SSRF guard. |
 | 2026-10-31 | Preview moves get `personalDataExpiresAt` = +14 days (Mongo TTL index). | Unpaid previews are deleted after 14 days (brief §5). |
 | 2026-10-31 | Test stores for the week-1 gate: `server/scripts/test-stores.json` (5 × 7.0, 5 × 7.1, found and verified with `yarn read-store`). | Brief §13. No merchant is contacted. |
+| 2026-10-31 | Designer targets Dawn (Online Store 2.0) rather than Horizon. | Dawn's settings and section schema are stable and well documented; Horizon's block-based schema is newer. Revisit once a dev store is available to test both. |
+| 2026-10-31 | Designer = plain code first (Playwright render at 1440/390 px, computed styles, section bands, classifier), one optional vision call to correct section types. | Brief §0: AI only where judgment is needed. Works with no OpenRouter key. |
+| 2026-10-31 | OpenRouter spend capped at $20 per rolling 7 days (sum of `metrics.modelCostUsd`); over budget, the AI review is skipped, never the move. Model `google/gemini-2.5-flash` (`OPENROUTER_DESIGN_MODEL`). | Approved by Yasser. |
+| 2026-10-31 | Fonts map to Shopify's font library; Adobe Fonts are swapped for the closest library font and the swap is listed in `designNotes`. | Adobe Fonts cannot be copied (brief §5). |
+| 2026-10-31 | Theme files reference images as `hopover-image:<url>` and collections as `hopover-collection:<handle>`; the Mover resolves them after upload. | The Designer runs before any Shopify store exists. |
+| 2026-10-31 | Server runtime image: `mcr.microsoft.com/playwright:v1.63.0-noble`, matching `playwright-core@1.63.0`. | Playwright needs Chromium system libraries; Alpine can't run it. |

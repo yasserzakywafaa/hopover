@@ -42,6 +42,7 @@ Pre-rendering uses Puppeteer: `@sparticuz/chromium` on Vercel, local Chrome othe
 ```bash
 cd server && yarn read-store grainandknot.com --out=.data/snapshots   # preview read
 yarn read-store jarsofdust.com --full                                 # every product
+yarn design-store grainandknot.com --no-ai                            # Reader + Designer (screens + Dawn theme)
 yarn test                                                             # unit tests
 ```
 
