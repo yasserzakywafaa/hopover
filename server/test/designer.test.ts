@@ -22,6 +22,8 @@ test("fonts: library fonts kept, Adobe fonts swapped", () => {
   assert.equal(toShopifyFont("adobe-garamond-pro", 700, "heading").handle, "eb_garamond_n7");
   assert.equal(toShopifyFont("some-unknown-serif", 400, "body").handle, "lora_n4");
   assert.equal(toShopifyFont("Totally Unknown", 400, "body").handle, "assistant_n4");
+  assert.deepEqual(toShopifyFont("sans-serif", 400, "body"), { handle: "helvetica_n4", sourceFamily: "sans-serif", swapped: false });
+  assert.equal(toShopifyFont("roc-grotesk-sans", 400, "body").handle.startsWith("lora"), false);
 });
 
 test("classifier: banner, products, newsletter, image with text", () => {

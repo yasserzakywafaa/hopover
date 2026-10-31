@@ -43,9 +43,11 @@ const SWAPS: Record<string, string> = {
   "roc-grotesk": "inter",
   "-apple-system": "helvetica",
   "system-ui": "helvetica",
+  "sans-serif": "helvetica",
+  "serif": "georgia",
 };
 
-const SERIF_HINT = /serif|garamond|baskerville|bodoni|times|georgia|caslon|playfair|lora|merriweather|cormorant|minion|freight-(big|text)|didot|tiempos|canela|orpheus|livre/i;
+const SERIF_HINT = /(?<!sans-)serif|garamond|baskerville|bodoni|times|georgia|caslon|playfair|lora|merriweather|cormorant|minion|freight-(big|text)|didot|tiempos|canela|orpheus|livre/i;
 const MONO_HINT = /mono|courier|code/i;
 
 const slug = (family: string) =>
@@ -64,7 +66,7 @@ export const toShopifyFont = (family: string, weight: number, role: "heading" | 
 
   if (!LIBRARY.has(target)) {
     // System fonts and near-identical families are equivalents, not swaps worth reporting.
-    swapped = !/^(helvetica neue|-apple-system|system-ui|cormorant garamond)$/.test(key);
+    swapped = !/^(helvetica neue|-apple-system|system-ui|sans-serif|serif|cormorant garamond)$/.test(key);
     target =
       SWAPS[key] ??
       SWAPS[key.replace(/\s+/g, "-")] ??
