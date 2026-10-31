@@ -12,7 +12,9 @@ const secretKey = CONFIG.IS_DEV
   ? CONFIG.STRIPE_TEST_SECRET_KEY
   : CONFIG.STRIPE_LIVE_SECRET_KEY;
 
-const stripe = new Stripe(secretKey ?? "", { typescript: true });
+const stripe: Stripe | null = secretKey
+  ? new Stripe(secretKey, { typescript: true })
+  : null;
 
 export interface DeleteUserAccountOptions {
   blockAdminSelfDelete?: boolean;
@@ -30,6 +32,7 @@ const isAdminRole = (role: UserRole): boolean =>
 
 const cleanupStripeForUser = async (user: User): Promise<string[]> => {
   const warnings: string[] = [];
+  if (!stripe) return warnings;
 
   try {
     const subscriptionId = user.subscription?.id;
