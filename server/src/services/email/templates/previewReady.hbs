@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Shopify preview is ready</title>
+</head>
+<body style="margin:0;padding:0;font-family:'Plus Jakarta Sans',Arial,sans-serif;background-color:#FAFAF8;">
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color:#FAFAF8;">
+    <tr>
+      <td align="center" style="padding:40px 20px;">
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="max-width:600px;width:100%;background-color:#ffffff;border:1px solid #D9D9D4;border-top:3px solid #E3141B;">
+          {{> header}}
+          <tr>
+            <td style="padding:0 32px 32px 32px;">
+              <h1 style="margin:0 0 16px 0;font-size:26px;font-weight:600;letter-spacing:-0.02em;color:#121212;line-height:1.2;">Your Shopify preview is ready</h1>
+              <p style="margin:0 0 28px 0;font-size:16px;color:#3D3D3B;line-height:1.65;">{{storeHost}} has been rebuilt on Shopify: home page, shop, three products and about page, in your design. Open it to see the store and its password.</p>
+              <a href="{{statusUrl}}" style="display:inline-block;background-color:#E3141B;color:#FAFAF8;text-decoration:none;font-size:15px;font-weight:500;padding:12px 20px;">Open your preview &rarr;</a>
+              <p style="margin:28px 0 0 0;font-size:13px;color:#6A6A66;line-height:1.6;">Or paste this link into your browser:<br><span style="color:#121212;word-break:break-all;">{{statusUrl}}</span></p>
+            </td>
+          </tr>
+          {{> footer}}
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

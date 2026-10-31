@@ -37,4 +37,14 @@ Pre-rendering uses Puppeteer: `@sparticuz/chromium` on Vercel, local Chrome othe
 2. `POST /api/v1/moves` creates the move and returns a private token; the browser goes to `/m/<token>`.
 3. The pipeline jobs (Reader → Designer → Mover → Checker) run on Agenda and update the move; the status page polls every 10 s.
 
+### Try the Reader on a public store
+
+```bash
+cd server && yarn read-store grainandknot.com --out=.data/snapshots   # preview read
+yarn read-store jarsofdust.com --full                                 # every product
+yarn test                                                             # unit tests
+```
+
+The 10 week-1 test stores are in `server/scripts/test-stores.json`.
+
 See [`PLAN.md`](PLAN.md) for the build plan and [`DECISIONS.md`](DECISIONS.md) for decisions taken along the way.

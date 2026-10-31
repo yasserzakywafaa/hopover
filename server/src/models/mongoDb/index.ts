@@ -44,7 +44,7 @@ export const getMongoDbUri = (): string => {
 };
 
 export const getDatabaseName = (): DBNamesEnum =>
-  IS_DEV ? DBNamesEnum.hopover_dev : DBNamesEnum.hopover_prod;
+  IS_PROD ? DBNamesEnum.hopover_prod : DBNamesEnum.hopover_dev;
 
 export let dbClient: MongoClient;
 export let database: Db;
@@ -86,7 +86,7 @@ const getMongoDatabase = (): MongoDatabase<DBCollectionsEnum> => {
     uri: getMongoDbUri(),
     dbName: getDatabaseName(),
     onConnected: async ({ db }) => {
-      console.info("✅ Connected to MongoDB Atlas", {
+      console.info("✅ Connected to MongoDB", {
         dbName: getDatabaseName(),
       });
       await createCollections(db);
@@ -102,7 +102,8 @@ export const databaseInit = async (): Promise<void> => {
     database = await coreDatabase.connect();
     dbClient = coreDatabase.getClient() as MongoClientLike as MongoClient;
   } catch (error) {
-    console.error("❌ Failed to connect to MongoDB Atlas", error);
+    console.error("❌ Failed to connect to MongoDB", (error as Error).message);
+    throw error;
   }
 };
 

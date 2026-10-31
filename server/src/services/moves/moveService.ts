@@ -1,0 +1,130 @@
+import {
+  MOVE_STEPS,
+  Move,
+  MoveStep,
+  MoveStepName,
+  MoveStepStatus,
+  PublicMove,
+} from "../../models/types";
+import { DBCollectionsEnum, getCollection } from "../../models/mongoDb";
+import { createMoveToken, hashMoveToken } from "./moveToken";
+
+import { ObjectId } from "mongodb";
+
+const moves = () => getCollection<Move>(DBCollectionsEnum.moves);
+
+const emptySteps = (): Record<MoveStepName, MoveStep> =>
+  Object.fromEntries(MOVE_STEPS.map((name) => [name, { status: "queued", attempts: 0 }])) as Record<
+    MoveStepName,
+    MoveStep
+  >;
+
+/** Previews that are never paid for are deleted after 14 days (brief §5, dev store pool). */
+const PREVIEW_TTL_DAYS = 14;
+
+export interface CreateMoveInput {
+  email: string;
+  sourceUrl: string;
+  ownsSite: boolean;
+  squarespaceVersion?: "7.0" | "7.1";
+  requestIp?: string;
+}
+
+export const createMove = async (
+  input: CreateMoveInput,
+): Promise<{ move: Move & { _id: ObjectId }; token: string }> => {
+  const token = createMoveToken();
+  const now = new Date();
+  const move: Move = {
+    tokenHash: hashMoveToken(token),
+    email: input.email.toLowerCase(),
+    sourceUrl: input.sourceUrl,
+    ownsSite: input.ownsSite,
+    tier: "preview",
+    status: "running",
+    squarespaceVersion: input.squarespaceVersion,
+    steps: emptySteps(),
+    metrics: { minutesPerStep: {}, humanMinutes: 0, modelCostUsd: 0 },
+    requestIp: input.requestIp,
+    createdAt: now,
+    updatedAt: now,
+    personalDataExpiresAt: new Date(now.getTime() + PREVIEW_TTL_DAYS * 864e5),
+  };
+  const { insertedId } = await moves().insertOne(move);
+  return { move: { ...move, _id: insertedId }, token };
+};
+
+export const getMoveByToken = (token: string) =>
+  moves().findOne({ tokenHash: hashMoveToken(token) });
+
+export const getMoveById = (moveId: string | ObjectId) =>
+  moves().findOne({ _id: new ObjectId(moveId) });
+
+export const countRecentMovesByEmail = (email: string, sinceMs: number) =>
+  moves().countDocuments({
+    email: email.toLowerCase(),
+    createdAt: { $gte: new Date(Date.now() - sinceMs) },
+  });
+
+export const listMoves = (limit = 50) =>
+  moves()
+    .find({}, { projection: { tokenHash: 0 } })
+    .sort({ createdAt: -1 })
+    .limit(limit)
+    .toArray();
+
+export const updateMove = (moveId: ObjectId, set: Partial<Move>) =>
+  moves().updateOne({ _id: moveId }, { $set: { ...set, updatedAt: new Date() } });
+
+/** Records a step transition and, when it ends, its duration in metrics.minutesPerStep. */
+export const setStepStatus = async (
+  moveId: ObjectId,
+  step: MoveStepName,
+  status: MoveStepStatus,
+  error?: string,
+): Promise<void> => {
+  const now = new Date();
+  const set: Record<string, unknown> = { [`steps.${step}.status`]: status, updatedAt: now };
+  const inc: Record<string, number> = {};
+
+  if (status === "running") {
+    set[`steps.${step}.startedAt`] = now;
+    set[`steps.${step}.error`] = null;
+    inc[`steps.${step}.attempts`] = 1;
+  } else if (status === "done" || status === "failed" || status === "skipped") {
+    set[`steps.${step}.endedAt`] = now;
+    const move = await getMoveById(moveId);
+    const startedAt = move?.steps[step]?.startedAt;
+    if (startedAt) {
+      set[`metrics.minutesPerStep.${step}`] =
+        Math.round(((now.getTime() - startedAt.getTime()) / 60000) * 100) / 100;
+    }
+  }
+  if (error) set[`steps.${step}.error`] = error.slice(0, 2000);
+
+  await moves().updateOne(
+    { _id: moveId },
+    Object.keys(inc).length ? { $set: set, $inc: inc } : { $set: set },
+  );
+};
+
+export const addModelCost = (moveId: ObjectId, usd: number) =>
+  moves().updateOne({ _id: moveId }, { $inc: { "metrics.modelCostUsd": usd } });
+
+export const toPublicMove = (move: Move): PublicMove => ({
+  sourceUrl: move.sourceUrl,
+  tier: move.tier,
+  status: move.status,
+  squarespaceVersion: move.squarespaceVersion,
+  steps: MOVE_STEPS.map((name) => ({
+    name,
+    status: move.steps[name].status,
+    startedAt: move.steps[name].startedAt,
+    endedAt: move.steps[name].endedAt,
+  })),
+  preview:
+    move.status === "preview_ready" && move.shopify
+      ? { url: `https://${move.shopify.storeDomain}`, password: move.shopify.previewPassword }
+      : undefined,
+  createdAt: move.createdAt,
+});

@@ -13,7 +13,10 @@ const getAllowedOrigins = (): string[] => {
   const parse = (value: string) =>
     value.split(",").map((origin) => origin.trim()).filter(Boolean);
 
-  if ((IS_LOCAL || IS_DEV) && PUBLIC_URLS_CLIENT_DEV) {
+  if (IS_LOCAL) {
+    return [...new Set([CONFIG.LOCAL_CLIENT_URL ?? "http://localhost:1600", ...parse(PUBLIC_URLS_CLIENT_DEV ?? "")])];
+  }
+  if (IS_DEV && PUBLIC_URLS_CLIENT_DEV) {
     return parse(PUBLIC_URLS_CLIENT_DEV);
   }
   if (IS_PROD && PUBLIC_URLS_CLIENT_PROD) {
