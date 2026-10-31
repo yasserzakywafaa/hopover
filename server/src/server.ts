@@ -3,20 +3,13 @@ import express, { NextFunction, Request, Response } from "express";
 
 import CONFIG from "./config";
 import { agendaInit } from "./services/agenda/agendaService";
-import authRoutes from "./routes/authRoutes";
 import compression from "compression";
 import contactRoutes from "./routes/contactRoutes";
 import cookieParser from "cookie-parser";
-import dashboardRoutes from "./routes/dashboardRoutes";
 import handleCorsConfig from "./cors-config";
 import helmet from "helmet";
-import { initializePassport } from "./services/passportService";
-import openaiRoutes from "./routes/openaiRoutes";
-import paymentWebhooksRouter from "./routes/paymentsWebhooksRoutes";
 import paymentsRoutes from "./routes/paymentsRoutes";
 import rateLimit from "express-rate-limit";
-import scheduleRoutes from "./routes/scheduleRoutes";
-import testRoutes from "./routes/testRoutes";
 
 const expressApp = express();
 
@@ -38,10 +31,6 @@ const PORT = getPort();
 // CORS configuration
 handleCorsConfig(expressApp);
 
-// Place here because Stripe gateway need the request raw body
-// which is manipulated but the "express.json()" middleware
-expressApp.use(paymentWebhooksRouter);
-
 // Security middleware
 expressApp.use(
   helmet({
@@ -62,10 +51,6 @@ expressApp.use(cookieParser());
 expressApp.use(
   compression({
     filter: (req: Request, res: Response) => {
-      // Don't compress SSE streams - check the request path
-      if (req.path.includes("/project-stream")) {
-        return false;
-      }
       // Use default compression filter for other responses
       return compression.filter(req, res);
     },
@@ -95,11 +80,6 @@ if (rateLimitMax > 0) {
   expressApp.use(limiter);
 }
 
-// OAuth strategies throw without client IDs, so only start Passport when configured.
-if (CONFIG.GOOGLE_OAUTH_CLIENT_ID || CONFIG.LINKEDIN_CLIENT_ID) {
-  initializePassport();
-}
-
 // Health check (Railway healthcheck path)
 let isDatabaseUp = false;
 expressApp.get("/health", (_req: Request, res: Response) => {
@@ -111,13 +91,8 @@ expressApp.get("/health", (_req: Request, res: Response) => {
 });
 
 // Mount API routes
-expressApp.use(testRoutes);
-expressApp.use(authRoutes);
-expressApp.use(openaiRoutes);
 expressApp.use(contactRoutes);
 expressApp.use(paymentsRoutes);
-expressApp.use(scheduleRoutes);
-expressApp.use(dashboardRoutes);
 
 // 404 Handler
 expressApp.use((req: Request, res: Response) => {

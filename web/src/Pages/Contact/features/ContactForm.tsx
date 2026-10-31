@@ -68,7 +68,7 @@ const ContactForm = () => {
           />
         </Grid>
         <Grid size={{ xs: 12 }}>
-          <Button type="submit" variant="contained" endIcon={<SendOutlined />}>
+          <Button type="submit" color="primary" endIcon={<SendOutlined />}>
             {t("contact.sendMessage")}
           </Button>
         </Grid>

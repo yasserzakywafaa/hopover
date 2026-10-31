@@ -1,247 +1,120 @@
-import "./Footer.scss";
+import { Box, Link, Typography } from "@mui/material";
 
-import Logo, { LogoComponentEnum } from "../Logo";
-
-import Box from "@mui/material/Box";
-import Container from "@mui/material/Container";
-import { Divider } from "@mui/material";
-import Link from "@mui/material/Link";
-import Typography from "@mui/material/Typography";
-import { Trans, useTranslation } from "react-i18next";
-
-import { defaultBackDropFilterBlur } from "src/application/shared/themes";
+import Logo from "../Logo";
 import { routes } from "src/application/routes";
 import { useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
+const SWISSLI_URL = "https://swissli.ch";
+
+/** Swissli-style footer: hairline rows, mono labels, product-of-Swissli line. */
 const Footer = () => {
   const { t } = useTranslation("common");
   const navigate = useNavigate();
   const localizedPath = useLocalizedPath();
 
-  const handleFooterLinkItemClick =
-    (route: string) =>
-    (event: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
-      event.preventDefault();
-      navigate(route);
-    };
+  const go = (segment: string) => (event: React.MouseEvent) => {
+    event.preventDefault();
+    navigate(localizedPath(segment));
+  };
+
+  const columns = [
+    {
+      title: t("footer.product"),
+      links: [
+        { label: t("nav.howItWorks"), href: `${localizedPath(routes.features)}#how-it-works`, segment: null },
+        { label: t("nav.pricing"), href: localizedPath(routes.pricing), segment: routes.pricing },
+        { label: t("nav.compare"), href: `${localizedPath(routes.features)}#compare`, segment: null },
+      ],
+    },
+    {
+      title: t("footer.company"),
+      links: [
+        { label: t("nav.contact"), href: localizedPath(routes.contact), segment: routes.contact },
+        { label: t("footer.privacyPolicy"), href: localizedPath(routes.privacyPolicy), segment: routes.privacyPolicy },
+        { label: t("footer.termsAndConditions"), href: localizedPath(routes.termsAndConditions), segment: routes.termsAndConditions },
+      ],
+    },
+  ];
 
   return (
-    <Container
-      className="footer"
-      sx={{
-        gap: { xs: 4, sm: 8 },
-        p: { xs: 2, sm: 2 },
-        textAlign: { sm: "center", md: "left" },
-        backdropFilter: defaultBackDropFilterBlur,
-      }}
+    <Box
+      component="footer"
+      sx={{ borderTop: "1px solid", borderColor: "divider", bgcolor: "background.default" }}
     >
       <Box
         sx={{
-          display: "flex",
-          flexWrap: "wrap",
-          flexDirection: { xs: "column", sm: "row" },
-          justifyContent: "space-between"
-        }}>
-        <Box
-          sx={{
-            mb: { xs: 3, sm: 0 },
-            paddingRight: { sm: "1rem" }
-          }}>
-          <Typography variant="body1">
-            <Trans
-              t={t}
-              i18nKey="footer.taglineIntro"
-              components={{ brand: <span className="bold" /> }}
-            />
-          </Typography>
-
-          <Typography variant="body1">{t("footer.taglineAudience")}</Typography>
-
-          <Typography variant="body1">{t("footer.taglineScale")}</Typography>
-
-          <Box
-            sx={{
-              display: "flex",
-              flexWrap: "wrap",
-              my: 6,
-              justifyContent: { xs: "flex-start", sm: "space-between" },
-              flexDirection: { xs: "column", sm: "row" },
-              alignItems: { xs: "center", sm: "flex-start" }
-            }}>
-            <Box sx={{
-              my: { xs: 6, sm: 0 }
-            }}>
-              <Logo
-                component={LogoComponentEnum.IMAGE}
-                style={{
-                  width: "180px",
-                }}
-              />
-            </Box>
-
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: { xs: "center", sm: "space-between" },
-                alignItems: "flex-start",
-                flexWrap: "wrap",
-                textAlign: "left",
-                marginY: { xs: 0 },
-                gap: { xs: 8, sm: 20 }
-              }}>
-              {/* PRODUCT */}
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "flex-start",
-                  gap: 1,
-                }}
-              >
-                <Typography component="h5" variant="h5">
-                  {t("footer.product")}
-                </Typography>
-
-                <Typography variant="subtitle2">
-                  <Link
-                    href={localizedPath(routes.features)}
-                    onClick={handleFooterLinkItemClick(
-                      localizedPath(routes.features),
-                    )}
-                  >
-                    {t("nav.features")}
-                  </Link>
-                </Typography>
-
-                <Typography variant="subtitle2">
-                  <Link
-                    href={localizedPath(routes.pricing)}
-                    onClick={handleFooterLinkItemClick(
-                      localizedPath(routes.pricing),
-                    )}
-                  >
-                    {t("nav.pricing")}
-                  </Link>
-                </Typography>
-              </Box>
-
-              {/* COMPANY */}
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 1,
-                }}
-              >
-                <Typography component="h4" variant="h5">
-                  {t("footer.company")}
-                </Typography>
-
-                <Typography variant="subtitle2">
-                  <Link
-                    href={localizedPath(routes.contact)}
-                    onClick={handleFooterLinkItemClick(
-                      localizedPath(routes.contact),
-                    )}
-                  >
-                    {t("nav.contact")}
-                  </Link>
-                </Typography>
-
-                <Typography variant="subtitle2">
-                  <Link
-                    href={localizedPath(routes.privacyPolicy)}
-                    onClick={handleFooterLinkItemClick(
-                      localizedPath(routes.privacyPolicy),
-                    )}
-                  >
-                    {t("footer.privacyPolicy")}
-                  </Link>
-                </Typography>
-
-                <Typography variant="subtitle2">
-                  <Link
-                    href={localizedPath(routes.termsAndConditions)}
-                    onClick={handleFooterLinkItemClick(
-                      localizedPath(routes.termsAndConditions),
-                    )}
-                  >
-                    {t("footer.termsAndConditions")}
-                  </Link>
-                </Typography>
-              </Box>
-            </Box>
-          </Box>
-        </Box>
-      </Box>
-      <Divider sx={{ my: 4 }} />
-      <Box
-        sx={{
-          width: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
+          maxWidth: "calc(var(--col) + 2px)",
+          mx: "auto",
+          borderLeft: { md: "1px solid var(--line)" },
+          borderRight: { md: "1px solid var(--line)" },
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", md: "2fr 1fr 1fr" },
         }}
       >
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "center",
-            alignContent: "center"
-          }}>
-          <Link
-            href={localizedPath(routes.privacyPolicy)}
-            onClick={handleFooterLinkItemClick(
-              localizedPath(routes.privacyPolicy),
-            )}
-            sx={{
-              color: "text.secondary",
-              pt: "5px"
-            }}>
-            {t("footer.privacyPolicy")}
-          </Link>
-
-          <Divider
-            variant="middle"
-            orientation="vertical"
-            sx={{ width: "3px", height: "20px", mx: 1 }}
-          />
-
-          <Link
-            href={localizedPath(routes.termsAndConditions)}
-            onClick={handleFooterLinkItemClick(
-              localizedPath(routes.termsAndConditions),
-            )}
-            sx={{
-              color: "text.secondary",
-              pt: "5px"
-            }}>
-            {t("footer.termsAndConditions")}
-          </Link>
+        <Box sx={{ p: "var(--pad)", display: "flex", flexDirection: "column", gap: 2 }}>
+          <Logo size={26} />
+          <Typography variant="body2" sx={{ maxWidth: 360 }}>
+            {t("footer.tagline")}
+          </Typography>
         </Box>
 
+        {columns.map((column) => (
+          <Box
+            key={column.title}
+            sx={{
+              p: "var(--pad)",
+              borderTop: { xs: "1px solid var(--line)", md: 0 },
+              borderLeft: { md: "1px solid var(--line)" },
+              display: "flex",
+              flexDirection: "column",
+              gap: 1.25,
+            }}
+          >
+            <Typography variant="label" sx={{ mb: 1 }}>
+              {column.title}
+            </Typography>
+            {column.links.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                onClick={link.segment !== null ? go(link.segment) : undefined}
+                variant="body2"
+                sx={{ color: "text.secondary", "&:hover": { color: "text.primary" } }}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </Box>
+        ))}
+      </Box>
+
+      <Box sx={{ borderTop: "1px solid", borderColor: "divider" }}>
         <Box
           sx={{
-            mt: 1,
+            maxWidth: "calc(var(--col) + 2px)",
+            mx: "auto",
+            px: "var(--pad)",
+            py: 2.5,
             display: "flex",
             flexWrap: "wrap",
-            justifyContent: "center",
-            alignContent: "center"
-          }}>
-          <Typography
-            variant="body2"
-            sx={{
-              color: "text.secondary",
-              mx: 1
-            }}>
-            {`${t("footer.copyright")} `}
-            <Link href={localizedPath(routes.features)}>Metriz</Link>&nbsp;
-            {new Date().getFullYear()}
+            gap: 1,
+            justifyContent: "space-between",
+          }}
+        >
+          <Typography variant="label">
+            © {new Date().getFullYear()} Hopover
+          </Typography>
+          <Typography variant="label">
+            {t("footer.productOf")}{" "}
+            <Link href={SWISSLI_URL} target="_blank" rel="noopener" sx={{ color: "text.primary" }}>
+              Swissli
+            </Link>
           </Typography>
         </Box>
       </Box>
-    </Container>
+    </Box>
   );
 };
 

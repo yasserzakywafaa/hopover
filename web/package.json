@@ -1,14 +1,14 @@
 {
-  "name": "@yasserzakywafaa/metriz",
+  "name": "@yasserzakywafaa/hopover-web",
   "version": "1.0.0",
-  "description": "A PWA, powered by AI",
+  "description": "Hopover web: Squarespace to Shopify, design included",
   "private": true,
   "author": "Yasser Zaky",
   "homepage": "/",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yasserzakywafaa/metriz.git"
+    "url": "https://github.com/yasserzakywafaa/hopover.git"
   },
   "scripts": {
     "start": "vite",

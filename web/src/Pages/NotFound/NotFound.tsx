@@ -6,7 +6,7 @@ import { Box, Button, Typography } from "@mui/material";
 import { EarbudsOutlined } from "@mui/icons-material";
 import Page from "src/components/shared/Page/Page";
 import { routes } from "src/application/routes";
-import { localizedPath } from "@yasserzakywafaa/client-core/web/i18n";
+import { localizedPath } from "src/i18n/localeConfig";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 

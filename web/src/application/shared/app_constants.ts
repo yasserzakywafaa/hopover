@@ -20,33 +20,18 @@ const APP_CONSTANTS = {
   LOCAL_STORAGE: {
     COOKIE_CONSENT: "cookieConsent",
     SW_RELOAD_ONCE: "SW_RELOAD_ONCE",
-    TOKEN: "token",
-    USER: "user",
-    AUTHENTICATED: "isAuthenticated",
     LANGUAGE: "appLanguage",
   },
   APP_THEME_CLASS: {
     DARK: "dark",
     LIGHT: "light",
   },
-  MAX_APP_LIMIT_FREE: 4,
-  MAX_APP_LIMIT_LITE: 20,
-  MAX_APP_LIMIT_BASIC: 50,
-  MAX_APP_LIMIT_ESSENTIAL: 100,
-  MAX_APP_LIMIT_PREMIUM: 500,
-  // App Main URL
+  // App Main URL (no custom domain yet)
   APP_URL:
-    import.meta.env.REACT_APP_ENV === "local" ||
-    import.meta.env.REACT_APP_ENV === "development"
-      ? "https://dev.metriz.ai"
-      : "https://www.metriz.ai",
-
-  // Docs URL
-  APP_DOCS_LINK:
-    import.meta.env.REACT_APP_ENV === "local" ||
-    import.meta.env.REACT_APP_ENV === "development"
-      ? "https://docs-dev.metriz.ai"
-      : "https://docs.metriz.ai",
+    import.meta.env.REACT_APP_APP_URL ||
+    (import.meta.env.REACT_APP_ENV === "local"
+      ? "http://localhost:1600"
+      : "https://hopover.vercel.app"),
 };
 
 export default APP_CONSTANTS;

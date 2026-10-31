@@ -1,15 +1,7 @@
-# https://www.robotstxt.org/robotstxt.html
-
-# Sitemap location
-Sitemap: https://www.metriz.ai/sitemap.xml
-
-# Block specific robots from accessing certain parts
-User-agent: BadBot
-Disallow: /
+# Hopover (by Swissli)
+Sitemap: https://hopover.vercel.app/sitemap.xml
 
 User-agent: *
-Disallow: /dashboard/
+# Private move links (status, preview) are never indexed
+Disallow: /m/
 Allow: /
-Allow: /contact/
-Allow: /privacy-policy/
-Allow: /terms-and-conditions/

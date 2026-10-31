@@ -35,8 +35,8 @@
   }
 
   span {
-    background: var(--metriz-primary);
-    color: var(--metriz-primary);
+    background: var(--red, #E3141B);
+    color: var(--red, #E3141B);
     animation: typing 1.4s infinite ease-in-out both;
 
     &:nth-of-type(1) {

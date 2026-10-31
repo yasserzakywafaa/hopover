@@ -8,12 +8,9 @@ export interface Ga4PageViewParams {
 }
 
 export type AnalyticsEventName =
-  | "subscribe_click"
-  | "sign_up"
-  | "login"
   | "nav_click"
   | "cta_click"
-  | "pricing_modal_open"
+  | "preview_start"
   | "contact_submit"
   | "scroll_depth";
 

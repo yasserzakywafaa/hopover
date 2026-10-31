@@ -1,5 +1,6 @@
 import { getAbsoluteUrl } from "./schemaHelpers";
-import { localizedPath, DEFAULT_LOCALE } from "@yasserzakywafaa/client-core/web/i18n";
+import { localeConfig, localizedPath } from "src/i18n/localeConfig";
+const DEFAULT_LOCALE = localeConfig.defaultLocale;
 import { routes } from "src/application/routes";
 
 /**

@@ -1,143 +1,338 @@
 {
   "features": {
-    "pageTitle": "Metriz: Intelligente Ausschreibungen & LV",
-    "heroTitle": "Intelligente Ausschreibungen & LV für",
-    "heroTitleHighlight": "Bauunternehmen",
-    "heroSubtitle": "Erstellen Sie in Minuten präzise Leistungsverzeichnisse (LV) mit KI-gestützter Logik und optimieren Sie Ihren Ausschreibungsprozess.",
-    "heroCta": "Kostenlos testen",
-    "heroNote": "Keine Kreditkarte erforderlich.",
-    "faqSchemaQuestion": "Was ist Metriz.ai?",
-    "faqSchemaAnswer": "Metriz ist ein Tool für intelligente Ausschreibungen und LV-Verwaltung (Leistungsverzeichnis) für Marketingagenturen."
+    "pageTitle": "Squarespace zu Shopify, inklusive Design",
+    "seoDescription": "Ziehen Sie Ihren Squarespace-Shop mit Design, Produkten, Bewertungen, Blog und SEO-Weiterleitungen zu Shopify um. Sehen Sie den neuen Shop, bevor Sie bezahlen.",
+    "hero": {
+      "label": "Squarespace → Shopify",
+      "title": "Ihr Squarespace-Shop auf Shopify. <accent>Ihr Design kommt mit.</accent>",
+      "subtitle": "Fügen Sie Ihre Shop-URL ein. Nach etwa 15 Minuten erhalten Sie einen privaten Link zu einem Shopify-Shop, der wie Ihrer aussieht. Sie zahlen nur, wenn er Ihnen gefällt.",
+      "points": [
+        "Kein Login, kein API-Schlüssel",
+        "Inklusive Bewertungen, Alt-Texte und Blog",
+        "Fixpreis, vor dem Checkout sichtbar"
+      ]
+    },
+    "form": {
+      "label": "Gratis-Vorschau starten",
+      "urlLabel": "URL Ihres Squarespace-Shops",
+      "urlPlaceholder": "https://ihrshop.ch",
+      "emailLabel": "E-Mail für Ihren privaten Link",
+      "emailPlaceholder": "sie@ihrshop.ch",
+      "ownsSite": "Mir gehört diese Website, oder ich habe die Erlaubnis des Inhabers.",
+      "submit": "Vorschau erstellen",
+      "submitting": "Wird gestartet…",
+      "note": "Wir lesen nur öffentliche Seiten: Startseite, Shop, drei Produkte und «Über uns». An Ihrer Squarespace-Website wird nichts verändert.",
+      "errors": {
+        "url": "Geben Sie die Adresse Ihres Shops ein, z. B. https://ihrshop.ch",
+        "email": "Geben Sie eine gültige E-Mail-Adresse ein",
+        "ownsSite": "Bitte bestätigen Sie, dass Ihnen die Website gehört",
+        "notSquarespace": "Das scheint keine Squarespace-Website zu sein. Hopover zieht derzeit nur Squarespace-Shops um.",
+        "rateLimited": "Zu viele Vorschauen von dieser Adresse. Versuchen Sie es in einer Stunde erneut.",
+        "generic": "Etwas ist schiefgelaufen. Versuchen Sie es erneut oder kontaktieren Sie uns."
+      }
+    },
+    "steps": {
+      "label": "So funktioniert's",
+      "title": "Erst ansehen. Dann bezahlen.",
+      "items": [
+        {
+          "title": "URL einfügen",
+          "body": "Kein Konto, kein API-Schlüssel, keine Exporte. Wir lesen Ihre öffentliche Website wie ein Besucher."
+        },
+        {
+          "title": "Vorschau in ~15 Minuten",
+          "body": "Ein privater Shopify-Shop mit Startseite, Shop, drei Produkten und «Über uns», in Ihrem Design."
+        },
+        {
+          "title": "Bezahlen, wir ziehen den Rest um",
+          "body": "Alle Produkte, Seiten, Beiträge und Bilder, dazu 301-Weiterleitungen für jede alte URL. Innerhalb von 24 Stunden."
+        },
+        {
+          "title": "Übergabe",
+          "body": "Wir übertragen den Shop an Sie. Sie wählen einen Shopify-Plan und verbinden Ihre Domain."
+        }
+      ]
+    },
+    "moves": {
+      "label": "Was umzieht",
+      "title": "Auch das, was die Squarespace-Exporte auslassen.",
+      "subtitle": "Der Produktexport von Squarespace lässt Bewertungen, Haupt- und Variantenbilder, Alt-Texte und Blogbeiträge aus. Wir lesen sie von Ihrer Live-Website.",
+      "columns": {
+        "item": "Inhalt",
+        "switch": "Switch",
+        "standard": "Standard"
+      },
+      "rows": [
+        {
+          "item": "Ihr Design: Farben, Schriften, Logo, Header, Footer, Seitenlayouts",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "Produkte, Varianten, Preise, Aktionspreise",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "Alle Produktbilder, in Reihenfolge, mit Alt-Text",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "Produktbewertungen auf Ihrer Website",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "Kategorien und Tags als Kollektionen",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "Seiten, Blogbeiträge und Galerien",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "SEO-Titel, Beschreibungen und URL-Slugs",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "301-Weiterleitungen für jede alte URL",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "Kunden",
+          "switch": "optional",
+          "standard": "yes"
+        },
+        {
+          "item": "Bestellhistorie",
+          "switch": "no",
+          "standard": "yes"
+        },
+        {
+          "item": "Lagerbestand, SKUs, Gewichte",
+          "switch": "table",
+          "standard": "yes"
+        },
+        {
+          "item": "Rabattcodes",
+          "switch": "no",
+          "standard": "yes"
+        }
+      ],
+      "legend": {
+        "yes": "Inklusive",
+        "optional": "Eine Kunden-CSV hochladen (1 Minute)",
+        "table": "Sie füllen eine kurze, vorausgefüllte Tabelle aus",
+        "no": "Nicht enthalten"
+      },
+      "notMoved": "In keinem Plan enthalten: Download-Dateien, Geschenkkarten, Mitgliederbereiche, Scheduling/Acuity, Kurse, Abos, gespeicherte Zahlungsmittel und mehrsprachige Websites. Wir weisen vor der Zahlung darauf hin."
+    },
+    "compare": {
+      "label": "Vergleich",
+      "title": "Die einzige Option, die Ihnen das Ergebnis zuerst zeigt.",
+      "columns": {
+        "option": "Option",
+        "price": "Preis",
+        "time": "Dauer",
+        "design": "Design wird übernommen",
+        "preview": "Vor der Zahlung sichtbar"
+      },
+      "rows": [
+        {
+          "option": "Daten-Apps (Cart2Cart, LitExtension…)",
+          "price": "$49–299",
+          "time": "Minuten bis Stunden",
+          "design": "Nein",
+          "preview": "Nein"
+        },
+        {
+          "option": "Selbst machen (Shopify-CSV-Import)",
+          "price": "Gratis",
+          "time": "Tage",
+          "design": "Nein, Theme wählen",
+          "preview": "Nein"
+        },
+        {
+          "option": "Freelancer (Fiverr)",
+          "price": "$50–250",
+          "time": "3–5 Tage",
+          "design": "Einfach, von Hand",
+          "preview": "Nein"
+        },
+        {
+          "option": "Agentur",
+          "price": "$1,000–25,000",
+          "time": "1–10 Wochen",
+          "design": "Ja, von Hand",
+          "preview": "Nach einem Verkaufsgespräch"
+        },
+        {
+          "option": "Hopover",
+          "price": "Ab CHF 49",
+          "time": "24–48 Stunden",
+          "design": "Ja",
+          "preview": "Ja, gratis"
+        }
+      ]
+    },
+    "faq": {
+      "label": "Fragen",
+      "title": "Bevor Sie starten",
+      "items": [
+        {
+          "q": "Brauchen Sie mein Squarespace-Login?",
+          "a": "Nein. Die Vorschau und der Switch-Umzug basieren nur auf Ihrer öffentlichen Website. Standard kann einen Lese-API-Schlüssel (Commerce Advanced) oder drei CSV-Exporte nutzen."
+        },
+        {
+          "q": "Verliere ich mein Google-Ranking?",
+          "a": "Wir erstellen 301-Weiterleitungen aus Ihrer Sitemap und jeder gefundenen URL und prüfen, dass jede alte URL auf einer funktionierenden Seite landet. Standard enthält eine 90-tägige SEO-Überwachung mit Wochenbericht."
+        },
+        {
+          "q": "Was enthält die Vorschau?",
+          "a": "Startseite, Shop-Seite, drei Produkte und «Über uns», auf Shopify in Ihrem Design nachgebaut. Privat und passwortgeschützt."
+        },
+        {
+          "q": "Wie genau ist das Design?",
+          "a": "Klar dieselbe Marke und dasselbe Layout: Farben, Schriften, Logo, Header, Footer und Reihenfolge der Abschnitte. Nicht pixelgenau. Nutzt Ihre Website Adobe Fonts, verwenden wir die nächstliegende lizenzierte Schrift und sagen es Ihnen."
+        },
+        {
+          "q": "Wem gehört der Shopify-Shop?",
+          "a": "Ihnen. Wir bauen ihn als Entwicklungs-Shop und übertragen ihn an Sie. Danach wählen Sie einen beliebigen Shopify-Plan."
+        },
+        {
+          "q": "Und wenn mir die Vorschau nicht gefällt?",
+          "a": "Dann zahlen Sie nichts. Die Vorschau wird nach 14 Tagen gelöscht."
+        }
+      ]
+    },
+    "closing": {
+      "title": "Sehen Sie Ihren Shop in 15 Minuten auf Shopify.",
+      "subtitle": "Gratis, privat, ohne Login.",
+      "cta": "Gratis-Vorschau"
+    }
+  },
+  "pricing": {
+    "pageTitle": "Preise",
+    "seoDescription": "Fixpreise für den Umzug eines Squarespace-Shops zu Shopify inklusive Design. CHF 49 bis 100 Produkte, $649 bis 1'000 Produkte mit Prüfung durch eine Person.",
+    "label": "Preise",
+    "title": "Fixpreis. Vor dem Checkout sichtbar.",
+    "subtitle": "Der Preis hängt von der Grösse des Shops ab. Sie sehen den fertigen Shop, bevor Sie bezahlen.",
+    "freeBanner": "Unsere ersten 10 Umzüge sind gratis, gegen eine Bewertung und eine Vorher-nachher-Fallstudie.",
+    "plans": [
+      {
+        "name": "Switch",
+        "price": "CHF 49",
+        "limit": "Bis 100 Produkte",
+        "time": "Innerhalb von 24 Stunden",
+        "summary": "Shop-Umzug, gebaut aus Ihrer Live-Website. Vollautomatisch.",
+        "features": [
+          "Ihr Design auf allen Vorlagen",
+          "Produkte, Bilder, Alt-Texte und Bewertungen",
+          "Seiten, Blog und Galerien",
+          "301-Weiterleitungen für jede alte URL",
+          "Optionale Kundenliste (eine CSV)"
+        ],
+        "cta": "Mit Gratis-Vorschau starten"
+      },
+      {
+        "name": "Standard",
+        "price": "$649",
+        "limit": "Bis 1'000 Produkte",
+        "time": "Innerhalb von 48 Stunden",
+        "summary": "Kompletter Umzug, von einer Person geprüft.",
+        "features": [
+          "Alles aus Switch",
+          "Kunden und Bestellhistorie",
+          "Lager, SKUs, Gewichte und Rabattcodes",
+          "Eine Runde Designänderungen",
+          "90 Tage SEO-Überwachung mit Wochenbericht"
+        ],
+        "cta": "Mit Gratis-Vorschau starten",
+        "highlight": "Am vollständigsten"
+      },
+      {
+        "name": "Grössere Shops",
+        "price": "Offerte",
+        "limit": "Über 1'000 Produkte",
+        "time": "Nach Absprache",
+        "summary": "Oder alles ausserhalb des Standardumfangs.",
+        "features": [
+          "Eine Person prüft Ihren Shop",
+          "Fixe Offerte vor Arbeitsbeginn"
+        ],
+        "cta": "Kontakt"
+      }
+    ],
+    "anchors": "Zum Vergleich: Daten-Apps kosten $49–299 und übernehmen das Design nicht. Fiverr-Freelancer verlangen rund $250 für 20 Produkte mit einfachem Design. Agenturen verlangen $1'000–25'000 und brauchen 1–10 Wochen.",
+    "breadcrumbHome": "Start",
+    "breadcrumbPricing": "Preise"
   },
   "contact": {
-    "pageTitle": "Kontakt | Metriz",
-    "title": "Kontakt",
+    "pageTitle": "Kontakt",
+    "label": "Kontakt",
+    "title": "Sprechen Sie mit einer Person",
+    "subtitle": "Fragen zu Ihrem Shop, eine Offerte für einen grossen Shop oder etwas anderes. Wir antworten innerhalb eines Arbeitstags.",
     "name": "Name",
     "email": "E-Mail",
     "subject": "Betreff",
     "message": "Nachricht",
     "sendMessage": "Nachricht senden",
-    "breadcrumbHome": "Startseite",
+    "breadcrumbHome": "Start",
     "breadcrumbContact": "Kontakt"
   },
-  "pricing": {
-    "pageTitle": "Preise für Agenturen | Metriz",
-    "title": "Preise",
-    "subtitle": "Wir bieten eine breite Palette an Paketen zur Auswahl",
-    "plans": "Tarife",
-    "popular": "Beliebt",
-    "perMonth": "/Monat",
-    "tableAriaLabel": "Preistabelle",
-    "breadcrumbHome": "Startseite",
-    "breadcrumbPricing": "Preise",
-    "cta": {
-      "createProjects": "Projekte erstellen",
-      "registerSubscribe": "Registrieren & Abonnieren",
-      "upgrade": "Upgrade",
-      "currentPlan": "Aktueller Tarif"
-    },
-    "features": {
-      "freeTrial": "Kostenlose Testphase",
-      "saveTime": "Zeit bei der Projekterstellung sparen",
-      "generateUpToFree_one": "Bis zu {{count}} Projekt erstellen",
-      "generateUpToFree_other": "Bis zu {{count}} Projekte erstellen",
-      "generateUpToMonthly_one": "Bis zu {{count}} Projekt/Monat erstellen",
-      "generateUpToMonthly_other": "Bis zu {{count}} Projekte/Monat erstellen",
-      "basicCustomization": "Grundlegende Projektanpassung",
-      "publicProjects": "Projekte sind öffentlich",
-      "exportPdf": "Projekt als PDF exportieren",
-      "limitedBrandVoice": "Begrenzte Markenstimmen-Anpassung",
-      "limitedCustomization": "Begrenzte Projektanpassung",
-      "publishWordpressGhost": "Veröffentlichung auf WordPress & Ghost",
-      "singleProjectCreation": "Einzelne Projekterstellung",
-      "advancedCustomization": "Erweiterte Projektanpassung",
-      "privateProjects": "Private Projekte",
-      "topicsKeywordsRelated": "Themen- & Keyword-Empfehlungen",
-      "seoOptimizedContent": "SEO-optimierte Inhalte mit Keywords und Verlinkung",
-      "apiAccess": "Zugang zur Metriz-API",
-      "campaignBulk": "Kampagnenerstellung für Massengenerierung",
-      "multiClientManagement": "Multi-Client-Kampagnenverwaltung",
-      "enhancedBrandVoice": "Erweiterte Markenstimmen-Anpassung",
-      "customizableParameters": "Anpassbare Projektparameter",
-      "highQualityInterlinking": "Hochwertige Verlinkung für SEO",
-      "advancedCampaignAutomation": "Erweiterte Kampagnenautomatisierung",
-      "bulkGenerationScale": "Massenprojektgenerierung im großen Maßstab",
-      "multiClientWorkflows": "Multi-Client-Kampagnen-Workflows",
-      "fullBrandVoice": "Vollständige Markenstimmen-Anpassung",
-      "personalizedTopics": "Personalisierte Projektthemen-Empfehlungen",
-      "advancedCustomizableParameters": "Erweiterte anpassbare Projektparameter",
-      "priorityGeneration": "Priorisierte Inhaltsgenerierung",
-      "automatedScheduling": "Automatisierte Projektplanung",
-      "fullApiAccess": "Voller Zugang zur Metriz-API",
-      "enterpriseCampaignAutomation": "Enterprise-Kampagnenautomatisierung",
-      "unlimitedBulkGeneration": "Unbegrenzte Massenprojektgenerierung",
-      "advancedMultiClient": "Erweiterte Multi-Client-Verwaltung",
-      "scheduledCampaignExecution": "Geplante Kampagnenausführung"
-    },
-    "table": {
-      "rowSaveTime": "Zeit bei der Projekterstellung sparen",
-      "rowNumberOfProjects": "Anzahl der Projekte",
-      "rowProjectCustomization": "Projektanpassung",
-      "rowVisibility": "Sichtbarkeit der Projekte",
-      "rowExportPdf": "Projekt als PDF exportieren",
-      "rowBrandVoice": "Markenstimmen-Anpassung",
-      "rowCustomizableParameters": "Anpassbare Projektparameter",
-      "rowInterlinking": "Verlinkung für SEO",
-      "rowTopicsKeywords": "Themen- & Keyword-Empfehlungen",
-      "rowPriorityGeneration": "Priorisierte Inhaltsgenerierung",
-      "rowAutoPublish": "Automatische Veröffentlichung auf WordPress & Ghost",
-      "rowScheduling": "Automatisierte Projektplanung",
-      "rowApiAccess": "Zugang zur Metriz-API",
-      "valuePublic": "Öffentlich",
-      "valuePrivate": "Privat",
-      "valueBasic": "Basis",
-      "valueLimited": "Begrenzt",
-      "valueFlexible": "Flexibel",
-      "valueRelaxed": "Entspannt",
-      "valueAdvanced": "Erweitert",
-      "valueEnhanced": "Verbessert",
-      "valueHighQuality": "Hochwertig",
-      "valueFull": "Vollständig"
-    }
-  },
   "notFound": {
-    "pageTitle": "Nicht gefunden | Metriz",
-    "title": "Seite nicht gefunden",
+    "pageTitle": "Seite nicht gefunden",
+    "title": "Diese Seite hat den Sprung nicht geschafft.",
     "goToMain": "Zur Startseite"
   },
   "legal": {
-    "privacyPageTitle": "Datenschutzerklärung | Metriz",
+    "privacyPageTitle": "Datenschutz",
     "privacyTitle": "Datenschutzerklärung",
-    "termsPageTitle": "Allgemeine Geschäftsbedingungen | Metriz",
-    "termsTitle": "Allgemeine Geschäftsbedingungen für Metriz",
-    "lastUpdated": "Zuletzt aktualisiert:"
+    "termsPageTitle": "AGB",
+    "termsTitle": "Allgemeine Geschäftsbedingungen",
+    "lastUpdated": "Zuletzt aktualisiert"
   },
-  "paymentStatus": {
-    "pageTitle": "Zahlung erfolgreich | Metriz",
-    "processing": "Bitte warten Sie, während wir Ihre Zahlung sicher verarbeiten...",
-    "successTitle": "Zahlung erfolgreich",
-    "successMessage": "Hurra, {{name}}! 🎉 <br />Ihre Zahlung über <bold>{{amount}}</bold> wurde erfolgreich abgeschlossen!",
-    "subscriptionEnd": "Ihr Abonnement endet am <b>{{date}}</b>.",
-    "goToProfile": "Zum Profil",
-    "createPlanProjects": "{{plan}}-Projekte erstellen"
-  },
-  "installApp": {
-    "fromBrowser": "Im",
-    "browserWord": "Browser",
-    "tapIconAndThen": "tippen Sie einfach auf das",
-    "clickIconAndThen": "klicken Sie einfach auf das",
-    "iconAndThen": "Symbol und dann",
-    "iosDescription": "Installieren Sie diese App auf Ihrem iPhone oder iPad und nutzen Sie die mobile Anwendung.",
-    "iosStep1": "Safari",
-    "iosStep2": "Zum Home-Bildschirm",
-    "androidDescription": "Installieren Sie diese App auf Ihrem Gerät und nutzen Sie die native Anwendungsfunktionalität",
-    "androidButton": "App installieren",
-    "macDescription": "Installieren Sie diese App auf Ihrem Mac und nutzen Sie die native Anwendungsfunktionalität.",
-    "macStep1": "Safari",
-    "macStep2": "Zum Dock hinzufügen",
-    "windowsDescription": "Installieren Sie diese App auf Ihrem Windows-Computer und nutzen Sie die Desktop-Anwendung.",
-    "windowsStep1": "Chrome",
-    "windowsFromChrome": "oben neben der URL,",
-    "windowsButton": "Installieren"
+  "move": {
+    "pageTitle": "Ihr Umzug",
+    "label": "Privater Umzugslink",
+    "title": "Ihr Shop zieht zu Shopify um",
+    "keepLink": "Bewahren Sie diesen Link auf. Nur damit sehen Sie Ihren Umzug; wir haben ihn Ihnen auch gemailt.",
+    "source": "Quelle",
+    "status": {
+      "queued": "In Warteschlange",
+      "running": "Läuft",
+      "done": "Fertig",
+      "failed": "Braucht eine Person",
+      "skipped": "Übersprungen"
+    },
+    "steps": {
+      "reader": {
+        "title": "Website wird gelesen",
+        "body": "Seiten, Produkte, Bilder und Bewertungen Ihrer öffentlichen Website."
+      },
+      "designer": {
+        "title": "Design wird nachgebaut",
+        "body": "Farben, Schriften, Logo, Header, Footer und Layouts auf einem Shopify-Theme."
+      },
+      "mover": {
+        "title": "Shopify-Shop wird gebaut",
+        "body": "Produkte, Kollektionen und Seiten in einem privaten Shopify-Shop."
+      },
+      "checker": {
+        "title": "Ergebnis wird geprüft",
+        "body": "Screenshots im Vergleich mit Ihrer aktuellen Website."
+      }
+    },
+    "previewReady": "Ihre Vorschau ist bereit",
+    "previewOpen": "Vorschau öffnen",
+    "previewPassword": "Shop-Passwort",
+    "failed": "Etwas braucht die Aufmerksamkeit einer Person. Wir wurden informiert und melden uns per E-Mail.",
+    "notFound": "Wir finden diesen Umzug nicht. Prüfen Sie den Link in Ihrer E-Mail.",
+    "refreshing": "Diese Seite aktualisiert sich selbst."
   }
 }

@@ -14,7 +14,7 @@ const { sanitizePrerenderedHtml } = require("./scripts/sanitize-prerender-html.j
 const resolveAppUrl = (env: Record<string, string>): string => {
   const isDev =
     env.REACT_APP_ENV === "local" || env.REACT_APP_ENV === "development";
-  return isDev ? "https://dev.metriz.ai" : "https://www.metriz.ai";
+  return env.REACT_APP_APP_URL || (isDev ? "http://localhost:1600" : "https://hopover.vercel.app");
 };
 
 /**

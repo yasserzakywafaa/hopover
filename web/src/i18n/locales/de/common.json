@@ -1,45 +1,32 @@
 {
-  "close": "Schließen",
+  "close": "Schliessen",
   "cancel": "Abbrechen",
-  "delete": "Löschen",
-  "emailSentSuccess": "E-Mail erfolgreich gesendet",
-  "noResults": "Keine Ergebnisse gefunden",
-  "account": "Konto",
-  "loggedOut": "Abgemeldet",
+  "emailSentSuccess": "E-Mail gesendet",
   "nav": {
-    "features": "Funktionen",
     "howItWorks": "So funktioniert's",
+    "whatMoves": "Was umzieht",
+    "compare": "Vergleich",
     "pricing": "Preise",
     "contact": "Kontakt",
-    "register": "Registrieren",
-    "login": "Anmelden",
-    "createProject": "Projekt erstellen"
+    "cta": "Gratis-Vorschau",
+    "ctaShort": "Vorschau",
+    "openMenu": "Menü öffnen"
   },
   "settings": {
-    "menu": "Einstellungen",
-    "profile": "Profil",
-    "dashboard": "Dashboard",
-    "logout": "Abmelden",
-    "theme": "Design",
-    "themeSystem": "System",
-    "themeLight": "Hell",
-    "themeDark": "Dunkel",
-    "themeToggle": "Design-Umschalter",
-    "install": "Installieren",
-    "refreshApp": "App aktualisieren"
+    "title": "Einstellungen",
+    "language": "Sprache",
+    "refresh": "Neu laden"
   },
   "footer": {
-    "taglineIntro": "Bei <brand>metriz.ai</brand> sind wir für Unternehmen da, die ihren Ausschreibungsprozess optimieren möchten. Unsere KI-gestützte Plattform hilft Unternehmen, intelligente Ausschreibungsprozesse zu verwalten und Leistungsverzeichnisse (BOQ) in Minuten zu erstellen.",
-    "taglineAudience": "Perfekt für Unternehmen, Beschaffungsteams und Projektmanager, die große Mengen präziser Leistungsverzeichnisse erstellen müssen. Erstellen Sie Kampagnen, die automatisch Hunderte von Leistungsverzeichnissen generieren, verwalten Sie mehrere Kundenprojekte und integrieren Sie alles nahtlos in Ihre bestehenden Arbeitsabläufe.",
-    "taglineScale": "Skalieren Sie die Ausschreibungsprozesse Ihres Unternehmens mit automatischer BOQ-Erstellung. Reduzieren Sie manuelle Arbeit, steigern Sie den Output und liefern Sie gleichbleibende Qualität für alle Ihre Kunden.",
+    "tagline": "Hopover zieht Ihren Squarespace-Shop zu Shopify um, inklusive Design. Sie sehen den fertigen Shop, bevor Sie bezahlen.",
     "product": "Produkt",
     "company": "Unternehmen",
-    "privacyPolicy": "Datenschutzerklärung",
+    "privacyPolicy": "Datenschutz",
     "termsAndConditions": "AGB",
-    "copyright": "Copyright ©"
+    "productOf": "Ein Produkt von"
   },
   "cookiePolicy": {
-    "message": "Durch die weitere Nutzung dieser Website stimmen Sie der Verwendung von Cookies zu, um Ihre Erfahrung zu verbessern und den Website-Verkehr zu analysieren. Weitere Informationen finden Sie in unserer <privacyLink>Datenschutzerklärung</privacyLink>.",
+    "message": "Wir verwenden Cookies, um den Website-Traffic zu messen. Siehe <privacyLink>Datenschutz</privacyLink>.",
     "ok": "OK"
   }
 }

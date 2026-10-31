@@ -1,261 +1,114 @@
-import {
-  AlternateEmailOutlined,
-  AutoFixHighOutlined,
-  EarbudsOutlined,
-  LockOpenOutlined,
-  MenuOutlined,
-  VpnKeyOutlined,
-} from "@mui/icons-material";
-import {
-  Box,
-  Button,
-  Divider,
-  Drawer,
-  MenuItem,
-  MenuList,
-  Typography,
-} from "@mui/material";
+import { Box, Button, Drawer, IconButton, MenuItem, MenuList, Typography } from "@mui/material";
+import { Close, MenuOutlined } from "@mui/icons-material";
+import { NAV_ITEMS, PREVIEW_SECTION_ID, PagesMatch } from "../ApplicationBar";
 
-import { Authentication } from "src/application/store/state";
 import Logo from "../../Logo";
-import { PagesMatch } from "../ApplicationBar";
 import SettingsMenuButton from "../../SettingsMenuButton";
-import { User } from "src/shared/types/user";
-import UserAccountMenuButton from "../../UserAccountButton";
-import { primaryColor } from "src/application/shared/themes";
-import { useDeviceSize } from "@yasserzakywafaa/client-core/web";
 import { useTranslation } from "react-i18next";
 
 interface ApplicationBarMobileViewParams {
-  auth: Authentication;
-  isDrawerOpen: boolean;
   pagesMatch: PagesMatch;
-  isScrolledFromTop: boolean;
+  isDrawerOpen: boolean;
   handleSetDrawer: (newState: boolean) => () => void;
-  handleToggleLoginModal: () => void;
-  handleToggleRegisterModal: () => void;
-  setIsInstallAppDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  handleOnMenuItemClick: (sectionId: string) => () => void;
+  handleOnMenuItemClick: (id: string) => () => void;
 }
 
 const ApplicationBarMobileView = (props: ApplicationBarMobileViewParams) => {
-  const {
-    auth,
-    pagesMatch,
-    isDrawerOpen,
-    isScrolledFromTop,
-    handleSetDrawer,
-    handleToggleLoginModal,
-    handleToggleRegisterModal,
-    setIsInstallAppDialogOpen,
-    handleOnMenuItemClick,
-  } = props;
+  const { isDrawerOpen, handleSetDrawer, handleOnMenuItemClick } = props;
   const { t } = useTranslation("common");
-  const { isDesktop, isTablet, isMobile } = useDeviceSize();
 
   return (
-    <>
-      {/* Mobile */}
-      {(isTablet || isMobile) && !isDesktop && (
+    <Box
+      sx={{
+        display: { xs: "flex", md: "none" },
+        justifyContent: "space-between",
+        alignItems: "center",
+        width: "100%",
+      }}
+    >
+      <Logo size={22} />
+
+      <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+        <Button
+          size="small"
+          color="primary"
+          onClick={handleOnMenuItemClick(PREVIEW_SECTION_ID)}
+        >
+          {t("nav.ctaShort")}
+        </Button>
+        <IconButton
+          aria-label={t("nav.openMenu")}
+          onClick={handleSetDrawer(true)}
+          sx={{ border: "1px solid", borderColor: "divider" }}
+        >
+          <MenuOutlined fontSize="small" />
+        </IconButton>
+      </Box>
+
+      <Drawer anchor="right" open={isDrawerOpen} onClose={handleSetDrawer(false)}>
         <Box
+          role="menu"
           sx={{
             display: "flex",
-            flexDirection: "row",
-            justifyContent: "space-between",
-            alignItems: "center",
-            width: "100%",
-            flex: 1,
-            minWidth: 0,
+            flexDirection: "column",
+            minWidth: "min(80vw, 320px)",
+            height: "100%",
           }}
         >
-          {pagesMatch.isFeaturesPage ? (
-            !isScrolledFromTop ? (
-              <Logo
-                style={{
-                  width: "50px",
-                  height: "50px",
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              px: "var(--pad)",
+              minHeight: 56,
+              borderBottom: "1px solid",
+              borderColor: "divider",
+            }}
+          >
+            <Logo size={22} onClick={handleOnMenuItemClick("home")} />
+            <IconButton aria-label={t("close")} onClick={handleSetDrawer(false)}>
+              <Close fontSize="small" />
+            </IconButton>
+          </Box>
+
+          <MenuList disablePadding sx={{ flexGrow: 1 }}>
+            {NAV_ITEMS.map((item) => (
+              <MenuItem
+                key={item.id}
+                onClick={handleOnMenuItemClick(item.id)}
+                sx={{
+                  px: "var(--pad)",
+                  py: 2,
+                  borderBottom: "1px solid",
+                  borderColor: "divider",
                 }}
-              />
-            ) : (
-              <Button
-                size="medium"
-                color="primary"
-                variant="contained"
-                onClick={handleOnMenuItemClick("create")}
               >
-                {t("nav.createProject")}
-              </Button>
-            )
-          ) : (
-            <Button
-              size="medium"
-              color="primary"
-              variant="contained"
-              onClick={handleOnMenuItemClick("create")}
-            >
-              {t("nav.createProject")}
+                <Typography variant="h5" component="span">
+                  {t(item.labelKey)}
+                </Typography>
+              </MenuItem>
+            ))}
+          </MenuList>
+
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              p: "var(--pad)",
+              borderTop: "1px solid",
+              borderColor: "divider",
+            }}
+          >
+            <SettingsMenuButton />
+            <Button color="primary" onClick={handleOnMenuItemClick(PREVIEW_SECTION_ID)}>
+              {t("nav.cta")}
             </Button>
-          )}
-
-          <Button
-            variant="outlined"
-            color="primary"
-            aria-label="menu"
-            onClick={handleSetDrawer(true)}
-            sx={{ minWidth: "30px", p: "4px" }}
-          >
-            <MenuOutlined fontSize="small" />
-          </Button>
-
-          <Drawer
-            anchor="right"
-            open={isDrawerOpen}
-            onClose={handleSetDrawer(false)}
-          >
-            <Box
-              role="menu"
-              sx={{
-                p: 1,
-                pt: 2,
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-                flexGrow: 1,
-                minWidth: "50dvw",
-                backgroundColor: "background.paper",
-              }}
-            >
-              <MenuList disablePadding>
-                <MenuItem
-                  className={`menu-item`}
-                  onClick={handleOnMenuItemClick("features")}
-                >
-                  <EarbudsOutlined
-                    fontSize="small"
-                    color="primary"
-                    sx={{ mr: 1 }}
-                  />
-                  <Typography
-                    variant="body1"
-                    color={
-                      pagesMatch.isFeaturesPage ? primaryColor : "text.primary"
-                    }
-                  >
-                    {t("nav.features")}
-                  </Typography>
-                </MenuItem>
-
-                <MenuItem
-                  className={`menu-item`}
-                  onClick={handleOnMenuItemClick("create")}
-                >
-                  <AutoFixHighOutlined
-                    fontSize="small"
-                    color="primary"
-                    sx={{ mr: 1 }}
-                  />
-                  <Typography variant="body1">
-                    {t("nav.createProject")}
-                  </Typography>
-                </MenuItem>
-
-                {/* <Divider
-                  orientation="horizontal"
-                  flexItem
-                  sx={{ my: 1, width: "30%", mx: "2rem" }}
-                />
-
-                <MenuItem
-                  className={`menu-item`}
-                  onClick={handleOnMenuItemClick("pricing")}
-                >
-                  <AttachMoneyOutlined
-                    fontSize="small"
-                    color="primary"
-                    sx={{ mr: 1 }}
-                  />
-                  <Typography
-                    variant="body1"
-                    color={
-                      pagesMatch.isPricingPage ? primaryColor : "text.primary"
-                    }
-                  >
-                    Pricing
-                  </Typography>
-                </MenuItem> */}
-
-                <Divider
-                  orientation="horizontal"
-                  flexItem
-                  sx={{ my: 1, width: "30%", mx: "2rem" }}
-                />
-
-                <MenuItem
-                  className={`menu-item`}
-                  onClick={handleOnMenuItemClick("contact")}
-                >
-                  <AlternateEmailOutlined
-                    fontSize="small"
-                    color="primary"
-                    sx={{ mr: 1 }}
-                  />
-                  <Typography
-                    variant="body1"
-                    color={
-                      pagesMatch.isContactPage ? primaryColor : "text.primary"
-                    }
-                  >
-                    {t("nav.contact")}
-                  </Typography>
-                </MenuItem>
-              </MenuList>
-
-              <MenuList disablePadding sx={{ mb: 1 }}>
-                {auth.isAuthenticated ? (
-                  <Box sx={{ px: 2, py: 1 }}>
-                    <UserAccountMenuButton user={auth.user as User} />
-                  </Box>
-                ) : (
-                  <>
-                    <MenuItem onClick={handleToggleRegisterModal}>
-                      <LockOpenOutlined
-                        fontSize="small"
-                        color="secondary"
-                        sx={{ mr: 1 }}
-                      />
-                      <Typography variant="body1" sx={{ whiteSpace: "nowrap" }}>
-                        {t("nav.register")}
-                      </Typography>
-                    </MenuItem>
-
-                    <MenuItem onClick={handleToggleLoginModal}>
-                      <VpnKeyOutlined
-                        fontSize="small"
-                        color="secondary"
-                        sx={{ mr: 1 }}
-                      />
-                      <Typography variant="body1" sx={{ whiteSpace: "nowrap" }}>
-                        {t("nav.login")}
-                      </Typography>
-                    </MenuItem>
-                  </>
-                )}
-
-                <Box sx={{ px: 2, py: 1 }}>
-                  <SettingsMenuButton
-                    setIsInstallAppDialogOpen={setIsInstallAppDialogOpen}
-                  >
-                    <Typography variant="body1" sx={{ ml: 1 }}>
-                      {t("settings.menu")}
-                    </Typography>
-                  </SettingsMenuButton>
-                </Box>
-              </MenuList>
-            </Box>
-          </Drawer>
+          </Box>
         </Box>
-      )}
-    </>
+      </Drawer>
+    </Box>
   );
 };
 

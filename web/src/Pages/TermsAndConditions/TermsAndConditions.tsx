@@ -101,7 +101,7 @@ const TermsAndConditions = () => {
             <ListItem>
               <ListItemText
                 primary="Company"
-                secondary="(referred to as either 'the Company', 'We', 'Us' or 'Our' in this Agreement) refers to Metriz."
+                secondary="(referred to as either 'the Company', 'We', 'Us' or 'Our' in this Agreement) refers to Hopover, a product of Swissli (Swiss Lab of Intelligence)."
               />
             </ListItem>
             <ListItem>
@@ -131,7 +131,7 @@ const TermsAndConditions = () => {
             <ListItem>
               <ListItemText
                 primary="Website"
-                secondary="refers to Metriz, accessible from www.metriz.ai"
+                secondary="refers to Hopover, accessible from hopover.vercel.app"
               />
             </ListItem>
             <ListItem>
@@ -195,7 +195,7 @@ const TermsAndConditions = () => {
             Sharing personal information
           </Typography>
           <Typography>
-            Metriz uses personal information according to the Terms of Service
+            Hopover uses personal information according to the Terms of Service
             and this{" "}
             <Link
               component="a"
@@ -204,7 +204,7 @@ const TermsAndConditions = () => {
             >
               Privacy Policy
             </Link>
-            . Metriz may disclose your personal information to third parties,
+            . Hopover may disclose your personal information to third parties,
             including marketing, advertising and analytics providers.
           </Typography>
           <Typography>

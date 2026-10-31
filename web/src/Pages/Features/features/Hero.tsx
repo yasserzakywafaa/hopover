@@ -1,121 +1,72 @@
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import { CampaignOutlined } from "@mui/icons-material";
-import Container from "@mui/material/Container";
-import Typography from "@mui/material/Typography";
-import { trackEvent } from "src/shared/utils/ga4";
-import { useLoginModalContext } from "src/components/Modals/LoginModal/store/Provider";
-import { useTranslation } from "react-i18next";
+import { Box, Stack, Typography } from "@mui/material";
+import { Trans, useTranslation } from "react-i18next";
 
+import StartMoveForm from "./StartMoveForm";
+
+/** Positioning on the left, the URL box on a raised panel on the right. */
 const Hero = () => {
   const { t } = useTranslation("page");
-  const {
-    store: { handleToggleLoginModal },
-  } = useLoginModalContext();
-
-  const handleTryForFreeClick = () => {
-    trackEvent("cta_click", {
-      cta_name: "try_for_free",
-      destination: "login_modal",
-    });
-    handleToggleLoginModal();
-  };
+  const points = t("features.hero.points", { returnObjects: true }) as string[];
 
   return (
-    <Box id="hero" sx={{ mt: { xs: 1, sm: 4 }, mb: { xs: 2, sm: 8 } }}>
-      <Container
-        className="hero-container"
+    <Box
+      component="section"
+      aria-label={t("features.hero.label")}
+      sx={{
+        display: "grid",
+        gridTemplateColumns: { xs: "1fr", md: "7fr 5fr" },
+        borderBottom: "1px solid var(--line)",
+      }}
+    >
+      <Stack
         sx={{
-          pt: { xs: 2, sm: 4 },
-          position: "relative",
+          justifyContent: "space-between",
+          gap: 5,
+          p: { xs: "36px var(--pad) 40px", md: "clamp(40px, 8vh, 80px) var(--pad) var(--pad)" },
         }}
       >
-        <Box
-          sx={{
-            display: { xs: "flex", sm: "flex" },
-            flexDirection: "column",
-            alignItems: "center",
-            textAlign: "center",
-          }}
-        >
-          <Box
-            sx={{
-              width: "100%",
-            }}
-          >
-            <Typography
-              variant="h1"
-              className="hero-primary-text"
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                alignSelf: "center",
-                textAlign: "center",
-                fontSize: { xs: "2rem", sm: "3rem" },
-              }}
-            >
-              {t("features.heroTitle")}&nbsp;
-              <Typography
-                component="span"
-                variant="h1"
-                color="primary"
-                className="hero-primary-sub-text"
-                sx={{
-                  fontSize: { xs: "2rem", sm: "3rem" },
-                }}
-              >
-                {t("features.heroTitleHighlight")}
-              </Typography>
-            </Typography>
-
-            <Typography
-              variant="h2"
-              sx={{
-                textAlign: "center",
-                color: "text.secondary",
-                my: 2,
-                alignSelf: "center",
-                fontSize: { xs: "1.25rem", sm: "2rem" },
-              }}
-            >
-              {t("features.heroSubtitle")}
-            </Typography>
-          </Box>
-
-          {/* Hero Content with Visual and CTAs */}
-          <Box
-            sx={{
-              my: 6,
-              maxWidth: "70%",
-            }}
-          >
-            <Button
-              variant="contained"
-              size="medium"
-              fullWidth
-              endIcon={<CampaignOutlined />}
-              onClick={handleTryForFreeClick}
-              sx={{
-                py: 2,
-                fontSize: "1.1rem",
-                fontWeight: "bold",
-              }}
-            >
-              {t("features.heroCta")}
-            </Button>
-            <Typography
-              variant="body2"
-              sx={{
-                color: "text.secondary",
-                textAlign: "center",
-                mt: 1,
-              }}
-            >
-              {t("features.heroNote")}
-            </Typography>
-          </Box>
+        <Box>
+          <Typography variant="label" component="p" sx={{ mb: 3 }}>
+            {t("features.hero.label")}
+          </Typography>
+          <Typography variant="h1">
+            <Trans
+              t={t}
+              i18nKey="features.hero.title"
+              components={{ accent: <Box component="span" sx={{ color: "primary.main" }} /> }}
+            />
+          </Typography>
+          <Typography variant="lede" sx={{ mt: 3, maxWidth: 560, color: "text.secondary", fontWeight: 400 }}>
+            {t("features.hero.subtitle")}
+          </Typography>
         </Box>
-      </Container>
+
+        <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gap: 1.25 }}>
+          {points.map((point) => (
+            <Box component="li" key={point} sx={{ display: "flex", gap: 1.5, alignItems: "center" }}>
+              <Box sx={{ width: 8, height: 8, bgcolor: "primary.main", flexShrink: 0 }} />
+              <Typography variant="body2" sx={{ color: "text.primary" }}>
+                {point}
+              </Typography>
+            </Box>
+          ))}
+        </Box>
+      </Stack>
+
+      <Box
+        sx={{
+          bgcolor: "var(--surface-panel)",
+          borderTop: { xs: "1px solid var(--line)", md: 0 },
+          borderLeft: { md: "1px solid var(--line)" },
+          p: "var(--pad)",
+          display: "flex",
+          alignItems: "center",
+        }}
+      >
+        <Box sx={{ width: "100%" }}>
+          <StartMoveForm />
+        </Box>
+      </Box>
     </Box>
   );
 };

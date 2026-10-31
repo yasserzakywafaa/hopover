@@ -1,93 +1,68 @@
-import "./FeaturesPage.scss";
-
 import {
-  FAQItem,
   createFAQPageSchema,
+  createMigrationServiceSchema,
   createOrganizationSchemaForSite,
-  createSoftwareApplicationSchema,
   useSchemaOrg,
 } from "src/shared/utils/schemaOrg";
-
-import Hero from "./features/Hero";
-import Page from "src/components/shared/Page/Page";
-import { Testimonial } from "src/shared/types/types";
-import { routes } from "src/application/routes";
-import { testimonials } from "src/shared/mockedData/Testimonials";
-import { useApplicationContext } from "src/application/store/Provider";
-import { useMemo } from "react";
-import { useTranslation } from "react-i18next";
 import { useLocaleContext, useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
 
+import ClosingCta from "./features/ClosingCta";
+import Compare from "./features/Compare";
+import Faq, { FaqItem } from "./features/Faq";
+import { FeaturesContextProvider } from "./store/Provider";
+import Hero from "./features/Hero";
+import HowItWorks from "./features/HowItWorks";
+import Page from "src/components/shared/Page/Page";
+import PricingPlans from "src/components/shared/Pricing/PricingPlans";
+import Section from "src/components/shared/Section/Section";
+import WhatMoves from "./features/WhatMoves";
+import { routes } from "src/application/routes";
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
+
+/** The landing page (route ""): URL box first, then the facts. */
 const FeaturesPage = () => {
   const { t } = useTranslation("page");
   const { locale } = useLocaleContext();
   const localizedPath = useLocalizedPath();
-  const {
-    store: {
-      state: { isFetching },
-    },
-  } = useApplicationContext();
 
-  // Testimonials data for reviews
-  const testimonialsData: Testimonial[] = useMemo(() => testimonials, []);
-
-  // Calculate aggregate rating (all testimonials are 5 stars)
-  const aggregateRating = useMemo(() => {
-    const totalReviews = testimonialsData.length;
-    const averageRating =
-      testimonialsData.reduce(
-        (acc, testimonial) => acc + testimonial.rating,
-        0,
-      ) / totalReviews;
-    return {
-      ratingValue: averageRating,
-      reviewCount: totalReviews,
-    };
-  }, [testimonialsData]);
-
-  // Generate Organization and SoftwareApplication schemas with ratings and reviews
-  const organizationSchema = useMemo(
-    () => createOrganizationSchemaForSite(aggregateRating, locale),
-    [aggregateRating, locale],
-  );
-  const softwareApplicationSchema = useMemo(
-    () => createSoftwareApplicationSchema(aggregateRating, testimonials),
-    [aggregateRating, testimonials],
-  );
-
-  // FAQ data for schema
-  const faqData: FAQItem[] = useMemo(
-    () => [
-      {
-        question: t("features.faqSchemaQuestion"),
-        answer: t("features.faqSchemaAnswer"),
-      },
-    ],
-    [t],
-  );
-
-  // Generate FAQ schema
+  const organizationSchema = useMemo(() => createOrganizationSchemaForSite(locale), [locale]);
+  const serviceSchema = useMemo(() => createMigrationServiceSchema(locale), [locale]);
   const faqSchema = useMemo(() => {
-    return createFAQPageSchema(faqData, localizedPath(routes.features));
-  }, [faqData, localizedPath]);
+    const items = t("features.faq.items", { returnObjects: true }) as FaqItem[];
+    return createFAQPageSchema(
+      items.map((item) => ({ question: item.q, answer: item.a })),
+      localizedPath(routes.features),
+    );
+  }, [t, localizedPath]);
 
-  // Inject Schema.org structured data
   useSchemaOrg(organizationSchema, "organization-schema");
-  useSchemaOrg(softwareApplicationSchema, "software-application-schema");
+  useSchemaOrg(serviceSchema, "service-schema");
   useSchemaOrg(faqSchema, "faq-page-schema");
 
   return (
-    <Page
-      title={t("features.pageTitle")}
-      className="features-page"
-      isLoading={isFetching}
-      seo={{
-        description: t("features.heroSubtitle"),
-        segment: routes.features,
-      }}
-    >
-      <Hero />
-    </Page>
+    <FeaturesContextProvider>
+      <Page
+        title={t("features.pageTitle")}
+        seo={{ description: t("features.seoDescription"), segment: routes.features }}
+      >
+        <Hero />
+        <HowItWorks />
+        <WhatMoves />
+        <Compare />
+        <Section
+          id="pricing-plans"
+          label={t("pricing.label")}
+          title={t("pricing.title")}
+          subtitle={t("pricing.subtitle")}
+          flush
+        >
+          <PricingPlans />
+        </Section>
+        <Faq />
+        <ClosingCta />
+      </Page>
+    </FeaturesContextProvider>
   );
 };
 

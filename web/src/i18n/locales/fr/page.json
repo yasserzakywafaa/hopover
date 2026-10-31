@@ -1,143 +1,338 @@
 {
   "features": {
-    "pageTitle": "Metriz : Appels d'offres intelligents & DQ",
-    "heroTitle": "Appels d'offres intelligents & DQ pour",
-    "heroTitleHighlight": "les entreprises de construction",
-    "heroSubtitle": "Générez des devis quantitatifs (DQ) précis en quelques minutes grâce à une logique alimentée par l'IA et rationalisez votre processus d'appel d'offres.",
-    "heroCta": "Essayer gratuitement",
-    "heroNote": "Aucune carte bancaire requise.",
-    "faqSchemaQuestion": "Qu'est-ce que Metriz.ai ?",
-    "faqSchemaAnswer": "Metriz est un outil de gestion intelligente des appels d'offres et des DQ (devis quantitatifs) pour les agences marketing."
+    "pageTitle": "De Squarespace à Shopify, design compris",
+    "seoDescription": "Migrez votre boutique Squarespace vers Shopify avec votre design, vos produits, avis, blog et redirections SEO. Voyez votre nouvelle boutique avant de payer.",
+    "hero": {
+      "label": "Squarespace → Shopify",
+      "title": "Votre boutique Squarespace sur Shopify. <accent>Votre design suit.</accent>",
+      "subtitle": "Collez l'URL de votre boutique. En 15 minutes environ, vous recevez un lien privé vers une boutique Shopify qui ressemble à la vôtre. Vous ne payez que si elle vous plaît.",
+      "points": [
+        "Sans connexion, sans clé API",
+        "Avis, textes alternatifs et blog inclus",
+        "Prix fixe, affiché avant le paiement"
+      ]
+    },
+    "form": {
+      "label": "Lancer un aperçu gratuit",
+      "urlLabel": "URL de votre boutique Squarespace",
+      "urlPlaceholder": "https://votreboutique.ch",
+      "emailLabel": "E-mail pour votre lien privé",
+      "emailPlaceholder": "vous@votreboutique.ch",
+      "ownsSite": "Je suis propriétaire de ce site, ou j'ai l'autorisation du propriétaire.",
+      "submit": "Créer mon aperçu",
+      "submitting": "Démarrage…",
+      "note": "Nous lisons uniquement les pages publiques : accueil, boutique, trois produits et « À propos ». Rien n'est modifié sur votre site Squarespace.",
+      "errors": {
+        "url": "Saisissez l'adresse de votre boutique, par ex. https://votreboutique.ch",
+        "email": "Saisissez une adresse e-mail valide",
+        "ownsSite": "Veuillez confirmer que ce site vous appartient",
+        "notSquarespace": "Ce site ne semble pas être un site Squarespace. Hopover ne migre que des boutiques Squarespace pour l'instant.",
+        "rateLimited": "Trop d'aperçus depuis cette adresse. Réessayez dans une heure.",
+        "generic": "Une erreur est survenue. Réessayez ou contactez-nous."
+      }
+    },
+    "steps": {
+      "label": "Comment ça marche",
+      "title": "Voir d'abord. Payer ensuite.",
+      "items": [
+        {
+          "title": "Collez votre URL",
+          "body": "Pas de compte, pas de clé API, pas d'export. Nous lisons votre site public comme un visiteur."
+        },
+        {
+          "title": "Aperçu en ~15 minutes",
+          "body": "Une boutique Shopify privée avec votre accueil, la boutique, trois produits et « À propos », dans votre design."
+        },
+        {
+          "title": "Payez, nous migrons le reste",
+          "body": "Tous les produits, pages, articles et images, plus des redirections 301 pour chaque ancienne URL. En 24 heures."
+        },
+        {
+          "title": "Remise",
+          "body": "Nous vous transférons la boutique. Vous choisissez un forfait Shopify et connectez votre domaine."
+        }
+      ]
+    },
+    "moves": {
+      "label": "Ce qui migre",
+      "title": "Y compris ce que les exports Squarespace oublient.",
+      "subtitle": "L'export produits de Squarespace omet les avis, les images principales et de variantes, les textes alternatifs et les articles de blog. Nous les lisons sur votre site en ligne.",
+      "columns": {
+        "item": "Élément",
+        "switch": "Switch",
+        "standard": "Standard"
+      },
+      "rows": [
+        {
+          "item": "Votre design : couleurs, polices, logo, en-tête, pied de page, mises en page",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "Produits, variantes, prix, prix soldés",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "Toutes les images produits, dans l'ordre, avec texte alternatif",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "Avis produits affichés sur votre site",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "Catégories et tags en collections",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "Pages, articles de blog et galeries",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "Titres SEO, descriptions et slugs d'URL",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "Redirections 301 pour chaque ancienne URL",
+          "switch": "yes",
+          "standard": "yes"
+        },
+        {
+          "item": "Clients",
+          "switch": "optional",
+          "standard": "yes"
+        },
+        {
+          "item": "Historique des commandes",
+          "switch": "no",
+          "standard": "yes"
+        },
+        {
+          "item": "Stocks, SKU, poids",
+          "switch": "table",
+          "standard": "yes"
+        },
+        {
+          "item": "Codes de réduction",
+          "switch": "no",
+          "standard": "yes"
+        }
+      ],
+      "legend": {
+        "yes": "Inclus",
+        "optional": "Importer un CSV clients (1 minute)",
+        "table": "Vous remplissez un court tableau pré-rempli",
+        "no": "Non inclus"
+      },
+      "notMoved": "Non migré, quel que soit le forfait : fichiers téléchargeables, cartes cadeaux, espaces membres, Scheduling/Acuity, cours, abonnements, moyens de paiement enregistrés et sites multilingues. Nous les signalons avant le paiement."
+    },
+    "compare": {
+      "label": "Comparer",
+      "title": "La seule option qui vous montre le résultat d'abord.",
+      "columns": {
+        "option": "Option",
+        "price": "Prix",
+        "time": "Délai",
+        "design": "Migre le design",
+        "preview": "Visible avant de payer"
+      },
+      "rows": [
+        {
+          "option": "Apps de données (Cart2Cart, LitExtension…)",
+          "price": "$49–299",
+          "time": "Minutes à heures",
+          "design": "Non",
+          "preview": "Non"
+        },
+        {
+          "option": "Le faire soi-même (import CSV Shopify)",
+          "price": "Gratuit",
+          "time": "Des jours",
+          "design": "Non, choisir un thème",
+          "preview": "Non"
+        },
+        {
+          "option": "Freelance (Fiverr)",
+          "price": "$50–250",
+          "time": "3–5 jours",
+          "design": "Basique, à la main",
+          "preview": "Non"
+        },
+        {
+          "option": "Agence",
+          "price": "$1,000–25,000",
+          "time": "1–10 semaines",
+          "design": "Oui, à la main",
+          "preview": "Après un appel commercial"
+        },
+        {
+          "option": "Hopover",
+          "price": "Dès CHF 49",
+          "time": "24–48 heures",
+          "design": "Oui",
+          "preview": "Oui, gratuit"
+        }
+      ]
+    },
+    "faq": {
+      "label": "Questions",
+      "title": "Avant de commencer",
+      "items": [
+        {
+          "q": "Faut-il vous donner mes identifiants Squarespace ?",
+          "a": "Non. L'aperçu et la migration Switch sont construits uniquement à partir de votre site public. Standard peut utiliser une clé API en lecture seule (Commerce Advanced) ou trois exports CSV."
+        },
+        {
+          "q": "Vais-je perdre mon référencement Google ?",
+          "a": "Nous créons des redirections 301 à partir de votre sitemap et de chaque URL trouvée, puis vérifions que chaque ancienne URL mène à une page qui fonctionne. Standard inclut un suivi SEO de 90 jours avec rapport hebdomadaire."
+        },
+        {
+          "q": "Que contient l'aperçu ?",
+          "a": "Votre page d'accueil, la page boutique, trois produits et « À propos », reconstruits sur Shopify dans votre design. Privé et protégé par mot de passe."
+        },
+        {
+          "q": "Le design est-il exact ?",
+          "a": "Clairement la même marque et la même mise en page : couleurs, polices, logo, en-tête, pied de page et ordre des sections. Pas au pixel près. Si votre site utilise Adobe Fonts, nous prenons la police sous licence la plus proche et vous le disons."
+        },
+        {
+          "q": "À qui appartient la boutique Shopify ?",
+          "a": "À vous. Nous la construisons comme boutique de développement et vous la transférons. Vous choisissez ensuite le forfait Shopify de votre choix."
+        },
+        {
+          "q": "Et si l'aperçu ne me plaît pas ?",
+          "a": "Vous ne payez rien. L'aperçu est supprimé après 14 jours."
+        }
+      ]
+    },
+    "closing": {
+      "title": "Voyez votre boutique sur Shopify en 15 minutes.",
+      "subtitle": "Gratuit, privé, sans connexion.",
+      "cta": "Aperçu gratuit"
+    }
+  },
+  "pricing": {
+    "pageTitle": "Tarifs",
+    "seoDescription": "Prix fixes pour migrer une boutique Squarespace vers Shopify avec son design. CHF 49 jusqu'à 100 produits, $649 jusqu'à 1 000 produits avec vérification humaine.",
+    "label": "Tarifs",
+    "title": "Prix fixe. Affiché avant le paiement.",
+    "subtitle": "Le prix dépend de la taille de la boutique. Vous voyez la boutique terminée avant de payer.",
+    "freeBanner": "Nos 10 premières migrations sont gratuites, en échange d'un avis et d'une étude de cas avant/après.",
+    "plans": [
+      {
+        "name": "Switch",
+        "price": "CHF 49",
+        "limit": "Jusqu'à 100 produits",
+        "time": "En 24 heures",
+        "summary": "Migration de la vitrine, construite depuis votre site en ligne. Entièrement automatisée.",
+        "features": [
+          "Votre design sur chaque modèle",
+          "Produits, images, textes alternatifs et avis",
+          "Pages, blog et galeries",
+          "Redirections 301 pour chaque ancienne URL",
+          "Liste clients optionnelle (un CSV)"
+        ],
+        "cta": "Commencer par un aperçu gratuit"
+      },
+      {
+        "name": "Standard",
+        "price": "$649",
+        "limit": "Jusqu'à 1 000 produits",
+        "time": "En 48 heures",
+        "summary": "Migration complète, vérifiée par une personne.",
+        "features": [
+          "Tout Switch",
+          "Clients et historique des commandes",
+          "Stocks, SKU, poids et codes de réduction",
+          "Une série de modifications du design",
+          "Suivi SEO de 90 jours avec rapport hebdomadaire"
+        ],
+        "cta": "Commencer par un aperçu gratuit",
+        "highlight": "Le plus complet"
+      },
+      {
+        "name": "Grandes boutiques",
+        "price": "Devis",
+        "limit": "Plus de 1 000 produits",
+        "time": "Sur devis",
+        "summary": "Ou tout ce qui sort du périmètre standard.",
+        "features": [
+          "Une personne examine votre boutique",
+          "Devis fixe avant tout travail"
+        ],
+        "cta": "Nous contacter"
+      }
+    ],
+    "anchors": "Pour comparer : les apps de données coûtent $49–299 et ne migrent pas le design. Les freelances Fiverr facturent environ $250 pour 20 produits avec un design basique. Les agences facturent $1 000–25 000 et prennent 1 à 10 semaines.",
+    "breadcrumbHome": "Accueil",
+    "breadcrumbPricing": "Tarifs"
   },
   "contact": {
-    "pageTitle": "Contactez-nous | Metriz",
-    "title": "Contactez-nous",
+    "pageTitle": "Contact",
+    "label": "Contact",
+    "title": "Parlez à une personne",
+    "subtitle": "Une question sur votre boutique, un devis pour une grande boutique ou autre chose. Nous répondons sous un jour ouvré.",
     "name": "Nom",
     "email": "E-mail",
     "subject": "Objet",
     "message": "Message",
-    "sendMessage": "Envoyer le message",
+    "sendMessage": "Envoyer",
     "breadcrumbHome": "Accueil",
     "breadcrumbContact": "Contact"
   },
-  "pricing": {
-    "pageTitle": "Tarifs pour les agences | Metriz",
-    "title": "Tarifs",
-    "subtitle": "Nous proposons une large gamme de forfaits parmi lesquels choisir",
-    "plans": "Forfaits",
-    "popular": "Populaire",
-    "perMonth": "/mois",
-    "tableAriaLabel": "tableau des tarifs",
-    "breadcrumbHome": "Accueil",
-    "breadcrumbPricing": "Tarifs",
-    "cta": {
-      "createProjects": "Créer des projets",
-      "registerSubscribe": "S'inscrire et s'abonner",
-      "upgrade": "Mettre à niveau",
-      "currentPlan": "Forfait actuel"
-    },
-    "features": {
-      "freeTrial": "Essai gratuit",
-      "saveTime": "Gagnez du temps sur la création de projets",
-      "generateUpToFree_one": "Générer jusqu'à {{count}} projet",
-      "generateUpToFree_other": "Générer jusqu'à {{count}} projets",
-      "generateUpToMonthly_one": "Générer jusqu'à {{count}} projet/mois",
-      "generateUpToMonthly_other": "Générer jusqu'à {{count}} projets/mois",
-      "basicCustomization": "Personnalisation de projet de base",
-      "publicProjects": "Les projets sont publics",
-      "exportPdf": "Exporter le projet en PDF",
-      "limitedBrandVoice": "Personnalisation limitée de la voix de marque",
-      "limitedCustomization": "Personnalisation de projet limitée",
-      "publishWordpressGhost": "Publication sur WordPress et Ghost",
-      "singleProjectCreation": "Création de projet unique",
-      "advancedCustomization": "Personnalisation de projet avancée",
-      "privateProjects": "Projets privés",
-      "topicsKeywordsRelated": "Recommandations de sujets et mots-clés",
-      "seoOptimizedContent": "Contenu optimisé SEO avec mots-clés et liens internes",
-      "apiAccess": "Accès à l'API Metriz",
-      "campaignBulk": "Création de campagnes pour génération en masse",
-      "multiClientManagement": "Gestion de campagnes multi-clients",
-      "enhancedBrandVoice": "Personnalisation améliorée de la voix de marque",
-      "customizableParameters": "Paramètres de projet personnalisables",
-      "highQualityInterlinking": "Liens internes de haute qualité pour le SEO",
-      "advancedCampaignAutomation": "Automatisation de campagne avancée",
-      "bulkGenerationScale": "Génération de projets en masse à grande échelle",
-      "multiClientWorkflows": "Flux de campagnes multi-clients",
-      "fullBrandVoice": "Personnalisation complète de la voix de marque",
-      "personalizedTopics": "Recommandations de sujets de projet personnalisées",
-      "advancedCustomizableParameters": "Paramètres de projet personnalisables avancés",
-      "priorityGeneration": "Génération de contenu prioritaire",
-      "automatedScheduling": "Planification automatisée des projets",
-      "fullApiAccess": "Accès complet à l'API Metriz",
-      "enterpriseCampaignAutomation": "Automatisation de campagne entreprise",
-      "unlimitedBulkGeneration": "Génération de projets en masse illimitée",
-      "advancedMultiClient": "Gestion multi-clients avancée",
-      "scheduledCampaignExecution": "Exécution de campagne planifiée"
-    },
-    "table": {
-      "rowSaveTime": "Gagnez du temps sur la création de projets",
-      "rowNumberOfProjects": "Nombre de projets",
-      "rowProjectCustomization": "Personnalisation du projet",
-      "rowVisibility": "Visibilité des projets",
-      "rowExportPdf": "Exporter le projet en PDF",
-      "rowBrandVoice": "Personnalisation de la voix de marque",
-      "rowCustomizableParameters": "Paramètres de projet personnalisables",
-      "rowInterlinking": "Liens internes pour le SEO",
-      "rowTopicsKeywords": "Recommandations de sujets et mots-clés",
-      "rowPriorityGeneration": "Génération de contenu prioritaire",
-      "rowAutoPublish": "Publication automatique sur WordPress et Ghost",
-      "rowScheduling": "Planification automatisée des projets",
-      "rowApiAccess": "Accès à l'API Metriz",
-      "valuePublic": "Public",
-      "valuePrivate": "Privé",
-      "valueBasic": "Basique",
-      "valueLimited": "Limité",
-      "valueFlexible": "Flexible",
-      "valueRelaxed": "Détendu",
-      "valueAdvanced": "Avancé",
-      "valueEnhanced": "Amélioré",
-      "valueHighQuality": "Haute qualité",
-      "valueFull": "Complet"
-    }
-  },
   "notFound": {
-    "pageTitle": "Introuvable | Metriz",
-    "title": "Page introuvable",
-    "goToMain": "Aller à la page d'accueil"
+    "pageTitle": "Page introuvable",
+    "title": "Cette page n'a pas fait le saut.",
+    "goToMain": "Retour à l'accueil"
   },
   "legal": {
-    "privacyPageTitle": "Politique de confidentialité | Metriz",
+    "privacyPageTitle": "Confidentialité",
     "privacyTitle": "Politique de confidentialité",
-    "termsPageTitle": "Conditions générales | Metriz",
-    "termsTitle": "Conditions générales pour Metriz",
-    "lastUpdated": "Dernière mise à jour :"
+    "termsPageTitle": "Conditions générales",
+    "termsTitle": "Conditions générales",
+    "lastUpdated": "Dernière mise à jour"
   },
-  "paymentStatus": {
-    "pageTitle": "Paiement réussi | Metriz",
-    "processing": "Veuillez patienter pendant que nous traitons votre paiement en toute sécurité...",
-    "successTitle": "Paiement réussi",
-    "successMessage": "Bravo, {{name}} ! 🎉 <br />Votre paiement de <bold>{{amount}}</bold> a été effectué avec succès !",
-    "subscriptionEnd": "Votre abonnement se terminera le <b>{{date}}</b>.",
-    "goToProfile": "Aller au profil",
-    "createPlanProjects": "Créer des projets {{plan}}"
-  },
-  "installApp": {
-    "fromBrowser": "Dans le",
-    "browserWord": "navigateur",
-    "tapIconAndThen": "appuyez simplement sur l'",
-    "clickIconAndThen": "cliquez simplement sur l'",
-    "iconAndThen": "icône puis",
-    "iosDescription": "Installez cette application sur votre iPhone ou iPad et profitez des fonctionnalités de l'application mobile.",
-    "iosStep1": "Safari",
-    "iosStep2": "Sur l'écran d'accueil",
-    "androidDescription": "Installez cette application sur votre appareil et profitez des fonctionnalités natives",
-    "androidButton": "Installer l'application",
-    "macDescription": "Installez cette application sur votre Mac et profitez des fonctionnalités natives.",
-    "macStep1": "Safari",
-    "macStep2": "Ajouter au Dock",
-    "windowsDescription": "Installez cette application sur votre ordinateur Windows et profitez de l'application de bureau.",
-    "windowsStep1": "Chrome",
-    "windowsFromChrome": "en haut à côté de l'URL,",
-    "windowsButton": "Installer"
+  "move": {
+    "pageTitle": "Votre migration",
+    "label": "Lien privé",
+    "title": "Votre boutique migre vers Shopify",
+    "keepLink": "Gardez ce lien. C'est le seul moyen de suivre votre migration ; nous vous l'avons aussi envoyé par e-mail.",
+    "source": "Source",
+    "status": {
+      "queued": "En attente",
+      "running": "En cours",
+      "done": "Terminé",
+      "failed": "Requiert une personne",
+      "skipped": "Ignoré"
+    },
+    "steps": {
+      "reader": {
+        "title": "Lecture de votre site",
+        "body": "Pages, produits, images et avis de votre site public."
+      },
+      "designer": {
+        "title": "Reconstruction du design",
+        "body": "Couleurs, polices, logo, en-tête, pied de page et mises en page sur un thème Shopify."
+      },
+      "mover": {
+        "title": "Construction de la boutique",
+        "body": "Produits, collections et pages dans une boutique Shopify privée."
+      },
+      "checker": {
+        "title": "Vérification",
+        "body": "Captures côte à côte avec votre site actuel."
+      }
+    },
+    "previewReady": "Votre aperçu est prêt",
+    "previewOpen": "Ouvrir l'aperçu",
+    "previewPassword": "Mot de passe de la boutique",
+    "failed": "Un point demande l'attention d'une personne. Nous avons été prévenus et vous écrirons.",
+    "notFound": "Migration introuvable. Vérifiez le lien dans votre e-mail.",
+    "refreshing": "Cette page se met à jour toute seule."
   }
 }

@@ -6,7 +6,7 @@ import { BaseEmailData } from "./types";
 import CONFIG from "../../config";
 
 // Logo URL constant
-export const LOGO_URL = `https://s3.eu-west-2.amazonaws.com/${CONFIG.HOST_AWS_S3_BUCKET_NAME}/logo/move_logo_blue.png`;
+export const LOGO_URL = `${CONFIG.APP_URL}/icons/logo_email.png`;
 
 // Template cache
 const templateCache: Map<string, HandlebarsTemplateDelegate> = new Map();
@@ -133,7 +133,6 @@ export const renderEmailTemplate = <T extends BaseEmailData>(
     const templateData = {
       ...data,
       appUrl: data.appUrl || CONFIG.APP_URL,
-      docsUrl: data.docsUrl || CONFIG.APP_DOCS_LINK,
       logoUrl: LOGO_URL,
       currentYear: currentYear,
     };

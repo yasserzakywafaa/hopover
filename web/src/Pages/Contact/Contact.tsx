@@ -1,6 +1,6 @@
 import "./Contact.scss";
 
-import { Container, Grid, Typography } from "@mui/material";
+import { Box } from "@mui/material";
 import {
   createBreadcrumbSchema,
   createContactPageSchema,
@@ -9,7 +9,7 @@ import {
 } from "src/shared/utils/schemaOrg";
 
 import ContactForm from "./features/ContactForm";
-import ContactMap from "./features/ContactMap";
+import Section from "src/components/shared/Section/Section";
 import Page from "src/components/shared/Page/Page";
 import { routes } from "src/application/routes";
 import { useLocalizedPath, useLocaleContext } from "@yasserzakywafaa/client-core/web/i18n";
@@ -35,7 +35,7 @@ const ContactPage = () => {
 
   // Generate Organization schema with contact information
   const organizationSchema = useMemo(
-    () => createOrganizationSchemaForSite(undefined, locale),
+    () => createOrganizationSchemaForSite(locale),
     [locale],
   );
 
@@ -61,29 +61,19 @@ const ContactPage = () => {
       title={t("contact.pageTitle")}
       className="contact-page"
       isLoading={isFetching}
-      seo={{ description: t("contact.title"), segment: routes.contact }}
+      seo={{ description: t("contact.subtitle"), segment: routes.contact }}
     >
-      <Container
-        className="contact-container"
-        sx={{
-          pt: 4,
-          pb: 4,
-        }}
+      <Section
+        id="contact"
+        label={t("contact.label")}
+        title={t("contact.title")}
+        subtitle={t("contact.subtitle")}
+        isPageTitle
       >
-        <Typography variant="h4" component="h1" color="primary" gutterBottom>
-          {t("contact.title")}
-        </Typography>
-
-        <Grid container spacing={5}>
-          <Grid size={{ xs: 12, md: 6 }}>
-            <ContactForm />
-          </Grid>
-
-          <Grid size={{ xs: 12, md: 6 }}>
-            <ContactMap />
-          </Grid>
-        </Grid>
-      </Container>
+        <Box sx={{ maxWidth: 560 }}>
+          <ContactForm />
+        </Box>
+      </Section>
     </Page>
   );
 };

@@ -1,99 +1,58 @@
-import {
-  ReviewData,
-  createAggregateRatingSchema,
-  createReviewListSchema,
-} from "./reviewSchema";
 import { getAbsoluteUrl, getImageUrl } from "./schemaHelpers";
-import { localizedPath, DEFAULT_LOCALE } from "@yasserzakywafaa/client-core/web/i18n";
+import { localeConfig, localizedPath } from "src/i18n/localeConfig";
+
 import { routes } from "src/application/routes";
 
-/**
- * Create Organization schema for the company
- */
+const DEFAULT_LOCALE = localeConfig.defaultLocale;
+
+/** Organization schema: Hopover, a product of Swissli. No ratings until we have real reviews. */
 export const createOrganizationSchemaForSite = (
-  aggregateRating?: {
-    ratingValue: number;
-    reviewCount: number;
-  },
   locale: string = DEFAULT_LOCALE,
-): object => {
-  const baseUrl = getAbsoluteUrl("");
-
-  const organization: any = {
-    "@context": "https://schema.org",
+): object => ({
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Hopover",
+  url: getAbsoluteUrl(""),
+  logo: getImageUrl("/icons/icon_512x512.png"),
+  description:
+    "Hopover moves Squarespace stores to Shopify, design included, and shows the new store before you pay.",
+  parentOrganization: {
     "@type": "Organization",
-    name: "Metriz",
-    url: baseUrl,
-    logo: getImageUrl("/icons/icon_512x512.png"),
-    description: "AI-powered projects creation platform.",
-    sameAs: [
-      // Add social media links if available
-      // "https://twitter.com/metriz",
-      // "https://www.linkedin.com/company/metriz",
-    ],
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "Customer Service",
-      url: getAbsoluteUrl(localizedPath(routes.contact, locale)),
-    },
-  };
-
-  // Add aggregate rating if provided
-  if (aggregateRating) {
-    organization.aggregateRating = createAggregateRatingSchema(
-      aggregateRating.ratingValue,
-      aggregateRating.reviewCount,
-    );
-  }
-
-  return organization;
-};
-
-/**
- * Create SoftwareApplication schema for the Metriz platform
- */
-export const createSoftwareApplicationSchema = (
-  aggregateRating?: {
-    ratingValue: number;
-    reviewCount: number;
+    name: "Swissli (Swiss Lab of Intelligence)",
+    url: "https://swissli.ch",
   },
-  reviews?: ReviewData[],
-): object => {
-  const baseUrl = getAbsoluteUrl("");
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "Customer Service",
+    url: getAbsoluteUrl(localizedPath(routes.contact, locale)),
+  },
+});
 
-  const application: any = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "Metriz",
-    applicationCategory: "ContentManagementApplication",
-    operatingSystem: "Web",
-    offers: {
+/** Service schema with the two fixed-price offers. */
+export const createMigrationServiceSchema = (
+  locale: string = DEFAULT_LOCALE,
+): object => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Squarespace to Shopify migration with design",
+  serviceType: "E-commerce store migration",
+  provider: { "@type": "Organization", name: "Hopover" },
+  areaServed: "Worldwide",
+  url: getAbsoluteUrl(localizedPath(routes.features, locale)),
+  offers: [
+    {
       "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-      availability: "https://schema.org/InStock",
+      name: "Switch: up to 100 products, built from your live site",
+      price: "49",
+      priceCurrency: "CHF",
+      url: getAbsoluteUrl(localizedPath(routes.pricing, locale)),
     },
-    description:
-      "AI-powered project creation platform that generates stunning projects in seconds. Create single projects or launch comprehensive campaigns with ease.",
-    url: baseUrl,
-    screenshot: getImageUrl("/icons/icon_512x512.png"),
-  };
-
-  // Add aggregate rating (use provided or default)
-  if (aggregateRating) {
-    application.aggregateRating = createAggregateRatingSchema(
-      aggregateRating.ratingValue,
-      aggregateRating.reviewCount,
-    );
-  } else {
-    // Default rating if not provided
-    application.aggregateRating = createAggregateRatingSchema(4.5, 8);
-  }
-
-  // Add reviews if provided
-  if (reviews && reviews.length > 0) {
-    application.review = createReviewListSchema(reviews);
-  }
-
-  return application;
-};
+    {
+      "@type": "Offer",
+      name: "Standard: up to 1,000 products, checked by a person",
+      price: "649",
+      priceCurrency: "USD",
+      url: getAbsoluteUrl(localizedPath(routes.pricing, locale)),
+    },
+  ],
+});

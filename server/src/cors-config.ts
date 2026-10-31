@@ -10,14 +10,17 @@ const getAllowedOrigins = (): string[] => {
     IS_PROD,
     PUBLIC_URLS_CLIENT_PROD,
   } = CONFIG;
+  const parse = (value: string) =>
+    value.split(",").map((origin) => origin.trim()).filter(Boolean);
+
   if ((IS_LOCAL || IS_DEV) && PUBLIC_URLS_CLIENT_DEV) {
-    return PUBLIC_URLS_CLIENT_DEV.split(", ");
+    return parse(PUBLIC_URLS_CLIENT_DEV);
   }
   if (IS_PROD && PUBLIC_URLS_CLIENT_PROD) {
-    return PUBLIC_URLS_CLIENT_PROD.split(", ");
+    return parse(PUBLIC_URLS_CLIENT_PROD);
   }
 
-  return ["https://metriz.ai", "https://www.metriz.ai", "https://api.metriz.ai"];
+  return ["https://hopover.vercel.app"];
 };
 
 const corsConfig = createCors({
@@ -36,7 +39,6 @@ const corsConfig = createCors({
     "Authorization",
     "X-Custom-Header",
     "X-Preview-Secret",
-    "X-Client-Platform",
   ],
   credentials: true,
   optionsSuccessStatus: 204,

@@ -1,21 +1,20 @@
 {
-  "name": "@yasserzakywafaa/metriz",
+  "name": "@yasserzakywafaa/hopover-server",
   "version": "1.0.0",
-  "description": "A PWA, powered by AI",
+  "description": "Hopover API: moves Squarespace stores to Shopify, design included",
   "private": true,
   "author": "Yasser Zaky",
   "homepage": "/",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://gitlab.com/yzwa/metriz.git"
+    "url": "https://github.com/yasserzakywafaa/hopover.git"
   },
   "scripts": {
     "start": "ts-node src/server.ts",
     "start:watch": "nodemon src/server.ts",
     "start:prod": "NODE_ENV=production node build/server.js",
     "build": "tsc",
-    "build:vercel": "yarn build && mv build ../build/server",
     "docker:build": "docker compose build",
     "docker:up": "docker compose up -d",
     "docker:down": "docker compose down",
@@ -23,10 +22,9 @@
     "docker:deploy": "docker compose up --build -d"
   },
   "dependencies": {
-    "@yasserzakywafaa/server-core": "0.3.0",
     "@aws-sdk/client-s3": "3.1079.0",
     "@aws-sdk/credential-provider-node": "3.972.62",
-    "@types/puppeteer": "^7.0.4",
+    "@yasserzakywafaa/server-core": "0.3.0",
     "agenda": "5.0.0",
     "axios": "^1.18.1",
     "compression": "^1.8.1",
@@ -39,31 +37,21 @@
     "handlebars": "^4.7.9",
     "helmet": "^8.2.0",
     "jsonrepair": "^3.15.0",
-    "jsonwebtoken": "^9.0.3",
     "mongodb": "7.4.0",
     "nodemailer": "9.0.3",
     "nodemon": "3.1.14",
     "openai": "6.45.0",
-    "passport": "^0.7.0",
-    "passport-google-oauth20": "^2.0.0",
-    "passport-linkedin-oauth2": "^2.0.0",
     "path": "0.12.7",
     "stripe": "^22.3.0",
-    "tslib": "2.8.1",
-    "twilio": "^6.0.2"
+    "tslib": "2.8.1"
   },
   "devDependencies": {
-    "@types/agenda": "^4.1.0",
     "@types/compression": "^1.8.1",
     "@types/cookie-parser": "^1.4.10",
     "@types/cors": "2.8.19",
     "@types/express": "^4.17.21",
-    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.1.0",
     "@types/nodemailer": "^8.0.1",
-    "@types/passport": "^1.0.17",
-    "@types/passport-google-oauth20": "^2.0.17",
-    "@types/passport-linkedin-oauth2": "^1.5.6",
     "ts-node": "10.9.2",
     "typescript": "^6.0.3"
   },

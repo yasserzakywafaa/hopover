@@ -12,21 +12,10 @@ export {
 // Schema generators
 export {
   createOrganizationSchemaForSite,
-  createSoftwareApplicationSchema,
+  createMigrationServiceSchema,
 } from "./organizationSchema";
-export {
-  createProductOfferSchema,
-  createProductListSchema,
-} from "./productSchema";
 export { createContactPageSchema } from "./contactPageSchema";
 export { createBreadcrumbSchema } from "./breadcrumbSchema";
 export { createWebPageSchema, createServiceSchema } from "./webPageSchema";
-export {
-  createReviewSchema,
-  createAggregateRatingSchema,
-  createReviewListSchema,
-  createReviewCollectionSchema,
-} from "./reviewSchema";
-export type { ReviewData } from "./reviewSchema";
 export { createFAQPageSchema } from "./faqSchema";
 export type { FAQItem } from "./faqSchema";
