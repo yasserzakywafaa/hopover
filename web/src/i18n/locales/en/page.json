@@ -334,5 +334,24 @@
     "failed": "Something needs a person's attention. We've been notified and will email you.",
     "notFound": "We couldn't find this move. Check the link in your email.",
     "refreshing": "This page updates by itself."
+  },
+  "installApp": {
+    "fromBrowser": "From",
+    "browserWord": "browser",
+    "tapIconAndThen": "simply tap the",
+    "clickIconAndThen": "simply click the",
+    "iconAndThen": "icon and then",
+    "iosDescription": "Install this app on your iPhone or iPad and enjoy the mobile application functionality.",
+    "iosStep1": "Safari",
+    "iosStep2": "Add to Home Screen",
+    "androidDescription": "Install this app on your device and enjoy the native application functionality",
+    "androidButton": "Install App",
+    "macDescription": "Install this app on your Mac and enjoy the native application functionality.",
+    "macStep1": "Safari",
+    "macStep2": "Add to Dock",
+    "windowsDescription": "Install this app on your Windows computer and enjoy the desktop application functionality.",
+    "windowsStep1": "Chrome",
+    "windowsFromChrome": "at the top next to the URL,",
+    "windowsButton": "Install"
   }
 }

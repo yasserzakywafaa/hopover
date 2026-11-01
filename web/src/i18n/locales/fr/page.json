@@ -334,5 +334,24 @@
     "failed": "Un point demande l'attention d'une personne. Nous avons été prévenus et vous écrirons.",
     "notFound": "Migration introuvable. Vérifiez le lien dans votre e-mail.",
     "refreshing": "Cette page se met à jour toute seule."
+  },
+  "installApp": {
+    "fromBrowser": "Dans le",
+    "browserWord": "navigateur",
+    "tapIconAndThen": "appuyez simplement sur l'",
+    "clickIconAndThen": "cliquez simplement sur l'",
+    "iconAndThen": "icône puis",
+    "iosDescription": "Installez cette application sur votre iPhone ou iPad et profitez des fonctionnalités de l'application mobile.",
+    "iosStep1": "Safari",
+    "iosStep2": "Sur l'écran d'accueil",
+    "androidDescription": "Installez cette application sur votre appareil et profitez des fonctionnalités natives",
+    "androidButton": "Installer l'application",
+    "macDescription": "Installez cette application sur votre Mac et profitez des fonctionnalités natives.",
+    "macStep1": "Safari",
+    "macStep2": "Ajouter au Dock",
+    "windowsDescription": "Installez cette application sur votre ordinateur Windows et profitez de l'application de bureau.",
+    "windowsStep1": "Chrome",
+    "windowsFromChrome": "en haut à côté de l'URL,",
+    "windowsButton": "Installer"
   }
 }

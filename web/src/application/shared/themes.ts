@@ -112,6 +112,7 @@ strong, b { color: ${strong}; font-weight: 500; }
 
 ::selection { background: ${strong}; color: ${surface}; }
 :focus-visible { outline: 2px solid ${red}; outline-offset: 2px; }
+.MuiMenuItem-root:focus-visible { outline: none; }
 
 .Toastify__toast {
   border-radius: 0 !important;
@@ -354,7 +355,7 @@ const buildComponents = (mode: "light" | "dark"): Components<Theme> => {
     MuiList: { styleOverrides: { root: { paddingTop: 0, paddingBottom: 0 } } },
     MuiMenu: {
       styleOverrides: {
-        paper: { border: `1px solid ${hairline}`, backgroundColor: surface },
+        paper: { border: `1px solid ${red}`, backgroundColor: surface },
       },
     },
     MuiDrawer: {

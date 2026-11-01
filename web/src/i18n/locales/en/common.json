@@ -16,7 +16,14 @@
   "settings": {
     "title": "Settings",
     "language": "Language",
-    "refresh": "Refresh"
+    "refresh": "Refresh",
+    "theme": "Theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeToggle": "Theme toggle button",
+    "install": "Install",
+    "refreshApp": "Refresh App"
   },
   "footer": {
     "tagline": "Hopover moves your Squarespace store to Shopify, design included. You see the finished store before you pay.",

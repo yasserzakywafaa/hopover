@@ -334,5 +334,24 @@
     "failed": "Etwas braucht die Aufmerksamkeit einer Person. Wir wurden informiert und melden uns per E-Mail.",
     "notFound": "Wir finden diesen Umzug nicht. Prüfen Sie den Link in Ihrer E-Mail.",
     "refreshing": "Diese Seite aktualisiert sich selbst."
+  },
+  "installApp": {
+    "fromBrowser": "Im",
+    "browserWord": "Browser",
+    "tapIconAndThen": "tippen Sie einfach auf das",
+    "clickIconAndThen": "klicken Sie einfach auf das",
+    "iconAndThen": "Symbol und dann",
+    "iosDescription": "Installieren Sie diese App auf Ihrem iPhone oder iPad und nutzen Sie die mobile Anwendung.",
+    "iosStep1": "Safari",
+    "iosStep2": "Zum Home-Bildschirm",
+    "androidDescription": "Installieren Sie diese App auf Ihrem Gerät und nutzen Sie die native Anwendungsfunktionalität",
+    "androidButton": "App installieren",
+    "macDescription": "Installieren Sie diese App auf Ihrem Mac und nutzen Sie die native Anwendungsfunktionalität.",
+    "macStep1": "Safari",
+    "macStep2": "Zum Dock hinzufügen",
+    "windowsDescription": "Installieren Sie diese App auf Ihrem Windows-Computer und nutzen Sie die Desktop-Anwendung.",
+    "windowsStep1": "Chrome",
+    "windowsFromChrome": "oben neben der URL,",
+    "windowsButton": "Installieren"
   }
 }
