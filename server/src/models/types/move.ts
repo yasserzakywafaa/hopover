@@ -64,6 +64,8 @@ export interface MoveTarget {
   connectedAt?: Date;
   /** Optional Theme Access password the merchant pasted (fallback for theme upload). */
   themeAccessPasswordEnc?: string;
+  /** The theme the full move installed (unpublished). */
+  themeId?: string;
 }
 
 export interface MoveProductSource {
@@ -107,6 +109,8 @@ export interface Move {
   _id?: ObjectId;
   /** sha256 of the private token; the token itself is only ever in the merchant's link. */
   tokenHash: string;
+  /** The token, AES-GCM encrypted, for emails sent later. Missing on old moves. */
+  tokenEnc?: string;
   email: string;
   sourceUrl: string;
   ownsSite: boolean;

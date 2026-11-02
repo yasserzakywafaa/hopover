@@ -76,6 +76,7 @@ export const pushThemeWithCli = async (
   themeName: string,
   overrides: Record<string, string>,
   heartbeat?: () => Promise<void>,
+  publish = true,
 ): Promise<string> => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), "hopover-theme-"));
   const beat = heartbeat ? setInterval(() => void heartbeat().catch(() => undefined), 60_000) : undefined;
@@ -109,7 +110,8 @@ export const pushThemeWithCli = async (
     const errors = Object.entries(json.theme?.errors ?? {});
     if (errors.length) throw new ThemePushError(errors.map(([file, list]) => `${file}: ${([] as string[]).concat(list as string[]).join("; ")}`));
 
-    await run(["theme", "publish", "--theme", String(id), "--force"], env, 2 * 60_000);
+    // A merchant's own store keeps its live theme: the full move installs ours unpublished.
+    if (publish) await run(["theme", "publish", "--theme", String(id), "--force"], env, 2 * 60_000);
     return String(id);
   } finally {
     if (beat) clearInterval(beat);

@@ -6,7 +6,8 @@ const mapLinkHref = (snapshot: Parameters<typeof createLinkMapper>[0]) => {
   const map = createLinkMapper(snapshot);
   return (url: string) => map(url).href;
 };
-import { devStores, isShopifyConfigured } from "../../shopify/shopifyClient";
+import { devStores, isShopifyConfigured, useStoreToken } from "../../shopify/shopifyClient";
+import { decryptSecret } from "../../security/secretBox";
 import { ensureContactPage, ensureFeaturedCollection } from "../mover/collections";
 
 import { PipelineStep } from "../types";
@@ -26,9 +27,14 @@ export const moverStep: PipelineStep = {
   name: "mover",
   run: async ({ move, log, progress }) => {
     if (!isShopifyConfigured()) return { outcome: "blocked", reason: "SHOPIFY_CLIENT_ID / SHOPIFY_CLIENT_SECRET not set" };
-    // Pool of one for now: every test move reuses the first dev store.
-    const shop = move.shopify?.storeDomain ?? devStores()[0];
-    if (!shop) return { outcome: "blocked", reason: "SHOPIFY_DEV_STORES is empty: create a dev store and add its domain" };
+    const full = move.phase === "full";
+    // Preview: the dev store pool (one store for now). Full move: the merchant's own store.
+    const shop = full ? move.target?.shop : move.shopify?.storeDomain ?? devStores()[0];
+    if (!shop) return { outcome: "blocked", reason: full ? "The merchant's Shopify store is not connected" : "SHOPIFY_DEV_STORES is empty: create a dev store and add its domain" };
+    if (full && move.target?.via === "oauth") {
+      if (!move.target.accessTokenEnc) return { outcome: "blocked", reason: `No access token for ${shop}: the merchant should connect the store again` };
+      useStoreToken(shop, decryptSecret(move.target.accessTokenEnc), move.target.scopes);
+    }
     if (!move.snapshotKey) return { outcome: "blocked", reason: "No snapshot from the Reader" };
 
     const snapshot = await loadSnapshot(move.snapshotKey);
@@ -97,15 +103,21 @@ export const moverStep: PipelineStep = {
     });
 
     await progress(n + 6, total, "shopifyTheme");
-    await optional("Old theme cleanup", async () => {
-      await cleanupOldThemes(shop, log);
-    });
+    // Only our own pool stores fill up with Hopover themes.
+    if (!full) {
+      await optional("Old theme cleanup", async () => {
+        await cleanupOldThemes(shop, log);
+      });
+    }
     let themeId: string | undefined;
     try {
       themeId = await moveTheme(shop, prefix, move._id.toHexString(), `Hopover · ${snapshot.site.title || "store"}`, log, () =>
         progress(n + 6, total, "shopifyTheme"),
         featured.handle,
         mapLinkHref(snapshot),
+        full
+          ? { publish: false, themeAccessPassword: move.target?.themeAccessPasswordEnc ? decryptSecret(move.target.themeAccessPasswordEnc) : null }
+          : {},
       );
       await applyPageTemplates(shop, prefix, snapshot, log);
     } catch (error) {
@@ -113,6 +125,10 @@ export const moverStep: PipelineStep = {
       const message = (error as Error).message;
       log("theme failed", { error: message });
       return { outcome: "blocked", reason: `Products, collections and pages are in ${shop}, but the theme failed: ${message}` };
+    }
+
+    if (full) {
+      return { outcome: "done", set: { target: { ...move.target!, themeId }, designNotes: notes } };
     }
 
     const password = process.env.SHOPIFY_DEV_STORE_PASSWORD ?? "";

@@ -30,6 +30,54 @@ export const sendPreviewReadyEmail = async (move: Move, token: string) => {
   });
 };
 
+const money = (cents: number, currency: string) => `${(cents / 100).toFixed(0)} ${currency.toUpperCase()}`;
+
+export const sendPaymentReceivedEmail = async (move: Move, token: string) => {
+  const link = statusUrl(token);
+  const planName = move.payment?.tier === "standard" ? "Standard" : "Switch";
+  const amount = move.payment ? money(move.payment.amountTotal, move.payment.currency) : "";
+  const data = { appUrl: CONFIG.APP_URL, storeHost: host(move.sourceUrl), statusUrl: link, planName, amount };
+  return sendMail({
+    to: move.email,
+    subject: `Payment received: next, connect your Shopify store`,
+    html: renderEmailTemplate("paymentReceived", data),
+    text: `Thanks, your ${planName} move for ${data.storeHost} is paid.\n\nNext: connect your Shopify store on your private page:\n\n${link}\n\nThe Hopover team (by Swissli)`,
+  });
+};
+
+export const sendFullMoveStartedEmail = async (move: Move, token: string) => {
+  const link = statusUrl(token);
+  const shop = move.target?.shop ?? "your Shopify store";
+  const data = { appUrl: CONFIG.APP_URL, storeHost: host(move.sourceUrl), statusUrl: link, shop };
+  return sendMail({
+    to: move.email,
+    subject: `We're moving ${data.storeHost} into ${shop}`,
+    html: renderEmailTemplate("fullMoveStarted", data),
+    text: `Your full move has started. Follow it here:\n\n${link}\n\nThe Hopover team (by Swissli)`,
+  });
+};
+
+export const sendStoreMovedEmail = async (move: Move, token: string) => {
+  const link = statusUrl(token);
+  const r = move.summary?.fullReport;
+  const data = {
+    appUrl: CONFIG.APP_URL,
+    storeHost: host(move.sourceUrl),
+    statusUrl: link,
+    shop: move.target?.shop ?? "your Shopify store",
+    productsMoved: String(r?.products.moved ?? 0),
+    pages: String(r?.pages ?? 0),
+    articles: String(r?.articles ?? 0),
+    redirects: String((r?.redirects.created ?? 0) + (r?.redirects.existing ?? 0)),
+  };
+  return sendMail({
+    to: move.email,
+    subject: `${data.storeHost} is on Shopify`,
+    html: renderEmailTemplate("storeMoved", data),
+    text: `Your store is moved into ${data.shop}. Your handover checklist:\n\n${link}\n\nThe Hopover team (by Swissli)`,
+  });
+};
+
 /** Admin notice. Never sent to the merchant automatically (brief §4 Concierge). */
 export const sendMoveFailedAdminEmail = async (move: Move, step: string, error: string) => {
   const to = getAdminEmail();

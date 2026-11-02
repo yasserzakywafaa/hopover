@@ -10,6 +10,7 @@ import {
   PublicMove,
   StepProgress,
 } from "../../models/types";
+import { decryptSecret, encryptSecret } from "../security/secretBox";
 import { isStripeConfigured } from "../payments/stripeClient";
 import { DBCollectionsEnum, getCollection } from "../../models/mongoDb";
 import { createMoveToken, hashMoveToken } from "./moveToken";
@@ -18,7 +19,7 @@ import { ObjectId } from "mongodb";
 
 const moves = () => getCollection<Move>(DBCollectionsEnum.moves);
 
-const emptySteps = (): Record<MoveStepName, MoveStep> =>
+export const emptySteps = (): Record<MoveStepName, MoveStep> =>
   Object.fromEntries(MOVE_STEPS.map((name) => [name, { status: "queued", attempts: 0 }])) as Record<
     MoveStepName,
     MoveStep
@@ -42,6 +43,8 @@ export const createMove = async (
   const now = new Date();
   const move: Move = {
     tokenHash: hashMoveToken(token),
+    // Encrypted so emails sent later (preview ready, payment, moved) can include the private link.
+    tokenEnc: encryptSecret(token),
     email: input.email.toLowerCase(),
     sourceUrl: input.sourceUrl,
     ownsSite: input.ownsSite,
@@ -59,6 +62,15 @@ export const createMove = async (
   return { move: { ...move, _id: insertedId }, token };
 };
 
+/** The move's private link token, when it was stored (moves created before this field have none). */
+export const moveToken = (move: Move): string | undefined => {
+  try {
+    return move.tokenEnc ? decryptSecret(move.tokenEnc) : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
 export const getMoveByToken = (token: string) =>
   moves().findOne({ tokenHash: hashMoveToken(token) });
 
@@ -73,7 +85,7 @@ export const countRecentMovesByEmail = (email: string, sinceMs: number) =>
 
 export const listMoves = (limit = 50) =>
   moves()
-    .find({}, { projection: { tokenHash: 0 } })
+    .find({}, { projection: { tokenHash: 0, tokenEnc: 0 } })
     .sort({ createdAt: -1 })
     .limit(limit)
     .toArray();
