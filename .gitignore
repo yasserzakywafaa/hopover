@@ -44,3 +44,6 @@ yarn-error.log*
 
 # Local object storage
 .data/
+
+# Agent worktrees
+.claude/worktrees/
