@@ -7,6 +7,8 @@ export type MoveWithId = Move & { _id: ObjectId };
 export interface StepContext {
   move: MoveWithId;
   log: (message: string, extra?: Record<string, unknown>) => void;
+  /** Reports sub-progress shown to the merchant ("2 of 4 pages captured"). */
+  progress: (done: number, total: number, label?: string) => Promise<void>;
 }
 
 /**

@@ -10,6 +10,7 @@ import {
 import { RobotsDisallowedError } from "../services/pipeline/http/politeFetch";
 import { detectSquarespace } from "../services/pipeline/sources/squarespace/detect";
 import { enqueueMoveStep } from "../services/pipeline/orchestrator";
+import { getObject } from "../services/storage/objectStore";
 import { isWellFormedToken } from "../services/moves/moveToken";
 import { sendMoveStartedEmail } from "../services/moves/moveEmails";
 
@@ -85,6 +86,36 @@ export const getMoveStatusHandler = async (request: Request, response: Response,
   }
 };
 
+/**
+ * GET /api/v1/moves/:token/screens/:role/:device[?version=after]: the Designer's
+ * screenshot of the merchant's own public site, or the Checker's of the Shopify preview. Same secret token as the status page.
+ */
+export const getMoveScreenHandler = async (request: Request, response: Response, next: NextFunction) => {
+  try {
+    const token = String(request.params.token ?? "");
+    const role = String(request.params.role ?? "");
+    const device = String(request.params.device ?? "");
+    if (!isWellFormedToken(token) || !["desktop", "mobile"].includes(device)) {
+      return void response.status(404).end();
+    }
+    const after = request.query.version === "after";
+    const move = await getMoveByToken(token);
+    const roles = after ? move?.summary?.compare?.roles : move?.summary?.design?.screens;
+    if (!move?._id || !roles?.includes(role)) return void response.status(404).end();
+    const image = await getObject(`moves/${move._id.toHexString()}/screens/${role}-${device}${after ? "-after" : ""}.jpg`);
+    response
+      .set({
+        "Content-Type": "image/jpeg",
+        "Cache-Control": "private, max-age=3600",
+        // The web app (another origin) shows it in <img>; helmet's default would block that.
+        "Cross-Origin-Resource-Policy": "cross-origin",
+      })
+      .send(image);
+  } catch (error) {
+    next(error);
+  }
+};
+
 /** GET /api/v1/admin/moves: for Saeed and Yasser (ADMIN_API_KEY). */
 export const listMovesHandler = async (request: Request, response: Response, next: NextFunction) => {
   try {
@@ -95,6 +126,6 @@ export const listMovesHandler = async (request: Request, response: Response, nex
   }
 };
 
-const MovesController = { createMoveHandler, getMoveStatusHandler, listMovesHandler };
+const MovesController = { createMoveHandler, getMoveStatusHandler, getMoveScreenHandler, listMovesHandler };
 
 export default MovesController;

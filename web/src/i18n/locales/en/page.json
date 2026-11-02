@@ -302,39 +302,159 @@
     "pageTitle": "Your move",
     "label": "Private move link",
     "title": "Your store, moving to Shopify",
+    "titleReady": "Your Shopify store is ready to see",
     "keepLink": "Keep this link. It is the only way to see your move, and we also emailed it to you.",
     "source": "Source",
+    "startedAgo_one": "Started {{count}} min ago",
+    "startedAgo_other": "Started {{count}} min ago",
+    "startedAgo_zero": "Started just now",
+    "minutesLeft_one": "about {{count}} min left",
+    "minutesLeft_other": "about {{count}} min left",
     "status": {
       "queued": "Queued",
       "running": "In progress",
       "done": "Done",
-      "failed": "Needs a person",
-      "skipped": "Skipped"
+      "failed": "Waiting",
+      "skipped": "Skipped",
+      "blocked": "Waiting"
     },
+    "waitingShort": "Waiting for a person on our side.",
     "steps": {
       "reader": {
         "title": "Reading your site",
-        "body": "Pages, products, images and reviews from your public site."
+        "body": "Pages, products, images and reviews from your public site.",
+        "waiting": "Waiting for a person on our side."
       },
       "designer": {
         "title": "Rebuilding your design",
-        "body": "Colours, fonts, logo, header, footer and layouts on a Shopify theme."
+        "body": "Colours, fonts, logo, header, footer and layouts on a Shopify theme.",
+        "waiting": "Waiting for a person on our side."
       },
       "mover": {
         "title": "Building the Shopify store",
-        "body": "Products, collections and pages in a private Shopify store."
+        "body": "Products, collections and pages in a private Shopify store.",
+        "waiting": "Your private Shopify store is being prepared by our team."
       },
       "checker": {
         "title": "Checking the result",
-        "body": "Side-by-side screenshots against your current site."
+        "body": "Side-by-side screenshots against your current site.",
+        "waiting": "Waiting for a person on our side."
+      }
+    },
+    "activity": {
+      "queued": "Waiting to start…",
+      "ready": "Done. Your preview is ready.",
+      "waiting": "Paused: a person on our team takes it from here.",
+      "failed": "Paused: a person on our team takes it from here.",
+      "home": "Opening your home page",
+      "sitemap": "Listing every page in your sitemap",
+      "shop": "Finding your shop",
+      "products": "Reading your products",
+      "productsN": "Reading your products · {{n}} read so far",
+      "pages": "Reading your pages",
+      "capture": "Capturing your {{page}} page · {{n}} of {{total}}",
+      "review": "Checking the layout of each section",
+      "theme": "Writing your Shopify theme",
+      "after": "Taking screenshots of your Shopify preview"
+    },
+    "pages": {
+      "home": "Home",
+      "shop": "Shop",
+      "product": "Product",
+      "about": "About"
+    },
+    "found": {
+      "label": "What we found",
+      "title": "Your store, in numbers",
+      "body": "Read from your public site. Nothing was changed on Squarespace.",
+      "products": "Products",
+      "urls": "Pages and URLs",
+      "images": "Images",
+      "pages": "Key pages"
+    },
+    "screens": {
+      "label": "Your store today",
+      "title": "This is what we're rebuilding",
+      "body": "Captured from your live site at desktop and phone width. Your Shopify store is built to match it."
+    },
+    "design": {
+      "label": "Your design, extracted",
+      "title": "Colours, fonts and layout",
+      "colors": "Colours",
+      "fonts": "Fonts",
+      "layout": "Home page sections",
+      "heading": "Headings",
+      "body": "Body text"
+    },
+    "sections": {
+      "image_banner": "Image banner",
+      "image_with_text": "Image with text",
+      "multicolumn": "Columns",
+      "gallery": "Gallery",
+      "product_grid": "Product grid",
+      "newsletter": "Newsletter sign-up",
+      "faq": "FAQ",
+      "video": "Video",
+      "rich_text": "Text",
+      "spacer": "Spacer"
+    },
+    "products": {
+      "label": "Products",
+      "title": "A few of your products",
+      "more_one": "…and {{count}} more on your shop.",
+      "more_other": "…and {{count}} more on your shop."
+    },
+    "notes": {
+      "label": "Good to know",
+      "codes": {
+        "digital_products": "Digital download products are not moved automatically.",
+        "gift_cards": "Gift cards are not moved; Shopify has its own.",
+        "multilingual": "Your site has several languages; we'll talk you through that.",
+        "scheduling": "Scheduling (Acuity) is not moved.",
+        "member_areas": "Member areas and courses are not moved.",
+        "over_1000_products": "Over 1,000 products: a person will prepare a quote.",
+        "custom_code": "Some third-party scripts will need to be added again in Shopify.",
+        "no_about_page": "We didn't find an About page."
+      }
+    },
+    "waiting": {
+      "label": "Nothing for you to do",
+      "title": "A person on our team takes it from here",
+      "body": "The automatic part is done. The next step needs one of us, and we'll email you as soon as your preview is ready. You can close this page."
+    },
+    "trust": {
+      "readOnly": {
+        "title": "Read-only",
+        "body": "Nothing changes on your Squarespace site."
+      },
+      "private": {
+        "title": "Private",
+        "body": "Only people with this link can see it."
+      },
+      "deleted": {
+        "title": "Deleted after 14 days",
+        "body": "If you don't go ahead, we delete it all."
+      },
+      "pay": {
+        "title": "Pay only if you like it",
+        "body": "No card needed for the preview."
       }
     },
     "previewReady": "Your preview is ready",
     "previewOpen": "Open preview",
     "previewPassword": "Store password",
-    "failed": "Something needs a person's attention. We've been notified and will email you.",
     "notFound": "We couldn't find this move. Check the link in your email.",
-    "refreshing": "This page updates by itself."
+    "refreshing": "This page updates by itself.",
+    "compare": {
+      "label": "Before / after",
+      "title": "Your store, on Shopify",
+      "body": "Drag the handle to compare your Squarespace page with your new Shopify store.",
+      "before": "Squarespace today",
+      "after": "Shopify preview",
+      "desktop": "Desktop",
+      "mobile": "Phone",
+      "drag": "Drag to compare before and after"
+    }
   },
   "installApp": {
     "fromBrowser": "From",

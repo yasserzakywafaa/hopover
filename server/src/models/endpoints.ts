@@ -6,6 +6,7 @@ const END_POINTS = {
   MOVES: {
     CREATE: "/api/v1/moves",
     STATUS: "/api/v1/moves/:token",
+    SCREEN: "/api/v1/moves/:token/screens/:role/:device",
   },
   ADMIN: {
     MOVES: "/api/v1/admin/moves",

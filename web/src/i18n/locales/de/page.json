@@ -299,42 +299,162 @@
     "lastUpdated": "Zuletzt aktualisiert"
   },
   "move": {
-    "pageTitle": "Ihr Umzug",
+    "pageTitle": "Dein Umzug",
     "label": "Privater Umzugslink",
-    "title": "Ihr Shop zieht zu Shopify um",
-    "keepLink": "Bewahren Sie diesen Link auf. Nur damit sehen Sie Ihren Umzug; wir haben ihn Ihnen auch gemailt.",
+    "title": "Dein Shop zieht zu Shopify um",
+    "titleReady": "Dein Shopify-Shop ist bereit",
+    "keepLink": "Bewahre diesen Link auf. Nur damit siehst du deinen Umzug, wir haben ihn dir auch per E-Mail geschickt.",
     "source": "Quelle",
+    "startedAgo_one": "Vor {{count}} Min. gestartet",
+    "startedAgo_other": "Vor {{count}} Min. gestartet",
+    "startedAgo_zero": "Gerade gestartet",
+    "minutesLeft_one": "noch ca. {{count}} Min.",
+    "minutesLeft_other": "noch ca. {{count}} Min.",
     "status": {
-      "queued": "In Warteschlange",
+      "queued": "Wartet",
       "running": "Läuft",
       "done": "Fertig",
-      "failed": "Braucht eine Person",
-      "skipped": "Übersprungen"
+      "failed": "Wartet",
+      "skipped": "Übersprungen",
+      "blocked": "Wartet"
     },
+    "waitingShort": "Wartet auf eine Person in unserem Team.",
     "steps": {
       "reader": {
-        "title": "Website wird gelesen",
-        "body": "Seiten, Produkte, Bilder und Bewertungen Ihrer öffentlichen Website."
+        "title": "Deine Website lesen",
+        "body": "Seiten, Produkte, Bilder und Bewertungen deiner öffentlichen Website.",
+        "waiting": "Wartet auf eine Person in unserem Team."
       },
       "designer": {
-        "title": "Design wird nachgebaut",
-        "body": "Farben, Schriften, Logo, Header, Footer und Layouts auf einem Shopify-Theme."
+        "title": "Dein Design nachbauen",
+        "body": "Farben, Schriften, Logo, Header, Footer und Layouts in einem Shopify-Theme.",
+        "waiting": "Wartet auf eine Person in unserem Team."
       },
       "mover": {
-        "title": "Shopify-Shop wird gebaut",
-        "body": "Produkte, Kollektionen und Seiten in einem privaten Shopify-Shop."
+        "title": "Den Shopify-Shop aufbauen",
+        "body": "Produkte, Kollektionen und Seiten in einem privaten Shopify-Shop.",
+        "waiting": "Unser Team bereitet deinen privaten Shopify-Shop vor."
       },
       "checker": {
-        "title": "Ergebnis wird geprüft",
-        "body": "Screenshots im Vergleich mit Ihrer aktuellen Website."
+        "title": "Das Ergebnis prüfen",
+        "body": "Screenshots im Vergleich mit deiner aktuellen Website.",
+        "waiting": "Wartet auf eine Person in unserem Team."
       }
     },
-    "previewReady": "Ihre Vorschau ist bereit",
+    "activity": {
+      "queued": "Wartet auf den Start…",
+      "ready": "Fertig. Deine Vorschau ist bereit.",
+      "waiting": "Pausiert: Eine Person aus unserem Team übernimmt.",
+      "failed": "Pausiert: Eine Person aus unserem Team übernimmt.",
+      "home": "Startseite wird geöffnet",
+      "sitemap": "Alle Seiten aus der Sitemap werden erfasst",
+      "shop": "Dein Shop wird gesucht",
+      "products": "Deine Produkte werden gelesen",
+      "productsN": "Deine Produkte werden gelesen · {{n}} bisher",
+      "pages": "Deine Seiten werden gelesen",
+      "capture": "Seite „{{page}}“ wird erfasst · {{n}} von {{total}}",
+      "review": "Layout der Abschnitte wird geprüft",
+      "theme": "Dein Shopify-Theme wird geschrieben",
+      "after": "Screenshots deiner Shopify-Vorschau werden erstellt"
+    },
+    "pages": {
+      "home": "Startseite",
+      "shop": "Shop",
+      "product": "Produkt",
+      "about": "Über uns"
+    },
+    "found": {
+      "label": "Was wir gefunden haben",
+      "title": "Dein Shop in Zahlen",
+      "body": "Von deiner öffentlichen Website gelesen. Auf Squarespace wurde nichts geändert.",
+      "products": "Produkte",
+      "urls": "Seiten und URLs",
+      "images": "Bilder",
+      "pages": "Hauptseiten"
+    },
+    "screens": {
+      "label": "Dein Shop heute",
+      "title": "Das bauen wir nach",
+      "body": "Von deiner Live-Website in Desktop- und Handybreite erfasst. Dein Shopify-Shop wird passend dazu gebaut."
+    },
+    "design": {
+      "label": "Dein Design, ausgelesen",
+      "title": "Farben, Schriften und Layout",
+      "colors": "Farben",
+      "fonts": "Schriften",
+      "layout": "Abschnitte der Startseite",
+      "heading": "Überschriften",
+      "body": "Fliesstext"
+    },
+    "sections": {
+      "image_banner": "Bildbanner",
+      "image_with_text": "Bild mit Text",
+      "multicolumn": "Spalten",
+      "gallery": "Galerie",
+      "product_grid": "Produktraster",
+      "newsletter": "Newsletter-Anmeldung",
+      "faq": "FAQ",
+      "video": "Video",
+      "rich_text": "Text",
+      "spacer": "Abstand"
+    },
+    "products": {
+      "label": "Produkte",
+      "title": "Einige deiner Produkte",
+      "more_one": "…und {{count}} weiteres in deinem Shop.",
+      "more_other": "…und {{count}} weitere in deinem Shop."
+    },
+    "notes": {
+      "label": "Gut zu wissen",
+      "codes": {
+        "digital_products": "Digitale Download-Produkte werden nicht automatisch übernommen.",
+        "gift_cards": "Geschenkkarten werden nicht übernommen; Shopify hat eigene.",
+        "multilingual": "Deine Website ist mehrsprachig; das besprechen wir mit dir.",
+        "scheduling": "Terminbuchung (Acuity) wird nicht übernommen.",
+        "member_areas": "Mitgliederbereiche und Kurse werden nicht übernommen.",
+        "over_1000_products": "Über 1'000 Produkte: Eine Person erstellt ein Angebot.",
+        "custom_code": "Einige Drittanbieter-Skripte müssen in Shopify neu eingebunden werden.",
+        "no_about_page": "Wir haben keine Über-uns-Seite gefunden."
+      }
+    },
+    "waiting": {
+      "label": "Du musst nichts tun",
+      "title": "Eine Person aus unserem Team übernimmt",
+      "body": "Der automatische Teil ist fertig. Der nächste Schritt braucht einen von uns, und wir schreiben dir, sobald deine Vorschau bereit ist. Du kannst diese Seite schliessen."
+    },
+    "trust": {
+      "readOnly": {
+        "title": "Nur lesend",
+        "body": "Auf deiner Squarespace-Website ändert sich nichts."
+      },
+      "private": {
+        "title": "Privat",
+        "body": "Nur wer diesen Link hat, sieht ihn."
+      },
+      "deleted": {
+        "title": "Nach 14 Tagen gelöscht",
+        "body": "Wenn du nicht weitermachst, löschen wir alles."
+      },
+      "pay": {
+        "title": "Nur zahlen, wenn es gefällt",
+        "body": "Für die Vorschau brauchst du keine Karte."
+      }
+    },
+    "previewReady": "Deine Vorschau ist bereit",
     "previewOpen": "Vorschau öffnen",
     "previewPassword": "Shop-Passwort",
-    "failed": "Etwas braucht die Aufmerksamkeit einer Person. Wir wurden informiert und melden uns per E-Mail.",
-    "notFound": "Wir finden diesen Umzug nicht. Prüfen Sie den Link in Ihrer E-Mail.",
-    "refreshing": "Diese Seite aktualisiert sich selbst."
+    "notFound": "Wir konnten diesen Umzug nicht finden. Prüfe den Link in deiner E-Mail.",
+    "refreshing": "Diese Seite aktualisiert sich selbst.",
+    "compare": {
+      "label": "Vorher / nachher",
+      "title": "Dein Shop auf Shopify",
+      "body": "Zieh den Regler, um deine Squarespace-Seite mit deinem neuen Shopify-Shop zu vergleichen.",
+      "before": "Squarespace heute",
+      "after": "Shopify-Vorschau",
+      "desktop": "Desktop",
+      "mobile": "Handy",
+      "drag": "Ziehen, um vorher und nachher zu vergleichen"
+    }
   },
   "installApp": {
     "fromBrowser": "Im",

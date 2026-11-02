@@ -23,6 +23,8 @@ const END_POINTS = {
     CREATE: `${publicApiUrl}/api/v1/moves`,
     STATUS: (token: string) =>
       `${publicApiUrl}/api/v1/moves/${encodeURIComponent(token)}`,
+    SCREEN: (token: string, role: string, device: "desktop" | "mobile", after = false) =>
+      `${publicApiUrl}/api/v1/moves/${encodeURIComponent(token)}/screens/${role}/${device}${after ? "?version=after" : ""}`,
   },
 };
 
