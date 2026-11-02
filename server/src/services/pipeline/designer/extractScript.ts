@@ -132,7 +132,9 @@ export const EXTRACT_SCRIPT = String.raw`(() => {
     if (!backgroundImage) {
       const pid = (node.getAttribute && node.getAttribute("data-parallax-id")) || ((node.querySelector && node.querySelector("[data-parallax-id]")) || { getAttribute: () => null }).getAttribute("data-parallax-id");
       const pImg = pid && document.querySelector('.Parallax-item[data-parallax-id="' + pid + '"] img, [data-parallax-item][data-parallax-id="' + pid + '"] img');
-      if (pImg) backgroundImage = abs(imgSrc(pImg));
+      const pItem = pImg && pImg.closest("[data-parallax-item]");
+      // Templates keep parallax items for every page; only a visible one is this section's background.
+      if (pImg && pItem && visible(pItem) && pItem.getBoundingClientRect().height > 100) backgroundImage = abs(imgSrc(pImg));
     }
     const imgs = all("img").filter((img) => visible(img) && !inWidget(img));
     const widgets = [...new Set(WIDGETS.filter(([sel]) => all(sel).some((el) => visible(el) && !el.closest(".newsletter-block, .sqs-block-newsletter"))).map(([, kind]) => kind))];
@@ -157,15 +159,16 @@ export const EXTRACT_SCRIPT = String.raw`(() => {
     if (backgroundImage) backgroundImage = hiRes(backgroundImage, 2500);
     const contentImgs = imgs
       .map((img) => ({ img, ir: img.getBoundingClientRect() }))
-      .filter(({ img, ir }) => ir.width > 60 && ir.height > 60 && abs(imgSrc(img)) !== backgroundImage);
+      // Off-screen slides of a carousel are not on the page as seen.
+      .filter(({ img, ir }) => ir.width > 60 && ir.height > 60 && abs(imgSrc(img)) !== backgroundImage && ir.left >= -10 && ir.right <= innerWidth + 10);
     const images = contentImgs.slice(0, 12).map(({ img, ir }) => ({
       url: hiRes(abs(imgSrc(img)), ir.width > r.width * 0.6 ? 2500 : 1500),
       alt: img.alt || undefined,
       widthRatio: Math.round((ir.width / Math.max(1, r.width)) * 100) / 100,
       leftRatio: Math.round(((ir.left + ir.width / 2 - r.left) / Math.max(1, r.width)) * 100) / 100,
     }));
-    const rowTops = new Set(contentImgs.map(({ ir }) => Math.round(ir.top / 40)));
-    const columns = contentImgs.length ? Math.max(1, Math.round(contentImgs.length / Math.max(1, rowTops.size))) : 1;
+    const firstTop = contentImgs.length ? Math.min(...contentImgs.map(({ ir }) => ir.top)) : 0;
+    const columns = contentImgs.length ? Math.max(1, contentImgs.filter(({ ir }) => ir.top - firstTop < 80).length) : 1;
     const headingEls = all("h1, h2, h3").filter((el) => visible(el) && !inWidget(el) && text(el));
     const headings = headingEls.map(text).slice(0, 8);
     const headingLevels = headingEls.slice(0, 8).map((el) => Number(el.tagName[1]));
@@ -212,6 +215,7 @@ export const EXTRACT_SCRIPT = String.raw`(() => {
       hasVideo: all("video, .sqs-video-wrapper, iframe[src*=youtube], iframe[src*=vimeo], .video-block").length > 0,
       textAlign: firstText ? css(firstText, "textAlign") : "left",
       textBackground: (() => { const t = all("h1, h2, h3, p").find((el) => visible(el) && !inWidget(el) && text(el)); return t ? bgOf(t) : undefined; })(),
+      textFirst: !!(firstText && contentImgs[0] && firstText.getBoundingClientRect().top < contentImgs[0].ir.top - 10),
       overlap: all(".design-layout-collage, .design-layout-poster, .layout-caption-overlay").length > 0,
       textColor: (() => { const t = all("h1, h2, h3, p").find((el) => visible(el) && !inWidget(el) && text(el)); return t ? css(t, "color") : undefined; })(),
       columns,

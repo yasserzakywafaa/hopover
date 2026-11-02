@@ -1,4 +1,4 @@
-import { COLOR_TOLERANCE, deltaE, findPlaceholders, firstFamily, handleFamily, handleName, labelSet, squash } from "./fidelity";
+import { COLOR_TOLERANCE, deltaE, findPlaceholders, firstFamily, handleFamily, labelSet, squash } from "./fidelity";
 
 import { CapturedPage } from "../designer/types";
 import { FidelityCheck } from "../../../models/types";
@@ -146,10 +146,9 @@ export const buildChecks = ({ facts, design, snapshot }: CheckInput): FidelityCh
   });
 
   // Fonts: the theme's font settings match what the Designer chose.
-  const expected = {
-    heading: toShopifyFont(source.fonts.heading.family, source.fonts.heading.weight, "heading").handle,
-    body: toShopifyFont(source.fonts.body.family, source.fonts.body.weight, "body").handle,
-  };
+  const headingChoice = toShopifyFont(source.fonts.heading.family, source.fonts.heading.weight, "heading");
+  const bodyChoice = toShopifyFont(source.fonts.body.family, source.fonts.body.weight, "body");
+  const expected = { heading: headingChoice.handle, body: bodyChoice.handle };
   const actual = {
     heading: shop.fontVars.heading || shop.computedFonts.heading,
     body: shop.fontVars.body || shop.computedFonts.body,
@@ -160,7 +159,7 @@ export const buildChecks = ({ facts, design, snapshot }: CheckInput): FidelityCh
   checks.push({
     key: "fonts",
     ok: headingOk && bodyOk,
-    detail: `Headings ${fontName(actual.heading)} (want ${handleName(expected.heading)}), body ${fontName(actual.body)} (want ${handleName(expected.body)})`,
+    detail: `Headings ${fontName(actual.heading)} (want ${headingChoice.family}), body ${fontName(actual.body)} (want ${bodyChoice.family})`,
   });
 
   // Menu: top-level labels come from the source's header navigation.

@@ -75,6 +75,8 @@ export interface CapturedSection {
   textColor?: string;
   /** Background right behind that text (a card in collage layouts). */
   textBackground?: string;
+  /** The copy sits above the images (else below or beside). */
+  textFirst?: boolean;
   /** Image and text overlap (Squarespace collage/poster image blocks). */
   overlap?: boolean;
   columns: number;

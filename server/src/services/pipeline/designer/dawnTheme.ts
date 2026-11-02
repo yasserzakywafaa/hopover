@@ -541,8 +541,14 @@ export const buildSection = (section: CapturedSection, schemeFor: SchemeFor, img
         break;
       }
       // A gallery/slideshow with copy around it: images as columns, then the copy and button below.
-      const pictures = section.images.slice(0, 4);
-      out.push(multicolumn(section.headings[0] ?? "", pictures.map((p) => ({ image: p.url })), scheme, centred, img, section.headingSizePx));
+      const pictures = section.images.slice(0, 4).map((p) => ({ image: p.url }));
+      if (section.textFirst) {
+        // Copy (heading, text, button) above a row of pictures.
+        out.push(richText(section, scheme));
+        out.push(multicolumn("", pictures, scheme, centred, img));
+        break;
+      }
+      out.push(multicolumn(section.headings[0] ?? "", pictures, scheme, centred, img, section.headingSizePx));
       const leftover = [...section.headings.slice(1), ...section.paragraphs].slice(0, 4);
       if (leftover.length || section.buttons.length) out.push(richText(section, scheme, { heading: "", paragraphs: leftover }));
       break;
