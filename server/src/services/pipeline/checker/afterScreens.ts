@@ -12,6 +12,20 @@ import { StorefrontFacts, inspectStorefront } from "./storefront";
 import { Snapshot } from "../snapshot";
 import { putObject } from "../../storage/objectStore";
 
+/** Shopify sometimes serves a temporary error page right after a theme is published. */
+const SHOPIFY_ERROR_PAGE = /There was a problem loading this website|Something went wrong|502 Bad Gateway|Service Unavailable/i;
+
+const openStorefront = async (page: Page, url: string, log: (message: string, extra?: Record<string, unknown>) => void) => {
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    await open(page, url);
+    const body = (await page.evaluate("document.body ? document.body.innerText.slice(0, 500) : ''").catch(() => "")) as string;
+    const hasTheme = (await page.evaluate("!!document.querySelector('.shopify-section')").catch(() => false)) as boolean;
+    if (hasTheme || !SHOPIFY_ERROR_PAGE.test(body)) return;
+    log("shopify storefront not ready, retrying", { url, attempt });
+    await page.waitForTimeout(10_000 * attempt);
+  }
+};
+
 /** Shopify paths that match the Designer's captured roles. */
 export const shopifyPathsFor = (snapshot: Snapshot, roles: string[]): Record<string, string> => {
   const paths: Record<string, string> = {};
@@ -112,7 +126,7 @@ export const captureAfterScreens = async (
     for (const [role, path] of Object.entries(paths)) {
       for (const [device, context] of [["desktop", desktop], ["mobile", mobile]] as const) {
         const page = await context.newPage();
-        await open(page, `${origin}${path}`);
+        await openStorefront(page, `${origin}${path}`, log);
         await stillPage(page);
         if (device === "desktop") {
           facts[role] = await inspectStorefront(page).catch((error) => {
