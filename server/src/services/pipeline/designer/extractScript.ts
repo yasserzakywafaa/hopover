@@ -140,9 +140,10 @@ export const EXTRACT_SCRIPT = String.raw`(() => {
     const widgets = [...new Set(WIDGETS.filter(([sel]) => all(sel).some((el) => visible(el) && !el.closest(".newsletter-block, .sqs-block-newsletter"))).map(([, kind]) => kind))];
     if (!backgroundImage) {
       const cover = all(".section-background img, .section-background-content img, .Index-page-image img, .banner-thumbnail-wrapper img")[0];
-      const big = cover || imgs.find((img) => {
+      const onScreen = (img) => { const ir = img.getBoundingClientRect(); return ir.left >= -10 && ir.right <= innerWidth + 10; };
+      const big = (cover && onScreen(cover) ? cover : null) || imgs.find((img) => {
         const ir = img.getBoundingClientRect();
-        return ir.width > r.width * 0.9 && ir.height > r.height * 0.7;
+        return ir.width > r.width * 0.9 && ir.height > r.height * 0.7 && onScreen(img);
       });
       if (big) backgroundImage = abs(imgSrc(big));
     }
