@@ -16,6 +16,20 @@ export const EXTRACT_SCRIPT = String.raw`(() => {
     const html = css(document.documentElement, "backgroundColor");
     return isTransparent(html) ? "rgb(255, 255, 255)" : html;
   };
+  // 7.1 paints section colours on a .section-background layer, not the section itself.
+  const sectionBg = (node) => {
+    const layer = node.querySelector && node.querySelector(":scope > .section-background, :scope > .section-border > .section-background, :scope .section-background");
+    if (layer && layer.closest("section, .page-section") === (node.closest ? node.closest("section, .page-section") : null)) {
+      const c = css(layer, "backgroundColor");
+      if (!isTransparent(c)) return c;
+    }
+    const sec = node.closest && node.closest("section.page-section");
+    if (sec && sec !== node) {
+      const l2 = sec.querySelector(".section-background");
+      if (l2 && !isTransparent(css(l2, "backgroundColor"))) return css(l2, "backgroundColor");
+    }
+    return bgOf(node);
+  };
   const visible = (el) => {
     if (!el) return false;
     const r = el.getBoundingClientRect();
@@ -172,7 +186,11 @@ export const EXTRACT_SCRIPT = String.raw`(() => {
     const firstTop = contentImgs.length ? Math.min(...contentImgs.map(({ ir }) => ir.top)) : 0;
     const columns = contentImgs.length ? Math.max(1, contentImgs.filter(({ ir }) => ir.top - firstTop < 80).length) : 1;
     const headingEls = all("h1, h2, h3").filter((el) => visible(el) && !inWidget(el) && text(el));
-    const headings = headingEls.map(text).slice(0, 8);
+    // Marquees repeat one phrase ("Sale • Sale • Sale •"): keep it once.
+    const unrepeat = (t) => { const m = t.match(/^(.{3,80}?)(?:[^\p{L}\p{N}]{0,6}\1)+[^\p{L}\p{N}]*$/u); return m ? m[1].replace(/[^\p{L}\p{N}]+$/u, "").trim() : t; };
+    const rawHeadings = headingEls.map(text).map(unrepeat);
+    // A title split over two heading lines ("The" / "Falling Star") reads as one.
+    const headings = (rawHeadings.length > 1 && rawHeadings[0].split(/\s+/).length === 1 && rawHeadings[0].length <= 4 ? [rawHeadings[0] + " " + rawHeadings[1], ...rawHeadings.slice(2)] : rawHeadings).slice(0, 8);
     const headingLevels = headingEls.slice(0, 8).map((el) => Number(el.tagName[1]));
     const headingSizePx = headingEls[0] ? Math.round(parseFloat(css(headingEls[0], "fontSize"))) : undefined;
     const paragraphs = all("p, h4, h5, h6").filter((el) => visible(el) && !inWidget(el)).map(text).filter((t) => t.length > 2).filter((t, i, list) => list.indexOf(t) === i).slice(0, 8);
@@ -198,7 +216,7 @@ export const EXTRACT_SCRIPT = String.raw`(() => {
       index,
       top: Math.round(r.top + scrollY),
       height: Math.round(r.height),
-      background: bgOf(node),
+      background: sectionBg(node),
       backgroundImage,
       hasBackgroundMedia,
       headings,
@@ -281,7 +299,13 @@ export const EXTRACT_SCRIPT = String.raw`(() => {
   return {
     title: document.title,
     colors: {
-      background: bgOf(document.querySelector("main") || document.body),
+      // The colour most of the page is painted in (by section height), else <main>'s.
+      background: (() => {
+        const weight = {};
+        sections.forEach((sec) => { weight[sec.background] = (weight[sec.background] || 0) + sec.height; });
+        const top = Object.entries(weight).sort((a, b) => b[1] - a[1])[0];
+        return top ? top[0] : bgOf(document.querySelector("main") || document.body);
+      })(),
       text: css(bodyText || document.body, "color"),
       heading: css(h1 || h2 || document.body, "color"),
       link: css(link || bodyText || document.body, "color"),
