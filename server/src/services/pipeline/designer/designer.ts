@@ -27,6 +27,9 @@ export const designTargets = (snapshot: Snapshot): CaptureTarget[] => {
   if (snapshot.products[0]) targets.push({ role: "product", url: snapshot.products[0].sourceUrl });
   const about = byRole("about");
   if (about) targets.push({ role: "about", url: about.sourceUrl });
+  // A couple more content pages from the menu get their own page templates.
+  const extra = snapshot.pages.filter((p) => p.role === "page" && !/contact|cart|search|account|login|privacy|terms|policy/i.test(p.sourceUrl)).slice(0, 2);
+  extra.forEach((p, i) => targets.push({ role: `page${i + 1}`, url: p.sourceUrl }));
   return targets;
 };
 
@@ -86,6 +89,7 @@ export const designFromSnapshot = async (
     files: Object.keys(theme.files),
     images: theme.images,
     sectionKinds: theme.sectionKinds,
+    pageTemplates: theme.pageTemplates,
     notes,
   });
 

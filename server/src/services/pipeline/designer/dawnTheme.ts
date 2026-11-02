@@ -1,26 +1,38 @@
-import { CapturedSection, DesignCapture, SectionKind } from "./types";
+import { CapturedPage, CapturedSection, DesignCapture, SectionKind } from "./types";
 import { FontChoice, toShopifyFont } from "./fonts";
 import { readableOn, sameColor, toHex } from "./colors";
 
 /**
- * Builds a Dawn (Online Store 2.0) theme configuration from the capture
+ * Builds a Dawn 16 (Online Store 2.0) theme configuration from the capture
  * (brief §5: start from a free theme, produce settings_data.json + template
  * JSON). Images are referenced as `hopover-image:<source url>`; the Mover
  * uploads them (fileCreate) and swaps in `shopify://shop_images/...`.
- * Collections are `hopover-collection:<handle>`.
+ * Collections are `hopover-collection:<handle>` (`@featured` = the collection
+ * the Mover picks or creates for product grids).
  *
- * Setting ids follow Dawn 15.x. The Mover validates against the theme on
- * upload (theme check) before publishing.
+ * Every text setting is written explicitly: in a JSON template an omitted
+ * setting falls back to Dawn's demo default ("Button label", "Multicolumn"…).
  */
 export const IMAGE_REF = "hopover-image:";
 export const COLLECTION_REF = "hopover-collection:";
+export const FEATURED_COLLECTION = "@featured";
+
+export interface PageTemplate {
+  /** Source page URL (matches a Snapshot page). */
+  sourceUrl: string;
+  role: string;
+  /** Shopify template suffix: templates/page.<suffix>.json */
+  suffix: string;
+}
 
 export interface ThemeFiles {
   theme: "dawn";
+  /** JSON files as objects; other files (CSS) as strings. */
   files: Record<string, unknown>;
   images: string[];
   notes: string[];
   sectionKinds: SectionKind[];
+  pageTemplates: PageTemplate[];
 }
 
 interface Scheme {
@@ -31,8 +43,14 @@ interface Scheme {
   buttonLabel: string;
 }
 
+type ImgRef = (url?: string) => string;
+type Block = { type: string; settings: Record<string, unknown> };
+type Section = { type: string; settings: Record<string, unknown>; blocks?: Record<string, Block>; block_order?: string[] };
+
 const html = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const para = (texts: string[]) => texts.map((t) => `<p>${html(t)}</p>`).join("");
+/** Clamp to Dawn's range and snap to its step (Shopify rejects off-step values). */
+const clamp = (value: number, min: number, max: number, step = 1) => Math.min(max, Math.max(min, Math.round(value / step) * step));
 
 const SOCIAL_KEYS: [RegExp, string][] = [
   [/instagram\./, "social_instagram_link"],
@@ -41,64 +59,119 @@ const SOCIAL_KEYS: [RegExp, string][] = [
   [/tiktok\./, "social_tiktok_link"],
   [/(twitter|x)\.com/, "social_twitter_link"],
   [/youtube\./, "social_youtube_link"],
+  [/vimeo\./, "social_vimeo_link"],
+  [/tumblr\./, "social_tumblr_link"],
+  [/snapchat\./, "social_snapchat_link"],
 ];
+
+/** Dawn heading classes at desktop width with heading_scale 100. */
+const HEADING_PX: [string, number][] = [
+  ["h2", 24],
+  ["h1", 40],
+  ["h0", 52],
+  ["hxl", 62],
+  ["hxxl", 72],
+];
+export const headingSize = (px?: number, fallback = "h1") =>
+  px ? HEADING_PX.reduce((best, cur) => (Math.abs(cur[1] - px) < Math.abs(best[1] - px) ? cur : best))[0] : fallback;
+
+const WIDGET_NAMES: Record<string, string> = {
+  calendar: "a calendar",
+  scheduling: "a booking/scheduling widget",
+  embed: "embedded code",
+  map: "a map",
+  form: "a custom form",
+  events: "an events list",
+  widget: "a third-party widget",
+};
+
+const px = (value?: string) => {
+  const n = parseFloat(value ?? "");
+  return Number.isFinite(n) ? n : 0;
+};
 
 export const buildDawnTheme = (capture: DesignCapture, mainCollectionHandle?: string): ThemeFiles => {
   const home = capture.pages.find((p) => p.role === "home") ?? capture.pages[0];
   const notes: string[] = [];
   const images = new Set<string>();
-  const img = (url?: string) => {
+  const img: ImgRef = (url) => {
     if (!url) return "";
     images.add(url);
     return `${IMAGE_REF}${url}`;
   };
+  const collectionRef = `${COLLECTION_REF}${mainCollectionHandle ?? FEATURED_COLLECTION}`;
 
-  // Colour schemes: page, header, footer, then one per distinct section background.
+  // Colour schemes: keyed by background + text, so a dark banner with white text gets its own.
   const c = home.colors;
   const pageBg = toHex(c.background);
   const accent = toHex(c.buttonBackground, toHex(c.heading, "#121212"));
+  const accentLabel = c.buttonText ? toHex(c.buttonText) : readableOn(accent);
   const schemes: Scheme[] = [];
-  const schemeFor = (background: string, text?: string): string => {
+  const schemeFor = (background: string | undefined, text?: string): string => {
     const bg = toHex(background, pageBg);
-    const found = schemes.find((s) => sameColor(s.background, bg));
+    // Source colours are the merchant's choice: keep them unless unreadable.
+    const fg = readableOn(bg, text ? toHex(text) : toHex(c.text));
+    const found = schemes.find((s) => sameColor(s.background, bg) && sameColor(s.text, fg));
     if (found) return found.id;
-    if (schemes.length >= 8) return "scheme-1";
+    if (schemes.length >= 12) return schemes.find((s) => sameColor(s.background, bg))?.id ?? "scheme-1";
     const id = `scheme-${schemes.length + 1}`;
-    const buttonBg = sameColor(accent, bg) ? readableOn(bg) : accent;
-    schemes.push({
-      id,
-      background: bg,
-      text: readableOn(bg, text ? toHex(text) : toHex(c.text)),
-      button: buttonBg,
-      buttonLabel: readableOn(buttonBg, c.buttonText ? toHex(c.buttonText) : undefined),
-    });
+    const buttonBg = sameColor(accent, bg) ? fg : accent;
+    schemes.push({ id, background: bg, text: fg, button: buttonBg, buttonLabel: buttonBg === accent ? accentLabel : bg });
     return id;
   };
-  schemeFor(c.background, c.text);
+  const pageScheme = schemeFor(c.background, c.text);
   const headerScheme = schemeFor(c.headerBackground, c.headerText);
   const footerScheme = schemeFor(c.footerBackground, c.footerText);
+  const announcementScheme = home.announcementColors ? schemeFor(home.announcementColors.background, home.announcementColors.text) : headerScheme;
+  const badgeScheme = schemeFor(accent, accentLabel);
 
   // Fonts
   const headingFont: FontChoice = toShopifyFont(home.fonts.heading.family, home.fonts.heading.weight, "heading");
   const bodyFont: FontChoice = toShopifyFont(home.fonts.body.family, home.fonts.body.weight, "body");
   const fontsToReport = headingFont.sourceFamily === bodyFont.sourceFamily ? [headingFont] : [headingFont, bodyFont];
   for (const f of fontsToReport) {
-    if (f.swapped && f.sourceFamily) notes.push(`Font "${f.sourceFamily}" is not in Shopify's library${home.usesAdobeFonts && /-/.test(f.sourceFamily) ? " (Adobe Fonts)" : ""}: using ${f.handle.replace(/_n\d$/, "")}.`);
+    if (f.swapped && f.sourceFamily) {
+      notes.push(`Font "${f.sourceFamily}" is not in Shopify's library${home.usesAdobeFonts ? " (it is an Adobe font)" : ""}: using ${f.family}, the closest match.`);
+    }
   }
 
-  // Home template
-  const sections: Record<string, unknown> = {};
-  const order: string[] = [];
+  // Templates: home, plus one page template per other captured content page.
   const kinds: SectionKind[] = [];
-  home.sections.forEach((section) => {
-    const built = buildSection(section, schemeFor(section.background), img, mainCollectionHandle);
-    if (!built) return;
-    const id = `${built.type.replace(/-/g, "_")}_${order.length + 1}`;
-    sections[id] = built;
-    order.push(id);
-    kinds.push(section.kind);
-  });
-  if (!order.length) notes.push("No home sections were recognised; Dawn's default home page is used.");
+  const widgetNotes = new Set<string>();
+  const buildTemplate = (page: CapturedPage) => {
+    const sections: Record<string, Section> = {};
+    const order: string[] = [];
+    page.sections.forEach((section, i) => {
+      for (const w of section.widgets ?? []) widgetNotes.add(`${WIDGET_NAMES[w] ?? w} (${page.role} page)`);
+      const built = buildSection(section, (bg, text) => schemeFor(bg, text), img, collectionRef, i === 0);
+      built.forEach((s) => {
+        const id = `${s.type.replace(/-/g, "_")}_${order.length + 1}`;
+        sections[id] = s;
+        order.push(id);
+      });
+      if (built.length && page === home) kinds.push(section.kind);
+    });
+    return { sections, order };
+  };
+
+  const index = buildTemplate(home);
+  if (!index.order.length) notes.push("No home sections were recognised; Dawn's default home page is used.");
+
+  const files: Record<string, unknown> = { "templates/index.json": index };
+  const pageTemplates: PageTemplate[] = [];
+  for (const page of capture.pages) {
+    if (page === home || ["shop", "product"].includes(page.role)) continue;
+    const template = buildTemplate(page);
+    if (!template.order.length) continue;
+    const suffix = `hopover-${page.role}`.replace(/[^a-z0-9-]/g, "-");
+    // The captured sections are the page: Shopify renders them instead of the plain body.
+    files[`templates/page.${suffix}.json`] = {
+      sections: { ...template.sections },
+      order: template.order,
+    };
+    pageTemplates.push({ sourceUrl: page.url, role: page.role, suffix });
+  }
+  for (const w of widgetNotes) notes.push(`Not moved: ${w}. Shopify needs an app for this.`);
 
   // Header
   const h = home.header;
@@ -120,6 +193,9 @@ export const buildDawnTheme = (capture: DesignCapture, mainCollectionHandle?: st
           menu_color_scheme: headerScheme,
           enable_country_selector: false,
           enable_language_selector: false,
+          margin_bottom: 0,
+          padding_top: 20,
+          padding_bottom: 20,
         },
       },
     },
@@ -130,7 +206,7 @@ export const buildDawnTheme = (capture: DesignCapture, mainCollectionHandle?: st
       type: "announcement-bar",
       blocks: { announcement_1: { type: "announcement", settings: { text: h.announcement.slice(0, 200), link: "" } } },
       block_order: ["announcement_1"],
-      settings: { color_scheme: headerScheme, show_line_separator: false },
+      settings: { color_scheme: announcementScheme, show_line_separator: false, show_social: false, auto_rotate: false, enable_country_selector: false, enable_language_selector: false },
     };
     headerGroup.order.unshift("announcement-bar");
   }
@@ -146,10 +222,15 @@ export const buildDawnTheme = (capture: DesignCapture, mainCollectionHandle?: st
         block_order: ["link_list"],
         settings: {
           color_scheme: footerScheme,
-          newsletter_enable: home.sections.some((s) => s.hasEmailForm),
-          show_social: home.footer.socialLinks.length > 0,
+          newsletter_enable: home.sections.some((s) => s.hasEmailForm) || /newsletter|subscribe|sign up/i.test(home.footer.text),
+          newsletter_heading: "Subscribe to our emails",
           enable_follow_on_shop: false,
+          show_social: home.footer.socialLinks.length > 0,
+          enable_country_selector: false,
+          enable_language_selector: false,
           payment_enable: true,
+          show_policy: true,
+          margin_top: 0,
         },
       },
     },
@@ -162,15 +243,35 @@ export const buildDawnTheme = (capture: DesignCapture, mainCollectionHandle?: st
     const key = SOCIAL_KEYS.find(([re]) => re.test(link))?.[1];
     if (key && !social[key]) social[key] = link;
   }
+  const sizes = home.fonts.sizes ?? {};
+  const button = home.buttonStyle;
   const settingsData = {
     current: {
       logo: img(h.logoUrl),
-      logo_width: Math.min(300, Math.max(50, h.logoWidthPx ?? 120)),
+      logo_width: clamp(h.logoWidthPx ?? 120, 50, 300, 10),
       type_header_font: headingFont.handle,
       type_body_font: bodyFont.handle,
       heading_scale: 100,
-      body_scale: 100,
-      buttons_radius: 0,
+      // Dawn body text is 16px on desktop at 100%.
+      body_scale: clamp(((sizes.body ?? home.fonts.body.sizePx ?? 16) / 16) * 100, 100, 130, 5),
+      page_width: clamp(home.contentWidthPx ?? 1200, 1000, 1600, 100),
+      spacing_sections: 0,
+      animations_reveal_on_scroll: false,
+      animations_hover_elements: "none",
+      buttons_radius: clamp(button?.radiusPx ?? 0, 0, 40, 2),
+      buttons_border_thickness: clamp(button?.borderPx ?? 0, 0, 12),
+      buttons_shadow_opacity: 0,
+      inputs_radius: clamp(button?.radiusPx ?? 0, 0, 40, 2),
+      variant_pills_radius: clamp(button?.radiusPx ?? 40, 0, 40, 2),
+      card_color_scheme: pageScheme,
+      collection_card_color_scheme: pageScheme,
+      blog_card_color_scheme: pageScheme,
+      card_style: "standard",
+      card_text_alignment: "left",
+      media_border_thickness: 0,
+      sale_badge_color_scheme: badgeScheme,
+      sold_out_badge_color_scheme: footerScheme,
+      cart_color_scheme: pageScheme,
       color_schemes: Object.fromEntries(
         schemes.map((s) => [
           s.id,
@@ -197,124 +298,297 @@ export const buildDawnTheme = (capture: DesignCapture, mainCollectionHandle?: st
     theme: "dawn",
     files: {
       "config/settings_data.json": settingsData,
-      "templates/index.json": { sections, order },
+      ...files,
       "sections/header-group.json": headerGroup,
       "sections/footer-group.json": footerGroup,
+      "assets/hopover.css": buildCss(home),
     },
     images: [...images],
     notes,
     sectionKinds: kinds,
+    pageTemplates,
   };
 };
 
-type ImgRef = (url?: string) => string;
+/** Typography details Dawn has no setting for: letter-spacing, uppercase, button and nav type. */
+export const buildCss = (home: CapturedPage) => {
+  const f = home.fonts;
+  const rules: string[] = ["/* Hopover: details from the original site that Dawn has no setting for. */"];
+  const type = (font: typeof f.heading | undefined) =>
+    font
+      ? [
+          px(font.letterSpacing) ? `letter-spacing: ${px(font.letterSpacing).toFixed(2)}px;` : "letter-spacing: normal;",
+          font.textTransform && font.textTransform !== "none" ? `text-transform: ${font.textTransform};` : "",
+        ]
+          .filter(Boolean)
+          .join(" ")
+      : "";
+  rules.push(`h1, h2, h3, h4, .h0, .h1, .h2, .h3, .h4, .hxl, .hxxl { ${type(f.heading)} }`);
+  if (f.body.letterSpacing) rules.push(`body, .rte, p { letter-spacing: ${px(f.body.letterSpacing).toFixed(2)}px; }`);
+  if (f.button) {
+    rules.push(
+      `.button, .shopify-challenge__button, .customer button, button.shopify-payment-button__button--unbranded { ${type(f.button)}${f.button.sizePx ? ` font-size: ${Math.round(f.button.sizePx)}px;` : ""} }`,
+    );
+  }
+  const button = home.buttonStyle;
+  if (button?.paddingY && button.paddingX) {
+    rules.push(`.button:not(.button--tertiary) { padding: ${Math.round(button.paddingY)}px ${Math.round(button.paddingX)}px; min-height: auto; }`);
+  }
+  if (f.nav) {
+    rules.push(
+      `.header__menu-item, .header__menu-item span, .menu-drawer__menu-item { ${type(f.nav)}${f.nav.sizePx ? ` font-size: ${Math.round(f.nav.sizePx)}px;` : ""} }`,
+    );
+  }
+  return rules.join("\n") + "\n";
+};
 
-const block = (type: string, settings: Record<string, unknown>) => ({ type, settings });
+const block = (type: string, settings: Record<string, unknown>): Block => ({ type, settings });
 
-const withBlocks = (type: string, settings: Record<string, unknown>, blocks: [string, ReturnType<typeof block>][]) => ({
+const withBlocks = (type: string, settings: Record<string, unknown>, blocks: [string, Block][]): Section => ({
   type,
   settings,
   blocks: Object.fromEntries(blocks),
   block_order: blocks.map(([id]) => id),
 });
 
-const textBlocks = (section: CapturedSection, buttonType = "buttons") => {
-  const blocks: [string, ReturnType<typeof block>][] = [];
-  if (section.headings[0]) blocks.push(["heading", block("heading", { heading: section.headings[0], heading_size: "h1" })]);
-  const texts = section.paragraphs.slice(0, 3);
+type SchemeFor = (background: string | undefined, text?: string) => string;
+
+/** Rich text: heading, body and up to two buttons. Text settings always explicit. */
+const richText = (section: CapturedSection, scheme: string, opts: { heading?: string; paragraphs?: string[]; buttons?: CapturedSection["buttons"] } = {}): Section | null => {
+  const heading = opts.heading ?? section.headings[0];
+  const texts = opts.paragraphs ?? [...section.headings.slice(1, 3), ...section.paragraphs].slice(0, 4);
+  const buttons = opts.buttons ?? section.buttons;
+  if (!heading && !texts.length && !buttons.length) return null;
+  const centred = section.textAlign === "center";
+  const blocks: [string, Block][] = [];
+  if (heading) blocks.push(["heading", block("heading", { heading, heading_size: headingSize(section.headingSizePx, "h1") })]);
   if (texts.length) blocks.push(["text", block("text", { text: para(texts) })]);
-  const button = section.buttons[0];
-  if (button) {
-    blocks.push(
-      buttonType === "buttons"
-        ? ["buttons", block("buttons", { button_label_1: button.label, button_link_1: button.href, button_style_secondary_1: false })]
-        : ["button", block("button", { button_label: button.label, button_link: button.href })],
-    );
+  if (buttons.length) {
+    blocks.push([
+      "button",
+      block("button", {
+        button_label: buttons[0].label,
+        button_link: buttons[0].href,
+        button_style_secondary: false,
+        button_label_2: buttons[1]?.label ?? "",
+        button_link_2: buttons[1]?.href ?? "",
+        button_style_secondary_2: true,
+      }),
+    ]);
   }
-  return blocks;
+  return withBlocks(
+    "rich-text",
+    { desktop_content_position: "center", content_alignment: centred ? "center" : "left", color_scheme: scheme, full_width: true, padding_top: 40, padding_bottom: 40 },
+    blocks,
+  );
 };
 
-const buildSection = (section: CapturedSection, colorScheme: string, img: ImgRef, collection?: string) => {
+const multicolumn = (
+  title: string,
+  columns: { image?: string; title?: string; text?: string; link_label?: string; link?: string }[],
+  scheme: string,
+  centred: boolean,
+  img: ImgRef,
+  headingPx?: number,
+): Section =>
+  withBlocks(
+    "multicolumn",
+    {
+      title,
+      heading_size: headingSize(headingPx, "h1"),
+      image_width: "full",
+      image_ratio: "adapt",
+      button_label: "",
+      button_link: "",
+      columns_desktop: clamp(columns.length, 1, 6),
+      column_alignment: centred ? "center" : "left",
+      background_style: "none",
+      color_scheme: scheme,
+      columns_mobile: "1",
+      swipe_on_mobile: false,
+      padding_top: 36,
+      padding_bottom: 36,
+    },
+    columns.map((col, i): [string, Block] => [
+      `column_${i + 1}`,
+      block("column", {
+        image: img(col.image),
+        title: col.title ?? "",
+        text: col.text ? para([col.text]) : "",
+        link_label: col.link_label ?? "",
+        link: col.link ?? "",
+      }),
+    ]),
+  );
+
+/** One captured section → one or more Dawn sections. */
+export const buildSection = (section: CapturedSection, schemeFor: SchemeFor, img: ImgRef, collectionRef: string, isFirst = false): Section[] => {
   const centred = section.textAlign === "center";
+  const scheme = schemeFor(section.background, section.textColor);
+  const out: (Section | null)[] = [];
+
   switch (section.kind) {
-    case "image_banner":
-      return withBlocks(
-        "image-banner",
-        {
-          image: img(section.backgroundImage ?? section.images[0]?.url),
-          image_overlay_opacity: section.headings.length ? 20 : 0,
-          image_height: section.height > 650 ? "large" : section.height > 420 ? "medium" : "small",
-          desktop_content_position: centred ? "middle-center" : "middle-left",
-          show_text_box: false,
-          desktop_content_alignment: centred ? "center" : "left",
-          color_scheme: colorScheme,
-          stack_images_on_mobile: true,
-        },
-        textBlocks(section),
+    case "image_banner": {
+      const image = section.backgroundImage ?? section.images[0]?.url;
+      if (!image) {
+        out.push(richText(section, scheme));
+        break;
+      }
+      const [heading, ...rest] = section.headings;
+      const blocks: [string, Block][] = [];
+      if (heading) blocks.push(["heading", block("heading", { heading, heading_size: headingSize(section.headingSizePx, "h0") })]);
+      // Dawn allows one text block here: the subheading if there is one, else the first paragraph.
+      const sub = rest[0] ?? section.paragraphs[0];
+      if (sub) blocks.push(["text", block("text", { text: sub, text_style: rest[0] ? "subtitle" : "body" })]);
+      if (section.buttons[0]) {
+        blocks.push([
+          "buttons",
+          block("buttons", {
+            button_label_1: section.buttons[0].label,
+            button_link_1: section.buttons[0].href,
+            button_style_secondary_1: false,
+            button_label_2: section.buttons[1]?.label ?? "",
+            button_link_2: section.buttons[1]?.href ?? "",
+            button_style_secondary_2: true,
+          }),
+        ]);
+      }
+      // Dawn heights at desktop: small ≈ 420px, medium ≈ 560px, large ≈ 720px.
+      const height = section.height < 490 ? "small" : section.height < 640 ? "medium" : "large";
+      const hasText = blocks.length > 0;
+      out.push(
+        withBlocks(
+          "image-banner",
+          {
+            image: img(image),
+            image_overlay_opacity: hasText ? 10 : 0,
+            image_height: height,
+            image_behavior: "none",
+            desktop_content_position: centred || isFirst ? "middle-center" : "middle-left",
+            desktop_content_alignment: centred || isFirst ? "center" : "left",
+            mobile_content_alignment: "center",
+            show_text_box: false,
+            show_text_below: false,
+            stack_images_on_mobile: true,
+            color_scheme: schemeFor(section.background, section.textColor ?? "#ffffff"),
+          },
+          blocks,
+        ),
       );
-    case "image_with_text":
-      return withBlocks(
-        "image-with-text",
-        { image: img(section.images[0]?.url), layout: "image_first", desktop_content_position: "middle", color_scheme: colorScheme, section_color_scheme: colorScheme },
-        textBlocks(section, "button"),
+      break;
+    }
+    case "image_with_text": {
+      const image = section.images[0];
+      const blocks: [string, Block][] = [];
+      if (section.headings[0]) blocks.push(["heading", block("heading", { heading: section.headings[0], heading_size: headingSize(section.headingSizePx, "h1") })]);
+      const texts = [...section.headings.slice(1), ...section.paragraphs].slice(0, 4);
+      if (texts.length) blocks.push(["text", block("text", { text: para(texts), text_style: "body" })]);
+      if (section.buttons[0]) blocks.push(["button", block("button", { button_label: section.buttons[0].label, button_link: section.buttons[0].href, button_style_secondary: false })]);
+      const ratio = image?.widthRatio ?? 0.5;
+      out.push(
+        withBlocks(
+          "image-with-text",
+          {
+            image: img(image?.url),
+            height: "adapt",
+            desktop_image_width: ratio > 0.55 ? "large" : ratio < 0.4 ? "small" : "medium",
+            layout: (image?.leftRatio ?? 0.25) <= 0.5 ? "image_first" : "text_first",
+            content_layout: section.overlap ? "overlap" : "no-overlap",
+            desktop_content_position: "middle",
+            desktop_content_alignment: centred ? "center" : "left",
+            mobile_content_alignment: centred ? "center" : "left",
+            // Collage layouts put the text on a card: the card keeps its own colours.
+            color_scheme: section.overlap ? schemeFor(section.textBackground, section.textColor) : scheme,
+            section_color_scheme: schemeFor(section.background),
+            padding_top: 36,
+            padding_bottom: 36,
+          },
+          blocks,
+        ),
       );
+      break;
+    }
     case "multicolumn":
     case "gallery": {
-      const columns = section.images.slice(0, 8).map((image, i): [string, ReturnType<typeof block>] => [
-        `column_${i + 1}`,
-        block("column", {
-          image: img(image.url),
-          title: section.kind === "multicolumn" ? section.headings[i + 1] ?? "" : "",
-          text: section.kind === "multicolumn" && section.paragraphs[i] ? para([section.paragraphs[i]]) : "",
-        }),
-      ]);
-      return withBlocks(
-        "multicolumn",
-        {
-          title: section.headings[0] ?? "",
-          image_width: "full",
-          image_ratio: "adapt",
-          columns_desktop: Math.min(4, Math.max(2, section.columns)),
-          column_alignment: centred ? "center" : "left",
-          background_style: "none",
-          color_scheme: colorScheme,
-        },
-        columns,
-      );
+      const items = section.columnItems?.filter((col) => col.image) ?? [];
+      if (items.length >= 2) {
+        // Real columns: each keeps its own heading, text and button.
+        const inColumns = new Set(items.flatMap((col) => [col.heading, col.text, col.button?.label].filter(Boolean) as string[]));
+        const outerHeading = section.headings.find((t) => !inColumns.has(t));
+        const outerTexts = section.paragraphs.filter((t) => ![...inColumns].some((c) => c.includes(t)));
+        if (outerTexts.length) out.push(richText(section, scheme, { heading: outerHeading, paragraphs: outerTexts, buttons: [] }));
+        out.push(
+          multicolumn(
+            outerTexts.length ? "" : outerHeading ?? "",
+            items.slice(0, 6).map((col) => ({ image: col.image, title: col.heading, text: col.text, link_label: col.button?.label, link: col.button?.href })),
+            scheme,
+            centred,
+            img,
+            section.headingSizePx,
+          ),
+        );
+        break;
+      }
+      // A gallery/slideshow with copy around it: images as columns, then the copy and button below.
+      const pictures = section.images.slice(0, 4);
+      out.push(multicolumn(section.headings[0] ?? "", pictures.map((p) => ({ image: p.url })), scheme, centred, img, section.headingSizePx));
+      const leftover = [...section.headings.slice(1), ...section.paragraphs].slice(0, 4);
+      if (leftover.length || section.buttons.length) out.push(richText(section, scheme, { heading: "", paragraphs: leftover }));
+      break;
     }
-    case "product_grid":
-      return {
+    case "product_grid": {
+      const count = section.productCount ?? 4;
+      out.push({
         type: "featured-collection",
         settings: {
           title: section.headings[0] ?? "",
-          collection: collection ? `${COLLECTION_REF}${collection}` : "",
-          products_to_show: 8,
-          columns_desktop: 4,
-          show_view_all: true,
-          color_scheme: colorScheme,
+          heading_size: headingSize(section.headingSizePx, "h1"),
+          description: "",
+          show_description: false,
+          collection: collectionRef,
+          products_to_show: clamp(count, 2, 12),
+          columns_desktop: clamp(Math.min(count, 4), 1, 5),
+          show_view_all: false,
+          enable_desktop_slider: false,
+          full_width: false,
+          color_scheme: scheme,
+          image_ratio: "adapt",
+          show_secondary_image: false,
+          quick_add: "none",
+          columns_mobile: "2",
+          padding_top: 36,
+          padding_bottom: 36,
         },
-      };
+      });
+      break;
+    }
     case "newsletter":
-      return withBlocks("newsletter", { color_scheme: colorScheme, full_width: true }, [
-        ["heading", block("heading", { heading: section.headings[0] ?? "Subscribe", heading_size: "h1" })],
-        ["paragraph", block("paragraph", { text: para(section.paragraphs.slice(0, 1)) })],
-        ["email_form", block("email_form", {})],
-      ]);
-    case "faq":
-      return withBlocks(
-        "collapsible-content",
-        { heading: section.headings[0] ?? "", heading_alignment: centred ? "center" : "left", color_scheme: colorScheme, layout: "none" },
-        section.headings.slice(1, 9).map((q, i): [string, ReturnType<typeof block>] => [
-          `row_${i + 1}`,
-          block("collapsible_row", { heading: q, row_content: para(section.paragraphs[i] ? [section.paragraphs[i]] : []) }),
+      out.push(
+        withBlocks("newsletter", { color_scheme: scheme, full_width: true, padding_top: 40, padding_bottom: 52 }, [
+          ["heading", block("heading", { heading: section.headings[0] ?? "Subscribe", heading_size: headingSize(section.headingSizePx, "h1") })],
+          ["paragraph", block("paragraph", { text: para(section.paragraphs.slice(0, 1)) })],
+          ["email_form", block("email_form", {})],
         ]),
       );
+      break;
+    case "faq":
+      out.push(
+        withBlocks(
+          "collapsible-content",
+          { caption: "", heading: section.headings[0] ?? "", heading_size: headingSize(section.headingSizePx, "h1"), heading_alignment: centred ? "center" : "left", color_scheme: scheme, layout: "none" },
+          section.headings.slice(1, 9).map((q, i): [string, Block] => [
+            `row_${i + 1}`,
+            block("collapsible_row", { heading: q, row_content: para(section.paragraphs[i] ? [section.paragraphs[i]] : []) }),
+          ]),
+        ),
+      );
+      break;
     case "spacer":
-      return null;
+      break;
     case "video":
     case "rich_text":
     default:
-      if (!section.headings.length && !section.paragraphs.length) return null;
-      return withBlocks("rich-text", { desktop_content_position: centred ? "center" : "left", content_alignment: centred ? "center" : "left", color_scheme: colorScheme, full_width: true }, textBlocks(section, "button"));
+      out.push(richText(section, scheme));
   }
+  return out.filter((s): s is Section => !!s);
 };

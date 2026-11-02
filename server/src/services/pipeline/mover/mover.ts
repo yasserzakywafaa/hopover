@@ -1,4 +1,4 @@
-import { COLLECTION_REF, IMAGE_REF } from "../designer/dawnTheme";
+import { COLLECTION_REF, FEATURED_COLLECTION, IMAGE_REF, PageTemplate } from "../designer/dawnTheme";
 import { ShopifyError, assertNoUserErrors, getAccessToken, shopifyGql } from "../../shopify/shopifyClient";
 import { Snapshot, SnapshotProduct } from "../snapshot";
 
@@ -179,7 +179,7 @@ const publicUrl = (url: string, moveId: string) =>
 /** Uploads images to Shopify Files and returns source URL → "shopify://shop_images/<file>". */
 const uploadThemeImages = async (shop: string, urls: string[], moveId: string, log: Log) => {
   const map = new Map<string, string>();
-  for (const url of urls) {
+  const uploadOne = async (url: string) => {
     try {
       const created = await shopifyGql(
         shop,
@@ -188,47 +188,96 @@ const uploadThemeImages = async (shop: string, urls: string[], moveId: string, l
       );
       assertNoUserErrors("fileCreate", created.fileCreate.userErrors);
       const id = created.fileCreate.files[0].id;
-      for (let i = 0; i < 20; i++) {
+      for (let i = 0; i < 30; i++) {
         const node = await shopifyGql(shop, `query ($id: ID!) { node(id: $id) { ... on MediaImage { fileStatus image { url } } } }`, { id });
         if (node.node?.fileStatus === "READY" && node.node.image?.url) {
           const file = new URL(node.node.image.url).pathname.split("/").pop();
           map.set(url, `shopify://shop_images/${file}`);
-          break;
+          return;
         }
-        if (node.node?.fileStatus === "FAILED") break;
+        if (node.node?.fileStatus === "FAILED") throw new Error("Shopify could not process the image");
         await sleep(1500);
       }
+      throw new Error("timed out waiting for Shopify to process the image");
     } catch (error) {
       log("theme image skipped", { url, error: (error as Error).message });
     }
-  }
+  };
+  // A few at a time: Shopify processes uploads in parallel, the API cost stays low.
+  const queue = [...urls];
+  await Promise.all(
+    Array.from({ length: Math.min(4, queue.length) }, async () => {
+      for (let url = queue.shift(); url; url = queue.shift()) await uploadOne(url);
+    }),
+  );
   return map;
 };
 
-export const resolveRefs = (value: unknown, images: Map<string, string>): unknown => {
+export const resolveRefs = (value: unknown, images: Map<string, string>, featuredHandle = ""): unknown => {
   if (typeof value === "string") {
     if (value.startsWith(IMAGE_REF)) return images.get(value.slice(IMAGE_REF.length)) ?? "";
-    if (value.startsWith(COLLECTION_REF)) return value.slice(COLLECTION_REF.length);
+    if (value.startsWith(COLLECTION_REF)) {
+      const handle = value.slice(COLLECTION_REF.length);
+      return handle === FEATURED_COLLECTION ? featuredHandle : handle;
+    }
     return value;
   }
-  if (Array.isArray(value)) return value.map((v) => resolveRefs(v, images));
-  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, resolveRefs(v, images)]));
+  if (Array.isArray(value)) return value.map((v) => resolveRefs(v, images, featuredHandle));
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, resolveRefs(v, images, featuredHandle)]));
   return value;
 };
 
+interface ThemeManifest {
+  files: string[];
+  images: string[];
+  pageTemplates?: PageTemplate[];
+}
+
 /** Theme files with image and collection placeholders resolved (images uploaded to Shopify Files). */
-const buildThemeFiles = async (shop: string, prefix: string, moveId: string, log: Log) => {
-  const manifest = await getJson<{ files: string[]; images: string[] }>(`${prefix}/theme/manifest.json`);
+const buildThemeFiles = async (shop: string, prefix: string, moveId: string, log: Log, featuredHandle: string) => {
+  const manifest = await getJson<ThemeManifest>(`${prefix}/theme/manifest.json`);
   const images = await uploadThemeImages(shop, manifest.images, moveId, log);
   const files: Record<string, string> = {};
   for (const path of manifest.files) {
-    files[path] = JSON.stringify(resolveRefs(await getJson(`${prefix}/theme/${path}`), images), null, 2);
+    const content = await getJson<unknown>(`${prefix}/theme/${path}`);
+    // JSON files are objects with refs to resolve; CSS and other assets are stored as plain strings.
+    files[path] = path.endsWith(".json") ? JSON.stringify(resolveRefs(content, images, featuredHandle), null, 2) : String(content);
   }
   return { files, images: images.size };
 };
 
-export const moveTheme = async (shop: string, prefix: string, moveId: string, themeName: string, log: Log, heartbeat?: () => Promise<void>) => {
-  const { files, images } = await buildThemeFiles(shop, prefix, moveId, log);
+/** Pages the Designer captured get their own template (templates/page.<suffix>.json). */
+export const applyPageTemplates = async (shop: string, prefix: string, snapshot: Snapshot, log: Log) => {
+  const manifest = await getJson<ThemeManifest>(`${prefix}/theme/manifest.json`);
+  let count = 0;
+  for (const template of manifest.pageTemplates ?? []) {
+    const page = snapshot.pages.find((p) => p.sourceUrl.replace(/\/$/, "") === template.sourceUrl.replace(/\/$/, ""));
+    if (!page || page.role === "home" || page.role === "shop") continue;
+    const found = await shopifyGql(shop, `query ($q: String!) { pages(first: 1, query: $q) { nodes { id } } }`, { q: `handle:${page.handle}` });
+    const id = found.pages.nodes[0]?.id;
+    if (!id) continue;
+    const data = await shopifyGql(
+      shop,
+      `mutation ($id: ID!, $page: PageUpdateInput!) { pageUpdate(id: $id, page: $page) { userErrors { field message } } }`,
+      { id, page: { templateSuffix: template.suffix } },
+    );
+    assertNoUserErrors(`page template ${page.handle}`, data.pageUpdate.userErrors);
+    count++;
+  }
+  log("page templates applied", { count });
+  return count;
+};
+
+export const moveTheme = async (
+  shop: string,
+  prefix: string,
+  moveId: string,
+  themeName: string,
+  log: Log,
+  heartbeat?: () => Promise<void>,
+  featuredHandle = "",
+) => {
+  const { files, images } = await buildThemeFiles(shop, prefix, moveId, log, featuredHandle);
 
   // Preferred: Theme Access password + Shopify CLI (no exemption needed).
   const password = themeAccessPassword(shop);

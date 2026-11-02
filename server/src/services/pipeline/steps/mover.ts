@@ -1,4 +1,4 @@
-import { connect, moveCollections, movePages, moveProducts, moveTheme } from "../mover/mover";
+import { applyPageTemplates, connect, moveCollections, movePages, moveProducts, moveTheme } from "../mover/mover";
 import { devStores, isShopifyConfigured } from "../../shopify/shopifyClient";
 
 import { PipelineStep } from "../types";
@@ -40,7 +40,9 @@ export const moverStep: PipelineStep = {
     try {
       themeId = await moveTheme(shop, prefix, move._id.toHexString(), `Hopover · ${snapshot.site.title || "store"}`, log, () =>
         progress(snapshot.products.length + 3, total, "shopifyTheme"),
+        snapshot.collections[0]?.handle ?? "",
       );
+      await applyPageTemplates(shop, prefix, snapshot, log);
     } catch (error) {
       // Products are in; a theme failure (e.g. missing theme-write exemption) needs a person, but keep what worked.
       const message = (error as Error).message;

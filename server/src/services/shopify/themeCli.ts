@@ -45,6 +45,27 @@ const run = (args: string[], env: Record<string, string>, timeoutMs: number) =>
     );
   });
 
+export class ThemePushError extends Error {
+  constructor(public readonly fileErrors: string[]) {
+    super(`Shopify rejected theme files: ${fileErrors.join(" | ").slice(0, 600)}`);
+  }
+}
+
+/** `--json` prints progress lines (one JSON object each) before the final result object. */
+export const parsePushResult = (out: string): { theme?: { id?: number | string; errors?: Record<string, string[] | string> } } => {
+  const lines = out.split("\n").map((l) => l.trim()).filter((l) => l.startsWith("{"));
+  for (const line of lines.reverse()) {
+    try {
+      const parsed = JSON.parse(line);
+      if (parsed?.theme) return parsed;
+    } catch {
+      /* not a whole object on one line */
+    }
+  }
+  const start = out.lastIndexOf('{"theme"');
+  return start >= 0 ? JSON.parse(out.slice(start)) : {};
+};
+
 /**
  * Writes Dawn plus our files to a temp folder, pushes it as a new
  * unpublished theme, then publishes it. Returns the theme id.
@@ -69,11 +90,24 @@ export const pushThemeWithCli = async (
       await fs.writeFile(path.join(dir, file), content);
     }
 
+    // Our own stylesheet (letter-spacing, uppercase buttons…) loads after Dawn's base.css.
+    if (overrides["assets/hopover.css"]) {
+      const layout = path.join(dir, "layout/theme.liquid");
+      const liquid = await fs.readFile(layout, "utf8");
+      if (!liquid.includes("hopover.css")) {
+        await fs.writeFile(layout, liquid.replace("</head>", "    {{ 'hopover.css' | asset_url | stylesheet_tag }}\n  </head>"));
+      }
+    }
+
     const env = { SHOPIFY_CLI_THEME_TOKEN: password, SHOPIFY_FLAG_STORE: shop };
     const out = await run(["theme", "push", "--path", dir, "--unpublished", "--theme", themeName, "--json"], env, 10 * 60_000);
-    const json = JSON.parse(out.slice(out.indexOf("{")));
+    const json = parsePushResult(out);
     const id = json?.theme?.id;
     if (!id) throw new Error(`theme push gave no theme id: ${out.slice(0, 300)}`);
+    // The CLI exits 0 even when Shopify rejects a file (e.g. an invalid font
+    // handle drops all of settings_data.json). A half-uploaded theme must not go live.
+    const errors = Object.entries(json.theme?.errors ?? {});
+    if (errors.length) throw new ThemePushError(errors.map(([file, list]) => `${file}: ${([] as string[]).concat(list as string[]).join("; ")}`));
 
     await run(["theme", "publish", "--theme", String(id), "--force"], env, 2 * 60_000);
     return String(id);

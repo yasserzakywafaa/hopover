@@ -4,7 +4,7 @@ import { classifySection } from "../src/services/pipeline/designer/classify";
 import { CapturedSection, DesignCapture } from "../src/services/pipeline/designer/types";
 import { test } from "node:test";
 import { toHex } from "../src/services/pipeline/designer/colors";
-import { toShopifyFont } from "../src/services/pipeline/designer/fonts";
+import { isValidFontHandle, toShopifyFont } from "../src/services/pipeline/designer/fonts";
 
 const section = (over: Partial<CapturedSection>): CapturedSection => ({
   index: 0, top: 0, height: 500, background: "rgb(255, 255, 255)", headings: [], paragraphs: [], buttons: [], images: [],
@@ -17,13 +17,23 @@ test("colours: rgb/rgba to hex", () => {
   assert.equal(toHex(undefined, "#123456"), "#123456");
 });
 
-test("fonts: library fonts kept, Adobe fonts swapped", () => {
-  assert.deepEqual(toShopifyFont("Manrope", 400, "heading"), { handle: "manrope_n4", sourceFamily: "Manrope", swapped: false });
-  assert.equal(toShopifyFont("adobe-garamond-pro", 700, "heading").handle, "eb_garamond_n7");
+test("fonts: library fonts kept, Adobe fonts swapped, handles always valid", () => {
+  assert.deepEqual(toShopifyFont("Manrope", 400, "heading"), { handle: "manrope_n4", family: "Manrope", sourceFamily: "Manrope", swapped: false });
+  assert.equal(toShopifyFont("adobe-garamond-pro", 700, "heading").handle, "ebgaramond_n7");
+  assert.equal(toShopifyFont("adobe-garamond-pro", 600, "heading").handle, "ebgaramond_n6");
+  assert.equal(toShopifyFont("Roboto Condensed", 300, "body").handle, "roboto_condensed_n3");
   assert.equal(toShopifyFont("some-unknown-serif", 400, "body").handle, "lora_n4");
   assert.equal(toShopifyFont("Totally Unknown", 400, "body").handle, "assistant_n4");
-  assert.deepEqual(toShopifyFont("sans-serif", 400, "body"), { handle: "helvetica_n4", sourceFamily: "sans-serif", swapped: false });
+  assert.equal(toShopifyFont("sans-serif", 400, "body").handle, "sans_serif_n4");
+  assert.equal(toShopifyFont("sans-serif", 400, "body").swapped, false);
   assert.equal(toShopifyFont("roc-grotesk-sans", 400, "body").handle.startsWith("lora"), false);
+  assert.equal(toShopifyFont("brandon-grotesque-web", 500, "heading").handle, "josefin_sans_n5");
+  for (const family of ["Georgia", "serif", "Cormorant Garamond", "Arial", "Libre Baskerville", "Unknown Thing", "monospace", "Source Sans 3"]) {
+    for (const weight of [100, 300, 400, 600, 900]) {
+      const { handle } = toShopifyFont(family, weight, "heading");
+      assert.ok(isValidFontHandle(handle), `${family} ${weight} → ${handle}`);
+    }
+  }
 });
 
 test("classifier: banner, products, newsletter, image with text", () => {
@@ -51,7 +61,7 @@ test("Dawn theme: schemes, fonts, sections and image references", () => {
   };
   const theme = buildDawnTheme(capture, "shop");
   const settings = (theme.files["config/settings_data.json"] as any).current;
-  assert.equal(settings.type_header_font, "manrope_n7");
+  assert.equal(settings.type_header_font, "manrope_n6");
   assert.equal(settings.color_schemes["scheme-1"].settings.background, "#f6f3ec");
   assert.equal(settings.color_schemes["scheme-2"].settings.background, "#141414"); // footer
   assert.equal(settings.logo, "hopover-image:https://cdn/logo.png");

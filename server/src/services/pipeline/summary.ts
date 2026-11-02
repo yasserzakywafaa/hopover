@@ -44,8 +44,6 @@ export const summarizeDesign = (capture: DesignCapture, theme: ThemeFiles): Part
   ].slice(0, 6);
   const heading = toShopifyFont(home.fonts.heading.family, home.fonts.heading.weight, "heading");
   const body = toShopifyFont(home.fonts.body.family, home.fonts.body.weight, "body");
-  const pretty = (handle: string) =>
-    handle.replace(/_[a-z]\d$/, "").replace(/_/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
   // "adobe-garamond-pro" → "Adobe Garamond Pro"
   const family = (name: string) => name.replace(/[-_]+/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
   return {
@@ -54,11 +52,12 @@ export const summarizeDesign = (capture: DesignCapture, theme: ThemeFiles): Part
       fonts: {
         heading: family(home.fonts.heading.family),
         body: family(home.fonts.body.family),
-        headingShopify: pretty(heading.handle),
-        bodyShopify: pretty(body.handle),
+        headingShopify: heading.family,
+        bodyShopify: body.family,
       },
       sections: theme.sectionKinds,
-      screens: capture.pages.map((p) => p.role),
+      // The status page knows these roles; extra content pages only feed page templates.
+      screens: capture.pages.map((p) => p.role).filter((role) => ["home", "shop", "product", "about"].includes(role)),
       fontSwaps: theme.notes.filter((note) => note.startsWith("Font ")),
     },
   };
