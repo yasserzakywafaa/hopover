@@ -1,5 +1,5 @@
 import { MOVE_STEPS, Move, MovePayment, MoveProductSource, PaidTier } from "../../models/types";
-import { emptySteps, fullMissing, getMoveById, moveToken, updateMove } from "./moveService";
+import { emptySteps, fullMissing, getMoveById, getMoveByPaymentIntent, keepMoveData, moveToken, updateMove } from "./moveService";
 import { sendFullMoveStartedEmail, sendPaymentReceivedEmail } from "./moveEmails";
 
 import { ObjectId } from "mongodb";
@@ -23,6 +23,7 @@ export const markPaid = async (moveId: ObjectId, payment: Omit<MovePayment, "sta
   const move = await getMoveById(moveId);
   if (!move || move.payment?.status === "paid") return false;
   await updateMove(moveId, { payment: { ...payment, status: "paid", paidAt: new Date() } });
+  await keepMoveData(moveId);
   const token = moveToken(move);
   if (token) await sendPaymentReceivedEmail(move, token).catch(() => undefined);
   return true;
@@ -47,10 +48,14 @@ export const applyStripeEvent = async (event: Stripe.Event): Promise<string> => 
   }
   if (event.type === "charge.refunded") {
     const charge = event.data.object as Stripe.Charge;
+    // Partial refunds keep the move paid; only a full refund changes it.
+    if (!charge.refunded) return "ignored: partial refund";
     const moveId = charge.metadata?.moveId;
-    if (!moveId || !ObjectId.isValid(moveId)) return "ignored: no move";
-    const move = await getMoveById(moveId);
-    if (move?.payment) await updateMove(move._id, { payment: { ...move.payment, status: "refunded" } });
+    const intentId = typeof charge.payment_intent === "string" ? charge.payment_intent : charge.payment_intent?.id;
+    // The charge may not carry our metadata: fall back to the PaymentIntent saved at checkout.
+    const move = moveId && ObjectId.isValid(moveId) ? await getMoveById(moveId) : intentId ? await getMoveByPaymentIntent(intentId) : null;
+    if (!move?.payment) return "ignored: no move";
+    await updateMove(move._id, { payment: { ...move.payment, status: "refunded" } });
     return "refunded";
   }
   return `ignored: ${event.type}`;
