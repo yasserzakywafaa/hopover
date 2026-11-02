@@ -355,7 +355,8 @@
       "capture": "Capturing your {{page}} page · {{n}} of {{total}}",
       "review": "Checking the layout of each section",
       "theme": "Writing your Shopify theme",
-      "after": "Taking screenshots of your Shopify preview"
+      "after": "Taking screenshots of your Shopify preview",
+      "stalled": "Taking longer than usual. We restarted something on our side and it picks up again by itself, nothing for you to do."
     },
     "pages": {
       "home": "Home",

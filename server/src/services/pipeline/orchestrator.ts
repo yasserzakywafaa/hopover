@@ -34,10 +34,38 @@ export const enqueueMoveStep = async (moveId: ObjectId, step: MoveStepName): Pro
     .save();
 };
 
+/** Jobs this container is running right now (re-queued on shutdown). */
+const runningJobs = new Set<Job<StepJobData>>();
+
+/**
+ * Called on SIGTERM (e.g. a deploy). A one-off Agenda job clears its
+ * nextRunAt when it starts, so unlocking alone would leave it never picked up
+ * again: schedule each interrupted job to run now on the next container.
+ * Steps are idempotent, so a re-run is safe.
+ */
+export const requeueRunningJobs = async (): Promise<number> => {
+  const jobs = [...runningJobs];
+  for (const job of jobs) {
+    job.attrs.lockedAt = null as never;
+    job.attrs.nextRunAt = new Date();
+    await job.save();
+  }
+  return jobs.length;
+};
+
 const nextStep = (step: MoveStepName): MoveStepName | undefined =>
   MOVE_STEPS[MOVE_STEPS.indexOf(step) + 1];
 
 const runStep = (step: MoveStepName) => async (job: Job<StepJobData>) => {
+  runningJobs.add(job);
+  try {
+    await runStepJob(step, job);
+  } finally {
+    runningJobs.delete(job);
+  }
+};
+
+const runStepJob = async (step: MoveStepName, job: Job<StepJobData>) => {
   const moveId = new ObjectId(job.attrs.data.moveId);
   const move = await getMoveById(moveId);
   if (!move || move.status === "failed" || move.status === "needs_person") return;
@@ -52,6 +80,8 @@ const runStep = (step: MoveStepName) => async (job: Job<StepJobData>) => {
   try {
     const progress = async (done: number, total: number, label?: string) => {
       try {
+        // Progress also proves the job is alive: extend its lock.
+        await job.touch();
         await setStepProgress(moveId, step, { done, total, label });
       } catch {
         // Progress is cosmetic: never fail a step because of it.
@@ -99,6 +129,8 @@ const runStep = (step: MoveStepName) => async (job: Job<StepJobData>) => {
 export const registerPipelineJobs = (): void => {
   const agenda = getAgenda();
   for (const step of MOVE_STEPS) {
-    agenda.define(jobName(step), { concurrency: 2, lockLifetime: 20 * 60 * 1000 }, runStep(step));
+    // A crashed or killed container's job is retried once its lock expires.
+    // Steps touch the lock on every progress report, so 5 minutes is enough.
+    agenda.define(jobName(step), { concurrency: 2, lockLifetime: 5 * 60 * 1000 }, runStep(step));
   }
 };

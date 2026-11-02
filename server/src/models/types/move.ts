@@ -112,6 +112,8 @@ export interface PublicMove {
   percent: number;
   /** Rough minutes left while running; undefined otherwise. */
   minutesLeft?: number;
+  /** Running, but nothing happened for a while (e.g. a restart): it resumes by itself. */
+  stalled?: boolean;
   summary?: MoveSummary;
   preview?: { url: string; password: string };
   createdAt: Date;

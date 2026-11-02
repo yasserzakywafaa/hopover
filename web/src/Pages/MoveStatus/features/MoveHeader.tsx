@@ -11,6 +11,7 @@ export const useActivity = (move: PublicMove): string => {
   if (move.status === "preview_ready") return t("move.activity.ready");
   if (move.status === "needs_person") return t("move.activity.waiting");
   if (move.status === "failed") return t("move.activity.failed");
+  if (move.stalled) return t("move.activity.stalled");
   const running = move.steps.find((s) => s.status === "running");
   if (!running) return t("move.activity.queued");
   const label = running.progress?.label ?? "";

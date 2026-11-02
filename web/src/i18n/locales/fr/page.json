@@ -355,7 +355,8 @@
       "capture": "Capture de votre page « {{page}} » · {{n}} sur {{total}}",
       "review": "Vérification de la mise en page des sections",
       "theme": "Écriture de votre thème Shopify",
-      "after": "Captures de votre aperçu Shopify en cours"
+      "after": "Captures de votre aperçu Shopify en cours",
+      "stalled": "Plus long que d'habitude. Nous avons redémarré quelque chose de notre côté et cela reprend tout seul, rien à faire pour vous."
     },
     "pages": {
       "home": "Accueil",

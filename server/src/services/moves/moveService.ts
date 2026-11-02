@@ -125,6 +125,9 @@ const TYPICAL_MINUTES: Record<MoveStepName, number> = {
   checker: 2,
 };
 
+/** No update for this long while running = probably a restart; the job resumes by itself. */
+const STALLED_AFTER_MS = 3 * 60 * 1000;
+
 const stepFraction = (step: MoveStep, now: number, name: MoveStepName): number => {
   if (step.status === "done" || step.status === "skipped") return 1;
   if (step.status !== "running") return 0;
@@ -141,6 +144,9 @@ export const toPublicMove = (move: Move): PublicMove => {
   const totalWeight = MOVE_STEPS.reduce((sum, name) => sum + TYPICAL_MINUTES[name], 0);
   let weighted = 0;
   let minutesLeft = 0;
+
+  const stalled =
+    move.status === "running" && now - new Date(move.updatedAt).getTime() > STALLED_AFTER_MS;
 
   const steps = MOVE_STEPS.map((name) => {
     const step = move.steps[name];
@@ -166,7 +172,8 @@ export const toPublicMove = (move: Move): PublicMove => {
     squarespaceVersion: move.squarespaceVersion,
     steps,
     percent: move.status === "preview_ready" ? 100 : Math.round((weighted / totalWeight) * 100),
-    minutesLeft: move.status === "running" ? Math.max(1, Math.ceil(minutesLeft)) : undefined,
+    minutesLeft: move.status === "running" && !stalled ? Math.max(1, Math.ceil(minutesLeft)) : undefined,
+    stalled,
     summary: move.summary,
     preview:
       move.status === "preview_ready" && move.shopify

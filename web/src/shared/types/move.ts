@@ -49,6 +49,7 @@ export interface PublicMove {
   steps: PublicMoveStep[];
   percent: number;
   minutesLeft?: number;
+  stalled?: boolean;
   summary?: MoveSummary;
   preview?: { url: string; password: string };
   createdAt: string;

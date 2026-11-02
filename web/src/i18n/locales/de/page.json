@@ -355,7 +355,8 @@
       "capture": "Seite „{{page}}“ wird erfasst · {{n}} von {{total}}",
       "review": "Layout der Abschnitte wird geprüft",
       "theme": "Dein Shopify-Theme wird geschrieben",
-      "after": "Screenshots deiner Shopify-Vorschau werden erstellt"
+      "after": "Screenshots deiner Shopify-Vorschau werden erstellt",
+      "stalled": "Dauert länger als üblich. Bei uns wurde etwas neu gestartet, es geht von selbst weiter. Du musst nichts tun."
     },
     "pages": {
       "home": "Startseite",
