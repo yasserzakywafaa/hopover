@@ -1,79 +1,125 @@
-/**
- * Font mapping to Shopify's font library (font_picker handles look like
- * `montserrat_n4`: family + style n/i + weight/100). Adobe Fonts (common on
- * Squarespace) cannot be copied, so they map to the closest library font and
- * the swap is reported. The list is curated; the Mover validates each handle
- * against the store on upload and falls back to Dawn's default if needed.
- */
-const LIBRARY = new Set([
-  "assistant", "lato", "montserrat", "open_sans", "roboto", "poppins", "work_sans", "karla", "rubik",
-  "nunito_sans", "dm_sans", "inter", "figtree", "raleway", "josefin_sans", "oswald", "archivo", "chivo",
-  "libre_franklin", "source_sans_pro", "roboto_condensed", "roboto_mono", "nunito", "quicksand", "mulish", "fira_sans", "space_grotesk", "barlow", "manrope", "jost",
-  "playfair_display", "lora", "merriweather", "libre_baskerville", "cormorant", "crimson_text",
-  "eb_garamond", "pt_serif", "bodoni_moda", "dm_serif_display", "abril_fatface", "cardo", "old_standard_tt",
-  "space_mono", "ibm_plex_mono", "helvetica", "arial", "georgia", "garamond", "futura", "avenir_next",
-]);
+import LIBRARY_JSON from "./shopifyFonts.json";
 
-/** Adobe / system fonts seen on Squarespace → closest library family. */
+/**
+ * Font mapping to Shopify's font library. Handles look like `montserrat_n4`
+ * (family prefix + style n/i + weight/100) and Shopify rejects the whole
+ * settings_data.json if one is invalid, so every handle comes from
+ * `shopifyFonts.json`: the official list (display name → [prefix, normal
+ * weights]) taken from
+ * https://shopify.dev/docs/storefronts/themes/architecture/settings/fonts#available-fonts
+ *
+ * Adobe Fonts (common on Squarespace) cannot be copied, so they map to the
+ * closest library family and the swap is reported.
+ */
+const LIBRARY = LIBRARY_JSON as unknown as Record<string, [string, number[]]>;
+
+const key = (family: string) => family.toLowerCase().replace(/["']/g, "").replace(/[^a-z0-9]+/g, "");
+
+/** Normalised family name → [prefix, weights]. */
+const BY_KEY = new Map<string, [string, number[]]>(Object.entries(LIBRARY).map(([name, value]) => [key(name), value]));
+
+/** Adobe / system / non-library fonts seen on Squarespace → closest library family (display name). */
 const SWAPS: Record<string, string> = {
-  "proxima-nova": "montserrat",
-  "proxima nova": "montserrat",
-  "brandon-grotesque": "josefin_sans",
-  "futura-pt": "jost",
-  "futura pt": "jost",
-  "adobe-garamond-pro": "eb_garamond",
-  "adobe garamond pro": "eb_garamond",
-  "freight-big-pro": "cormorant",
-  "freight-text-pro": "crimson_text",
-  "freight-sans-pro": "work_sans",
-  "acumin-pro": "inter",
-  "museo-sans": "nunito_sans",
-  "europa": "dm_sans",
-  "aktiv-grotesk": "inter",
-  "neue-haas-grotesk-display": "inter",
-  "neue-haas-unica": "inter",
-  "minion-pro": "crimson_text",
-  "baskerville-display-pt": "libre_baskerville",
-  "orpheuspro": "cormorant",
-  "le-monde-livre-classic-byol": "lora",
-  "helvetica neue": "helvetica",
-  "cormorant garamond": "cormorant",
-  "galano grotesque": "montserrat",
-  "aktiv-grotesk-extended": "montserrat",
-  "roc-grotesk": "inter",
-  "-apple-system": "helvetica",
-  "system-ui": "helvetica",
-  "sans-serif": "helvetica",
-  "serif": "georgia",
+  proximanova: "Montserrat",
+  brandongrotesque: "Josefin Sans",
+  futurapt: "Jost",
+  adobegaramondpro: "EB Garamond",
+  freightbigpro: "Cormorant",
+  freighttextpro: "Crimson Text",
+  freightsanspro: "Work Sans",
+  acuminpro: "Inter",
+  museosans: "Nunito Sans",
+  europa: "DM Sans",
+  aktivgrotesk: "Inter",
+  aktivgroteskextended: "Montserrat",
+  neuehaasgroteskdisplay: "Inter",
+  neuehaasgrotesktext: "Inter",
+  neuehaasunica: "Inter",
+  minionpro: "Crimson Text",
+  baskervilledisplaypt: "Libre Baskerville",
+  orpheuspro: "Cormorant",
+  lemondelivreclassicbyol: "Lora",
+  helveticaneue: "Helvetica",
+  cormorantgaramond: "Cormorant",
+  galanogrotesque: "Montserrat",
+  rocgrotesk: "Inter",
+  rocgrotesksans: "Inter",
+  sourcesans3: "Source Sans Pro",
+  georgia: "Libre Baskerville",
+  timesnewroman: "Times New Roman",
+  times: "Times New Roman",
+  applesystem: "Helvetica",
+  systemui: "Helvetica",
+  sansserif: "Helvetica",
+  serif: "Times New Roman",
+  monospace: "Courier New",
+  ptsans: "PT Sans",
+  clarendonurwmedium: "Old Standard TT",
+  pragmaticabook: "Roboto",
+  pragmatica: "Roboto",
+  ivymode: "Cormorant",
+  ivyjournal: "Lora",
+  ogg: "Playfair Display",
+  canela: "Playfair Display",
+  tiempos: "Lora",
+  sofiapro: "Nunito Sans",
+  gilroy: "Montserrat",
+  circular: "DM Sans",
+  avenir: "Avenir Next",
+  quincycf: "Playfair Display",
+  ltcbodoni175: "Bodoni Moda",
+  bodoni: "Bodoni Moda",
+  didot: "Bodoni Moda",
+  caslon: "Libre Caslon Text",
+  anticdidone: "Bodoni Moda",
+  anziano: "Crimson Text",
+  bodonimoda: "Bodoni Moda",
 };
 
-const SERIF_HINT = /(?<!sans-)serif|garamond|baskerville|bodoni|times|georgia|caslon|playfair|lora|merriweather|cormorant|minion|freight-(big|text)|didot|tiempos|canela|orpheus|livre/i;
-const MONO_HINT = /mono|courier|code/i;
+/** Families that are the same design under another name: not worth reporting as a swap. */
+const EQUIVALENT = new Set(["helveticaneue", "applesystem", "systemui", "sansserif", "serif", "monospace", "cormorantgaramond", "sourcesans3", "timesnewroman", "times"]);
 
-const slug = (family: string) =>
-  family.toLowerCase().replace(/["']/g, "").trim().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+const SERIF_HINT = /(?<!sans-?)serif|garamond|baskerville|bodoni|times|georgia|caslon|playfair|lora|merriweather|cormorant|minion|freight-?(big|text)|didot|didone|tiempos|canela|orpheus|livre/i;
+const MONO_HINT = /mono|courier|code/i;
 
 export interface FontChoice {
   handle: string;
+  /** Shopify display name of the chosen family. */
+  family: string;
   sourceFamily: string;
   swapped: boolean;
 }
 
-export const toShopifyFont = (family: string, weight: number, role: "heading" | "body"): FontChoice => {
-  const key = family.toLowerCase().trim();
-  let target = slug(family);
-  let swapped = false;
+const nearestWeight = (weights: number[], wanted: number) =>
+  weights.reduce((best, w) => (Math.abs(w - wanted) < Math.abs(best - wanted) || (Math.abs(w - wanted) === Math.abs(best - wanted) && w > best) ? w : best), weights[0]);
 
-  if (!LIBRARY.has(target)) {
-    // System fonts and near-identical families are equivalents, not swaps worth reporting.
-    swapped = !/^(helvetica neue|-apple-system|system-ui|sans-serif|serif|cormorant garamond)$/.test(key);
-    target =
-      SWAPS[key] ??
-      SWAPS[key.replace(/\s+/g, "-")] ??
-      (MONO_HINT.test(key) ? "space_mono" : SERIF_HINT.test(key) ? (role === "heading" ? "playfair_display" : "lora") : role === "heading" ? "montserrat" : "assistant");
+const lookup = (name: string) => {
+  const entry = BY_KEY.get(key(name));
+  return entry ? { name: Object.keys(LIBRARY).find((n) => key(n) === key(name)) ?? name, entry } : undefined;
+};
+
+export const isLibraryFont = (family: string) => BY_KEY.has(key(family));
+
+export const toShopifyFont = (family: string, weight: number, role: "heading" | "body"): FontChoice => {
+  const k = key(family);
+  let found = lookup(family);
+  let swapped = false;
+  if (!found) {
+    swapped = !EQUIVALENT.has(k);
+    const target =
+      SWAPS[k] ??
+      // "brandon-grotesque-web" → brandongrotesque; "proxima-nova-soft" → proximanova
+      Object.entries(SWAPS).find(([swapKey]) => swapKey.length > 4 && k.startsWith(swapKey))?.[1] ??
+      (MONO_HINT.test(family) ? "Space Mono" : SERIF_HINT.test(family) ? (role === "heading" ? "Playfair Display" : "Lora") : role === "heading" ? "Montserrat" : "Assistant");
+    found = lookup(target) ?? lookup("Assistant")!;
   }
-  const w = Math.min(9, Math.max(1, Math.round((weight || 400) / 100)));
-  // Library fonts reliably ship 4 and 7; keep light/heavy headings close.
-  const libraryWeight = role === "body" ? 4 : w >= 6 ? 7 : w <= 3 ? 3 : 4;
-  return { handle: `${target}_n${libraryWeight}`, sourceFamily: family, swapped };
+  const [prefix, weights] = found.entry;
+  const wanted = Math.min(9, Math.max(1, Math.round((weight || 400) / 100)));
+  return { handle: `${prefix}_n${nearestWeight(weights, wanted)}`, family: found.name, sourceFamily: family, swapped };
+};
+
+/** Every handle we may emit is in the official list. */
+export const isValidFontHandle = (handle: string) => {
+  const m = /^(.+)_n(\d)$/.exec(handle);
+  return !!m && [...BY_KEY.values()].some(([prefix, weights]) => prefix === m[1] && weights.includes(Number(m[2])));
 };

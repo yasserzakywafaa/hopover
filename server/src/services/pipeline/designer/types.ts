@@ -54,12 +54,31 @@ export interface CapturedSection {
   headings: string[];
   paragraphs: string[];
   buttons: { label: string; href: string }[];
-  images: { url: string; alt?: string; widthRatio: number }[];
+  images: { url: string; alt?: string; widthRatio: number; /** Image centre across the section, 0 = left edge, 1 = right. */ leftRatio?: number }[];
+  /** h1/h2/h3 level of each heading, in order. */
+  headingLevels?: number[];
+  headingSizePx?: number;
+  /** Side-by-side columns, each with its own image, heading, text and button. */
+  columnItems?: { image?: string; heading?: string; text?: string; button?: { label: string; href: string } }[];
+  /** Third-party blocks found (calendar, scheduling, embed, map, form, events…); their text is excluded. */
+  widgets?: string[];
+  /** Links of the product cards shown (product grids), in order. */
+  productUrls?: string[];
+  /** Product cards shown (product grids). */
+  productCount?: number;
   hasEmailForm: boolean;
   hasAccordion: boolean;
   productLinks: number;
   hasVideo: boolean;
   textAlign: string;
+  /** Colour of the section's first text (headings/paragraphs). */
+  textColor?: string;
+  /** Background right behind that text (a card in collage layouts). */
+  textBackground?: string;
+  /** The copy sits above the images (else below or beside). */
+  textFirst?: boolean;
+  /** Image and text overlap (Squarespace collage/poster image blocks). */
+  overlap?: boolean;
   columns: number;
   kind: SectionKind;
 }
@@ -69,7 +88,16 @@ export interface CapturedPage {
   url: string;
   title: string;
   colors: CapturedColors;
-  fonts: { heading: CapturedFont; body: CapturedFont; nav?: CapturedFont; button?: CapturedFont };
+  fonts: {
+    heading: CapturedFont;
+    body: CapturedFont;
+    nav?: CapturedFont;
+    button?: CapturedFont;
+    sizes?: { h1?: number; h2?: number; h3?: number; body?: number };
+  };
+  buttonStyle?: { radiusPx: number; borderPx: number; paddingY?: number; paddingX?: number; sizePx?: number };
+  announcementColors?: { background: string; text: string };
+  contentWidthPx?: number;
   header: CapturedHeader;
   footer: { text: string; links: { label: string; href: string }[]; socialLinks: string[] };
   sections: CapturedSection[];

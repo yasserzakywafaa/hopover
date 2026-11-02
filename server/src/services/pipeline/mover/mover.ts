@@ -1,10 +1,11 @@
-import { COLLECTION_REF, IMAGE_REF } from "../designer/dawnTheme";
+import { COLLECTION_REF, FEATURED_COLLECTION, IMAGE_REF, PageTemplate } from "../designer/dawnTheme";
 import { ShopifyError, assertNoUserErrors, getAccessToken, shopifyGql } from "../../shopify/shopifyClient";
 import { Snapshot, SnapshotProduct } from "../snapshot";
 
 import CONFIG from "../../../config";
 import { OBJECT_URL_PREFIX } from "../designer/capture";
 import { getJson } from "../../storage/objectStore";
+import { isContactPage } from "./links";
 import { pushThemeWithCli, themeAccessPassword } from "../../shopify/themeCli";
 
 type Log = (message: string, extra?: Record<string, unknown>) => void;
@@ -19,6 +20,7 @@ export const REQUIRED_SCOPES = [
   "write_files",
   "write_content",
   "write_themes",
+  "write_online_store_navigation", // menus + URL redirects
 ];
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -57,6 +59,9 @@ const PUBLISH = `mutation ($id: ID!, $input: [PublicationInput!]!) {
   publishablePublish(id: $id, input: $input) { userErrors { field message } }
 }`;
 
+/** Shopify rejects option names containing " / " (it uses that to join option values). */
+export const optionLabel = (name: string) => name.replace(/\s*\/\s*/g, " - ").trim().slice(0, 255) || "Option";
+
 export const productInput = (product: SnapshotProduct, locationId?: string) => {
   // Shopify needs at least one option; a single-variant product uses Title / Default Title.
   const optionNames = product.optionNames.length ? product.optionNames.slice(0, 3) : ["Title"];
@@ -64,7 +69,7 @@ export const productInput = (product: SnapshotProduct, locationId?: string) => {
     .slice(0, 100)
     .map((v: SnapshotProduct["variants"][number]) => {
       const optionValues = optionNames.map((name) => ({
-        optionName: name,
+        optionName: optionLabel(name),
         name: name === "Title" && !product.optionNames.length ? "Default Title" : String(v.options[name] ?? "Default"),
       }));
       const price = v.onSale && v.salePrice ? v.salePrice.amount : v.price.amount;
@@ -92,7 +97,7 @@ export const productInput = (product: SnapshotProduct, locationId?: string) => {
     status: "ACTIVE",
     tags: product.tags.slice(0, 250),
     ...(product.seo.title || product.seo.description ? { seo: { title: product.seo.title, description: product.seo.description } } : {}),
-    productOptions: optionNames.map((name) => ({ name, values: [...(values.get(name) ?? [])].map((value) => ({ name: value })) })),
+    productOptions: optionNames.map((name) => ({ name: optionLabel(name), values: [...(values.get(optionLabel(name)) ?? [])].map((value) => ({ name: value })) })),
     variants,
     files: product.images.slice(0, 20).map((image) => ({ originalSource: image.url, alt: image.alt ?? "", contentType: "IMAGE" })),
   };
@@ -124,8 +129,9 @@ export const moveProducts = async (
 
 // ---------- 3. Collections ----------
 
+/** Returns collection handle → Shopify id. */
 export const moveCollections = async (shop: string, snapshot: Snapshot, productIds: Map<string, string>, onlineStoreId: string | undefined, log: Log) => {
-  let count = 0;
+  const ids = new Map<string, string>();
   for (const collection of snapshot.collections) {
     const members = collection.productSourceIds.map((id) => productIds.get(id)).filter(Boolean) as string[];
     const found = await shopifyGql(shop, `query ($q: String!) { collections(first: 1, query: $q) { nodes { id } } }`, { q: `handle:${collection.handle}` });
@@ -134,7 +140,8 @@ export const moveCollections = async (shop: string, snapshot: Snapshot, productI
       const created = await shopifyGql(
         shop,
         `mutation ($input: CollectionInput!) { collectionCreate(input: $input) { collection { id } userErrors { field message } } }`,
-        { input: { title: collection.title, handle: collection.handle, products: members } },
+        // Manual order: the products appear as they did on the old site.
+        { input: { title: collection.title, handle: collection.handle, products: members, sortOrder: "MANUAL" } },
       );
       assertNoUserErrors(`collectionCreate ${collection.handle}`, created.collectionCreate.userErrors);
       id = created.collectionCreate.collection.id as string;
@@ -147,27 +154,49 @@ export const moveCollections = async (shop: string, snapshot: Snapshot, productI
       // "already in collection" is fine on a re-run.
       if (added.collectionAddProducts.userErrors?.length) log("collectionAddProducts notice", { errors: added.collectionAddProducts.userErrors });
     }
+    if (members.length > 1) {
+      // Keep the source order (Shopify does not take it from the create list).
+      const sorted = await shopifyGql(
+        shop,
+        `mutation ($input: CollectionInput!) { collectionUpdate(input: $input) { userErrors { field message } } }`,
+        { input: { id, sortOrder: "MANUAL" } },
+      );
+      if (sorted.collectionUpdate.userErrors?.length) log("collection sort notice", { errors: sorted.collectionUpdate.userErrors });
+      const reordered = await shopifyGql(
+        shop,
+        `mutation ($id: ID!, $moves: [MoveInput!]!) { collectionReorderProducts(id: $id, moves: $moves) { job { id } userErrors { field message } } }`,
+        { id, moves: members.map((productId, i) => ({ id: productId, newPosition: String(i) })) },
+      );
+      if (reordered.collectionReorderProducts.userErrors?.length) log("collection reorder notice", { errors: reordered.collectionReorderProducts.userErrors });
+    }
     if (onlineStoreId) await shopifyGql(shop, PUBLISH, { id, input: [{ publicationId: onlineStoreId }] });
-    count++;
+    ids.set(collection.handle, id);
   }
-  log("collections moved", { count });
+  log("collections moved", { count: ids.size });
+  return ids;
 };
 
 // ---------- 4. Pages ----------
 
+/** Returns page handle → Shopify id. */
 export const movePages = async (shop: string, snapshot: Snapshot, log: Log) => {
-  // Home and shop become the theme's index and collection templates; the rest are pages.
-  const pages = snapshot.pages.filter((p) => p.role !== "home" && p.role !== "shop");
+  // Home and shop become the theme's index and collection templates; blog posts become
+  // articles (blog.ts) and the contact page gets Dawn's contact template (collections.ts); the rest are pages.
+  const pages = snapshot.pages.filter((p) => p.role !== "home" && p.role !== "shop" && p.role !== "blog_post" && p.role !== "product" && !isContactPage(p));
+  const ids = new Map<string, string>();
   for (const page of pages) {
     const found = await shopifyGql(shop, `query ($q: String!) { pages(first: 1, query: $q) { nodes { id } } }`, { q: `handle:${page.handle}` });
     const input = { title: page.title, handle: page.handle, body: page.bodyHtml, isPublished: true };
     const existing = found.pages.nodes[0]?.id;
     const data = existing
-      ? await shopifyGql(shop, `mutation ($id: ID!, $page: PageUpdateInput!) { pageUpdate(id: $id, page: $page) { userErrors { field message } } }`, { id: existing, page: input })
-      : await shopifyGql(shop, `mutation ($page: PageCreateInput!) { pageCreate(page: $page) { userErrors { field message } } }`, { page: input });
-    assertNoUserErrors(`page ${page.handle}`, (data.pageUpdate ?? data.pageCreate).userErrors);
+      ? await shopifyGql(shop, `mutation ($id: ID!, $page: PageUpdateInput!) { pageUpdate(id: $id, page: $page) { page { id } userErrors { field message } } }`, { id: existing, page: input })
+      : await shopifyGql(shop, `mutation ($page: PageCreateInput!) { pageCreate(page: $page) { page { id } userErrors { field message } } }`, { page: input });
+    const result = data.pageUpdate ?? data.pageCreate;
+    assertNoUserErrors(`page ${page.handle}`, result.userErrors);
+    ids.set(page.handle, result.page.id as string);
   }
   log("pages moved", { count: pages.length });
+  return ids;
 };
 
 // ---------- 5. Theme ----------
@@ -179,7 +208,7 @@ const publicUrl = (url: string, moveId: string) =>
 /** Uploads images to Shopify Files and returns source URL → "shopify://shop_images/<file>". */
 const uploadThemeImages = async (shop: string, urls: string[], moveId: string, log: Log) => {
   const map = new Map<string, string>();
-  for (const url of urls) {
+  const uploadOne = async (url: string) => {
     try {
       const created = await shopifyGql(
         shop,
@@ -188,47 +217,99 @@ const uploadThemeImages = async (shop: string, urls: string[], moveId: string, l
       );
       assertNoUserErrors("fileCreate", created.fileCreate.userErrors);
       const id = created.fileCreate.files[0].id;
-      for (let i = 0; i < 20; i++) {
+      for (let i = 0; i < 30; i++) {
         const node = await shopifyGql(shop, `query ($id: ID!) { node(id: $id) { ... on MediaImage { fileStatus image { url } } } }`, { id });
         if (node.node?.fileStatus === "READY" && node.node.image?.url) {
           const file = new URL(node.node.image.url).pathname.split("/").pop();
           map.set(url, `shopify://shop_images/${file}`);
-          break;
+          return;
         }
-        if (node.node?.fileStatus === "FAILED") break;
+        if (node.node?.fileStatus === "FAILED") throw new Error("Shopify could not process the image");
         await sleep(1500);
       }
+      throw new Error("timed out waiting for Shopify to process the image");
     } catch (error) {
       log("theme image skipped", { url, error: (error as Error).message });
     }
-  }
+  };
+  // A few at a time: Shopify processes uploads in parallel, the API cost stays low.
+  const queue = [...urls];
+  await Promise.all(
+    Array.from({ length: Math.min(4, queue.length) }, async () => {
+      for (let url = queue.shift(); url; url = queue.shift()) await uploadOne(url);
+    }),
+  );
   return map;
 };
 
-export const resolveRefs = (value: unknown, images: Map<string, string>): unknown => {
+export const resolveRefs = (value: unknown, images: Map<string, string>, featuredHandle = "", mapUrl?: (url: string) => string): unknown => {
   if (typeof value === "string") {
+    // Button and column links pointing at the old site → their Shopify path.
+    if (mapUrl && /^https?:\/\//.test(value)) return mapUrl(value);
     if (value.startsWith(IMAGE_REF)) return images.get(value.slice(IMAGE_REF.length)) ?? "";
-    if (value.startsWith(COLLECTION_REF)) return value.slice(COLLECTION_REF.length);
+    if (value.startsWith(COLLECTION_REF)) {
+      const handle = value.slice(COLLECTION_REF.length);
+      return handle === FEATURED_COLLECTION ? featuredHandle : handle;
+    }
     return value;
   }
-  if (Array.isArray(value)) return value.map((v) => resolveRefs(v, images));
-  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, resolveRefs(v, images)]));
+  if (Array.isArray(value)) return value.map((v) => resolveRefs(v, images, featuredHandle, mapUrl));
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, resolveRefs(v, images, featuredHandle, mapUrl)]));
   return value;
 };
 
+interface ThemeManifest {
+  files: string[];
+  images: string[];
+  pageTemplates?: PageTemplate[];
+}
+
 /** Theme files with image and collection placeholders resolved (images uploaded to Shopify Files). */
-const buildThemeFiles = async (shop: string, prefix: string, moveId: string, log: Log) => {
-  const manifest = await getJson<{ files: string[]; images: string[] }>(`${prefix}/theme/manifest.json`);
+const buildThemeFiles = async (shop: string, prefix: string, moveId: string, log: Log, featuredHandle: string, mapUrl?: (url: string) => string) => {
+  const manifest = await getJson<ThemeManifest>(`${prefix}/theme/manifest.json`);
   const images = await uploadThemeImages(shop, manifest.images, moveId, log);
   const files: Record<string, string> = {};
   for (const path of manifest.files) {
-    files[path] = JSON.stringify(resolveRefs(await getJson(`${prefix}/theme/${path}`), images), null, 2);
+    const content = await getJson<unknown>(`${prefix}/theme/${path}`);
+    // JSON files are objects with refs to resolve; CSS and other assets are stored as plain strings.
+    files[path] = path.endsWith(".json") ? JSON.stringify(resolveRefs(content, images, featuredHandle, mapUrl), null, 2) : String(content);
   }
   return { files, images: images.size };
 };
 
-export const moveTheme = async (shop: string, prefix: string, moveId: string, themeName: string, log: Log, heartbeat?: () => Promise<void>) => {
-  const { files, images } = await buildThemeFiles(shop, prefix, moveId, log);
+/** Pages the Designer captured get their own template (templates/page.<suffix>.json). */
+export const applyPageTemplates = async (shop: string, prefix: string, snapshot: Snapshot, log: Log) => {
+  const manifest = await getJson<ThemeManifest>(`${prefix}/theme/manifest.json`);
+  let count = 0;
+  for (const template of manifest.pageTemplates ?? []) {
+    const page = snapshot.pages.find((p) => p.sourceUrl.replace(/\/$/, "") === template.sourceUrl.replace(/\/$/, ""));
+    if (!page || page.role === "home" || page.role === "shop") continue;
+    const found = await shopifyGql(shop, `query ($q: String!) { pages(first: 1, query: $q) { nodes { id } } }`, { q: `handle:${page.handle}` });
+    const id = found.pages.nodes[0]?.id;
+    if (!id) continue;
+    const data = await shopifyGql(
+      shop,
+      `mutation ($id: ID!, $page: PageUpdateInput!) { pageUpdate(id: $id, page: $page) { userErrors { field message } } }`,
+      { id, page: { templateSuffix: template.suffix } },
+    );
+    assertNoUserErrors(`page template ${page.handle}`, data.pageUpdate.userErrors);
+    count++;
+  }
+  log("page templates applied", { count });
+  return count;
+};
+
+export const moveTheme = async (
+  shop: string,
+  prefix: string,
+  moveId: string,
+  themeName: string,
+  log: Log,
+  heartbeat?: () => Promise<void>,
+  featuredHandle = "",
+  mapUrl?: (url: string) => string,
+) => {
+  const { files, images } = await buildThemeFiles(shop, prefix, moveId, log, featuredHandle, mapUrl);
 
   // Preferred: Theme Access password + Shopify CLI (no exemption needed).
   const password = themeAccessPassword(shop);

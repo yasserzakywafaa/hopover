@@ -14,7 +14,7 @@ export const summarizeSnapshot = (snapshot: Snapshot): Partial<MoveSummary> => {
       products: snapshot.stats.productsFound ?? products.length,
       variants: products.reduce((sum, p) => sum + Math.max(1, p.variants.length), 0),
       images: products.reduce((sum, p) => sum + p.images.length, 0) + snapshot.pages.reduce((sum, p) => sum + p.images.length, 0),
-      pages: snapshot.pages.length,
+      pages: snapshot.pages.filter((p) => p.role !== "blog_post").length,
       collections: snapshot.collections.length,
       reviews: products.reduce((sum, p) => sum + p.reviews.length, 0),
       urls: snapshot.urls.length,
@@ -44,8 +44,6 @@ export const summarizeDesign = (capture: DesignCapture, theme: ThemeFiles): Part
   ].slice(0, 6);
   const heading = toShopifyFont(home.fonts.heading.family, home.fonts.heading.weight, "heading");
   const body = toShopifyFont(home.fonts.body.family, home.fonts.body.weight, "body");
-  const pretty = (handle: string) =>
-    handle.replace(/_[a-z]\d$/, "").replace(/_/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
   // "adobe-garamond-pro" → "Adobe Garamond Pro"
   const family = (name: string) => name.replace(/[-_]+/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
   return {
@@ -54,11 +52,12 @@ export const summarizeDesign = (capture: DesignCapture, theme: ThemeFiles): Part
       fonts: {
         heading: family(home.fonts.heading.family),
         body: family(home.fonts.body.family),
-        headingShopify: pretty(heading.handle),
-        bodyShopify: pretty(body.handle),
+        headingShopify: heading.family,
+        bodyShopify: body.family,
       },
       sections: theme.sectionKinds,
-      screens: capture.pages.map((p) => p.role),
+      // The status page knows these roles; extra content pages only feed page templates.
+      screens: capture.pages.map((p) => p.role).filter((role) => ["home", "shop", "product", "about"].includes(role)),
       fontSwaps: theme.notes.filter((note) => note.startsWith("Font ")),
     },
   };

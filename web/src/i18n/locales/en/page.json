@@ -362,7 +362,14 @@
       "shopifyProductsN": "Creating your products on Shopify · {{n}}",
       "shopifyCollections": "Creating your collections",
       "shopifyPages": "Creating your pages",
-      "shopifyTheme": "Installing your design on the Shopify theme"
+      "shopifyTheme": "Installing your design on the Shopify theme",
+      "score": "Comparing your Shopify preview with your site",
+      "pagesN": "Reading your pages · {{n}} read so far",
+      "blog": "Reading your blog",
+      "blogN": "Reading your blog · {{n}} posts read",
+      "shopifyBlog": "Moving your blog posts",
+      "shopifyMenus": "Building your menus",
+      "shopifyRedirects": "Redirecting your old links"
     },
     "pages": {
       "home": "Home",
@@ -421,7 +428,13 @@
         "member_areas": "Member areas and courses are not moved.",
         "over_1000_products": "Over 1,000 products: a person will prepare a quote.",
         "custom_code": "Some third-party scripts will need to be added again in Shopify.",
-        "no_about_page": "We didn't find an About page."
+        "no_about_page": "We didn't find an About page.",
+        "low_fidelity": "Your preview doesn't match your current site closely enough yet. A person on our team is fine-tuning it, nothing for you to do.",
+        "events": "Event listings are not moved; Shopify needs an app for events.",
+        "custom_forms": "Custom forms are not moved; Shopify needs a form app.",
+        "donations": "Donation blocks are not moved.",
+        "subscriptions": "Subscription products need a Shopify subscriptions app.",
+        "code_injection": "Embedded code (widgets, scripts) is not moved and needs to be added again in Shopify."
       }
     },
     "waiting": {
@@ -461,6 +474,33 @@
       "desktop": "Desktop",
       "mobile": "Phone",
       "drag": "Drag to compare before and after"
+    },
+    "fidelity": {
+      "label": "Match score",
+      "title": "How close it looks",
+      "body": "We compare each page of your Shopify preview with your current site, picture by picture, and check the details that matter.",
+      "outOf": "/100",
+      "aria": "Match score: {{score}} out of 100",
+      "verdict": {
+        "high": "Very close to your current site",
+        "mid": "Close, a few details to adjust",
+        "low": "Still being fine-tuned by our team"
+      },
+      "pictures": "Pictures",
+      "details": "Details",
+      "detailsCount": "{{ok}} of {{total}} match",
+      "ok": "Matches",
+      "fix": "Being fixed",
+      "checks": {
+        "logo": "Your logo in the header",
+        "colors": "Background colour",
+        "fonts": "Fonts",
+        "menu": "Menu",
+        "hero": "Hero banner",
+        "placeholders": "No template filler text",
+        "products": "Products on the home page",
+        "buttons": "Button labels"
+      }
     }
   },
   "installApp": {
