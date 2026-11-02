@@ -91,6 +91,35 @@ export interface MoveSummary {
   };
   /** Pages with a Shopify ("after") screenshot, set by the Checker. */
   compare?: { roles: string[] };
+  /** How closely the Shopify preview matches the source site, set by the Checker. */
+  fidelity?: Fidelity;
+}
+
+/** Keys of the Checker's storefront checks (the web translates each one). */
+export type FidelityCheckKey = "logo" | "colors" | "fonts" | "menu" | "hero" | "placeholders" | "products" | "buttons";
+
+export interface FidelityCheck {
+  key: FidelityCheckKey;
+  ok: boolean;
+  /** Plain-English facts behind the result (for our team; the web shows a translated label). */
+  detail: string;
+}
+
+/** Visual similarity of one page at one width, 0–100. */
+export interface FidelityVisual {
+  role: string;
+  device: "desktop" | "mobile";
+  score: number;
+}
+
+/**
+ * The Checker's verdict, 0–100: 60% visual similarity (average over pages
+ * and widths) + 40% share of storefront checks passed. A signal, not a gate.
+ */
+export interface Fidelity {
+  score: number;
+  visual: FidelityVisual[];
+  checks: FidelityCheck[];
 }
 
 /** What GET /api/v1/moves/:token returns (no email, no IP). */

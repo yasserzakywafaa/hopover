@@ -362,7 +362,8 @@
       "shopifyProductsN": "Deine Produkte werden in Shopify angelegt · {{n}}",
       "shopifyCollections": "Deine Kollektionen werden angelegt",
       "shopifyPages": "Deine Seiten werden angelegt",
-      "shopifyTheme": "Dein Design wird im Shopify-Theme eingerichtet"
+      "shopifyTheme": "Dein Design wird im Shopify-Theme eingerichtet",
+      "score": "Deine Shopify-Vorschau wird mit deiner Website verglichen"
     },
     "pages": {
       "home": "Startseite",
@@ -421,7 +422,8 @@
         "member_areas": "Mitgliederbereiche und Kurse werden nicht übernommen.",
         "over_1000_products": "Über 1'000 Produkte: Eine Person erstellt ein Angebot.",
         "custom_code": "Einige Drittanbieter-Skripte müssen in Shopify neu eingebunden werden.",
-        "no_about_page": "Wir haben keine Über-uns-Seite gefunden."
+        "no_about_page": "Wir haben keine Über-uns-Seite gefunden.",
+        "low_fidelity": "Deine Vorschau entspricht deiner jetzigen Website noch nicht genau genug. Jemand aus unserem Team feilt daran, du musst nichts tun."
       }
     },
     "waiting": {
@@ -461,6 +463,33 @@
       "desktop": "Desktop",
       "mobile": "Handy",
       "drag": "Ziehen, um vorher und nachher zu vergleichen"
+    },
+    "fidelity": {
+      "label": "Übereinstimmung",
+      "title": "So nah dran ist es",
+      "body": "Wir vergleichen jede Seite deiner Shopify-Vorschau Bild für Bild mit deiner jetzigen Website und prüfen die wichtigen Details.",
+      "outOf": "/100",
+      "aria": "Übereinstimmung: {{score}} von 100",
+      "verdict": {
+        "high": "Sehr nah an deiner jetzigen Website",
+        "mid": "Nah dran, ein paar Details fehlen noch",
+        "low": "Unser Team feilt noch daran"
+      },
+      "pictures": "Bilder",
+      "details": "Details",
+      "detailsCount": "{{ok}} von {{total}} passen",
+      "ok": "Passt",
+      "fix": "Wird behoben",
+      "checks": {
+        "logo": "Dein Logo im Header",
+        "colors": "Hintergrundfarbe",
+        "fonts": "Schriften",
+        "menu": "Menü",
+        "hero": "Titelbild",
+        "placeholders": "Kein Platzhaltertext",
+        "products": "Produkte auf der Startseite",
+        "buttons": "Button-Texte"
+      }
     }
   },
   "installApp": {

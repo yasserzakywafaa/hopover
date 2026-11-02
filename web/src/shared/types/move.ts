@@ -39,6 +39,17 @@ export interface MoveSummary {
     fontSwaps: string[];
   };
   compare?: { roles: string[] };
+  /** How closely the Shopify preview matches the source site (Checker), 0–100. */
+  fidelity?: Fidelity;
+}
+
+export type FidelityCheckKey = "logo" | "colors" | "fonts" | "menu" | "hero" | "placeholders" | "products" | "buttons";
+
+export interface Fidelity {
+  /** 60% visual similarity + 40% checks passed. */
+  score: number;
+  visual: { role: string; device: "desktop" | "mobile"; score: number }[];
+  checks: { key: FidelityCheckKey; ok: boolean; detail: string }[];
 }
 
 export interface PublicMove {

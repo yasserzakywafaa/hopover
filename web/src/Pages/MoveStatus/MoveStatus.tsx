@@ -3,6 +3,7 @@ import { MoveStatusContextProvider, useMoveStatusContext } from "./store/Provide
 
 import BeforeAfter from "./features/BeforeAfter";
 import DesignExtract from "./features/DesignExtract";
+import FidelityScore from "./features/FidelityScore";
 import FoundStats from "./features/FoundStats";
 import MoveHeader from "./features/MoveHeader";
 import Page from "src/components/shared/Page/Page";
@@ -58,6 +59,7 @@ const MoveStatusContent = () => {
       {move.status === "needs_person" && <NeedsPersonPanel />}
       {move.preview && <PreviewReadyPanel preview={move.preview} />}
       {summary?.compare?.roles.length ? <BeforeAfter token={token} roles={summary.compare.roles} /> : null}
+      {move.preview && summary?.fidelity ? <FidelityScore fidelity={summary.fidelity} /> : null}
       <FoundStats found={summary?.found} />
       {summary?.design?.screens.length ? <StoreScreens token={token} screens={summary.design.screens} host={host} /> : null}
       {summary?.design && <DesignExtract design={summary.design} />}
