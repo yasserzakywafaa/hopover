@@ -1,0 +1,103 @@
+{
+  "products": [
+    {
+      "id": "6650a1f2c4e1a23b5d7e9f01",
+      "type": "PHYSICAL",
+      "storePageId": "6650a0aac4e1a23b5d7e9e00",
+      "name": "Linen Apron",
+      "description": "<p>Stonewashed linen apron with <strong>two pockets</strong>.</p>",
+      "url": "https://studio-example.squarespace.com/shop/p/linen-apron",
+      "urlSlug": "linen-apron",
+      "tags": ["linen", "kitchen"],
+      "isVisible": true,
+      "seoOptions": { "title": "Linen Apron | Studio", "description": "A stonewashed linen apron." },
+      "variantAttributes": ["Colour", "Size"],
+      "variants": [
+        {
+          "id": "6650a1f2c4e1a23b5d7e9f11",
+          "sku": "APR-NAT-S",
+          "pricing": {
+            "basePrice": { "currency": "GBP", "value": "48.00" },
+            "salePrice": { "currency": "GBP", "value": "0.00" },
+            "onSale": false
+          },
+          "stock": { "quantity": 12, "unlimited": false },
+          "attributes": { "Colour": "Natural", "Size": "S" },
+          "shippingMeasurements": {
+            "weight": { "unit": "POUND", "value": 1.0 },
+            "dimensions": { "unit": "INCH", "length": 10, "width": 8, "height": 1 }
+          },
+          "image": {
+            "id": "6650a1f2c4e1a23b5d7e9f21",
+            "url": "https://images.squarespace-cdn.com/content/v1/abc/apron-natural.jpg",
+            "altText": "Natural linen apron",
+            "orderIndex": 0
+          }
+        },
+        {
+          "id": "6650a1f2c4e1a23b5d7e9f12",
+          "sku": "APR-RUST-M",
+          "pricing": {
+            "basePrice": { "currency": { "currencyCode": "GBP", "defaultFractionDigits": 2, "symbol": "£" }, "value": 48.0 },
+            "salePrice": { "currency": "GBP", "value": 39.5 },
+            "onSale": true
+          },
+          "stock": { "quantity": 0, "unlimited": false },
+          "attributes": { "Colour": "Rust", "Size": "M" },
+          "shippingMeasurements": { "weight": { "unit": "POUND", "value": 1.0 }, "dimensions": null },
+          "image": null
+        }
+      ],
+      "images": [
+        {
+          "id": "6650a1f2c4e1a23b5d7e9f22",
+          "url": "https://images.squarespace-cdn.com/content/v1/abc/apron-rust.jpg",
+          "altText": "IMG_2231.jpg",
+          "orderIndex": 1,
+          "availableFormats": ["100w", "300w", "1000w"]
+        },
+        {
+          "id": "6650a1f2c4e1a23b5d7e9f21",
+          "url": "https://images.squarespace-cdn.com/content/v1/abc/apron-natural.jpg",
+          "altText": "Natural linen apron",
+          "orderIndex": 0,
+          "availableFormats": ["100w", "300w", "1000w"]
+        }
+      ],
+      "createdOn": "2026-05-24T10:00:00Z",
+      "modifiedOn": "2026-10-01T09:00:00Z"
+    },
+    {
+      "id": "6650a1f2c4e1a23b5d7e9f02",
+      "type": "PHYSICAL",
+      "storePageId": "6650a0aac4e1a23b5d7e9e00",
+      "name": "Winter Candle (coming soon)",
+      "description": "<p>Scheduled for December.</p>",
+      "url": "/shop/p/winter-candle",
+      "urlSlug": "winter-candle",
+      "tags": null,
+      "isVisible": false,
+      "seoOptions": { "title": null, "description": null },
+      "variantAttributes": [],
+      "variants": [
+        {
+          "id": "6650a1f2c4e1a23b5d7e9f13",
+          "sku": "CND-WIN",
+          "pricing": { "basePrice": { "currency": "GBP", "value": 22 }, "salePrice": null, "onSale": false },
+          "stock": { "quantity": 40, "unlimited": false },
+          "attributes": {},
+          "shippingMeasurements": { "weight": { "unit": "KILOGRAM", "value": 0.4 }, "dimensions": null },
+          "image": null
+        }
+      ],
+      "images": [],
+      "createdOn": "2026-09-01T10:00:00Z",
+      "modifiedOn": "2026-10-02T09:00:00Z"
+    }
+  ],
+  "pagination": {
+    "hasNextPage": true,
+    "nextPageCursor": "ewogICJhIiA6ICI2NjUwYTFmMmM0ZTFhMjNiNWQ3ZTlmMDIiLAogICJiIiA6ICJJRCIKfQ",
+    "nextPageUrl": "/v2/commerce/products?cursor=ewogICJhIiA6ICI2NjUwYTFmMmM0ZTFhMjNiNWQ3ZTlmMDIiLAogICJiIiA6ICJJRCIKfQ"
+  }
+}

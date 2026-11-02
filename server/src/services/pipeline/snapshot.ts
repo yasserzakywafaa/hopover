@@ -52,6 +52,13 @@ export interface SnapshotProduct {
   tags: string[];
   reviews: SnapshotReview[];
   seo: { title?: string; description?: string };
+  /**
+   * True when the product is not for sale on the source site: hidden or
+   * unpublished (scheduled products included), or on a disabled store page.
+   * Only the paid move's full sources (Commerce API, product CSV) see such
+   * products; the public read never sets it. Absent means visible.
+   */
+  hidden?: boolean;
 }
 
 /**
