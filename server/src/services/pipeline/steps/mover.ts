@@ -115,8 +115,14 @@ export const moverStep: PipelineStep = {
         progress(n + 6, total, "shopifyTheme"),
         featured.handle,
         mapLinkHref(snapshot),
+        // Merchant store: only their own Theme Access password. A pool store standing in (tests) uses the pool's.
         full
-          ? { publish: false, themeAccessPassword: move.target?.themeAccessPasswordEnc ? decryptSecret(move.target.themeAccessPasswordEnc) : null }
+          ? {
+              publish: false,
+              ...(move.target?.via === "oauth"
+                ? { themeAccessPassword: move.target.themeAccessPasswordEnc ? decryptSecret(move.target.themeAccessPasswordEnc) : null }
+                : {}),
+            }
           : {},
       );
       await applyPageTemplates(shop, prefix, snapshot, log);

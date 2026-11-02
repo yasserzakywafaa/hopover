@@ -1,4 +1,8 @@
-import { FullMoveError, applyStripeEvent, connectDevStore, connectStore, markPaid, setThemeAccessPassword, startFullMove } from "../services/moves/fullMove";
+import { CommerceApiError, checkApiKey } from "../services/pipeline/sources/squarespace/commerceApi";
+import { CsvError, parseProductCsv } from "../services/pipeline/sources/squarespace/productCsv";
+import { FullMoveError, applyStripeEvent, connectDevStore, connectStore, markPaid, setProductSource, setThemeAccessPassword, startFullMove } from "../services/moves/fullMove";
+import { getJson, putObject } from "../services/storage/objectStore";
+import multer from "multer";
 import { NextFunction, Request, Response } from "express";
 import { PAID_TIERS, PaidTier } from "../models/types";
 import { PaymentError, createCheckout, parseWebhook } from "../services/payments/checkout";
@@ -160,3 +164,75 @@ export const adminConnectDevStoreHandler = async (request: Request, response: Re
     next(error);
   }
 };
+
+const csvUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 20 * 1024 * 1024, files: 1 } });
+
+/** The currency the preview read on the site (the CSV export has none). */
+const siteCurrency = async (snapshotKey?: string) => {
+  if (!snapshotKey) return undefined;
+  const snapshot = await getJson<{ site?: { currency?: string } }>(snapshotKey).catch(() => undefined);
+  return snapshot?.site?.currency;
+};
+
+/** POST /api/v1/moves/:token/source { kind: "api", apiKey } | { kind: "public" } */
+export const sourceHandler = async (request: Request, response: Response, next: NextFunction) => {
+  try {
+    const found = await moveFromToken(request, response);
+    if (!found) return;
+    const { move } = found;
+    if (move.phase === "full") return void response.status(409).json({ error: "already_running" });
+    const kind = request.body?.kind;
+    if (kind === "public") {
+      await setProductSource(move._id, { kind: "public" });
+    } else if (kind === "api") {
+      const apiKey = String(request.body?.apiKey ?? "").trim();
+      if (apiKey.length < 16 || apiKey.length > 200) return void response.status(422).json({ error: "invalid_api_key" });
+      const checked = await checkApiKey(apiKey).catch((error) => {
+        if (error instanceof CommerceApiError) return { ok: false as const, error: error.code };
+        throw error;
+      });
+      if (!checked.ok) return void response.status(checked.error === "rate_limited" || checked.error === "upstream_error" ? 503 : 422).json({ error: checked.error });
+      await setProductSource(move._id, {
+        kind: "api",
+        squarespaceApiKeyEnc: encryptSecret(apiKey),
+        productsInSource: checked.productsInSource,
+        hiddenProducts: checked.hiddenProducts,
+      });
+    } else {
+      return void response.status(400).json({ error: "invalid_kind" });
+    }
+    response.json(toPublicMove((await getMoveById(move._id))!));
+  } catch (error) {
+    next(error);
+  }
+};
+
+/** POST /api/v1/moves/:token/source/csv (multipart, field "file"): Squarespace product export. */
+export const sourceCsvHandler = [
+  csvUpload.single("file"),
+  async (request: Request, response: Response, next: NextFunction) => {
+    try {
+      const found = await moveFromToken(request, response);
+      if (!found) return;
+      const { move } = found;
+      if (move.phase === "full") return void response.status(409).json({ error: "already_running" });
+      const file = (request as Request & { file?: Express.Multer.File }).file;
+      if (!file?.buffer?.length) return void response.status(422).json({ error: "invalid_csv" });
+      const text = file.buffer.toString("utf8");
+      let parsed;
+      try {
+        parsed = parseProductCsv(text, { currency: await siteCurrency(move.snapshotKey), siteUrl: move.sourceUrl });
+      } catch (error) {
+        if (error instanceof CsvError) return void response.status(422).json({ error: "invalid_csv", detail: error.message });
+        throw error;
+      }
+      if (!parsed.products.length) return void response.status(422).json({ error: "invalid_csv", detail: "No products in the file" });
+      const csvKey = `moves/${move._id.toHexString()}/products.csv`;
+      await putObject(csvKey, text, "text/csv");
+      await setProductSource(move._id, { kind: "csv", csvKey, productsInSource: parsed.products.length, hiddenProducts: parsed.hidden });
+      response.json(toPublicMove((await getMoveById(move._id))!));
+    } catch (error) {
+      next(error);
+    }
+  },
+];

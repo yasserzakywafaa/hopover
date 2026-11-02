@@ -35,7 +35,8 @@ export const buildStoreReport = async (
   const mismatches: string[] = [];
 
   // Products by handle, 25 per request.
-  const handles = snapshot.products.map((p) => p.handle);
+  // Gift cards are not moved on purpose (Shopify has its own); they are in the "not moved" notes.
+  const handles = snapshot.products.filter((p) => p.kind !== "gift_card").map((p) => p.handle);
   let moved = 0;
   for (let i = 0; i < handles.length; i += 25) {
     const batch = handles.slice(i, i + 25);

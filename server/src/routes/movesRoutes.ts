@@ -24,6 +24,8 @@ movesRouter.get(END_POINTS.ADMIN.MOVES, adminAuthMiddleware, MovesController.lis
 // Paid full move (PAID_MOVE.md)
 const paidLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 30, standardHeaders: true, legacyHeaders: false, message: { error: "too_many_requests" } });
 movesRouter.post(END_POINTS.MOVES.CHECKOUT, paidLimiter, PaidMove.checkoutHandler);
+movesRouter.post(END_POINTS.MOVES.SOURCE, paidLimiter, PaidMove.sourceHandler);
+movesRouter.post(END_POINTS.MOVES.SOURCE_CSV, paidLimiter, ...PaidMove.sourceCsvHandler);
 movesRouter.post(END_POINTS.MOVES.THEME_ACCESS, paidLimiter, PaidMove.themeAccessHandler);
 movesRouter.post(END_POINTS.MOVES.FULL, paidLimiter, PaidMove.startFullHandler);
 movesRouter.get(END_POINTS.SHOPIFY.INSTALL, paidLimiter, PaidMove.shopifyInstallHandler);
