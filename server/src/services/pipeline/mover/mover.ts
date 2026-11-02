@@ -5,6 +5,7 @@ import { Snapshot, SnapshotProduct } from "../snapshot";
 import CONFIG from "../../../config";
 import { OBJECT_URL_PREFIX } from "../designer/capture";
 import { getJson } from "../../storage/objectStore";
+import { isContactPage } from "./links";
 import { pushThemeWithCli, themeAccessPassword } from "../../shopify/themeCli";
 
 type Log = (message: string, extra?: Record<string, unknown>) => void;
@@ -19,6 +20,7 @@ export const REQUIRED_SCOPES = [
   "write_files",
   "write_content",
   "write_themes",
+  "write_online_store_navigation", // menus + URL redirects
 ];
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -124,8 +126,9 @@ export const moveProducts = async (
 
 // ---------- 3. Collections ----------
 
+/** Returns collection handle → Shopify id. */
 export const moveCollections = async (shop: string, snapshot: Snapshot, productIds: Map<string, string>, onlineStoreId: string | undefined, log: Log) => {
-  let count = 0;
+  const ids = new Map<string, string>();
   for (const collection of snapshot.collections) {
     const members = collection.productSourceIds.map((id) => productIds.get(id)).filter(Boolean) as string[];
     const found = await shopifyGql(shop, `query ($q: String!) { collections(first: 1, query: $q) { nodes { id } } }`, { q: `handle:${collection.handle}` });
@@ -148,26 +151,33 @@ export const moveCollections = async (shop: string, snapshot: Snapshot, productI
       if (added.collectionAddProducts.userErrors?.length) log("collectionAddProducts notice", { errors: added.collectionAddProducts.userErrors });
     }
     if (onlineStoreId) await shopifyGql(shop, PUBLISH, { id, input: [{ publicationId: onlineStoreId }] });
-    count++;
+    ids.set(collection.handle, id);
   }
-  log("collections moved", { count });
+  log("collections moved", { count: ids.size });
+  return ids;
 };
 
 // ---------- 4. Pages ----------
 
+/** Returns page handle → Shopify id. */
 export const movePages = async (shop: string, snapshot: Snapshot, log: Log) => {
-  // Home and shop become the theme's index and collection templates; the rest are pages.
-  const pages = snapshot.pages.filter((p) => p.role !== "home" && p.role !== "shop");
+  // Home and shop become the theme's index and collection templates; blog posts become
+  // articles (blog.ts) and the contact page gets Dawn's contact template (collections.ts); the rest are pages.
+  const pages = snapshot.pages.filter((p) => p.role !== "home" && p.role !== "shop" && p.role !== "blog_post" && p.role !== "product" && !isContactPage(p));
+  const ids = new Map<string, string>();
   for (const page of pages) {
     const found = await shopifyGql(shop, `query ($q: String!) { pages(first: 1, query: $q) { nodes { id } } }`, { q: `handle:${page.handle}` });
     const input = { title: page.title, handle: page.handle, body: page.bodyHtml, isPublished: true };
     const existing = found.pages.nodes[0]?.id;
     const data = existing
-      ? await shopifyGql(shop, `mutation ($id: ID!, $page: PageUpdateInput!) { pageUpdate(id: $id, page: $page) { userErrors { field message } } }`, { id: existing, page: input })
-      : await shopifyGql(shop, `mutation ($page: PageCreateInput!) { pageCreate(page: $page) { userErrors { field message } } }`, { page: input });
-    assertNoUserErrors(`page ${page.handle}`, (data.pageUpdate ?? data.pageCreate).userErrors);
+      ? await shopifyGql(shop, `mutation ($id: ID!, $page: PageUpdateInput!) { pageUpdate(id: $id, page: $page) { page { id } userErrors { field message } } }`, { id: existing, page: input })
+      : await shopifyGql(shop, `mutation ($page: PageCreateInput!) { pageCreate(page: $page) { page { id } userErrors { field message } } }`, { page: input });
+    const result = data.pageUpdate ?? data.pageCreate;
+    assertNoUserErrors(`page ${page.handle}`, result.userErrors);
+    ids.set(page.handle, result.page.id as string);
   }
   log("pages moved", { count: pages.length });
+  return ids;
 };
 
 // ---------- 5. Theme ----------

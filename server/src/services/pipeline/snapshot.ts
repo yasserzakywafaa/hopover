@@ -72,6 +72,13 @@ export interface SnapshotPage {
   /** Main content as cleaned HTML (scripts and Squarespace chrome removed). */
   bodyHtml: string;
   images: SnapshotImage[];
+  /** Blog posts (role "blog_post") only. */
+  blogHandle?: string;
+  publishedAt?: string;
+  author?: string;
+  excerpt?: string;
+  imageUrl?: string;
+  tags?: string[];
 }
 
 export interface SnapshotNavLink {
@@ -93,11 +100,13 @@ export interface Snapshot {
     logoUrl?: string;
     faviconUrl?: string;
     socialLinks: string[];
+    contact?: { phone?: string; email?: string; address?: string };
   };
   navigation: { header: SnapshotNavLink[]; footer: SnapshotNavLink[] };
   pages: SnapshotPage[];
   products: SnapshotProduct[];
   collections: SnapshotCollection[];
+  blogs?: { handle: string; title: string; sourceUrl: string }[];
   /** Every URL found (sitemap + crawl) for the redirect map. */
   urls: string[];
   /** Things we saw but will not move (brief §7), shown before payment. */
