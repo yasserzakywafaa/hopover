@@ -5,6 +5,7 @@ import CONFIG from "./config";
 import { agendaInit, stopAgenda } from "./services/agenda/agendaService";
 import { requeueRunningJobs } from "./services/pipeline/orchestrator";
 import compression from "compression";
+import assetsRoutes from "./routes/assetsRoutes";
 import contactRoutes from "./routes/contactRoutes";
 import cookieParser from "cookie-parser";
 import handleCorsConfig from "./cors-config";
@@ -93,6 +94,7 @@ expressApp.get("/health", (_req: Request, res: Response) => {
 });
 
 // Mount API routes
+expressApp.use(assetsRoutes);
 expressApp.use(contactRoutes);
 expressApp.use(paymentsRoutes);
 expressApp.use(movesRoutes);

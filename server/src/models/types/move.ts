@@ -57,7 +57,7 @@ export interface Move {
   themeKey?: string;
   /** Font swaps and other things a person should know about the design. */
   designNotes?: string[];
-  shopify?: { storeDomain: string; previewPassword: string };
+  shopify?: { storeDomain: string; previewPassword: string; themeId?: string };
   /** Small, merchant-safe facts about the move, shown on the status page. */
   summary?: MoveSummary;
   metrics: MoveMetrics;
