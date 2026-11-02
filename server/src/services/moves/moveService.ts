@@ -5,9 +5,12 @@ import {
   MoveStepName,
   MoveStepStatus,
   MoveSummary,
+  PAID_TIERS,
+  PaidTier,
   PublicMove,
   StepProgress,
 } from "../../models/types";
+import { isStripeConfigured } from "../payments/stripeClient";
 import { DBCollectionsEnum, getCollection } from "../../models/mongoDb";
 import { createMoveToken, hashMoveToken } from "./moveToken";
 
@@ -139,6 +142,20 @@ const stepFraction = (step: MoveStep, now: number, name: MoveStepName): number =
   return Math.min(0.9, elapsed / (TYPICAL_MINUTES[name] * 1.5));
 };
 
+/** The plan a store needs, by products found on the site (pricing page limits). */
+export const offerFor = (move: Move): PublicMove["offer"] => {
+  const products = move.productSource?.productsInSource ?? move.summary?.found?.products;
+  if (products === undefined) return undefined;
+  const tier = (Object.keys(PAID_TIERS) as PaidTier[]).find((t) => products <= PAID_TIERS[t].maxProducts);
+  return tier ? { tier, priceUsd: PAID_TIERS[tier].priceUsd, products } : { quote: true, products };
+};
+
+/** What still blocks the full move. */
+export const fullMissing = (move: Move): ("payment" | "store")[] => [
+  ...(move.payment?.status === "paid" ? [] : (["payment"] as const)),
+  ...(move.target?.connectedAt ? [] : (["store"] as const)),
+];
+
 export const toPublicMove = (move: Move): PublicMove => {
   const now = Date.now();
   const totalWeight = MOVE_STEPS.reduce((sum, name) => sum + TYPICAL_MINUTES[name], 0);
@@ -146,7 +163,7 @@ export const toPublicMove = (move: Move): PublicMove => {
   let minutesLeft = 0;
 
   const stalled =
-    move.status === "running" && now - new Date(move.updatedAt).getTime() > STALLED_AFTER_MS;
+    (move.status === "running" || move.status === "moving") && now - new Date(move.updatedAt).getTime() > STALLED_AFTER_MS;
 
   const steps = MOVE_STEPS.map((name) => {
     const step = move.steps[name];
@@ -165,14 +182,33 @@ export const toPublicMove = (move: Move): PublicMove => {
     };
   });
 
+  const phase = move.phase ?? "preview";
+  const running = move.status === "running" || move.status === "moving";
   return {
     sourceUrl: move.sourceUrl,
     tier: move.tier,
     status: move.status,
+    phase,
+    paymentsEnabled: isStripeConfigured,
+    offer: offerFor(move),
+    payment: move.payment && {
+      status: move.payment.status,
+      tier: move.payment.tier,
+      amountTotal: move.payment.amountTotal,
+      currency: move.payment.currency,
+      paidAt: move.payment.paidAt,
+    },
+    target: move.target && { shop: move.target.shop, connectedAt: move.target.connectedAt, themeAccess: Boolean(move.target.themeAccessPasswordEnc) },
+    productSource: move.productSource && {
+      kind: move.productSource.kind,
+      productsInSource: move.productSource.productsInSource,
+      hiddenProducts: move.productSource.hiddenProducts,
+    },
+    fullMissing: phase === "preview" && move.status === "preview_ready" ? fullMissing(move) : undefined,
     squarespaceVersion: move.squarespaceVersion,
     steps,
-    percent: move.status === "preview_ready" ? 100 : Math.round((weighted / totalWeight) * 100),
-    minutesLeft: move.status === "running" && !stalled ? Math.max(1, Math.ceil(minutesLeft)) : undefined,
+    percent: move.status === "preview_ready" || move.status === "moved" ? 100 : Math.round((weighted / totalWeight) * 100),
+    minutesLeft: running && !stalled ? Math.max(1, Math.ceil(minutesLeft)) : undefined,
     stalled,
     summary: move.summary,
     preview:

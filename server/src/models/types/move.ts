@@ -24,7 +24,71 @@ export interface MoveStep {
 }
 
 export type MoveTier = "preview" | "switch" | "standard";
-export type MoveStatus = "running" | "preview_ready" | "needs_person" | "failed";
+/**
+ * preview_ready: the free preview is done (pay to continue).
+ * moving / moved: the paid full move into the merchant's own Shopify store.
+ */
+export type MoveStatus = "running" | "preview_ready" | "needs_person" | "failed" | "moving" | "moved";
+
+/** "preview" runs on our dev store pool; "full" runs after payment into the merchant's own store. */
+export type MovePhase = "preview" | "full";
+export type PaidTier = "switch" | "standard";
+
+/** Fixed prices (USD) and product limits, matching the pricing page. Over 1,000 products: quote. */
+export const PAID_TIERS: Record<PaidTier, { priceUsd: number; maxProducts: number }> = {
+  switch: { priceUsd: 49, maxProducts: 100 },
+  standard: { priceUsd: 649, maxProducts: 1000 },
+};
+
+/** Where the full move reads products from: Squarespace Commerce API key, product CSV export, or the public site. */
+export type ProductSource = "api" | "csv" | "public";
+
+export interface MovePayment {
+  status: "pending" | "paid" | "refunded";
+  tier: PaidTier;
+  /** Minor units (cents), as Stripe reports it. */
+  amountTotal: number;
+  currency: string;
+  via: "stripe" | "admin";
+  sessionId?: string;
+  paymentIntentId?: string;
+  paidAt?: Date;
+}
+
+/** The merchant's own Shopify store (OAuth install of the Hopover app). Secrets are AES-256-GCM encrypted. */
+export interface MoveTarget {
+  shop: string;
+  via: "oauth" | "dev-pool";
+  accessTokenEnc?: string;
+  scopes?: string[];
+  connectedAt?: Date;
+  /** Optional Theme Access password the merchant pasted (fallback for theme upload). */
+  themeAccessPasswordEnc?: string;
+}
+
+export interface MoveProductSource {
+  kind: ProductSource;
+  squarespaceApiKeyEnc?: string;
+  /** Object-store key of the uploaded product CSV. */
+  csvKey?: string;
+  /** Products the source reports (incl. hidden ones for api/csv). */
+  productsInSource?: number;
+  hiddenProducts?: number;
+  checkedAt?: Date;
+}
+
+/** What the full move did, for the merchant's handover checklist. */
+export interface FullMoveReport {
+  products: { inSource: number; moved: number; hidden: number };
+  collections: number;
+  pages: number;
+  articles: number;
+  menus: number;
+  redirects: { created: number; existing: number; unmapped: number };
+  theme?: { id: string; published: boolean; editorUrl: string; previewUrl: string };
+  /** Mismatches found when re-reading the store (empty = everything is there). */
+  mismatches: string[];
+}
 
 export interface MoveMetrics {
   storeSize?: number;
@@ -58,6 +122,15 @@ export interface Move {
   /** Font swaps and other things a person should know about the design. */
   designNotes?: string[];
   shopify?: { storeDomain: string; previewPassword: string; themeId?: string };
+  /** Missing on old moves: treat as "preview". */
+  phase?: MovePhase;
+  payment?: MovePayment;
+  target?: MoveTarget;
+  productSource?: MoveProductSource;
+  /** The preview's artifacts, kept when the full move starts (its own keys overwrite snapshotKey/designKey/themeKey). */
+  previewKeys?: { snapshotKey?: string; designKey?: string; themeKey?: string };
+  fullStartedAt?: Date;
+  fullFinishedAt?: Date;
   /** Small, merchant-safe facts about the move, shown on the status page. */
   summary?: MoveSummary;
   metrics: MoveMetrics;
@@ -93,6 +166,8 @@ export interface MoveSummary {
   compare?: { roles: string[] };
   /** How closely the Shopify preview matches the source site, set by the Checker. */
   fidelity?: Fidelity;
+  /** Set by the full move's Checker. */
+  fullReport?: FullMoveReport;
 }
 
 /** Keys of the Checker's storefront checks (the web translates each one). */
@@ -145,6 +220,16 @@ export interface PublicMove {
   stalled?: boolean;
   summary?: MoveSummary;
   preview?: { url: string; password: string };
+  phase: MovePhase;
+  /** False until Stripe keys are set on the server. */
+  paymentsEnabled: boolean;
+  /** The plan this store needs (by products found); quote over 1,000 products. */
+  offer?: { tier: PaidTier; priceUsd: number; products: number } | { quote: true; products: number };
+  payment?: { status: MovePayment["status"]; tier: PaidTier; amountTotal: number; currency: string; paidAt?: Date };
+  target?: { shop: string; connectedAt?: Date; themeAccess: boolean };
+  productSource?: { kind: ProductSource; productsInSource?: number; hiddenProducts?: number };
+  /** What is still needed before the full move can start (empty = ready). */
+  fullMissing?: ("payment" | "store")[];
   createdAt: Date;
   updatedAt: Date;
 }
