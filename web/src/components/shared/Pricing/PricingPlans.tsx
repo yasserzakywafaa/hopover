@@ -87,7 +87,7 @@ const PricingPlans = () => {
               <Typography variant="body2">{plan.time}</Typography>
             </Box>
             <Typography variant="body2">{plan.summary}</Typography>
-            <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gap: 1, flexGrow: 1 }}>
+            <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gap: 1, alignContent: "start", flexGrow: 1 }}>
               {plan.features.map((feature) => (
                 <Typography component="li" variant="body2" key={feature} sx={{ display: "flex", gap: 1.25 }}>
                   <Box component="span" sx={{ color: "primary.main" }}>

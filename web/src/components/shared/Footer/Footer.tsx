@@ -1,12 +1,13 @@
 import { Box, Link, Typography } from "@mui/material";
 
+import APP_CONSTANTS from "src/application/shared/app_constants";
 import Logo from "../Logo";
 import { routes } from "src/application/routes";
 import { useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-const SWISSLI_URL = "https://swissli.ch";
+const { SWISSLI_URL } = APP_CONSTANTS;
 
 /** Swissli-style footer: hairline rows, mono labels, product-of-Swissli line. */
 const Footer = () => {

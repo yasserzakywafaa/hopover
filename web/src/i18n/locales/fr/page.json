@@ -135,6 +135,7 @@
     "compare": {
       "label": "Comparer",
       "title": "La seule option qui vous montre le résultat d'abord.",
+      "badge": "Design inclus",
       "columns": {
         "option": "Option",
         "price": "Prix",
@@ -173,7 +174,7 @@
         },
         {
           "option": "Hopover",
-          "price": "Dès CHF 49",
+          "price": "Dès $49",
           "time": "24–48 heures",
           "design": "Oui",
           "preview": "Oui, gratuit"
@@ -218,7 +219,7 @@
   },
   "pricing": {
     "pageTitle": "Tarifs",
-    "seoDescription": "Prix fixes pour migrer une boutique Squarespace vers Shopify avec son design. CHF 49 jusqu'à 100 produits, $649 jusqu'à 1 000 produits avec vérification humaine.",
+    "seoDescription": "Prix fixes pour migrer une boutique Squarespace vers Shopify avec son design. $49 jusqu'à 100 produits, $649 jusqu'à 1 000 produits avec vérification humaine.",
     "label": "Tarifs",
     "title": "Prix fixe. Affiché avant le paiement.",
     "subtitle": "Le prix dépend de la taille de la boutique. Vous voyez la boutique terminée avant de payer.",
@@ -226,7 +227,7 @@
     "plans": [
       {
         "name": "Switch",
-        "price": "CHF 49",
+        "price": "$49",
         "limit": "Jusqu'à 100 produits",
         "time": "En 24 heures",
         "summary": "Migration de la vitrine, construite depuis votre site en ligne. Entièrement automatisée.",

@@ -25,3 +25,5 @@
 | 2026-10-31 | Fonts map to Shopify's font library; Adobe Fonts are swapped for the closest library font and the swap is listed in `designNotes`. | Adobe Fonts cannot be copied (brief §5). |
 | 2026-10-31 | Theme files reference images as `hopover-image:<url>` and collections as `hopover-collection:<handle>`; the Mover resolves them after upload. | The Designer runs before any Shopify store exists. |
 | 2026-10-31 | Server runtime image: `mcr.microsoft.com/playwright:v1.63.0-noble`, matching `playwright-core@1.63.0`. | Playwright needs Chromium system libraries; Alpine can't run it. |
+| 2026-11-02 | All prices in USD: Switch $49 (was CHF 49), Standard $649. | Yasser asked for one currency. Every competitor price on the page is in USD and Shopify merchants are global. Stripe checkout must use USD too. |
+| 2026-11-02 | Swissli link comes from `APP_CONSTANTS.SWISSLI_URL` (`REACT_APP_SWISSLI_URL`, default `https://swissli.vercel.app`). | swissli.ch was wrong; the Swissli site has no custom domain yet. |

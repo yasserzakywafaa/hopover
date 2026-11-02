@@ -1,3 +1,4 @@
+import APP_CONSTANTS from "src/application/shared/app_constants";
 import { getAbsoluteUrl, getImageUrl } from "./schemaHelpers";
 import { localeConfig, localizedPath } from "src/i18n/localeConfig";
 
@@ -19,7 +20,7 @@ export const createOrganizationSchemaForSite = (
   parentOrganization: {
     "@type": "Organization",
     name: "Swissli (Swiss Lab of Intelligence)",
-    url: "https://swissli.ch",
+    url: APP_CONSTANTS.SWISSLI_URL,
   },
   contactPoint: {
     "@type": "ContactPoint",
@@ -44,7 +45,7 @@ export const createMigrationServiceSchema = (
       "@type": "Offer",
       name: "Switch: up to 100 products, built from your live site",
       price: "49",
-      priceCurrency: "CHF",
+      priceCurrency: "USD",
       url: getAbsoluteUrl(localizedPath(routes.pricing, locale)),
     },
     {
