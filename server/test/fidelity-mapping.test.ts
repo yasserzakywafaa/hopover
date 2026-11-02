@@ -86,3 +86,9 @@ test("theme push result: errors are found after progress lines", () => {
   assert.equal(parsed.theme?.id, 186195279949);
   assert.deepEqual(Object.keys(parsed.theme?.errors ?? {}), ["config/settings_data.json"]);
 });
+
+test("option names with ' / ' are made acceptable to Shopify", async () => {
+  const { optionLabel } = await import("../src/services/pipeline/mover/mover");
+  assert.equal(optionLabel("Size / Colour"), "Size - Colour");
+  assert.equal(optionLabel("Size"), "Size");
+});

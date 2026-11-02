@@ -59,6 +59,9 @@ const PUBLISH = `mutation ($id: ID!, $input: [PublicationInput!]!) {
   publishablePublish(id: $id, input: $input) { userErrors { field message } }
 }`;
 
+/** Shopify rejects option names containing " / " (it uses that to join option values). */
+export const optionLabel = (name: string) => name.replace(/\s*\/\s*/g, " - ").trim().slice(0, 255) || "Option";
+
 export const productInput = (product: SnapshotProduct, locationId?: string) => {
   // Shopify needs at least one option; a single-variant product uses Title / Default Title.
   const optionNames = product.optionNames.length ? product.optionNames.slice(0, 3) : ["Title"];
@@ -66,7 +69,7 @@ export const productInput = (product: SnapshotProduct, locationId?: string) => {
     .slice(0, 100)
     .map((v: SnapshotProduct["variants"][number]) => {
       const optionValues = optionNames.map((name) => ({
-        optionName: name,
+        optionName: optionLabel(name),
         name: name === "Title" && !product.optionNames.length ? "Default Title" : String(v.options[name] ?? "Default"),
       }));
       const price = v.onSale && v.salePrice ? v.salePrice.amount : v.price.amount;
@@ -94,7 +97,7 @@ export const productInput = (product: SnapshotProduct, locationId?: string) => {
     status: "ACTIVE",
     tags: product.tags.slice(0, 250),
     ...(product.seo.title || product.seo.description ? { seo: { title: product.seo.title, description: product.seo.description } } : {}),
-    productOptions: optionNames.map((name) => ({ name, values: [...(values.get(name) ?? [])].map((value) => ({ name: value })) })),
+    productOptions: optionNames.map((name) => ({ name: optionLabel(name), values: [...(values.get(optionLabel(name)) ?? [])].map((value) => ({ name: value })) })),
     variants,
     files: product.images.slice(0, 20).map((image) => ({ originalSource: image.url, alt: image.alt ?? "", contentType: "IMAGE" })),
   };

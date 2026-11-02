@@ -116,3 +116,11 @@ export const pushThemeWithCli = async (
     await fs.rm(dir, { recursive: true, force: true });
   }
 };
+
+/** Deletes themes through Theme Access (the Admin API's themeDelete needs Shopify's exemption). */
+export const deleteThemesWithCli = async (shop: string, password: string, ids: string[]) => {
+  const env = { SHOPIFY_CLI_THEME_TOKEN: password, SHOPIFY_FLAG_STORE: shop };
+  for (const id of ids) {
+    await run(["theme", "delete", "--theme", id.replace(/\D/g, ""), "--force"], env, 2 * 60_000);
+  }
+};
