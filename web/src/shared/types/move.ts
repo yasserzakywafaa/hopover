@@ -1,7 +1,51 @@
 /** Public view of a move, as returned by GET /api/v1/moves/:token (mirrors server/src/models/types/move.ts). */
 export type MoveStepName = "reader" | "designer" | "mover" | "checker";
 export type MoveStepStatus = "queued" | "running" | "done" | "failed" | "skipped" | "blocked";
-export type MoveStatus = "running" | "preview_ready" | "needs_person" | "failed";
+/** preview_ready: free preview done (pay to continue). moving / moved: the paid full move into the merchant's own store. */
+export type MoveStatus = "running" | "preview_ready" | "needs_person" | "failed" | "moving" | "moved";
+
+/** "preview" runs on our dev store pool; "full" runs after payment into the merchant's own store. */
+export type MovePhase = "preview" | "full";
+export type PaidTier = "switch" | "standard";
+/** Where the full move reads products from. */
+export type ProductSource = "api" | "csv" | "public";
+export type FullMissing = "payment" | "store";
+
+export type MoveOffer = { tier: PaidTier; priceUsd: number; products: number } | { quote: true; products: number };
+
+export interface PublicMovePayment {
+  status: "pending" | "paid" | "refunded";
+  tier: PaidTier;
+  /** Minor units (cents). */
+  amountTotal: number;
+  currency: string;
+  paidAt?: string;
+}
+
+export interface PublicMoveTarget {
+  shop: string;
+  connectedAt?: string;
+  themeAccess: boolean;
+}
+
+export interface PublicProductSource {
+  kind: ProductSource;
+  productsInSource?: number;
+  hiddenProducts?: number;
+}
+
+/** What the full move did, for the merchant's handover checklist. */
+export interface FullMoveReport {
+  products: { inSource: number; moved: number; hidden: number };
+  collections: number;
+  pages: number;
+  articles: number;
+  menus: number;
+  redirects: { created: number; existing: number; unmapped: number };
+  theme?: { id: string; published: boolean; editorUrl: string; previewUrl: string };
+  /** Mismatches found when re-reading the store (empty = everything is there). */
+  mismatches: string[];
+}
 
 export interface StepProgress {
   done: number;
@@ -41,6 +85,8 @@ export interface MoveSummary {
   compare?: { roles: string[] };
   /** How closely the Shopify preview matches the source site (Checker), 0–100. */
   fidelity?: Fidelity;
+  /** Set by the full move's Checker. */
+  fullReport?: FullMoveReport;
 }
 
 export type FidelityCheckKey = "logo" | "colors" | "fonts" | "menu" | "hero" | "placeholders" | "products" | "buttons";
@@ -63,6 +109,16 @@ export interface PublicMove {
   stalled?: boolean;
   summary?: MoveSummary;
   preview?: { url: string; password: string };
+  phase: MovePhase;
+  /** False until Stripe keys are set on the server. */
+  paymentsEnabled: boolean;
+  /** The plan this store needs (by products found); quote over 1,000 products. */
+  offer?: MoveOffer;
+  payment?: PublicMovePayment;
+  target?: PublicMoveTarget;
+  productSource?: PublicProductSource;
+  /** What is still needed before the full move can start (empty = ready). */
+  fullMissing?: FullMissing[];
   createdAt: string;
   updatedAt: string;
 }

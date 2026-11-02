@@ -1,7 +1,7 @@
 import { Box, Typography } from "@mui/material";
 
 import { PublicMove } from "src/shared/types/move";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 
 const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
@@ -9,6 +9,7 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
 export const useActivity = (move: PublicMove): string => {
   const { t } = useTranslation("page");
   if (move.status === "preview_ready") return t("move.activity.ready");
+  if (move.status === "moved") return t("move.activity.moved");
   if (move.status === "needs_person") return t("move.activity.waiting");
   if (move.status === "failed") return t("move.activity.failed");
   if (move.stalled) return t("move.activity.stalled");
@@ -28,6 +29,31 @@ export const useActivity = (move: PublicMove): string => {
     return t(key, { n: detail, defaultValue: t(`move.steps.${running.name}.title`) });
   }
   return t(`move.steps.${running.name}.title`);
+};
+
+/** Title by phase: the preview, then the move into the merchant's own store. */
+const HeaderTitle = ({ move }: { move: PublicMove }) => {
+  const { t } = useTranslation("page");
+  const shop = move.target?.shop;
+  const moved = move.status === "moved";
+  if (move.phase !== "full") return <>{move.status === "preview_ready" ? t("move.titleReady") : t("move.title")}</>;
+  if (!shop) return <>{moved ? t("move.full.titleMovedNoShop") : t("move.full.titleNoShop")}</>;
+  // The domain goes on its own line in mono: a 27-character host can't wrap nicely at h1 size.
+  return (
+    <Trans
+      t={t}
+      i18nKey={moved ? "move.full.titleMoved" : "move.full.title"}
+      values={{ shop }}
+      components={{
+        shop: (
+          <Box
+            component="span"
+            sx={{ display: "block", mt: 1.5, fontFamily: "'Geist Mono', monospace", fontSize: "0.5em", fontWeight: 500, letterSpacing: "-0.02em", lineHeight: 1.2, overflowWrap: "anywhere" }}
+          />
+        ),
+      }}
+    />
+  );
 };
 
 const ProgressBar = ({ percent, live }: { percent: number; live: boolean }) => (
@@ -66,7 +92,9 @@ const MoveHeader = ({ move }: { move: PublicMove }) => {
   const { t } = useTranslation("page");
   const activity = useActivity(move);
   const site = move.summary?.site;
-  const live = move.status === "running";
+  const live = move.status === "running" || move.status === "moving";
+  const full = move.phase === "full";
+  const shop = move.target?.shop;
   const minutesAgo = Math.max(0, Math.round((Date.now() - new Date(move.createdAt).getTime()) / 60000));
   const icon = site?.faviconUrl ?? site?.logoUrl;
 
@@ -74,10 +102,10 @@ const MoveHeader = ({ move }: { move: PublicMove }) => {
     <Box component="section" sx={{ borderBottom: "1px solid var(--line)" }}>
       <Box sx={{ p: "var(--pad)" }}>
         <Typography variant="label" component="p" sx={{ mb: 2 }}>
-          {t("move.label")}
+          {full ? t("move.full.label") : t("move.label")}
         </Typography>
-        <Typography variant="h1" sx={{ maxWidth: 760 }}>
-          {move.status === "preview_ready" ? t("move.titleReady") : t("move.title")}
+        <Typography variant="h1" sx={{ maxWidth: 760, overflowWrap: "anywhere" }}>
+          <HeaderTitle move={move} />
         </Typography>
         <Typography variant="body1" sx={{ mt: 2, maxWidth: 640 }}>
           {t("move.keepLink")}
@@ -111,7 +139,14 @@ const MoveHeader = ({ move }: { move: PublicMove }) => {
                 {host(move.sourceUrl)}
               </Box>
               {move.squarespaceVersion && ` · Squarespace ${move.squarespaceVersion}`}
-              {" → Shopify"}
+              {" → "}
+              {full && shop ? (
+                <Box component="span" sx={{ fontFamily: "'Geist Mono', monospace", color: "text.primary", overflowWrap: "anywhere" }}>
+                  {shop}
+                </Box>
+              ) : (
+                "Shopify"
+              )}
             </Typography>
           </Box>
         </Box>

@@ -369,7 +369,8 @@
       "blogN": "Lecture de votre blog · {{n}} articles lus",
       "shopifyBlog": "Transfert de vos articles de blog",
       "shopifyMenus": "Création de vos menus",
-      "shopifyRedirects": "Redirection de vos anciens liens"
+      "shopifyRedirects": "Redirection de vos anciens liens",
+      "moved": "Terminé. Tout est dans votre boutique Shopify."
     },
     "pages": {
       "home": "Accueil",
@@ -501,6 +502,202 @@
         "products": "Produits sur l'accueil",
         "buttons": "Libellés des boutons"
       }
+    },
+    "full": {
+      "label": "Votre migration payée",
+      "title": "Votre boutique part vers <shop>{{shop}}</shop>",
+      "titleNoShop": "Votre boutique part vers Shopify",
+      "titleMoved": "Votre boutique est dans <shop>{{shop}}</shop>",
+      "titleMovedNoShop": "Votre boutique est sur Shopify",
+      "steps": {
+        "reader": {
+          "body": "Tous les produits, pages et articles de blog, depuis la source choisie."
+        },
+        "designer": {
+          "body": "Votre design, reconstruit à partir de la dernière version de votre site."
+        },
+        "mover": {
+          "body": "Produits, collections, pages, menus et redirections, dans votre propre boutique Shopify."
+        },
+        "checker": {
+          "body": "Nous relisons votre boutique Shopify et la comparons à votre site."
+        }
+      }
+    },
+    "offer": {
+      "label": "Étape suivante",
+      "title": "Passez-la dans votre propre boutique Shopify",
+      "body": "Le même design et les mêmes produits, dans une boutique Shopify qui vous appartient. Votre site Squarespace reste en ligne jusqu'à ce que vous changiez votre domaine.",
+      "quoteTitle": "Grande boutique : nous vous faisons un devis",
+      "quoteBody": "Votre boutique dépasse nos formules à prix fixe. Une personne l'examine et vous envoie un devis ferme avant tout travail.",
+      "quotePrice": "Devis",
+      "quoteCta": "Demander un devis",
+      "found_one": "{{n}} produit trouvé sur votre site",
+      "found_other": "{{n}} produits trouvés sur votre site",
+      "included": "Ce qui est inclus",
+      "pay": "Payer {{price}} et migrer ma boutique",
+      "secure": "Paiement sécurisé avec Stripe. Un seul paiement, sans abonnement.",
+      "soon": "Paiements bientôt ouverts",
+      "soonBody": "Le paiement en ligne n'est pas encore ouvert. Vous voulez avancer dès maintenant ?",
+      "contact": "Écrivez-nous"
+    },
+    "checklist": {
+      "label": "Payé",
+      "paid": "Payé · {{plan}} · {{price}}",
+      "tiers": {
+        "switch": "Switch",
+        "standard": "Standard"
+      },
+      "title": "Migrer vers votre boutique Shopify",
+      "body": "Quelques minutes de préparation, et nous faisons le reste. Nous ne remplaçons jamais le thème utilisé par votre boutique.",
+      "recommended": "Recommandé",
+      "onlyIfAsked": "Seulement si on vous le demande",
+      "connect": {
+        "title": "Connectez votre boutique Shopify",
+        "body": "Shopify vous demande d'installer l'app Hopover. C'est ainsi que nous écrivons les produits et votre thème dans votre boutique.",
+        "field": "Nom de la boutique Shopify",
+        "placeholder": "votre-boutique",
+        "hint": "Nom, nom.myshopify.com ou le lien de votre admin",
+        "cta": "Connecter",
+        "connected": "Connectée",
+        "change": "Utiliser une autre boutique",
+        "noStore": "Pas encore de boutique Shopify ?",
+        "trial": "Essai gratuit"
+      },
+      "source": {
+        "title": "Récupérer tous les produits",
+        "body": "Votre site public n'affiche que les produits publiés. Donnez-nous l'une de ces options pour migrer aussi les produits masqués et le stock exact.",
+        "result_one": "{{n}} produit trouvé, {{hidden}} masqué(s)",
+        "result_other": "{{n}} produits trouvés, {{hidden}} masqué(s)",
+        "from": {
+          "api": "Via votre clé API",
+          "csv": "Depuis votre CSV"
+        },
+        "api": {
+          "name": "Clé API Squarespace",
+          "short": "Tous les produits, stock exact",
+          "steps": [
+            "Dans Squarespace, ouvrez Paramètres → Avancé → Clés API de développeur.",
+            "Cliquez sur Générer une clé et nommez-la Hopover.",
+            "Cochez Produits et Inventaire, en lecture seule. Rien d'autre.",
+            "Copiez la clé et collez-la ici."
+          ],
+          "plan": "Nécessite un forfait Commerce Advanced",
+          "field": "Clé API",
+          "cta": "Vérifier et enregistrer"
+        },
+        "csv": {
+          "name": "CSV des produits",
+          "short": "Tous les produits, même masqués",
+          "steps": [
+            "Dans Squarespace, ouvrez Commerce → Produits.",
+            "Cliquez sur ⋯ puis Exporter tous les produits.",
+            "Importez ici le fichier CSV téléchargé."
+          ],
+          "cta": "Choisir le fichier CSV"
+        },
+        "public": {
+          "name": "Produits publics seulement",
+          "short": "Ce qui est sur votre site aujourd'hui",
+          "body": "Nous migrons les produits visibles sur votre site. Les produits masqués ou programmés ne sont pas migrés, et le stock n'est pas exact : vérifiez-le dans Shopify avant de vendre."
+        }
+      },
+      "themeAccess": {
+        "title": "Mot de passe Theme Access",
+        "toggle": "Voir comment en ajouter un",
+        "replace": "Remplacer le mot de passe",
+        "saved": "Mot de passe Theme Access enregistré",
+        "body": "Certaines boutiques bloquent l'envoi de thèmes par les apps. Dans ce cas, nous vous écrivons, et ce mot de passe nous permet d'envoyer votre design.",
+        "steps": [
+          "Dans votre admin Shopify, installez l'app gratuite Theme Access.",
+          "Créez un mot de passe et indiquez votre propre adresse e-mail.",
+          "Ouvrez l'e-mail de Shopify et copiez le mot de passe (il commence par shptka_).",
+          "Collez-le ici."
+        ],
+        "field": "Mot de passe Theme Access",
+        "cta": "Enregistrer"
+      },
+      "start": {
+        "readyTitle": "Prêt quand vous l'êtes",
+        "readyBody": "Cette page affiche l'avancement. Vous pouvez la fermer : nous vous écrivons quand c'est terminé.",
+        "waitTitle": "Presque prêt",
+        "missing": {
+          "payment": "Nous attendons la confirmation de votre paiement.",
+          "store": "Connectez d'abord votre boutique Shopify."
+        },
+        "cta": "Lancer ma migration"
+      }
+    },
+    "handover": {
+      "label": "Remise",
+      "title": "Tout est dans {{shop}}",
+      "titleNoShop": "Tout est dans votre boutique Shopify",
+      "body": "Votre nouveau thème est installé mais pas publié : votre boutique ne change pas tant que vous ne le publiez pas.",
+      "bodyPublished": "Votre nouveau thème est installé et publié.",
+      "counts": {
+        "products": "Produits migrés",
+        "hidden": "Produits masqués",
+        "collections": "Collections",
+        "pages": "Pages",
+        "articles": "Articles de blog",
+        "menus": "Menus",
+        "redirects": "Redirections créées"
+      },
+      "checked": "Vérifié dans votre boutique",
+      "allGood": "Tout est vérifié : rien ne manque.",
+      "mismatches_one": "{{count}} point à regarder :",
+      "mismatches_other": "{{count}} points à regarder :",
+      "next": {
+        "label": "La suite",
+        "review": {
+          "title": "Vérifiez votre thème",
+          "body": "Ouvrez l'aperçu et parcourez vos pages et vos produits.",
+          "cta": "Aperçu"
+        },
+        "publish": {
+          "title": "Publiez-le quand vous êtes prêt",
+          "body": "Dans l'éditeur de thème, cliquez sur Publier. Votre ancien thème reste dans votre bibliothèque.",
+          "cta": "Ouvrir l'éditeur"
+        },
+        "domain": {
+          "title": "Connectez votre domaine",
+          "body": "Faites pointer votre domaine vers Shopify. Les redirections gardent vos anciens liens actifs.",
+          "cta": "Comment faire"
+        },
+        "payments": {
+          "title": "Activez les paiements dans Shopify",
+          "body": "Configurez Shopify Payments ou un autre prestataire avant votre première commande.",
+          "cta": "Paiements"
+        },
+        "notMoved": {
+          "title": "Ajoutez ce que nous n'avons pas migré",
+          "body": "Il faut une app ou quelques minutes dans Shopify :"
+        }
+      }
+    },
+    "banner": {
+      "paid": "Paiement reçu. Merci ! Prochaine étape : connectez votre boutique Shopify.",
+      "paying": "Paiement reçu. Nous le confirmons avec Stripe…",
+      "connected": "Boutique connectée.",
+      "shopError": "Nous n'avons pas pu connecter votre boutique Shopify. Veuillez réessayer.",
+      "close": "Fermer"
+    },
+    "errors": {
+      "generic": "Un problème est survenu de notre côté. Veuillez réessayer.",
+      "network": "Impossible de joindre Hopover. Vérifiez votre connexion et réessayez.",
+      "payments_not_configured": "Le paiement en ligne n'est pas encore ouvert. Écrivez-nous et nous nous en occupons.",
+      "not_ready": "Votre aperçu n'est pas encore terminé. Réessayez quand il sera prêt.",
+      "quote_needed": "Votre boutique nécessite un devis. Écrivez-nous et nous vous l'envoyons.",
+      "not_paid": "Nous n'avons pas encore reçu votre paiement.",
+      "store_not_connected": "Connectez d'abord votre boutique Shopify.",
+      "invalid_shop": "Ce n'est pas un nom de boutique Shopify valide. Essayez votre-boutique ou votre-boutique.myshopify.com.",
+      "already_running": "Votre migration a déjà commencé.",
+      "invalid_api_key": "Squarespace n'a pas accepté cette clé API. Vérifiez qu'elle a l'accès en lecture aux Produits et à l'Inventaire.",
+      "api_not_available": "Ce site ne peut pas utiliser de clé API (il faut un forfait Commerce Advanced). Importez plutôt un CSV des produits.",
+      "invalid_csv": "Ce fichier n'est pas un export de produits Squarespace. Exportez à nouveau tous les produits et importez ce fichier.",
+      "access_denied": "L'app Hopover n'a pas été installée. Connectez-vous à nouveau et cliquez sur Installer.",
+      "invalid_state": "Ce lien de connexion a expiré. Veuillez vous connecter à nouveau.",
+      "invalid_hmac": "Shopify n'a pas pu confirmer la connexion. Veuillez vous connecter à nouveau."
     }
   },
   "installApp": {

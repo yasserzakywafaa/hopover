@@ -85,7 +85,9 @@ const StepRail = ({ move }: { move: PublicMove }) => {
                 {t(`move.steps.${step.name}.title`)}
               </Typography>
               <Typography variant="body2" sx={{ mt: 0.5 }}>
-                {waiting ? t(`move.steps.${step.name}.waiting`, t("move.waitingShort")) : t(`move.steps.${step.name}.body`)}
+                {waiting
+                  ? t(`move.steps.${step.name}.waiting`, t("move.waitingShort"))
+                  : t(`move.${move.phase === "full" ? "full.steps" : "steps"}.${step.name}.body`)}
               </Typography>
             </Box>
             <Box sx={{ mt: "auto", height: 2, bgcolor: "var(--line)" }}>
