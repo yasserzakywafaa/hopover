@@ -76,8 +76,8 @@ export const designFromSnapshot = async (
   }
 
   await onProgress?.(targets.length + 1, total, "theme");
-  const mainCollection = snapshot.collections[0]?.handle;
-  const theme = buildDawnTheme(capture, mainCollection);
+  // Product grids point at "@featured": the Mover picks (or builds) that collection once products are in.
+  const theme = buildDawnTheme(capture);
   notes.push(...theme.notes);
 
   await putJson(`${storagePrefix}/design.json`, capture);

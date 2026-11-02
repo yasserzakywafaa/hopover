@@ -137,7 +137,8 @@ export const moveCollections = async (shop: string, snapshot: Snapshot, productI
       const created = await shopifyGql(
         shop,
         `mutation ($input: CollectionInput!) { collectionCreate(input: $input) { collection { id } userErrors { field message } } }`,
-        { input: { title: collection.title, handle: collection.handle, products: members } },
+        // Manual order: the products appear as they did on the old site.
+        { input: { title: collection.title, handle: collection.handle, products: members, sortOrder: "MANUAL" } },
       );
       assertNoUserErrors(`collectionCreate ${collection.handle}`, created.collectionCreate.userErrors);
       id = created.collectionCreate.collection.id as string;
