@@ -149,7 +149,9 @@ export const buildDawnTheme = (capture: DesignCapture, mainCollectionHandle?: st
       // Headings that only introduced a widget we dropped (calendar, embed…) go too.
       const next = page.sections[i + 1];
       const orphan = (s: CapturedSection) => !s.paragraphs.length && !s.images.length && !s.buttons.length && s.headings.length <= 1 && !s.backgroundImage;
-      if ((section.widgets?.length && orphan(section)) || (orphan(section) && next?.widgets?.length && next.kind === "spacer")) return;
+      // Judge by content, not by kind: the AI review may relabel a widget-only section.
+      const widgetOnly = (s?: CapturedSection) => !!s?.widgets?.length && !s.paragraphs.length && !s.images.length && !s.buttons.length && !s.headings.length;
+      if ((section.widgets?.length && orphan(section)) || (orphan(section) && widgetOnly(next))) return;
       const built = buildSection(section, schemeFor, img, collectionRef, i === 0);
       built.forEach((s) => {
         const id = `${s.type.replace(/-/g, "_")}_${order.length + 1}`;

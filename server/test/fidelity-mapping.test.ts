@@ -59,7 +59,7 @@ test("widget-only sections and the heading that introduced them are dropped; ran
     buttonStyle: { radiusPx: 300, borderPx: 0 },
     sections: [
       section({ index: 0, headings: ["BROWSE OUR CALENDAR"] }),
-      section({ index: 1, kind: "spacer", widgets: ["calendar"] }),
+      section({ index: 1, kind: "rich_text", widgets: ["calendar"] }),
       section({ index: 2, headings: ["Visit Us"], paragraphs: ["Open daily"] }),
     ],
   } as unknown as CapturedPage;
