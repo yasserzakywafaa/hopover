@@ -26,6 +26,9 @@ const APP_CONSTANTS = {
     DARK: "dark",
     LIGHT: "light",
   },
+  // Swissli main website (parent brand). Swap the default when swissli gets its domain.
+  SWISSLI_URL: import.meta.env.REACT_APP_SWISSLI_URL || "https://swissli.vercel.app",
+
   // App Main URL (no custom domain yet)
   APP_URL:
     import.meta.env.REACT_APP_APP_URL ||

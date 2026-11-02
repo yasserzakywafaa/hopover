@@ -6,7 +6,7 @@ import {
 } from "../services/payments/stripeClient";
 
 /**
- * Payments for Hopover are one-off checkouts per move (CHF 49 / $649).
+ * Payments for Hopover are one-off checkouts per move ($49 / $649).
  * The checkout + webhook land in week 3 (see PLAN.md). For now the client can
  * ask whether payments are enabled.
  */

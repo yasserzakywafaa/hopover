@@ -135,6 +135,7 @@
     "compare": {
       "label": "Vergleich",
       "title": "Die einzige Option, die Ihnen das Ergebnis zuerst zeigt.",
+      "badge": "Inklusive Design",
       "columns": {
         "option": "Option",
         "price": "Preis",
@@ -173,7 +174,7 @@
         },
         {
           "option": "Hopover",
-          "price": "Ab CHF 49",
+          "price": "Ab $49",
           "time": "24–48 Stunden",
           "design": "Ja",
           "preview": "Ja, gratis"
@@ -218,7 +219,7 @@
   },
   "pricing": {
     "pageTitle": "Preise",
-    "seoDescription": "Fixpreise für den Umzug eines Squarespace-Shops zu Shopify inklusive Design. CHF 49 bis 100 Produkte, $649 bis 1'000 Produkte mit Prüfung durch eine Person.",
+    "seoDescription": "Fixpreise für den Umzug eines Squarespace-Shops zu Shopify inklusive Design. $49 bis 100 Produkte, $649 bis 1'000 Produkte mit Prüfung durch eine Person.",
     "label": "Preise",
     "title": "Fixpreis. Vor dem Checkout sichtbar.",
     "subtitle": "Der Preis hängt von der Grösse des Shops ab. Sie sehen den fertigen Shop, bevor Sie bezahlen.",
@@ -226,7 +227,7 @@
     "plans": [
       {
         "name": "Switch",
-        "price": "CHF 49",
+        "price": "$49",
         "limit": "Bis 100 Produkte",
         "time": "Innerhalb von 24 Stunden",
         "summary": "Shop-Umzug, gebaut aus Ihrer Live-Website. Vollautomatisch.",

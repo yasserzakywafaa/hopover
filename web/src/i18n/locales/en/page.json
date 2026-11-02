@@ -135,6 +135,7 @@
     "compare": {
       "label": "Compare",
       "title": "The only option that shows you the result first.",
+      "badge": "Design included",
       "columns": {
         "option": "Option",
         "price": "Price",
@@ -173,7 +174,7 @@
         },
         {
           "option": "Hopover",
-          "price": "From CHF 49",
+          "price": "From $49",
           "time": "24–48 hours",
           "design": "Yes",
           "preview": "Yes, free"
@@ -218,7 +219,7 @@
   },
   "pricing": {
     "pageTitle": "Pricing",
-    "seoDescription": "Fixed prices for moving a Squarespace store to Shopify with its design. CHF 49 for up to 100 products, $649 for up to 1,000 products with a person checking.",
+    "seoDescription": "Fixed prices for moving a Squarespace store to Shopify with its design. $49 for up to 100 products, $649 for up to 1,000 products with a person checking.",
     "label": "Pricing",
     "title": "Fixed price. Shown before checkout.",
     "subtitle": "Price depends on store size. You see your finished store before you pay.",
@@ -226,7 +227,7 @@
     "plans": [
       {
         "name": "Switch",
-        "price": "CHF 49",
+        "price": "$49",
         "limit": "Up to 100 products",
         "time": "Within 24 hours",
         "summary": "Shop-front move, built from your live site. Fully automated.",
