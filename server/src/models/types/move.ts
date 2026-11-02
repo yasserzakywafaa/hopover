@@ -3,7 +3,16 @@ import { ObjectId } from "mongodb";
 /** Pipeline steps shown to the merchant, in order. Redirector joins after the preview gate. */
 export const MOVE_STEPS = ["reader", "designer", "mover", "checker"] as const;
 export type MoveStepName = (typeof MOVE_STEPS)[number];
-export type MoveStepStatus = "queued" | "running" | "done" | "failed" | "skipped";
+/** "blocked" = waiting for a person (not an error the merchant caused). */
+export type MoveStepStatus = "queued" | "running" | "done" | "failed" | "skipped" | "blocked";
+
+/** Sub-progress a step reports while it runs, e.g. 2 of 4 pages captured. */
+export interface StepProgress {
+  done: number;
+  total: number;
+  /** What is happening now, in plain words (English; the web maps known codes). */
+  label?: string;
+}
 
 export interface MoveStep {
   status: MoveStepStatus;
@@ -11,10 +20,11 @@ export interface MoveStep {
   endedAt?: Date;
   attempts: number;
   error?: string;
+  progress?: StepProgress;
 }
 
 export type MoveTier = "preview" | "switch" | "standard";
-export type MoveStatus = "running" | "preview_ready" | "failed";
+export type MoveStatus = "running" | "preview_ready" | "needs_person" | "failed";
 
 export interface MoveMetrics {
   storeSize?: number;
@@ -48,6 +58,8 @@ export interface Move {
   /** Font swaps and other things a person should know about the design. */
   designNotes?: string[];
   shopify?: { storeDomain: string; previewPassword: string };
+  /** Small, merchant-safe facts about the move, shown on the status page. */
+  summary?: MoveSummary;
   metrics: MoveMetrics;
   requestIp?: string;
   createdAt: Date;
@@ -56,13 +68,52 @@ export interface Move {
   personalDataExpiresAt?: Date;
 }
 
+export interface MoveSummary {
+  site?: { title?: string; logoUrl?: string; faviconUrl?: string };
+  found?: {
+    products: number;
+    variants: number;
+    images: number;
+    pages: number;
+    collections: number;
+    reviews: number;
+    urls: number;
+  };
+  productSample?: { title: string; imageUrl?: string; price?: { amount: number; currency: string }; url: string }[];
+  /** Out-of-scope or attention items from the Reader (brief §7). */
+  notes?: { code: string; detail: string }[];
+  design?: {
+    colors: string[];
+    fonts: { heading: string; body: string; headingShopify?: string; bodyShopify?: string };
+    sections: string[];
+    screens: string[];
+    fontSwaps: string[];
+  };
+  /** Pages with a Shopify ("after") screenshot, set by the Checker. */
+  compare?: { roles: string[] };
+}
+
 /** What GET /api/v1/moves/:token returns (no email, no IP). */
 export interface PublicMove {
   sourceUrl: string;
   tier: MoveTier;
   status: MoveStatus;
   squarespaceVersion?: "7.0" | "7.1";
-  steps: { name: MoveStepName; status: MoveStepStatus; startedAt?: Date; endedAt?: Date }[];
+  steps: {
+    name: MoveStepName;
+    status: MoveStepStatus;
+    startedAt?: Date;
+    endedAt?: Date;
+    progress?: StepProgress;
+    /** 0–100 for this step. */
+    percent: number;
+  }[];
+  /** Whole move, 0–100, weighted by how long each step usually takes. */
+  percent: number;
+  /** Rough minutes left while running; undefined otherwise. */
+  minutesLeft?: number;
+  summary?: MoveSummary;
   preview?: { url: string; password: string };
   createdAt: Date;
+  updatedAt: Date;
 }

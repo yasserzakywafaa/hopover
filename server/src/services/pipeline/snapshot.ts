@@ -102,5 +102,5 @@ export interface Snapshot {
   urls: string[];
   /** Things we saw but will not move (brief §7), shown before payment. */
   flags: { code: string; detail: string }[];
-  stats: { requests: number; durationMs: number; productCollectionUrls: string[] };
+  stats: { requests: number; durationMs: number; productCollectionUrls: string[]; /** Products listed on the shop (preview reads only a few). */ productsFound?: number };
 }

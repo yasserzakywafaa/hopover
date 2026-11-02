@@ -8,13 +8,13 @@ import { putObject } from "../../storage/objectStore";
 /** Images we produced ourselves (e.g. a captured SVG logo) live in object storage. */
 export const OBJECT_URL_PREFIX = "object://";
 
-const DESKTOP = { width: 1440, height: 900 };
-const MOBILE = { width: 390, height: 844 };
-const MAX_SHOT_HEIGHT = { desktop: 9000, mobile: 12000 };
+export const DESKTOP = { width: 1440, height: 900 };
+export const MOBILE = { width: 390, height: 844 };
+export const MAX_SHOT_HEIGHT = { desktop: 9000, mobile: 12000 };
 const NAV_TIMEOUT_MS = 45_000;
 
 /** A real browser UA so the site renders normally, plus our bot name so the owner can see who we are. */
-const browserUserAgent = (mobile: boolean) =>
+export const browserUserAgent = (mobile: boolean) =>
   `Mozilla/5.0 (${mobile ? "iPhone; CPU iPhone OS 18_0 like Mac OS X" : "Macintosh; Intel Mac OS X 14_0"}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36 ${USER_AGENT}`;
 
 const COOKIE_ACCEPT = [
@@ -45,7 +45,7 @@ const settle = async (page: Page) => {
   await page.waitForTimeout(800);
 };
 
-const open = async (page: Page, url: string) => {
+export const open = async (page: Page, url: string) => {
   try {
     await page.goto(url, { waitUntil: "networkidle", timeout: NAV_TIMEOUT_MS });
   } catch {
@@ -55,7 +55,7 @@ const open = async (page: Page, url: string) => {
   await settle(page);
 };
 
-const screenshot = async (page: Page, maxHeight: number): Promise<Buffer> => {
+export const screenshot = async (page: Page, maxHeight: number): Promise<Buffer> => {
   const height = Math.min(maxHeight, (await page.evaluate("document.documentElement.scrollHeight")) as number);
   const width = page.viewportSize()!.width;
   return page.screenshot({ fullPage: true, clip: { x: 0, y: 0, width, height }, type: "jpeg", quality: 70 });
@@ -72,6 +72,8 @@ export const captureSite = async (
   targets: CaptureTarget[],
   storagePrefix: string,
   log: (message: string, extra?: Record<string, unknown>) => void = () => undefined,
+  /** Called before each page: (pages done so far, role being captured). */
+  onPage?: (done: number, role: string) => void | Promise<void>,
 ): Promise<DesignCapture> => {
   let browser: Browser | undefined;
   try {
@@ -80,7 +82,8 @@ export const captureSite = async (
     const mobile = await browser.newContext({ viewport: MOBILE, userAgent: browserUserAgent(true), isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
     const pages: CapturedPage[] = [];
 
-    for (const target of targets) {
+    for (const [index, target] of targets.entries()) {
+      await onPage?.(index, target.role);
       const started = Date.now();
       const dPage = await desktop.newPage();
       await open(dPage, target.url);

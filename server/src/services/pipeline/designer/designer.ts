@@ -34,9 +34,18 @@ export const designFromSnapshot = async (
   snapshot: Snapshot,
   storagePrefix: string,
   log: (message: string, extra?: Record<string, unknown>) => void = () => undefined,
-  { useAi = true } = {},
+  {
+    useAi = true,
+    onProgress,
+  }: { useAi?: boolean; onProgress?: (done: number, total: number, label: string) => void | Promise<void> } = {},
 ): Promise<DesignResult> => {
-  const capture = await captureSite(snapshot.sourceUrl, designTargets(snapshot), storagePrefix, log);
+  const targets = designTargets(snapshot);
+  // Capturing pages is most of the work; then the AI review and the theme.
+  const total = targets.length + 2;
+  const capture = await captureSite(snapshot.sourceUrl, targets, storagePrefix, log, (done, role) =>
+    onProgress?.(done, total, `capture:${role}`),
+  );
+  await onProgress?.(targets.length, total, "review");
 
   for (const page of capture.pages) {
     page.sections.forEach((section, i) => (section.kind = classifySection(section, i === 0)));
@@ -63,6 +72,7 @@ export const designFromSnapshot = async (
     }
   }
 
+  await onProgress?.(targets.length + 1, total, "theme");
   const mainCollection = snapshot.collections[0]?.handle;
   const theme = buildDawnTheme(capture, mainCollection);
   notes.push(...theme.notes);

@@ -1,0 +1,111 @@
+import { ArrowOutward, InfoOutlined, LockOutlined, PaymentsOutlined, ScheduleOutlined, VisibilityOffOutlined } from "@mui/icons-material";
+import { Box, Button, Typography } from "@mui/material";
+import { MoveSummary, PublicMove } from "src/shared/types/move";
+
+import { useTranslation } from "react-i18next";
+
+/** Calm panel when a step waits for a person: not an error the merchant caused. */
+export const NeedsPersonPanel = () => {
+  const { t } = useTranslation("page");
+  return (
+    <Box component="section" sx={{ p: "var(--pad)", borderBottom: "1px solid var(--line)", bgcolor: "var(--surface-panel)", display: "flex", gap: 2.5 }}>
+      <Box sx={{ width: 4, alignSelf: "stretch", bgcolor: "var(--red)", flexShrink: 0 }} />
+      <Box>
+        <Typography variant="label" component="p" sx={{ mb: 1 }}>
+          {t("move.waiting.label")}
+        </Typography>
+        <Typography variant="h4" component="h2">
+          {t("move.waiting.title")}
+        </Typography>
+        <Typography variant="body2" sx={{ mt: 1, maxWidth: 620 }}>
+          {t("move.waiting.body")}
+        </Typography>
+      </Box>
+    </Box>
+  );
+};
+
+/** Out-of-scope items in plain words (neutral, not red). */
+export const MoveNotes = ({ notes }: { notes: NonNullable<MoveSummary["notes"]> }) => {
+  const { t } = useTranslation("page");
+  if (!notes.length) return null;
+  return (
+    <Box component="section" sx={{ p: "var(--pad)", borderBottom: "1px solid var(--line)" }}>
+      <Typography variant="label" component="p" sx={{ mb: 2 }}>
+        {t("move.notes.label")}
+      </Typography>
+      <Box component="ul" sx={{ m: 0, p: 0, listStyle: "none", display: "grid", gap: 1.25 }}>
+        {notes.map((note) => (
+          <Typography component="li" variant="body2" key={note.code} sx={{ display: "flex", gap: 1.25, alignItems: "flex-start" }}>
+            <InfoOutlined sx={{ fontSize: 18, mt: "2px", color: "text.secondary" }} />
+            {t(`move.notes.codes.${note.code}`, note.detail)}
+          </Typography>
+        ))}
+      </Box>
+    </Box>
+  );
+};
+
+/** Preview ready: link and password (before/after comes with the Checker). */
+export const PreviewReadyPanel = ({ preview }: { preview: NonNullable<PublicMove["preview"]> }) => {
+  const { t } = useTranslation("page");
+  return (
+    <Box component="section" sx={{ p: "var(--pad)", borderBottom: "1px solid var(--line)", bgcolor: "var(--block-bg)", color: "var(--block-fg)" }}>
+      <Box sx={{ display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center", justifyContent: "space-between" }}>
+        <Box>
+          <Typography variant="h3" component="h2" sx={{ color: "inherit" }}>
+            {t("move.previewReady")}
+          </Typography>
+          <Typography variant="body2" sx={{ mt: 1, color: "inherit", opacity: 0.8 }}>
+            {t("move.previewPassword")}:{" "}
+            <Box component="code" sx={{ fontWeight: 600, opacity: 1 }}>
+              {preview.password}
+            </Box>
+          </Typography>
+        </Box>
+        <Button color="primary" href={preview.url} target="_blank" rel="noopener" endIcon={<ArrowOutward />}>
+          {t("move.previewOpen")}
+        </Button>
+      </Box>
+    </Box>
+  );
+};
+
+/** What we promise, always visible. */
+export const TrustStrip = () => {
+  const { t } = useTranslation("page");
+  const items = [
+    { icon: <VisibilityOffOutlined />, key: "readOnly" },
+    { icon: <LockOutlined />, key: "private" },
+    { icon: <ScheduleOutlined />, key: "deleted" },
+    { icon: <PaymentsOutlined />, key: "pay" },
+  ];
+  return (
+    <Box component="section" sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(4, 1fr)" } }}>
+      {items.map((item, index) => (
+        <Box
+          key={item.key}
+          sx={{
+            p: "var(--pad-cell)",
+            borderLeft: { xs: index % 2 ? "1px solid var(--line)" : "none", md: index ? "1px solid var(--line)" : "none" },
+            borderTop: { xs: index > 1 ? "1px solid var(--line)" : "none", md: "none" },
+            display: "flex",
+            gap: 1.5,
+            alignItems: "flex-start",
+            "& svg": { fontSize: 20, color: "var(--red)", mt: "2px" },
+          }}
+        >
+          {item.icon}
+          <Box>
+            <Typography variant="body2" sx={{ color: "text.primary", fontWeight: 500 }}>
+              {t(`move.trust.${item.key}.title`)}
+            </Typography>
+            <Typography variant="body2" sx={{ fontSize: 13 }}>
+              {t(`move.trust.${item.key}.body`)}
+            </Typography>
+          </Box>
+        </Box>
+      ))}
+    </Box>
+  );
+};

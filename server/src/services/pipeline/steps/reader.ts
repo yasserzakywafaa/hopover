@@ -1,16 +1,21 @@
 import { PipelineStep, StepError } from "../types";
 
 import { RobotsDisallowedError } from "../http/politeFetch";
+import { setSummary } from "../../moves/moveService";
+import { summarizeSnapshot } from "../summary";
 import { putJson } from "../../storage/objectStore";
 import { readSquarespace } from "../sources/squarespace/reader";
 
 /** Reader (brief §4): public site → snapshot JSON in object storage. */
 export const readerStep: PipelineStep = {
   name: "reader",
-  run: async ({ move, log }) => {
+  run: async ({ move, log, progress }) => {
     let snapshot;
     try {
-      snapshot = await readSquarespace(move.sourceUrl, { mode: move.tier === "preview" ? "preview" : "full" });
+      snapshot = await readSquarespace(move.sourceUrl, {
+        mode: move.tier === "preview" ? "preview" : "full",
+        onProgress: progress,
+      });
     } catch (error) {
       if (error instanceof RobotsDisallowedError) {
         return { outcome: "blocked", reason: "robots.txt disallows HopoverBot on this site" };
@@ -24,6 +29,7 @@ export const readerStep: PipelineStep = {
 
     const key = `moves/${move._id.toHexString()}/snapshot-${snapshot.mode}.json`;
     await putJson(key, snapshot);
+    await setSummary(move._id, summarizeSnapshot(snapshot));
     log("snapshot saved", {
       key,
       products: snapshot.products.length,

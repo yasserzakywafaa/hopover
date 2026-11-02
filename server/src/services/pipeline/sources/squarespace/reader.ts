@@ -14,7 +14,12 @@ const MAX_PRODUCTS_FULL = 1000;
 
 export interface ReadOptions {
   mode: "preview" | "full";
+  /** Called between phases so the merchant sees what is happening. */
+  onProgress?: (done: number, total: number, label: string) => void | Promise<void>;
 }
+
+/** Reader phases, in order (shown as "2 of 5"). */
+const PHASES = ["home", "sitemap", "shop", "products", "pages"] as const;
 
 const slug = (value: string) =>
   value
@@ -99,8 +104,12 @@ export const readSquarespace = async (sourceUrl: string, options: ReadOptions): 
   const origin = new URL(sourceUrl).origin;
   const session = new ReadSession(origin);
   const flags: Snapshot["flags"] = [];
+  const phase = async (name: (typeof PHASES)[number], detail?: string) =>
+    options.onProgress?.(PHASES.indexOf(name), PHASES.length, detail ? `${name}:${detail}` : name);
+  let productsFound = 0;
 
   // 1. Home page
+  await phase("home");
   const homeResponse = await session.get("/");
   if (!homeResponse) throw new Error("Home page could not be read");
   const $home = html.load(homeResponse.body);
@@ -108,6 +117,7 @@ export const readSquarespace = async (sourceUrl: string, options: ReadOptions): 
   const header = html.headerNav($home, origin);
 
   // 2. Sitemap (every URL, for the redirect map)
+  await phase("sitemap");
   const sitemapUrls = (await readSitemap(session)).filter((url) => session.isInternal(url));
 
   // 3. Store collections: nav segments first, then the most frequent sitemap segments.
@@ -128,12 +138,14 @@ export const readSquarespace = async (sourceUrl: string, options: ReadOptions): 
     ]),
   ].filter(Boolean);
 
+  await phase("shop");
   const collections = await findProductCollections(session, candidates, options.mode === "preview" ? 1 : 10);
 
   // 4. Products
   let products: SnapshotProduct[] = [];
   let shopUrl: string | undefined = collections[0]?.url;
 
+  await phase("products");
   if (collections.length) {
     const items: Record<string, any>[] = [];
     for (const collection of collections) {
@@ -146,17 +158,22 @@ export const readSquarespace = async (sourceUrl: string, options: ReadOptions): 
       }
     }
     const unique = [...new Map(items.map((item) => [item.id ?? item.fullUrl, item])).values()];
+    productsFound = unique.length;
     products = unique.map((item) => productFromJsonItem(item, origin));
   } else {
     const shop = await discoverShopFromHtml(session, candidates, sitemapUrls);
     if (shop) {
       shopUrl = shop.url;
+      productsFound = shop.productUrls.length;
       // Preview: read a few extra in case some are gift cards or empty.
       const urls = options.mode === "preview" ? shop.productUrls.slice(0, PREVIEW_PRODUCTS + 3) : shop.productUrls.slice(0, MAX_PRODUCTS_FULL);
       for (const url of urls) {
         const page = await session.get(url);
         const product = page && productFromHtml(page.body, page.url);
-        if (product) products.push(product);
+        if (product) {
+          products.push(product);
+          await phase("products", `${products.length}`);
+        }
         if (options.mode === "preview" && products.filter((p) => p.images.length).length >= PREVIEW_PRODUCTS) break;
       }
     }
@@ -188,6 +205,7 @@ export const readSquarespace = async (sourceUrl: string, options: ReadOptions): 
   }
 
   // 5. Pages: home, shop, about
+  await phase("pages");
   const pages: SnapshotPage[] = [pageFrom("home", homeResponse.url, homeResponse.body)];
   if (shopUrl) {
     const shopPage = await session.get(shopUrl);
@@ -258,6 +276,11 @@ export const readSquarespace = async (sourceUrl: string, options: ReadOptions): 
     collections: snapshotCollections,
     urls: [...new Set([origin + "/", ...sitemapUrls, ...products.map((p) => p.sourceUrl)])],
     flags,
-    stats: { requests: session.requests, durationMs: Date.now() - started, productCollectionUrls: collections.map((c) => c.url) },
+    stats: {
+      requests: session.requests,
+      durationMs: Date.now() - started,
+      productCollectionUrls: collections.map((c) => c.url),
+      productsFound: Math.max(productsFound, products.length),
+    },
   };
 };

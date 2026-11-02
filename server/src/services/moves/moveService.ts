@@ -4,7 +4,9 @@ import {
   MoveStep,
   MoveStepName,
   MoveStepStatus,
+  MoveSummary,
   PublicMove,
+  StepProgress,
 } from "../../models/types";
 import { DBCollectionsEnum, getCollection } from "../../models/mongoDb";
 import { createMoveToken, hashMoveToken } from "./moveToken";
@@ -91,7 +93,7 @@ export const setStepStatus = async (
     set[`steps.${step}.startedAt`] = now;
     set[`steps.${step}.error`] = null;
     inc[`steps.${step}.attempts`] = 1;
-  } else if (status === "done" || status === "failed" || status === "skipped") {
+  } else if (status === "done" || status === "failed" || status === "skipped" || status === "blocked") {
     set[`steps.${step}.endedAt`] = now;
     const move = await getMoveById(moveId);
     const startedAt = move?.steps[step]?.startedAt;
@@ -111,20 +113,78 @@ export const setStepStatus = async (
 export const addModelCost = (moveId: ObjectId, usd: number) =>
   moves().updateOne({ _id: moveId }, { $inc: { "metrics.modelCostUsd": usd } });
 
-export const toPublicMove = (move: Move): PublicMove => ({
-  sourceUrl: move.sourceUrl,
-  tier: move.tier,
-  status: move.status,
-  squarespaceVersion: move.squarespaceVersion,
-  steps: MOVE_STEPS.map((name) => ({
-    name,
-    status: move.steps[name].status,
-    startedAt: move.steps[name].startedAt,
-    endedAt: move.steps[name].endedAt,
-  })),
-  preview:
-    move.status === "preview_ready" && move.shopify
-      ? { url: `https://${move.shopify.storeDomain}`, password: move.shopify.previewPassword }
-      : undefined,
-  createdAt: move.createdAt,
-});
+/**
+ * Typical minutes per step (preview move), used to weight the overall % and
+ * to estimate time left. Tuned from the first test runs; the Mover and
+ * Checker values are estimates until they exist.
+ */
+const TYPICAL_MINUTES: Record<MoveStepName, number> = {
+  reader: 0.5,
+  designer: 1.5,
+  mover: 6,
+  checker: 2,
+};
+
+const stepFraction = (step: MoveStep, now: number, name: MoveStepName): number => {
+  if (step.status === "done" || step.status === "skipped") return 1;
+  if (step.status !== "running") return 0;
+  if (step.progress && step.progress.total > 0) {
+    return Math.min(0.97, step.progress.done / step.progress.total);
+  }
+  // No sub-progress yet: creep towards 90% over the typical duration.
+  const elapsed = step.startedAt ? (now - new Date(step.startedAt).getTime()) / 60000 : 0;
+  return Math.min(0.9, elapsed / (TYPICAL_MINUTES[name] * 1.5));
+};
+
+export const toPublicMove = (move: Move): PublicMove => {
+  const now = Date.now();
+  const totalWeight = MOVE_STEPS.reduce((sum, name) => sum + TYPICAL_MINUTES[name], 0);
+  let weighted = 0;
+  let minutesLeft = 0;
+
+  const steps = MOVE_STEPS.map((name) => {
+    const step = move.steps[name];
+    const fraction = stepFraction(step, now, name);
+    weighted += fraction * TYPICAL_MINUTES[name];
+    if (step.status === "queued" || step.status === "running") {
+      minutesLeft += (1 - fraction) * TYPICAL_MINUTES[name];
+    }
+    return {
+      name,
+      status: step.status,
+      startedAt: step.startedAt,
+      endedAt: step.endedAt,
+      progress: step.status === "running" ? step.progress : undefined,
+      percent: Math.round(fraction * 100),
+    };
+  });
+
+  return {
+    sourceUrl: move.sourceUrl,
+    tier: move.tier,
+    status: move.status,
+    squarespaceVersion: move.squarespaceVersion,
+    steps,
+    percent: move.status === "preview_ready" ? 100 : Math.round((weighted / totalWeight) * 100),
+    minutesLeft: move.status === "running" ? Math.max(1, Math.ceil(minutesLeft)) : undefined,
+    summary: move.summary,
+    preview:
+      move.status === "preview_ready" && move.shopify
+        ? { url: `https://${move.shopify.storeDomain}`, password: move.shopify.previewPassword }
+        : undefined,
+    createdAt: move.createdAt,
+    updatedAt: move.updatedAt,
+  };
+};
+
+/** Sub-progress while a step runs (cheap single-field update). */
+export const setStepProgress = (moveId: ObjectId, step: MoveStepName, progress: StepProgress) =>
+  moves().updateOne({ _id: moveId }, { $set: { [`steps.${step}.progress`]: progress, updatedAt: new Date() } });
+
+/** Merges part of the merchant-facing summary (each step adds its own keys). */
+export const setSummary = (moveId: ObjectId, part: Partial<MoveSummary>) =>
+  moves().updateOne(
+    { _id: moveId },
+    { $set: { ...Object.fromEntries(Object.entries(part).map(([k, v]) => [`summary.${k}`, v])), updatedAt: new Date() } },
+  );
+

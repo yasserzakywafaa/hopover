@@ -1,6 +1,6 @@
 import { MOVE_STEPS, MoveStepName } from "../../models/types";
 import { PipelineStep, StepError } from "./types";
-import { getMoveById, setStepStatus, updateMove } from "../moves/moveService";
+import { getMoveById, setStepProgress, setStepStatus, updateMove } from "../moves/moveService";
 
 import { Job } from "agenda";
 import { ObjectId } from "mongodb";
@@ -40,7 +40,7 @@ const nextStep = (step: MoveStepName): MoveStepName | undefined =>
 const runStep = (step: MoveStepName) => async (job: Job<StepJobData>) => {
   const moveId = new ObjectId(job.attrs.data.moveId);
   const move = await getMoveById(moveId);
-  if (!move || move.status === "failed") return;
+  if (!move || move.status === "failed" || move.status === "needs_person") return;
   if (move.steps[step].status === "done" || move.steps[step].status === "skipped") return;
 
   const log = (message: string, extra?: Record<string, unknown>) =>
@@ -50,11 +50,18 @@ const runStep = (step: MoveStepName) => async (job: Job<StepJobData>) => {
   log("started");
 
   try {
-    const result = await STEPS[step].run({ move, log });
+    const progress = async (done: number, total: number, label?: string) => {
+      try {
+        await setStepProgress(moveId, step, { done, total, label });
+      } catch {
+        // Progress is cosmetic: never fail a step because of it.
+      }
+    };
+    const result = await STEPS[step].run({ move, log, progress });
 
     if (result.outcome === "blocked") {
-      await setStepStatus(moveId, step, "failed", result.reason);
-      await updateMove(moveId, { status: "failed" });
+      await setStepStatus(moveId, step, "blocked", result.reason);
+      await updateMove(moveId, { status: "needs_person" });
       await sendMoveFailedAdminEmail(move, step, result.reason);
       log("blocked", { reason: result.reason });
       return;
