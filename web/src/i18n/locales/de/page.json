@@ -370,7 +370,10 @@
       "shopifyBlog": "Deine Blogbeiträge werden übertragen",
       "shopifyMenus": "Deine Menüs werden erstellt",
       "shopifyRedirects": "Deine alten Links werden weitergeleitet",
-      "moved": "Fertig. Alles ist in Ihrem Shopify-Shop."
+      "moved": "Fertig. Alles ist in Ihrem Shopify-Shop.",
+      "productsApi": "Alle Produkte werden von Squarespace gelesen",
+      "productsApiN": "Alle Produkte werden von Squarespace gelesen · {{n}} bisher",
+      "report": "Prüfen, ob alles in deinem Shop angekommen ist"
     },
     "pages": {
       "home": "Startseite",
@@ -697,7 +700,15 @@
       "invalid_csv": "Das ist kein Squarespace-Produktexport. Exportieren Sie alle Produkte erneut und laden Sie diese Datei hoch.",
       "access_denied": "Die Hopover-App wurde nicht installiert. Verbinden Sie erneut und klicken Sie auf Installieren.",
       "invalid_state": "Dieser Verbindungslink ist abgelaufen. Bitte verbinden Sie erneut.",
-      "invalid_hmac": "Shopify konnte die Verbindung nicht bestätigen. Bitte verbinden Sie erneut."
+      "invalid_hmac": "Shopify konnte die Verbindung nicht bestätigen. Bitte verbinden Sie erneut.",
+      "not_configured": "Das Verbinden von Shops ist noch nicht aktiviert. Bitte kontaktiere uns.",
+      "invalid_request": "Die Antwort von Shopify konnte nicht geprüft werden. Bitte klicke erneut auf Verbinden.",
+      "denied": "Die Installation wurde in Shopify abgebrochen. Klicke auf Verbinden, wenn du bereit bist.",
+      "invalid_password": "Das sieht nicht nach einem Theme-Access-Passwort aus (es beginnt mit shptka_).",
+      "rate_limited": "Squarespace ist gerade ausgelastet. Bitte versuche es in einer Minute erneut.",
+      "upstream_error": "Squarespace hat nicht geantwortet. Bitte versuche es in einer Minute erneut.",
+      "already_paid": "Dieser Umzug ist bereits bezahlt.",
+      "too_many_requests": "Zu viele Versuche. Bitte warte ein paar Minuten."
     }
   },
   "installApp": {

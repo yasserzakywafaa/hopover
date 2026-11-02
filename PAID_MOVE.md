@@ -41,8 +41,8 @@ The free preview runs on our dev store pool. After payment, the **full move** ru
 | POST | /api/v1/moves/:token/source/csv | token (multipart, ≤ 20 MB) |
 | POST | /api/v1/moves/:token/theme-access | token |
 | POST | /api/v1/moves/:token/full | token |
-| POST | /api/v1/admin/moves/:id/mark-paid | `x-admin-key` (comps, tests) |
-| POST | /api/v1/admin/moves/:id/connect-dev-store | `x-admin-key` (tests: use a pool dev store as the target) |
+| POST | /api/v1/admin/moves/:id/mark-paid | `Authorization: Bearer <ADMIN_API_KEY>` (comps, tests) |
+| POST | /api/v1/admin/moves/:id/connect-dev-store | `Authorization: Bearer <ADMIN_API_KEY>` (tests: a pool dev store stands in for the merchant store) |
 
 Errors are `{ error: "<code>" }`: `payments_not_configured` (503), `not_ready` (409, preview not done),
 `quote_needed` (409, > 1,000 products), `not_paid` (409), `store_not_connected` (409),
@@ -57,3 +57,15 @@ Errors are `{ error: "<code>" }`: `payments_not_configured` (503), `not_ready` (
   `https://hopover-api-production.up.railway.app/api/v1/shopify/callback`, set distribution so
   merchants can install it (public, unlisted), and request the theme-write exemption (or merchants
   paste a Theme Access password).
+
+## Return codes on `/m/:token?shop_error=<code>`
+`not_configured`, `not_paid`, `invalid_shop`, `invalid_request` (HMAC or state check failed), `denied` (install cancelled).
+
+## Tested
+- Local end to end: preview → admin mark-paid → pool dev store connected as the "merchant" store →
+  full move (33 products found, 32 moved: the gift card is skipped on purpose, 36 blog posts, 13 pages,
+  menus, redirects, theme installed unpublished) → status `moved`, handover panel filled.
+- Live checks: a fake Squarespace API key is rejected by Squarespace's real API (`invalid_api_key`);
+  the install link redirects to Shopify's authorize screen with the app's scopes.
+- Not testable here without your keys: a real Stripe Checkout/webhook (signature handling is unit-tested),
+  a real merchant OAuth install, a real Squarespace API key or CSV export.
