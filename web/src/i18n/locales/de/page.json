@@ -363,7 +363,13 @@
       "shopifyCollections": "Deine Kollektionen werden angelegt",
       "shopifyPages": "Deine Seiten werden angelegt",
       "shopifyTheme": "Dein Design wird im Shopify-Theme eingerichtet",
-      "score": "Deine Shopify-Vorschau wird mit deiner Website verglichen"
+      "score": "Deine Shopify-Vorschau wird mit deiner Website verglichen",
+      "pagesN": "Deine Seiten werden gelesen · {{n}} bisher",
+      "blog": "Dein Blog wird gelesen",
+      "blogN": "Dein Blog wird gelesen · {{n}} Beiträge",
+      "shopifyBlog": "Deine Blogbeiträge werden übertragen",
+      "shopifyMenus": "Deine Menüs werden erstellt",
+      "shopifyRedirects": "Deine alten Links werden weitergeleitet"
     },
     "pages": {
       "home": "Startseite",
@@ -423,7 +429,12 @@
         "over_1000_products": "Über 1'000 Produkte: Eine Person erstellt ein Angebot.",
         "custom_code": "Einige Drittanbieter-Skripte müssen in Shopify neu eingebunden werden.",
         "no_about_page": "Wir haben keine Über-uns-Seite gefunden.",
-        "low_fidelity": "Deine Vorschau entspricht deiner jetzigen Website noch nicht genau genug. Jemand aus unserem Team feilt daran, du musst nichts tun."
+        "low_fidelity": "Deine Vorschau entspricht deiner jetzigen Website noch nicht genau genug. Jemand aus unserem Team feilt daran, du musst nichts tun.",
+        "events": "Veranstaltungslisten werden nicht übertragen; Shopify braucht dafür eine App.",
+        "custom_forms": "Eigene Formulare werden nicht übertragen; Shopify braucht dafür eine Formular-App.",
+        "donations": "Spendenblöcke werden nicht übertragen.",
+        "subscriptions": "Abo-Produkte brauchen eine Shopify-Abo-App.",
+        "code_injection": "Eingebetteter Code (Widgets, Skripte) wird nicht übertragen und muss in Shopify neu eingefügt werden."
       }
     },
     "waiting": {

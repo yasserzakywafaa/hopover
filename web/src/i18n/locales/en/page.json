@@ -363,7 +363,13 @@
       "shopifyCollections": "Creating your collections",
       "shopifyPages": "Creating your pages",
       "shopifyTheme": "Installing your design on the Shopify theme",
-      "score": "Comparing your Shopify preview with your site"
+      "score": "Comparing your Shopify preview with your site",
+      "pagesN": "Reading your pages · {{n}} read so far",
+      "blog": "Reading your blog",
+      "blogN": "Reading your blog · {{n}} posts read",
+      "shopifyBlog": "Moving your blog posts",
+      "shopifyMenus": "Building your menus",
+      "shopifyRedirects": "Redirecting your old links"
     },
     "pages": {
       "home": "Home",
@@ -423,7 +429,12 @@
         "over_1000_products": "Over 1,000 products: a person will prepare a quote.",
         "custom_code": "Some third-party scripts will need to be added again in Shopify.",
         "no_about_page": "We didn't find an About page.",
-        "low_fidelity": "Your preview doesn't match your current site closely enough yet. A person on our team is fine-tuning it, nothing for you to do."
+        "low_fidelity": "Your preview doesn't match your current site closely enough yet. A person on our team is fine-tuning it, nothing for you to do.",
+        "events": "Event listings are not moved; Shopify needs an app for events.",
+        "custom_forms": "Custom forms are not moved; Shopify needs a form app.",
+        "donations": "Donation blocks are not moved.",
+        "subscriptions": "Subscription products need a Shopify subscriptions app.",
+        "code_injection": "Embedded code (widgets, scripts) is not moved and needs to be added again in Shopify."
       }
     },
     "waiting": {

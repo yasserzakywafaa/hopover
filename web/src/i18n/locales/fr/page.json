@@ -363,7 +363,13 @@
       "shopifyCollections": "Création de vos collections",
       "shopifyPages": "Création de vos pages",
       "shopifyTheme": "Installation de votre design dans le thème Shopify",
-      "score": "Comparaison de votre aperçu Shopify avec votre site"
+      "score": "Comparaison de votre aperçu Shopify avec votre site",
+      "pagesN": "Lecture de vos pages · {{n}} lues",
+      "blog": "Lecture de votre blog",
+      "blogN": "Lecture de votre blog · {{n}} articles lus",
+      "shopifyBlog": "Transfert de vos articles de blog",
+      "shopifyMenus": "Création de vos menus",
+      "shopifyRedirects": "Redirection de vos anciens liens"
     },
     "pages": {
       "home": "Accueil",
@@ -423,7 +429,12 @@
         "over_1000_products": "Plus de 1 000 produits : une personne prépare un devis.",
         "custom_code": "Certains scripts tiers devront être réinstallés dans Shopify.",
         "no_about_page": "Nous n'avons pas trouvé de page À propos.",
-        "low_fidelity": "Votre aperçu ne ressemble pas encore assez à votre site actuel. Une personne de notre équipe l'ajuste, vous n'avez rien à faire."
+        "low_fidelity": "Votre aperçu ne ressemble pas encore assez à votre site actuel. Une personne de notre équipe l'ajuste, vous n'avez rien à faire.",
+        "events": "Les listes d'événements ne sont pas transférées ; Shopify a besoin d'une app pour les événements.",
+        "custom_forms": "Les formulaires personnalisés ne sont pas transférés ; Shopify a besoin d'une app de formulaires.",
+        "donations": "Les blocs de dons ne sont pas transférés.",
+        "subscriptions": "Les produits par abonnement nécessitent une app d'abonnements Shopify.",
+        "code_injection": "Le code intégré (widgets, scripts) n'est pas transféré et doit être ajouté à nouveau dans Shopify."
       }
     },
     "waiting": {
