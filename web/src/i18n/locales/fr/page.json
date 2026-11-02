@@ -362,7 +362,8 @@
       "shopifyProductsN": "Création de vos produits sur Shopify · {{n}}",
       "shopifyCollections": "Création de vos collections",
       "shopifyPages": "Création de vos pages",
-      "shopifyTheme": "Installation de votre design dans le thème Shopify"
+      "shopifyTheme": "Installation de votre design dans le thème Shopify",
+      "score": "Comparaison de votre aperçu Shopify avec votre site"
     },
     "pages": {
       "home": "Accueil",
@@ -421,7 +422,8 @@
         "member_areas": "Les espaces membres et cours ne sont pas migrés.",
         "over_1000_products": "Plus de 1 000 produits : une personne prépare un devis.",
         "custom_code": "Certains scripts tiers devront être réinstallés dans Shopify.",
-        "no_about_page": "Nous n'avons pas trouvé de page À propos."
+        "no_about_page": "Nous n'avons pas trouvé de page À propos.",
+        "low_fidelity": "Votre aperçu ne ressemble pas encore assez à votre site actuel. Une personne de notre équipe l'ajuste, vous n'avez rien à faire."
       }
     },
     "waiting": {
@@ -461,6 +463,33 @@
       "desktop": "Ordinateur",
       "mobile": "Mobile",
       "drag": "Faire glisser pour comparer avant et après"
+    },
+    "fidelity": {
+      "label": "Score de ressemblance",
+      "title": "À quel point c'est proche",
+      "body": "Nous comparons chaque page de votre aperçu Shopify à votre site actuel, image par image, et vérifions les détails qui comptent.",
+      "outOf": "/100",
+      "aria": "Score de ressemblance : {{score}} sur 100",
+      "verdict": {
+        "high": "Très proche de votre site actuel",
+        "mid": "Proche, quelques détails à ajuster",
+        "low": "Encore en cours d'ajustement par notre équipe"
+      },
+      "pictures": "Images",
+      "details": "Détails",
+      "detailsCount": "{{ok}} sur {{total}} conformes",
+      "ok": "Conforme",
+      "fix": "En cours de correction",
+      "checks": {
+        "logo": "Votre logo dans l'en-tête",
+        "colors": "Couleur de fond",
+        "fonts": "Polices",
+        "menu": "Menu",
+        "hero": "Bannière d'accueil",
+        "placeholders": "Aucun texte d'exemple",
+        "products": "Produits sur l'accueil",
+        "buttons": "Libellés des boutons"
+      }
     }
   },
   "installApp": {
