@@ -2,7 +2,8 @@ import { closeDatabase, databaseInit } from "./models/mongoDb";
 import express, { NextFunction, Request, Response } from "express";
 
 import CONFIG from "./config";
-import { agendaInit } from "./services/agenda/agendaService";
+import { agendaInit, stopAgenda } from "./services/agenda/agendaService";
+import { requeueRunningJobs } from "./services/pipeline/orchestrator";
 import compression from "compression";
 import contactRoutes from "./routes/contactRoutes";
 import cookieParser from "cookie-parser";
@@ -125,6 +126,15 @@ const startServer = async () => {
     // Graceful shutdown
     const shutdown = async (signal: string) => {
       console.log(`Received ${signal}, shutting down...`);
+      // Hand half-done steps to the next container right away instead of
+      // waiting for their lock to expire.
+      try {
+        await stopAgenda();
+        const requeued = await requeueRunningJobs();
+        if (requeued) console.log(`↩️  Re-queued ${requeued} running job(s) for the next container`);
+      } catch (error) {
+        console.error("❌ Agenda stop failed:", error);
+      }
       server.close(async () => {
         // Add any cleanup tasks here
         await closeDatabase();
