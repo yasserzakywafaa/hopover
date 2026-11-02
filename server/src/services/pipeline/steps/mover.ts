@@ -10,6 +10,7 @@ import { devStores, isShopifyConfigured } from "../../shopify/shopifyClient";
 import { ensureContactPage, ensureFeaturedCollection } from "../mover/collections";
 
 import { PipelineStep } from "../types";
+import { getJson } from "../../storage/objectStore";
 import { cleanupOldThemes } from "../mover/cleanup";
 import { loadSnapshot } from "../designer/designer";
 import { moveBlogs } from "../mover/blog";
@@ -50,7 +51,8 @@ export const moverStep: PipelineStep = {
 
     await progress(n + 1, total, "shopifyCollections");
     for (const [handle, id] of await moveCollections(shop, snapshot, productIds, ctx.onlineStoreId, log)) ids.collections.set(handle, id);
-    const featured = await ensureFeaturedCollection(shop, snapshot, productIds, ctx.onlineStoreId, log);
+    const manifest = await getJson<{ homeGrid?: { title: string; productUrls: string[] } }>(`${prefix}/theme/manifest.json`).catch(() => undefined);
+    const featured = await ensureFeaturedCollection(shop, snapshot, productIds, ctx.onlineStoreId, log, manifest?.homeGrid);
     if (featured.id) ids.collections.set(featured.handle, featured.id);
     log("featured collection", { handle: featured.handle, fallback: featured.fallback });
 

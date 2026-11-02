@@ -90,6 +90,7 @@ export const designFromSnapshot = async (
     images: theme.images,
     sectionKinds: theme.sectionKinds,
     pageTemplates: theme.pageTemplates,
+    homeGrid: theme.homeGrid,
     notes,
   });
 

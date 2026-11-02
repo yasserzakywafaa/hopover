@@ -207,6 +207,7 @@ export const EXTRACT_SCRIPT = String.raw`(() => {
       hasEmailForm: all("input[type=email], .newsletter-form, .newsletter-block, .sqs-block-newsletter").filter((el) => !el.closest(".sqs-block-form")).length > 0,
       hasAccordion: all(".accordion-block, .accordion-items-container, details").length > 0,
       productLinks,
+      productUrls: [...new Set(all("a[href]").filter((a) => visible(a) && !inWidget(a) && a.querySelector("img, .summary-thumbnail, [class*=image]")).map((a) => abs(a.getAttribute("href") || "")).filter((h) => h && new URL(h).host === location.host && new URL(h).pathname.split("/").filter(Boolean).length >= 2))].slice(0, 12),
       productCount: all(".summary-item, .ProductList-item, .product-list-item, .grid-item, .sqs-block-product").filter((el) => visible(el) && el.querySelector("img")).length || undefined,
       hasVideo: all("video, .sqs-video-wrapper, iframe[src*=youtube], iframe[src*=vimeo], .video-block").length > 0,
       textAlign: firstText ? css(firstText, "textAlign") : "left",

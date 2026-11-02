@@ -62,6 +62,8 @@ export interface CapturedSection {
   columnItems?: { image?: string; heading?: string; text?: string; button?: { label: string; href: string } }[];
   /** Third-party blocks found (calendar, scheduling, embed, map, form, events…); their text is excluded. */
   widgets?: string[];
+  /** Links of the product cards shown (product grids), in order. */
+  productUrls?: string[];
   /** Product cards shown (product grids). */
   productCount?: number;
   hasEmailForm: boolean;

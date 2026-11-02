@@ -14,7 +14,7 @@ export const summarizeSnapshot = (snapshot: Snapshot): Partial<MoveSummary> => {
       products: snapshot.stats.productsFound ?? products.length,
       variants: products.reduce((sum, p) => sum + Math.max(1, p.variants.length), 0),
       images: products.reduce((sum, p) => sum + p.images.length, 0) + snapshot.pages.reduce((sum, p) => sum + p.images.length, 0),
-      pages: snapshot.pages.length,
+      pages: snapshot.pages.filter((p) => p.role !== "blog_post").length,
       collections: snapshot.collections.length,
       reviews: products.reduce((sum, p) => sum + p.reviews.length, 0),
       urls: snapshot.urls.length,

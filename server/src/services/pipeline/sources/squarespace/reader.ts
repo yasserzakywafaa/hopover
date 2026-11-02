@@ -197,6 +197,12 @@ export const readSquarespace = async (sourceUrl: string, options: ReadOptions): 
   const homeResponse = await session.get("/");
   if (!homeResponse) throw new Error("Home page could not be read");
   const $home = html.load(homeResponse.body);
+  const homeLinks = new Set(
+    $home("a[href]")
+      .toArray()
+      .map((a) => { try { return html.pathKey(new URL($home(a).attr("href") ?? "", homeResponse.url).toString()); } catch { return ""; } })
+      .filter(Boolean),
+  );
   inspect(homeResponse.url, homeResponse.body, $home);
   const detection = detectSquarespaceFromHtml(homeResponse.body);
   const header = html.headerNav($home, origin);
@@ -347,7 +353,10 @@ export const readSquarespace = async (sourceUrl: string, options: ReadOptions): 
     productsFound = unique.length;
     products = unique.map((item) => productFromJsonItem(item, origin));
   } else if (stores.length) {
-    const urls = [...new Set(interleave(stores.map((s) => s.productUrls)))];
+    // Products shown on the home page (e.g. "Best Sellers") first, so the preview grid matches.
+    const all = [...new Set(interleave(stores.map((s) => s.productUrls)))];
+    const featured = all.filter((u) => homeLinks.has(html.pathKey(u)));
+    const urls = [...new Set([...featured, ...all])];
     productsFound = urls.length;
     // Preview: read a few extra in case some are gift cards or empty.
     const toRead = options.mode === "preview" ? urls.slice(0, PREVIEW_PRODUCTS + 6) : urls.slice(0, MAX_PRODUCTS_FULL);
@@ -369,8 +378,9 @@ export const readSquarespace = async (sourceUrl: string, options: ReadOptions): 
 
   // Preview: a sample, preferring physical products with images.
   if (options.mode === "preview") {
+    const onHome = (p: SnapshotProduct) => Number(homeLinks.has(html.pathKey(p.sourceUrl)));
     products = [...products]
-      .sort((a, b) => Number(b.kind === "physical" && b.images.length > 0) - Number(a.kind === "physical" && a.images.length > 0))
+      .sort((a, b) => onHome(b) - onHome(a) || Number(b.kind === "physical" && b.images.length > 0) - Number(a.kind === "physical" && a.images.length > 0))
       .slice(0, PREVIEW_PRODUCTS);
   }
 

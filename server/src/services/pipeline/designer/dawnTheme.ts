@@ -33,6 +33,8 @@ export interface ThemeFiles {
   notes: string[];
   sectionKinds: SectionKind[];
   pageTemplates: PageTemplate[];
+  /** The home page's first product grid: the Mover fills the featured collection with these products. */
+  homeGrid?: { title: string; productUrls: string[] };
 }
 
 interface Scheme {
@@ -312,6 +314,10 @@ export const buildDawnTheme = (capture: DesignCapture, mainCollectionHandle?: st
     notes,
     sectionKinds: kinds,
     pageTemplates,
+    homeGrid: (() => {
+      const grid = home.sections.find((sec) => sec.kind === "product_grid" && sec.productUrls?.length);
+      return grid ? { title: grid.headings[0] ?? "Featured", productUrls: grid.productUrls! } : undefined;
+    })(),
   };
 };
 

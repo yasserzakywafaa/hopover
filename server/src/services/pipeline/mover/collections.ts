@@ -19,7 +19,25 @@ export const ensureFeaturedCollection = async (
   productIds: Map<string, string>,
   onlineStoreId: string | undefined,
   log: Log,
+  homeGrid?: { title: string; productUrls: string[] },
 ): Promise<{ handle: string; id?: string; fallback: boolean }> => {
+  // The home page's own grid ("Best Sellers"): the same products, in the same order.
+  const path = (url: string) => {
+    try {
+      return new URL(url).pathname.replace(/\/$/, "");
+    } catch {
+      return url;
+    }
+  };
+  const gridIds = (homeGrid?.productUrls ?? [])
+    .map((url) => snapshot.products.find((p) => path(p.sourceUrl) === path(url))?.sourceId)
+    .filter((id): id is string => !!id && productIds.has(id));
+  if (homeGrid && gridIds.length) {
+    const handle = homeGrid.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || FEATURED_HANDLE;
+    const grid = { sourceUrl: "", handle, title: homeGrid.title, productSourceIds: gridIds };
+    const ids = await moveCollections(shop, { ...snapshot, collections: [grid] }, productIds, onlineStoreId, log);
+    return { handle, id: ids.get(handle), fallback: false };
+  }
   if (snapshot.collections.length) {
     const biggest = [...snapshot.collections].sort((a, b) => b.productSourceIds.length - a.productSourceIds.length)[0];
     return { handle: biggest.handle, fallback: false };
