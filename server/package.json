@@ -27,6 +27,7 @@
   "dependencies": {
     "@aws-sdk/client-s3": "3.1079.0",
     "@aws-sdk/credential-provider-node": "3.972.62",
+    "@shopify/cli": "4.9.4",
     "@yasserzakywafaa/server-core": "0.3.0",
     "agenda": "5.0.0",
     "axios": "^1.18.1",
