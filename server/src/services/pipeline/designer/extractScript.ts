@@ -175,17 +175,16 @@ export const EXTRACT_SCRIPT = String.raw`(() => {
     const buttons = all(BUTTON_SEL)
       .filter((el) => visible(el) && !inWidget(el)).map((a) => ({ label: text(a), href: abs(a.getAttribute("href") || "") })).filter((b) => b.label).slice(0, 4);
     // Columns (classic layout .col / Fluid Engine blocks side by side): image + its own heading, text and button.
-    // A band can be a list of blocks: look up to their columns as well as down.
-    const colSet = new Set(all(".col[class*='sqs-col-'], .col[class*='span-']"));
-    all(".sqs-block").forEach((b) => { const col = b.closest(".col[class*='sqs-col-'], .col[class*='span-']"); if (col) colSet.add(col); });
-    const colEls = [...colSet].filter((col) => visible(col) && !col.querySelector(".col img") && col.querySelector("img") && col.getBoundingClientRect().width < r.width * 0.75)
-      .sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
-    const columnItems = colEls.length >= 2 ? colEls.map((col) => {
-      const im = [...col.querySelectorAll("img")].find(visible) || col.querySelector("img");
-      const h = [...col.querySelectorAll("h1, h2, h3, h4")].find((el) => visible(el) && text(el));
-      const ps = [...col.querySelectorAll("p")].filter((el) => visible(el) && text(el).length > 2).map(text);
-      const b = [...col.querySelectorAll(BUTTON_SEL)].find((el) => visible(el) && text(el));
-      return { image: im ? hiRes(abs(imgSrc(im)), 1500) : undefined, heading: h ? text(h) : undefined, text: ps.join(" ") || undefined, button: b ? { label: text(b), href: abs(b.getAttribute("href") || "") } : undefined };
+    // Columns by geometry (works for 7.0 rows, 7.1 Fluid Engine and stacked rows):
+    // each image owns the heading/text/button below it whose centre falls inside its width.
+    const colImgs = contentImgs.filter(({ ir }) => ir.width < r.width * 0.45);
+    const sameRow = colImgs.length >= 2 && Math.max(...colImgs.map(({ ir }) => ir.top)) - Math.min(...colImgs.map(({ ir }) => ir.top)) < 80;
+    const owned = (el, ir) => { const er = el.getBoundingClientRect(); const cx = er.left + er.width / 2; return cx >= ir.left && cx <= ir.right && er.top >= ir.top + ir.height * 0.5; };
+    const columnItems = sameRow ? colImgs.slice(0, 6).map(({ img, ir }) => {
+      const h = all("h1, h2, h3, h4").find((el) => visible(el) && !inWidget(el) && text(el) && owned(el, ir));
+      const ps = all("p").filter((el) => visible(el) && !inWidget(el) && text(el).length > 2 && owned(el, ir)).map(text);
+      const b = all(BUTTON_SEL).find((el) => visible(el) && text(el) && owned(el, ir));
+      return { image: hiRes(abs(imgSrc(img)), 1500), heading: h ? text(h) : undefined, text: ps.join(" ") || undefined, button: b ? { label: text(b), href: abs(b.getAttribute("href") || "") } : undefined };
     }) : undefined;
     const productLinks = new Set(all("a[href]").map((a) => a.getAttribute("href") || "").filter((h) => /\/p\/[^/]+/.test(h))).size
       + all(".ProductList-item, .product-list-item, .summary-item .summary-price, .sqs-block-product, .product-block").length;

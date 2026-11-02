@@ -107,10 +107,11 @@ export const buildDawnTheme = (capture: DesignCapture, mainCollectionHandle?: st
   const accent = toHex(c.buttonBackground, toHex(c.heading, "#121212"));
   const accentLabel = c.buttonText ? toHex(c.buttonText) : readableOn(accent);
   const schemes: Scheme[] = [];
-  const schemeFor = (background: string | undefined, text?: string): string => {
+  const schemeFor = (background: string | undefined, text?: string, overImage = false): string => {
     const bg = toHex(background, pageBg);
-    // Source colours are the merchant's choice: keep them unless unreadable.
-    const fg = readableOn(bg, text ? toHex(text) : toHex(c.text));
+    // Source colours are the merchant's choice: keep them unless unreadable
+    // (text over an image is judged against the image, not the background colour).
+    const fg = overImage && text ? toHex(text) : readableOn(bg, text ? toHex(text) : toHex(c.text));
     const found = schemes.find((s) => sameColor(s.background, bg) && sameColor(s.text, fg));
     if (found) return found.id;
     if (schemes.length >= 12) return schemes.find((s) => sameColor(s.background, bg))?.id ?? "scheme-1";
@@ -143,7 +144,11 @@ export const buildDawnTheme = (capture: DesignCapture, mainCollectionHandle?: st
     const order: string[] = [];
     page.sections.forEach((section, i) => {
       for (const w of section.widgets ?? []) widgetNotes.add(`${WIDGET_NAMES[w] ?? w} (${page.role} page)`);
-      const built = buildSection(section, (bg, text) => schemeFor(bg, text), img, collectionRef, i === 0);
+      // Headings that only introduced a widget we dropped (calendar, embed…) go too.
+      const next = page.sections[i + 1];
+      const orphan = (s: CapturedSection) => !s.paragraphs.length && !s.images.length && !s.buttons.length && s.headings.length <= 1 && !s.backgroundImage;
+      if ((section.widgets?.length && orphan(section)) || (orphan(section) && next?.widgets?.length && next.kind === "spacer")) return;
+      const built = buildSection(section, schemeFor, img, collectionRef, i === 0);
       built.forEach((s) => {
         const id = `${s.type.replace(/-/g, "_")}_${order.length + 1}`;
         sections[id] = s;
@@ -351,7 +356,7 @@ const withBlocks = (type: string, settings: Record<string, unknown>, blocks: [st
   block_order: blocks.map(([id]) => id),
 });
 
-type SchemeFor = (background: string | undefined, text?: string) => string;
+type SchemeFor = (background: string | undefined, text?: string, overImage?: boolean) => string;
 
 /** Rich text: heading, body and up to two buttons. Text settings always explicit. */
 const richText = (section: CapturedSection, scheme: string, opts: { heading?: string; paragraphs?: string[]; buttons?: CapturedSection["buttons"] } = {}): Section | null => {
@@ -470,7 +475,7 @@ export const buildSection = (section: CapturedSection, schemeFor: SchemeFor, img
             show_text_box: false,
             show_text_below: false,
             stack_images_on_mobile: true,
-            color_scheme: schemeFor(section.background, section.textColor ?? "#ffffff"),
+            color_scheme: schemeFor(section.background, section.textColor ?? "#ffffff", true),
           },
           blocks,
         ),

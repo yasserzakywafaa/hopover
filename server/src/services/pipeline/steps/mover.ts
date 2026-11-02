@@ -1,5 +1,11 @@
 import { applyPageTemplates, connect, moveCollections, movePages, moveProducts, moveTheme } from "../mover/mover";
 import { createLinkMapper, emptyMovedIds } from "../mover/links";
+
+/** Theme links: same-site URLs become Shopify paths, other sites stay as they are. */
+const mapLinkHref = (snapshot: Parameters<typeof createLinkMapper>[0]) => {
+  const map = createLinkMapper(snapshot);
+  return (url: string) => map(url).href;
+};
 import { devStores, isShopifyConfigured } from "../../shopify/shopifyClient";
 import { ensureContactPage, ensureFeaturedCollection } from "../mover/collections";
 
@@ -97,6 +103,7 @@ export const moverStep: PipelineStep = {
       themeId = await moveTheme(shop, prefix, move._id.toHexString(), `Hopover · ${snapshot.site.title || "store"}`, log, () =>
         progress(n + 6, total, "shopifyTheme"),
         featured.handle,
+        mapLinkHref(snapshot),
       );
       await applyPageTemplates(shop, prefix, snapshot, log);
     } catch (error) {

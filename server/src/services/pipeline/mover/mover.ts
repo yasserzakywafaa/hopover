@@ -223,8 +223,10 @@ const uploadThemeImages = async (shop: string, urls: string[], moveId: string, l
   return map;
 };
 
-export const resolveRefs = (value: unknown, images: Map<string, string>, featuredHandle = ""): unknown => {
+export const resolveRefs = (value: unknown, images: Map<string, string>, featuredHandle = "", mapUrl?: (url: string) => string): unknown => {
   if (typeof value === "string") {
+    // Button and column links pointing at the old site → their Shopify path.
+    if (mapUrl && /^https?:\/\//.test(value)) return mapUrl(value);
     if (value.startsWith(IMAGE_REF)) return images.get(value.slice(IMAGE_REF.length)) ?? "";
     if (value.startsWith(COLLECTION_REF)) {
       const handle = value.slice(COLLECTION_REF.length);
@@ -232,8 +234,8 @@ export const resolveRefs = (value: unknown, images: Map<string, string>, feature
     }
     return value;
   }
-  if (Array.isArray(value)) return value.map((v) => resolveRefs(v, images, featuredHandle));
-  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, resolveRefs(v, images, featuredHandle)]));
+  if (Array.isArray(value)) return value.map((v) => resolveRefs(v, images, featuredHandle, mapUrl));
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, resolveRefs(v, images, featuredHandle, mapUrl)]));
   return value;
 };
 
@@ -244,14 +246,14 @@ interface ThemeManifest {
 }
 
 /** Theme files with image and collection placeholders resolved (images uploaded to Shopify Files). */
-const buildThemeFiles = async (shop: string, prefix: string, moveId: string, log: Log, featuredHandle: string) => {
+const buildThemeFiles = async (shop: string, prefix: string, moveId: string, log: Log, featuredHandle: string, mapUrl?: (url: string) => string) => {
   const manifest = await getJson<ThemeManifest>(`${prefix}/theme/manifest.json`);
   const images = await uploadThemeImages(shop, manifest.images, moveId, log);
   const files: Record<string, string> = {};
   for (const path of manifest.files) {
     const content = await getJson<unknown>(`${prefix}/theme/${path}`);
     // JSON files are objects with refs to resolve; CSS and other assets are stored as plain strings.
-    files[path] = path.endsWith(".json") ? JSON.stringify(resolveRefs(content, images, featuredHandle), null, 2) : String(content);
+    files[path] = path.endsWith(".json") ? JSON.stringify(resolveRefs(content, images, featuredHandle, mapUrl), null, 2) : String(content);
   }
   return { files, images: images.size };
 };
@@ -286,8 +288,9 @@ export const moveTheme = async (
   log: Log,
   heartbeat?: () => Promise<void>,
   featuredHandle = "",
+  mapUrl?: (url: string) => string,
 ) => {
-  const { files, images } = await buildThemeFiles(shop, prefix, moveId, log, featuredHandle);
+  const { files, images } = await buildThemeFiles(shop, prefix, moveId, log, featuredHandle, mapUrl);
 
   // Preferred: Theme Access password + Shopify CLI (no exemption needed).
   const password = themeAccessPassword(shop);
