@@ -25,6 +25,16 @@ const END_POINTS = {
       `${publicApiUrl}/api/v1/moves/${encodeURIComponent(token)}`,
     SCREEN: (token: string, role: string, device: "desktop" | "mobile", after = false) =>
       `${publicApiUrl}/api/v1/moves/${encodeURIComponent(token)}/screens/${role}/${device}${after ? "?version=after" : ""}`,
+    CHECKOUT: (token: string) => `${publicApiUrl}/api/v1/moves/${encodeURIComponent(token)}/checkout`,
+    SOURCE: (token: string) => `${publicApiUrl}/api/v1/moves/${encodeURIComponent(token)}/source`,
+    SOURCE_CSV: (token: string) => `${publicApiUrl}/api/v1/moves/${encodeURIComponent(token)}/source/csv`,
+    THEME_ACCESS: (token: string) => `${publicApiUrl}/api/v1/moves/${encodeURIComponent(token)}/theme-access`,
+    FULL: (token: string) => `${publicApiUrl}/api/v1/moves/${encodeURIComponent(token)}/full`,
+  },
+  SHOPIFY: {
+    /** Browser navigation (not XHR): the server redirects to Shopify's install screen. */
+    INSTALL: (token: string, shop: string) =>
+      `${publicApiUrl}/api/v1/shopify/install?token=${encodeURIComponent(token)}&shop=${encodeURIComponent(shop)}`,
   },
 };
 

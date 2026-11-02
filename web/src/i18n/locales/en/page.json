@@ -369,7 +369,8 @@
       "blogN": "Reading your blog · {{n}} posts read",
       "shopifyBlog": "Moving your blog posts",
       "shopifyMenus": "Building your menus",
-      "shopifyRedirects": "Redirecting your old links"
+      "shopifyRedirects": "Redirecting your old links",
+      "moved": "Done. Everything is in your Shopify store."
     },
     "pages": {
       "home": "Home",
@@ -501,6 +502,202 @@
         "products": "Products on the home page",
         "buttons": "Button labels"
       }
+    },
+    "full": {
+      "label": "Your paid move",
+      "title": "Moving your store to <shop>{{shop}}</shop>",
+      "titleNoShop": "Moving your store to Shopify",
+      "titleMoved": "Your store is in <shop>{{shop}}</shop>",
+      "titleMovedNoShop": "Your store is on Shopify",
+      "steps": {
+        "reader": {
+          "body": "Every product, page and blog post, from your chosen source."
+        },
+        "designer": {
+          "body": "Your design, rebuilt again from the latest version of your site."
+        },
+        "mover": {
+          "body": "Products, collections, pages, menus and redirects, into your own Shopify store."
+        },
+        "checker": {
+          "body": "We re-read your Shopify store and compare it with your site."
+        }
+      }
+    },
+    "offer": {
+      "label": "Next step",
+      "title": "Move it into your own Shopify store",
+      "body": "Same design and products, in a Shopify store you own. Your Squarespace site stays live until you switch your domain.",
+      "quoteTitle": "Larger store, we'll quote",
+      "quoteBody": "Your store is bigger than our fixed-price plans. A person looks at it and sends you a fixed quote before any work.",
+      "quotePrice": "Quote",
+      "quoteCta": "Ask for a quote",
+      "found_one": "{{n}} product found on your site",
+      "found_other": "{{n}} products found on your site",
+      "included": "What's included",
+      "pay": "Pay {{price}} and move my store",
+      "secure": "Secure checkout with Stripe. One payment, no subscription.",
+      "soon": "Payments open soon",
+      "soonBody": "You can't pay online yet. Want to go ahead now?",
+      "contact": "Talk to us"
+    },
+    "checklist": {
+      "label": "Paid",
+      "paid": "Paid · {{plan}} · {{price}}",
+      "tiers": {
+        "switch": "Switch",
+        "standard": "Standard"
+      },
+      "title": "Move to your Shopify store",
+      "body": "A few minutes of setup, then we do the rest. We never replace the theme your store is using.",
+      "recommended": "Recommended",
+      "onlyIfAsked": "Only if we ask",
+      "connect": {
+        "title": "Connect your Shopify store",
+        "body": "Shopify asks you to install the Hopover app. It's how we write products and your theme into your store.",
+        "field": "Shopify store name",
+        "placeholder": "your-store",
+        "hint": "Name, name.myshopify.com or your admin link",
+        "cta": "Connect",
+        "connected": "Connected",
+        "change": "Use another store",
+        "noStore": "No Shopify store yet?",
+        "trial": "Start a free trial"
+      },
+      "source": {
+        "title": "Bring every product",
+        "body": "Your public site only shows published products. Give us one of these to move hidden products and exact stock too.",
+        "result_one": "{{n}} product found, {{hidden}} hidden",
+        "result_other": "{{n}} products found, {{hidden}} hidden",
+        "from": {
+          "api": "From your API key",
+          "csv": "From your CSV"
+        },
+        "api": {
+          "name": "Squarespace API key",
+          "short": "Every product and exact stock",
+          "steps": [
+            "In Squarespace, open Settings → Advanced → Developer API keys.",
+            "Click Generate key and name it Hopover.",
+            "Tick Products and Inventory, read-only. Nothing else.",
+            "Copy the key and paste it here."
+          ],
+          "plan": "Needs a Commerce Advanced plan",
+          "field": "API key",
+          "cta": "Check and save"
+        },
+        "csv": {
+          "name": "Product CSV",
+          "short": "Every product, hidden ones too",
+          "steps": [
+            "In Squarespace, open Commerce → Products.",
+            "Click ⋯ and choose Export all products.",
+            "Upload the CSV file you downloaded."
+          ],
+          "cta": "Choose CSV file"
+        },
+        "public": {
+          "name": "Public products only",
+          "short": "What's on your site today",
+          "body": "We move the products visible on your site. Hidden or scheduled products are not moved, and stock is not exact: check it in Shopify before you sell."
+        }
+      },
+      "themeAccess": {
+        "title": "Theme Access password",
+        "toggle": "Show how to add one",
+        "replace": "Replace the password",
+        "saved": "Theme Access password saved",
+        "body": "Some stores block theme uploads by apps. If that happens we email you, and this password lets us upload your design.",
+        "steps": [
+          "In your Shopify admin, install the free Theme Access app.",
+          "Create a password and enter your own email address.",
+          "Open the email from Shopify and copy the password (it starts with shptka_).",
+          "Paste it here."
+        ],
+        "field": "Theme Access password",
+        "cta": "Save"
+      },
+      "start": {
+        "readyTitle": "Ready when you are",
+        "readyBody": "This page shows the progress. You can close it: we email you when it's done.",
+        "waitTitle": "Almost there",
+        "missing": {
+          "payment": "We're waiting for your payment to be confirmed.",
+          "store": "Connect your Shopify store first."
+        },
+        "cta": "Start my move"
+      }
+    },
+    "handover": {
+      "label": "Handover",
+      "title": "Everything is in {{shop}}",
+      "titleNoShop": "Everything is in your Shopify store",
+      "body": "Your new theme is installed but not published, so your store looks the same until you choose to publish it.",
+      "bodyPublished": "Your new theme is installed and published.",
+      "counts": {
+        "products": "Products moved",
+        "hidden": "Hidden products",
+        "collections": "Collections",
+        "pages": "Pages",
+        "articles": "Blog posts",
+        "menus": "Menus",
+        "redirects": "Redirects created"
+      },
+      "checked": "Checked in your store",
+      "allGood": "Everything checked: nothing missing.",
+      "mismatches_one": "{{count}} thing to look at:",
+      "mismatches_other": "{{count}} things to look at:",
+      "next": {
+        "label": "What to do next",
+        "review": {
+          "title": "Review your theme",
+          "body": "Open the preview and click through your pages and products.",
+          "cta": "Preview"
+        },
+        "publish": {
+          "title": "Publish it when you're ready",
+          "body": "In the theme editor, click Publish. Your old theme stays in your library.",
+          "cta": "Open editor"
+        },
+        "domain": {
+          "title": "Connect your domain",
+          "body": "Point your domain to Shopify. Your redirects keep old links working.",
+          "cta": "How to"
+        },
+        "payments": {
+          "title": "Turn on payments in Shopify",
+          "body": "Set up Shopify Payments or another provider before your first order.",
+          "cta": "Payments"
+        },
+        "notMoved": {
+          "title": "Add what we didn't move",
+          "body": "These need an app or a few minutes in Shopify:"
+        }
+      }
+    },
+    "banner": {
+      "paid": "Payment received. Thank you! Next: connect your Shopify store.",
+      "paying": "Payment received. Confirming it with Stripe…",
+      "connected": "Store connected.",
+      "shopError": "We couldn't connect your Shopify store. Please try again.",
+      "close": "Close"
+    },
+    "errors": {
+      "generic": "Something went wrong on our side. Please try again.",
+      "network": "We couldn't reach Hopover. Check your connection and try again.",
+      "payments_not_configured": "Online payments aren't open yet. Talk to us and we'll set it up.",
+      "not_ready": "Your preview isn't finished yet. Try again when it's ready.",
+      "quote_needed": "Your store needs a quote. Talk to us and we'll send one.",
+      "not_paid": "We haven't received your payment yet.",
+      "store_not_connected": "Connect your Shopify store first.",
+      "invalid_shop": "That doesn't look like a Shopify store name. Try your-store or your-store.myshopify.com.",
+      "already_running": "Your move has already started.",
+      "invalid_api_key": "Squarespace didn't accept this API key. Check it has Products and Inventory read access.",
+      "api_not_available": "This site can't use API keys (it needs a Commerce Advanced plan). Upload a product CSV instead.",
+      "invalid_csv": "This isn't a Squarespace product export. Export all products again and upload that file.",
+      "access_denied": "The Hopover app wasn't installed. Connect again and click Install.",
+      "invalid_state": "That connection link expired. Please connect again.",
+      "invalid_hmac": "Shopify couldn't confirm the connection. Please connect again."
     }
   },
   "installApp": {
