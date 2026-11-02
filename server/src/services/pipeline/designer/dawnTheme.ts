@@ -401,6 +401,7 @@ const multicolumn = (
   centred: boolean,
   img: ImgRef,
   headingPx?: number,
+  perRow?: number,
 ): Section =>
   withBlocks(
     "multicolumn",
@@ -411,7 +412,7 @@ const multicolumn = (
       image_ratio: "adapt",
       button_label: "",
       button_link: "",
-      columns_desktop: clamp(columns.length, 1, 6),
+      columns_desktop: clamp(perRow ?? columns.length, 1, 6),
       column_alignment: centred ? "center" : "left",
       background_style: "none",
       color_scheme: scheme,
@@ -541,14 +542,16 @@ export const buildSection = (section: CapturedSection, schemeFor: SchemeFor, img
         break;
       }
       // A gallery/slideshow with copy around it: images as columns, then the copy and button below.
-      const pictures = section.images.slice(0, 4).map((p) => ({ image: p.url }));
+      // Portfolios and image grids keep more pictures; a single row keeps its width.
+      const perRow = clamp(section.columns, 2, 4);
+      const pictures = section.images.slice(0, section.images.length > perRow ? Math.min(12, Math.floor(section.images.length / perRow) * perRow || perRow) : perRow).map((p) => ({ image: p.url }));
       if (section.textFirst) {
         // Copy (heading, text, button) above a row of pictures.
         out.push(richText(section, scheme));
-        out.push(multicolumn("", pictures, scheme, centred, img));
+        out.push(multicolumn("", pictures, scheme, centred, img, undefined, perRow));
         break;
       }
-      out.push(multicolumn(section.headings[0] ?? "", pictures, scheme, centred, img, section.headingSizePx));
+      out.push(multicolumn(section.headings[0] ?? "", pictures, scheme, centred, img, section.headingSizePx, perRow));
       const leftover = [...section.headings.slice(1), ...section.paragraphs].slice(0, 4);
       if (leftover.length || section.buttons.length) out.push(richText(section, scheme, { heading: "", paragraphs: leftover }));
       break;

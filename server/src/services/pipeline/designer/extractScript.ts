@@ -193,7 +193,7 @@ export const EXTRACT_SCRIPT = String.raw`(() => {
     const headings = (rawHeadings.length > 1 && rawHeadings[0].split(/\s+/).length === 1 && rawHeadings[0].length <= 4 ? [rawHeadings[0] + " " + rawHeadings[1], ...rawHeadings.slice(2)] : rawHeadings).slice(0, 8);
     const headingLevels = headingEls.slice(0, 8).map((el) => Number(el.tagName[1]));
     const headingSizePx = headingEls[0] ? Math.round(parseFloat(css(headingEls[0], "fontSize"))) : undefined;
-    const paragraphs = all("p, h4, h5, h6").filter((el) => visible(el) && !inWidget(el)).map(text).filter((t) => t.length > 2).filter((t, i, list) => list.indexOf(t) === i).slice(0, 8);
+    const paragraphs = all("p, h4, h5, h6").filter((el) => visible(el) && !inWidget(el)).map(text).filter((t) => t.length > 2 && !/powered by squarespace|^squarespace$|made with squarespace/i.test(t)).filter((t, i, list) => list.indexOf(t) === i).slice(0, 8);
     const BUTTON_SEL = "a.sqs-block-button-element, a.sqs-button-element--primary, a.sqs-button-element--secondary, a.sqs-button-element--tertiary, a.btn, .sqs-block-button a, a[class*=button]";
     const buttons = all(BUTTON_SEL)
       .filter((el) => visible(el) && !inWidget(el)).map((a) => ({ label: text(a), href: abs(a.getAttribute("href") || "") })).filter((b) => b.label).slice(0, 4);
