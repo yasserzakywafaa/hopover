@@ -196,7 +196,7 @@ export const buildChecks = ({ facts, design, snapshot }: CheckInput): FidelityCh
   checks.push({ key: "placeholders", ok: !found.length, detail: found.length ? `Dawn placeholder text: ${list(found, 5)}` : "No Dawn placeholder text" });
 
   // Products: a product grid on the source home → products on the Shopify home.
-  if (source.sections.some((s) => s.kind === "product_grid" || s.productLinks > 0)) {
+  if (source.sections.some((s) => s.kind === "product_grid")) {
     checks.push({
       key: "products",
       ok: shop.productCards >= 1,

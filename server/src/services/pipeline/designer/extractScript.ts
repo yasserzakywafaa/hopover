@@ -209,7 +209,8 @@ export const EXTRACT_SCRIPT = String.raw`(() => {
       const b = all(BUTTON_SEL).find((el) => visible(el) && text(el) && owned(el, ir));
       return { image: hiRes(abs(imgSrc(img)), 1500), heading: h ? text(h) : undefined, text: ps.join(" ") || undefined, button: b ? { label: text(b), href: abs(b.getAttribute("href") || "") } : undefined };
     }) : undefined;
-    const productLinks = new Set(all("a[href]").map((a) => a.getAttribute("href") || "").filter((h) => /\/p\/[^/]+/.test(h))).size
+    // Same-site product links only (instagram.com/p/… is a post, not a product).
+    const productLinks = new Set(all("a[href]").map((a) => abs(a.getAttribute("href") || "")).filter((h) => { try { const u = new URL(h); return u.host === location.host && /\/p\/[^/]+/.test(u.pathname); } catch (e) { return false; } })).size
       + all(".ProductList-item, .product-list-item, .summary-item .summary-price, .sqs-block-product, .product-block").length;
     const firstText = all("h1, h2, h3, p")[0];
     return {
