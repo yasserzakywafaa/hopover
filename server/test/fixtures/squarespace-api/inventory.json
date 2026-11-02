@@ -1,0 +1,9 @@
+{
+  "inventory": [
+    { "variantId": "6650a1f2c4e1a23b5d7e9f11", "sku": "APR-NAT-S", "descriptor": "Linen Apron [Natural, S]", "isUnlimited": false, "quantity": 9 },
+    { "variantId": "6650a1f2c4e1a23b5d7e9f12", "sku": "APR-RUST-M", "descriptor": "Linen Apron [Rust, M]", "isUnlimited": false, "quantity": 0 },
+    { "variantId": "6650a1f2c4e1a23b5d7e9f13", "sku": "CND-WIN", "descriptor": "Winter Candle (coming soon)", "isUnlimited": false, "quantity": 40 },
+    { "variantId": "6650a1f2c4e1a23b5d7e9f14", "sku": "WS-0112", "descriptor": "Pottery Workshop [12 January]", "isUnlimited": true, "quantity": 0 }
+  ],
+  "pagination": { "hasNextPage": false, "nextPageCursor": null, "nextPageUrl": null }
+}

@@ -7,12 +7,24 @@ const END_POINTS = {
     CREATE: "/api/v1/moves",
     STATUS: "/api/v1/moves/:token",
     SCREEN: "/api/v1/moves/:token/screens/:role/:device",
+    CHECKOUT: "/api/v1/moves/:token/checkout",
+    SOURCE: "/api/v1/moves/:token/source",
+    SOURCE_CSV: "/api/v1/moves/:token/source/csv",
+    THEME_ACCESS: "/api/v1/moves/:token/theme-access",
+    FULL: "/api/v1/moves/:token/full",
   },
   ADMIN: {
     MOVES: "/api/v1/admin/moves",
+    MARK_PAID: "/api/v1/admin/moves/:id/mark-paid",
+    CONNECT_DEV_STORE: "/api/v1/admin/moves/:id/connect-dev-store",
   },
   PAYMENTS: {
     CONFIG: `/api/v1/payments/config`,
+    WEBHOOK: `/api/v1/payments/webhook`,
+  },
+  SHOPIFY: {
+    INSTALL: "/api/v1/shopify/install",
+    CALLBACK: "/api/v1/shopify/callback",
   },
 };
 

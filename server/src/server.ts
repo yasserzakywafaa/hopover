@@ -12,6 +12,8 @@ import handleCorsConfig from "./cors-config";
 import helmet from "helmet";
 import movesRoutes from "./routes/movesRoutes";
 import paymentsRoutes from "./routes/paymentsRoutes";
+import END_POINTS from "./models/endpoints";
+import { stripeWebhookHandler } from "./controllers/PaidMoveController";
 import rateLimit from "express-rate-limit";
 
 const expressApp = express();
@@ -48,6 +50,8 @@ expressApp.use(
 expressApp.disable("x-powered-by");
 
 // Middleware
+// Stripe signs the raw body: the webhook must be parsed before express.json().
+expressApp.post(END_POINTS.PAYMENTS.WEBHOOK, express.raw({ type: "application/json", limit: "1mb" }), stripeWebhookHandler);
 expressApp.use(express.json({ limit: "5mb" }));
 expressApp.use(cookieParser());
 // Configure compression to skip SSE streams

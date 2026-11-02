@@ -5,9 +5,13 @@ import {
   MoveStepName,
   MoveStepStatus,
   MoveSummary,
+  PAID_TIERS,
+  PaidTier,
   PublicMove,
   StepProgress,
 } from "../../models/types";
+import { decryptSecret, encryptSecret } from "../security/secretBox";
+import { isStripeConfigured } from "../payments/stripeClient";
 import { DBCollectionsEnum, getCollection } from "../../models/mongoDb";
 import { createMoveToken, hashMoveToken } from "./moveToken";
 
@@ -15,7 +19,7 @@ import { ObjectId } from "mongodb";
 
 const moves = () => getCollection<Move>(DBCollectionsEnum.moves);
 
-const emptySteps = (): Record<MoveStepName, MoveStep> =>
+export const emptySteps = (): Record<MoveStepName, MoveStep> =>
   Object.fromEntries(MOVE_STEPS.map((name) => [name, { status: "queued", attempts: 0 }])) as Record<
     MoveStepName,
     MoveStep
@@ -39,6 +43,8 @@ export const createMove = async (
   const now = new Date();
   const move: Move = {
     tokenHash: hashMoveToken(token),
+    // Encrypted so emails sent later (preview ready, payment, moved) can include the private link.
+    tokenEnc: encryptSecret(token),
     email: input.email.toLowerCase(),
     sourceUrl: input.sourceUrl,
     ownsSite: input.ownsSite,
@@ -56,6 +62,15 @@ export const createMove = async (
   return { move: { ...move, _id: insertedId }, token };
 };
 
+/** The move's private link token, when it was stored (moves created before this field have none). */
+export const moveToken = (move: Move): string | undefined => {
+  try {
+    return move.tokenEnc ? decryptSecret(move.tokenEnc) : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
 export const getMoveByToken = (token: string) =>
   moves().findOne({ tokenHash: hashMoveToken(token) });
 
@@ -70,7 +85,7 @@ export const countRecentMovesByEmail = (email: string, sinceMs: number) =>
 
 export const listMoves = (limit = 50) =>
   moves()
-    .find({}, { projection: { tokenHash: 0 } })
+    .find({}, { projection: { tokenHash: 0, tokenEnc: 0 } })
     .sort({ createdAt: -1 })
     .limit(limit)
     .toArray();
@@ -139,6 +154,20 @@ const stepFraction = (step: MoveStep, now: number, name: MoveStepName): number =
   return Math.min(0.9, elapsed / (TYPICAL_MINUTES[name] * 1.5));
 };
 
+/** The plan a store needs, by products found on the site (pricing page limits). */
+export const offerFor = (move: Move): PublicMove["offer"] => {
+  const products = move.productSource?.productsInSource ?? move.summary?.found?.products;
+  if (products === undefined) return undefined;
+  const tier = (Object.keys(PAID_TIERS) as PaidTier[]).find((t) => products <= PAID_TIERS[t].maxProducts);
+  return tier ? { tier, priceUsd: PAID_TIERS[tier].priceUsd, products } : { quote: true, products };
+};
+
+/** What still blocks the full move. */
+export const fullMissing = (move: Move): ("payment" | "store")[] => [
+  ...(move.payment?.status === "paid" ? [] : (["payment"] as const)),
+  ...(move.target?.connectedAt ? [] : (["store"] as const)),
+];
+
 export const toPublicMove = (move: Move): PublicMove => {
   const now = Date.now();
   const totalWeight = MOVE_STEPS.reduce((sum, name) => sum + TYPICAL_MINUTES[name], 0);
@@ -146,7 +175,7 @@ export const toPublicMove = (move: Move): PublicMove => {
   let minutesLeft = 0;
 
   const stalled =
-    move.status === "running" && now - new Date(move.updatedAt).getTime() > STALLED_AFTER_MS;
+    (move.status === "running" || move.status === "moving") && now - new Date(move.updatedAt).getTime() > STALLED_AFTER_MS;
 
   const steps = MOVE_STEPS.map((name) => {
     const step = move.steps[name];
@@ -165,14 +194,33 @@ export const toPublicMove = (move: Move): PublicMove => {
     };
   });
 
+  const phase = move.phase ?? "preview";
+  const running = move.status === "running" || move.status === "moving";
   return {
     sourceUrl: move.sourceUrl,
     tier: move.tier,
     status: move.status,
+    phase,
+    paymentsEnabled: isStripeConfigured,
+    offer: offerFor(move),
+    payment: move.payment && {
+      status: move.payment.status,
+      tier: move.payment.tier,
+      amountTotal: move.payment.amountTotal,
+      currency: move.payment.currency,
+      paidAt: move.payment.paidAt,
+    },
+    target: move.target && { shop: move.target.shop, connectedAt: move.target.connectedAt, themeAccess: Boolean(move.target.themeAccessPasswordEnc) },
+    productSource: move.productSource && {
+      kind: move.productSource.kind,
+      productsInSource: move.productSource.productsInSource,
+      hiddenProducts: move.productSource.hiddenProducts,
+    },
+    fullMissing: phase === "preview" && move.status === "preview_ready" ? fullMissing(move) : undefined,
     squarespaceVersion: move.squarespaceVersion,
     steps,
-    percent: move.status === "preview_ready" ? 100 : Math.round((weighted / totalWeight) * 100),
-    minutesLeft: move.status === "running" && !stalled ? Math.max(1, Math.ceil(minutesLeft)) : undefined,
+    percent: move.status === "preview_ready" || move.status === "moved" ? 100 : Math.round((weighted / totalWeight) * 100),
+    minutesLeft: running && !stalled ? Math.max(1, Math.ceil(minutesLeft)) : undefined,
     stalled,
     summary: move.summary,
     preview:

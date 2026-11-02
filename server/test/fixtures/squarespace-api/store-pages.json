@@ -1,0 +1,8 @@
+{
+  "storePages": [
+    { "id": "6650a0aac4e1a23b5d7e9e00", "title": "Shop", "urlSlug": "shop", "isEnabled": true },
+    { "id": "6650a0aac4e1a23b5d7e9e01", "title": "Workshops", "urlSlug": "workshops", "isEnabled": true },
+    { "id": "6650a0aac4e1a23b5d7e9e02", "title": "Archive", "urlSlug": "archive", "isEnabled": false }
+  ],
+  "pagination": { "hasNextPage": false, "nextPageCursor": null, "nextPageUrl": null }
+}

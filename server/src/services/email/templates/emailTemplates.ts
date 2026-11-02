@@ -98,6 +98,48 @@ export const previewReady = emailLayout({
   `,
 });
 
+export const paymentReceived = emailLayout({
+  title: "Payment received for {{storeHost}} — Hopover",
+  preheader: "Thanks. Next: connect your Shopify store.",
+  kicker: "Payment received",
+  rows: `
+    ${intro("Your move", "Thanks, we've received<br />your payment.", "Your {{planName}} move for {{storeHost}} is paid ({{amount}}). One step left before we start.")}
+    ${steps("What to do now", [
+      "Open your private page.",
+      "Connect your Shopify store (or start a free Shopify trial).",
+      "Optional: add your Squarespace API key or product CSV so hidden products come too.",
+      "Press Start. We email you when your store is moved.",
+    ])}
+    ${row(`${button("{{statusUrl}}", "Connect your Shopify store")}${signoff}`)}
+  `,
+});
+
+export const fullMoveStarted = emailLayout({
+  title: "We're moving {{storeHost}} into {{shop}} — Hopover",
+  preheader: "Your full move has started.",
+  kicker: "Move started",
+  rows: `
+    ${intro("Your move", "We're moving {{storeHost}}<br />into your Shopify store.", "Products, pages, blog, menus, redirects and your design go into {{shop}}. Your theme is installed unpublished, so nothing changes for your visitors until you publish it.")}
+    ${row(`${note("Follow it live on your private page:")}${button("{{statusUrl}}", "Follow your move")}${signoff}`)}
+  `,
+});
+
+export const storeMoved = emailLayout({
+  title: "{{storeHost}} is on Shopify — Hopover",
+  preheader: "Your store is moved. Here's what's left for you.",
+  kicker: "Store moved",
+  rows: `
+    ${intro("Your move", "Your store is on Shopify.", "Everything we could move is in {{shop}}: {{productsMoved}} products, {{pages}} pages, {{articles}} blog posts and {{redirects}} redirects. Your theme is waiting, unpublished.")}
+    ${steps("Your last steps", [
+      "Look through your new store and theme.",
+      "Publish the theme when you're happy.",
+      "Turn on payments and shipping in Shopify.",
+      "Connect your domain: your redirects start working then.",
+    ])}
+    ${row(`${button("{{statusUrl}}", "See your handover checklist")}${signoff}`)}
+  `,
+});
+
 export const moveFailedAdmin = emailLayout({
   title: "Move failed — Hopover",
   preheader: "Move {{moveId}} failed at {{step}}",
@@ -119,6 +161,9 @@ export const EMAIL_TEMPLATES = {
   contactAdminNotification,
   moveStarted,
   previewReady,
+  paymentReceived,
+  fullMoveStarted,
+  storeMoved,
   moveFailedAdmin,
 } as const;
 

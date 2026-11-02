@@ -28,6 +28,15 @@ export const devStores = (): string[] =>
 
 const tokens = new Map<string, { token: string; scopes: string[]; expiresAt: number }>();
 
+/**
+ * Merchant stores (paid full move) use the offline token from the OAuth
+ * install instead of client credentials. Registered per process by the step
+ * that works on that store; never persisted here.
+ */
+export const useStoreToken = (shop: string, token: string, scopes: string[] = []) => {
+  tokens.set(shop, { token, scopes, expiresAt: Number.MAX_SAFE_INTEGER });
+};
+
 export const getAccessToken = async (shop: string): Promise<{ token: string; scopes: string[] }> => {
   const cached = tokens.get(shop);
   if (cached && cached.expiresAt > Date.now() + 60_000) return cached;

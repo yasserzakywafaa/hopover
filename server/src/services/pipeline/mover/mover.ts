@@ -308,13 +308,16 @@ export const moveTheme = async (
   heartbeat?: () => Promise<void>,
   featuredHandle = "",
   mapUrl?: (url: string) => string,
+  /** Merchant stores: their own Theme Access password (never our pool's), and no publish. */
+  options: { publish?: boolean; themeAccessPassword?: string | null } = {},
 ) => {
+  const publish = options.publish ?? true;
   const { files, images } = await buildThemeFiles(shop, prefix, moveId, log, featuredHandle, mapUrl);
 
   // Preferred: Theme Access password + Shopify CLI (no exemption needed).
-  const password = themeAccessPassword(shop);
+  const password = options.themeAccessPassword === undefined ? themeAccessPassword(shop) : options.themeAccessPassword || undefined;
   if (password) {
-    const themeId = await pushThemeWithCli(shop, password, themeName.slice(0, 50), files, heartbeat);
+    const themeId = await pushThemeWithCli(shop, password, themeName.slice(0, 50), files, heartbeat, publish);
     log("theme published", { themeId, via: "theme-access", files: Object.keys(files).length, images });
     return themeId;
   }
@@ -341,8 +344,10 @@ export const moveTheme = async (
     { themeId, files: Object.entries(files).map(([filename, value]) => ({ filename, body: { type: "TEXT", value } })) },
   );
   assertNoUserErrors("themeFilesUpsert", upsert.themeFilesUpsert.userErrors);
-  const published = await shopifyGql(shop, `mutation ($id: ID!) { themePublish(id: $id) { theme { id } userErrors { field message } } }`, { id: themeId });
-  assertNoUserErrors("themePublish", published.themePublish.userErrors);
+  if (publish) {
+    const published = await shopifyGql(shop, `mutation ($id: ID!) { themePublish(id: $id) { theme { id } userErrors { field message } } }`, { id: themeId });
+    assertNoUserErrors("themePublish", published.themePublish.userErrors);
+  }
   log("theme published", { themeId, via: "admin-api", files: Object.keys(files).length, images });
   return themeId;
 };

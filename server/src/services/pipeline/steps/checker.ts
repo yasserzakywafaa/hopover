@@ -6,7 +6,11 @@ import { PipelineStep } from "../types";
 import { getJson } from "../../storage/objectStore";
 import { loadSnapshot } from "../designer/designer";
 import { scoreFidelity } from "../checker/score";
-import { setSummary } from "../../moves/moveService";
+import { moveToken, setSummary } from "../../moves/moveService";
+import { sendPreviewReadyEmail, sendStoreMovedEmail } from "../../moves/moveEmails";
+import { buildStoreReport } from "../checker/storeReport";
+import { decryptSecret } from "../../security/secretBox";
+import { useStoreToken } from "../../shopify/shopifyClient";
 
 /**
  * Checker (brief §4): the judge. Screenshots the Shopify preview at the same
@@ -18,6 +22,7 @@ import { setSummary } from "../../moves/moveService";
 export const checkerStep: PipelineStep = {
   name: "checker",
   run: async ({ move, log, progress }) => {
+    if (move.phase === "full") return checkFullMove({ move, log, progress });
     if (!move.shopify) return { outcome: "blocked", reason: "No Shopify preview store to check" };
     if (!move.snapshotKey) return { outcome: "blocked", reason: "No snapshot from the Reader" };
 
@@ -67,6 +72,29 @@ export const checkerStep: PipelineStep = {
     }
     await setSummary(move._id, summary);
 
+    const token = moveToken(move);
+    if (token) await sendPreviewReadyEmail(move, token).catch((error) => log("preview email failed", { error: String(error) }));
     return { outcome: "done", set: { status: "preview_ready" } };
   },
+};
+
+/** Full move: re-read the merchant's store, write the handover report, mark the move as moved. */
+const checkFullMove: PipelineStep["run"] = async ({ move, log, progress }) => {
+  if (!move.target?.shop) return { outcome: "blocked", reason: "The merchant's Shopify store is not connected" };
+  if (!move.snapshotKey) return { outcome: "blocked", reason: "No snapshot from the Reader" };
+  if (move.target.via === "oauth" && move.target.accessTokenEnc) {
+    useStoreToken(move.target.shop, decryptSecret(move.target.accessTokenEnc), move.target.scopes);
+  }
+  await progress(0, 1, "report");
+  const snapshot = await loadSnapshot(move.snapshotKey);
+  const fullReport = await buildStoreReport(move.target.shop, snapshot, move.target.themeId, move.productSource?.productsInSource, log);
+  log("store report", { moved: fullReport.products.moved, mismatches: fullReport.mismatches.length });
+  await setSummary(move._id, { fullReport });
+
+  const token = moveToken(move);
+  if (token) {
+    const updated = { ...move, summary: { ...move.summary, fullReport } };
+    await sendStoreMovedEmail(updated, token).catch((error) => log("moved email failed", { error: String(error) }));
+  }
+  return { outcome: "done", set: { status: "moved", fullFinishedAt: new Date() } };
 };
