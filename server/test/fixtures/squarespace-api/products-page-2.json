@@ -1,0 +1,71 @@
+{
+  "products": [
+    {
+      "id": "6650a1f2c4e1a23b5d7e9f03",
+      "type": "SERVICE",
+      "storePageId": "6650a0aac4e1a23b5d7e9e01",
+      "name": "Pottery Workshop",
+      "description": "<p>Three hours at the wheel.</p>",
+      "url": "https://studio-example.squarespace.com/workshops/p/pottery-workshop",
+      "urlSlug": "pottery-workshop",
+      "tags": ["class"],
+      "isVisible": true,
+      "seoOptions": { "title": "", "description": "" },
+      "variantAttributes": ["Date"],
+      "variants": [
+        {
+          "id": "6650a1f2c4e1a23b5d7e9f14",
+          "sku": "WS-0112",
+          "pricing": { "basePrice": { "currency": "GBP", "value": 85 }, "salePrice": { "currency": "GBP", "value": 0 }, "onSale": false },
+          "stock": { "quantity": 0, "unlimited": true },
+          "attributes": { "Date": "12 January" },
+          "image": null
+        }
+      ],
+      "images": [{ "id": "img-ws", "url": "https://images.squarespace-cdn.com/content/v1/abc/wheel.jpg?format=1000w", "altText": "", "orderIndex": 0 }],
+      "createdOn": "2026-06-01T10:00:00Z",
+      "modifiedOn": "2026-10-03T09:00:00Z"
+    },
+    {
+      "id": "6650a1f2c4e1a23b5d7e9f04",
+      "type": "GIFT_CARD",
+      "storePageId": "6650a0aac4e1a23b5d7e9e00",
+      "name": "Gift Card",
+      "description": "",
+      "url": "https://studio-example.squarespace.com/shop/p/gift-card",
+      "urlSlug": "gift-card",
+      "tags": [],
+      "isVisible": true,
+      "seoOptions": null,
+      "variants": [
+        { "id": "6650a1f2c4e1a23b5d7e9f15", "sku": "GC-25", "pricing": { "basePrice": { "currency": "GBP", "value": 25 } }, "image": null },
+        { "id": "6650a1f2c4e1a23b5d7e9f16", "sku": "GC-50", "pricing": { "basePrice": { "currency": "GBP", "value": 50 } }, "image": null }
+      ],
+      "images": [],
+      "createdOn": "2026-06-01T10:00:00Z",
+      "modifiedOn": "2026-10-04T09:00:00Z"
+    },
+    {
+      "id": "6650a1f2c4e1a23b5d7e9f05",
+      "type": "DIGITAL",
+      "storePageId": "6650a0aac4e1a23b5d7e9e02",
+      "name": "Glaze Recipes (PDF)",
+      "description": "<p>Twenty tested glaze recipes.</p>",
+      "url": "https://studio-example.squarespace.com/archive/p/glaze-recipes",
+      "urlSlug": "glaze-recipes",
+      "tags": ["pdf"],
+      "isVisible": true,
+      "seoOptions": { "title": "Glaze recipes", "description": null },
+      "pricing": {
+        "basePrice": { "currency": "GBP", "value": 12 },
+        "salePrice": { "currency": "GBP", "value": 9 },
+        "onSale": true
+      },
+      "digitalGood": { "id": "dg-1", "filename": "glazes.pdf" },
+      "images": [],
+      "createdOn": "2026-06-01T10:00:00Z",
+      "modifiedOn": "2026-10-05T09:00:00Z"
+    }
+  ],
+  "pagination": { "hasNextPage": false, "nextPageCursor": null, "nextPageUrl": null }
+}
