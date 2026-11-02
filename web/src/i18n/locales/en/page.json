@@ -356,7 +356,13 @@
       "review": "Checking the layout of each section",
       "theme": "Writing your Shopify theme",
       "after": "Taking screenshots of your Shopify preview",
-      "stalled": "Taking longer than usual. We restarted something on our side and it picks up again by itself, nothing for you to do."
+      "stalled": "Taking longer than usual. We restarted something on our side and it picks up again by itself, nothing for you to do.",
+      "shopifyConnect": "Connecting to your private Shopify store",
+      "shopifyProducts": "Creating your products on Shopify",
+      "shopifyProductsN": "Creating your products on Shopify · {{n}}",
+      "shopifyCollections": "Creating your collections",
+      "shopifyPages": "Creating your pages",
+      "shopifyTheme": "Installing your design on the Shopify theme"
     },
     "pages": {
       "home": "Home",

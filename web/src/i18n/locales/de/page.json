@@ -356,7 +356,13 @@
       "review": "Layout der Abschnitte wird geprüft",
       "theme": "Dein Shopify-Theme wird geschrieben",
       "after": "Screenshots deiner Shopify-Vorschau werden erstellt",
-      "stalled": "Dauert länger als üblich. Bei uns wurde etwas neu gestartet, es geht von selbst weiter. Du musst nichts tun."
+      "stalled": "Dauert länger als üblich. Bei uns wurde etwas neu gestartet, es geht von selbst weiter. Du musst nichts tun.",
+      "shopifyConnect": "Verbindung zu deinem privaten Shopify-Shop",
+      "shopifyProducts": "Deine Produkte werden in Shopify angelegt",
+      "shopifyProductsN": "Deine Produkte werden in Shopify angelegt · {{n}}",
+      "shopifyCollections": "Deine Kollektionen werden angelegt",
+      "shopifyPages": "Deine Seiten werden angelegt",
+      "shopifyTheme": "Dein Design wird im Shopify-Theme eingerichtet"
     },
     "pages": {
       "home": "Startseite",

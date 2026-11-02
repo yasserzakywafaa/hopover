@@ -93,7 +93,12 @@ const CONFIG = {
   },
   // App Main URL (no custom domain yet: Vercel/Railway URLs)
   APP_URL: process.env.LOCAL_CLIENT_URL || process.env.APP_URL || "https://hopover.vercel.app",
-  SERVER_URL: process.env.LOCAL_SERVER_URL || process.env.SERVER_URL || "",
+  /** This API's public URL (Shopify downloads the theme ZIP and logo from it). */
+  SERVER_URL:
+    process.env.LOCAL_SERVER_URL ||
+    process.env.SERVER_URL ||
+    (process.env.PUBLIC_URLS_SERVER_PROD ?? "").split(",")[0].trim() ||
+    (process.env.RAILWAY_PUBLIC_DOMAIN ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}` : ""),
 
   // Rate limiting (see server.ts)
   RATE_LIMIT_WINDOW_MS: Number(process.env.RATE_LIMIT_WINDOW_MS ?? 15 * 60 * 1000),
