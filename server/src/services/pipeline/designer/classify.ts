@@ -11,6 +11,8 @@ export const classifySection = (section: CapturedSection, isFirst: boolean): Sec
   if (section.hasEmailForm && words < 120) return "newsletter";
   if (section.hasAccordion) return "faq";
   if (section.productLinks >= 2) return "product_grid";
+  // A background video/slideshow with text over it is a banner (its poster/first image), not a video section.
+  if (section.hasBackgroundMedia && section.backgroundImage && (section.headings.length || section.buttons.length || isFirst)) return "image_banner";
   if (section.hasVideo && images <= 1) return "video";
   if ((section.backgroundImage || section.hasBackgroundMedia) && (section.headings.length || section.buttons.length || isFirst)) return "image_banner";
   if (images >= 4 && words < 40) return "gallery";

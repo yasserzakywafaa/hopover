@@ -91,7 +91,8 @@ export const EXTRACT_SCRIPT = String.raw`(() => {
     else if (Math.abs(centre(nr) - (hr.left + hr.width / 2)) < hr.width * 0.12) navPosition = "center";
     else navPosition = "right";
   }
-  const announcementEl = first([".sqs-announcement-bar-text", ".header-announcement-bar-wrapper", "#announcement-bar-text-inner-id"]);
+  // Only the announcement bar's own text (7.1's .header-announcement-bar-wrapper is the whole header).
+  const announcementEl = first([".sqs-announcement-bar-text-inner", ".sqs-announcement-bar-text", "#announcement-bar-text-inner-id"]);
 
   // Sections
   const sectionNodes = (() => {
@@ -209,7 +210,7 @@ export const EXTRACT_SCRIPT = String.raw`(() => {
       columnItems,
       widgets,
       hasEmailForm: all("input[type=email], .newsletter-form, .newsletter-block, .sqs-block-newsletter").filter((el) => !el.closest(".sqs-block-form")).length > 0,
-      hasAccordion: all(".accordion-block, .accordion-items-container, details").length > 0,
+      hasAccordion: all(".accordion-item, .accordion-items-container > li, details").filter(visible).length >= 2,
       productLinks,
       productUrls: [...new Set(all("a[href]").filter((a) => visible(a) && !inWidget(a) && a.querySelector("img, .summary-thumbnail, [class*=image]")).map((a) => abs(a.getAttribute("href") || "")).filter((h) => h && new URL(h).host === location.host && new URL(h).pathname.split("/").filter(Boolean).length >= 2))].slice(0, 12),
       productCount: all(".summary-item, .ProductList-item, .product-list-item, .grid-item, .sqs-block-product").filter((el) => visible(el) && el.querySelector("img")).length || undefined,

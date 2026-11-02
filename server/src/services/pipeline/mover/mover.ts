@@ -151,6 +151,21 @@ export const moveCollections = async (shop: string, snapshot: Snapshot, productI
       // "already in collection" is fine on a re-run.
       if (added.collectionAddProducts.userErrors?.length) log("collectionAddProducts notice", { errors: added.collectionAddProducts.userErrors });
     }
+    if (members.length > 1) {
+      // Keep the source order (Shopify does not take it from the create list).
+      const sorted = await shopifyGql(
+        shop,
+        `mutation ($input: CollectionInput!) { collectionUpdate(input: $input) { userErrors { field message } } }`,
+        { input: { id, sortOrder: "MANUAL" } },
+      );
+      if (sorted.collectionUpdate.userErrors?.length) log("collection sort notice", { errors: sorted.collectionUpdate.userErrors });
+      const reordered = await shopifyGql(
+        shop,
+        `mutation ($id: ID!, $moves: [MoveInput!]!) { collectionReorderProducts(id: $id, moves: $moves) { job { id } userErrors { field message } } }`,
+        { id, moves: members.map((productId, i) => ({ id: productId, newPosition: String(i) })) },
+      );
+      if (reordered.collectionReorderProducts.userErrors?.length) log("collection reorder notice", { errors: reordered.collectionReorderProducts.userErrors });
+    }
     if (onlineStoreId) await shopifyGql(shop, PUBLISH, { id, input: [{ publicationId: onlineStoreId }] });
     ids.set(collection.handle, id);
   }

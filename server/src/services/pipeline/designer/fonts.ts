@@ -71,12 +71,15 @@ const SWAPS: Record<string, string> = {
   bodoni: "Bodoni Moda",
   didot: "Bodoni Moda",
   caslon: "Libre Caslon Text",
+  anticdidone: "Bodoni Moda",
+  anziano: "Crimson Text",
+  bodonimoda: "Bodoni Moda",
 };
 
 /** Families that are the same design under another name: not worth reporting as a swap. */
 const EQUIVALENT = new Set(["helveticaneue", "applesystem", "systemui", "sansserif", "serif", "monospace", "cormorantgaramond", "sourcesans3", "timesnewroman", "times"]);
 
-const SERIF_HINT = /(?<!sans-?)serif|garamond|baskerville|bodoni|times|georgia|caslon|playfair|lora|merriweather|cormorant|minion|freight-?(big|text)|didot|tiempos|canela|orpheus|livre/i;
+const SERIF_HINT = /(?<!sans-?)serif|garamond|baskerville|bodoni|times|georgia|caslon|playfair|lora|merriweather|cormorant|minion|freight-?(big|text)|didot|didone|tiempos|canela|orpheus|livre/i;
 const MONO_HINT = /mono|courier|code/i;
 
 export interface FontChoice {
