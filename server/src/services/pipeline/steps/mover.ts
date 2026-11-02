@@ -38,7 +38,9 @@ export const moverStep: PipelineStep = {
     const notes = [...(move.designNotes ?? [])];
     let themeId: string | undefined;
     try {
-      themeId = await moveTheme(shop, prefix, move._id.toHexString(), `Hopover · ${snapshot.site.title || "store"}`, log);
+      themeId = await moveTheme(shop, prefix, move._id.toHexString(), `Hopover · ${snapshot.site.title || "store"}`, log, () =>
+        progress(snapshot.products.length + 3, total, "shopifyTheme"),
+      );
     } catch (error) {
       // Products are in; a theme failure (e.g. missing theme-write exemption) needs a person, but keep what worked.
       const message = (error as Error).message;

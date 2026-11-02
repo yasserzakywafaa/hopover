@@ -5,6 +5,7 @@ import { Snapshot, SnapshotProduct } from "../snapshot";
 import CONFIG from "../../../config";
 import { OBJECT_URL_PREFIX } from "../designer/capture";
 import { getJson } from "../../storage/objectStore";
+import { pushThemeWithCli, themeAccessPassword } from "../../shopify/themeCli";
 
 type Log = (message: string, extra?: Record<string, unknown>) => void;
 type Progress = (done: number, total: number, label?: string) => Promise<void>;
@@ -215,8 +216,29 @@ export const resolveRefs = (value: unknown, images: Map<string, string>): unknow
   return value;
 };
 
-export const moveTheme = async (shop: string, prefix: string, moveId: string, themeName: string, log: Log) => {
+/** Theme files with image and collection placeholders resolved (images uploaded to Shopify Files). */
+const buildThemeFiles = async (shop: string, prefix: string, moveId: string, log: Log) => {
   const manifest = await getJson<{ files: string[]; images: string[] }>(`${prefix}/theme/manifest.json`);
+  const images = await uploadThemeImages(shop, manifest.images, moveId, log);
+  const files: Record<string, string> = {};
+  for (const path of manifest.files) {
+    files[path] = JSON.stringify(resolveRefs(await getJson(`${prefix}/theme/${path}`), images), null, 2);
+  }
+  return { files, images: images.size };
+};
+
+export const moveTheme = async (shop: string, prefix: string, moveId: string, themeName: string, log: Log, heartbeat?: () => Promise<void>) => {
+  const { files, images } = await buildThemeFiles(shop, prefix, moveId, log);
+
+  // Preferred: Theme Access password + Shopify CLI (no exemption needed).
+  const password = themeAccessPassword(shop);
+  if (password) {
+    const themeId = await pushThemeWithCli(shop, password, themeName.slice(0, 50), files, heartbeat);
+    log("theme published", { themeId, via: "theme-access", files: Object.keys(files).length, images });
+    return themeId;
+  }
+
+  // Fallback: Admin API (needs Shopify's theme-write exemption for this app).
   const created = await shopifyGql(
     shop,
     `mutation ($source: URL!, $name: String!) { themeCreate(source: $source, name: $name, role: UNPUBLISHED) { theme { id } userErrors { field message code } } }`,
@@ -224,36 +246,22 @@ export const moveTheme = async (shop: string, prefix: string, moveId: string, th
   );
   assertNoUserErrors("themeCreate", created.themeCreate.userErrors);
   const themeId = created.themeCreate.theme.id as string;
-  log("theme created", { themeId });
-
   for (let i = 0; i < 60; i++) {
     const t = await shopifyGql(shop, `query ($id: ID!) { theme(id: $id) { processing processingFailed } }`, { id: themeId });
     if (t.theme.processingFailed) throw new ShopifyError("Shopify could not process the Dawn theme ZIP");
     if (!t.theme.processing) break;
     await sleep(3000);
   }
-
-  const images = await uploadThemeImages(shop, manifest.images, moveId, log);
-  const files: { filename: string; body: { type: string; value: string } }[] = [];
-  for (const path of manifest.files) {
-    const content = resolveRefs(await getJson(`${prefix}/theme/${path}`), images);
-    files.push({ filename: path, body: { type: "TEXT", value: JSON.stringify(content, null, 2) } });
-  }
   const upsert = await shopifyGql(
     shop,
     `mutation ($themeId: ID!, $files: [OnlineStoreThemeFilesUpsertFileInput!]!) {
        themeFilesUpsert(themeId: $themeId, files: $files) { upsertedThemeFiles { filename } userErrors { filename code message } }
      }`,
-    { themeId, files },
+    { themeId, files: Object.entries(files).map(([filename, value]) => ({ filename, body: { type: "TEXT", value } })) },
   );
   assertNoUserErrors("themeFilesUpsert", upsert.themeFilesUpsert.userErrors);
-
-  const published = await shopifyGql(
-    shop,
-    `mutation ($id: ID!) { themePublish(id: $id) { theme { id } userErrors { field message } } }`,
-    { id: themeId },
-  );
+  const published = await shopifyGql(shop, `mutation ($id: ID!) { themePublish(id: $id) { theme { id } userErrors { field message } } }`, { id: themeId });
   assertNoUserErrors("themePublish", published.themePublish.userErrors);
-  log("theme published", { themeId, files: files.length, images: images.size });
+  log("theme published", { themeId, via: "admin-api", files: Object.keys(files).length, images });
   return themeId;
 };
