@@ -5,6 +5,8 @@ export class ReadSession {
   requests = 0;
   /** True once robots.txt refused a ?format=json request (the default on Squarespace). */
   jsonBlockedByRobots = false;
+  /** HTTP status of failed GETs (e.g. 401 for a password-protected page), by absolute URL. */
+  readonly failedStatus = new Map<string, number>();
   private cache = new Map<string, Promise<PoliteResponse | null>>();
 
   constructor(public readonly origin: string) {}
@@ -30,6 +32,7 @@ export class ReadSession {
         absolute,
         politeFetch(absolute, { accept }).catch((error) => {
           if (error?.name === "RobotsDisallowedError") throw error;
+          if (typeof error?.status === "number") this.failedStatus.set(absolute, error.status);
           return null;
         }),
       );

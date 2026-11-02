@@ -33,7 +33,9 @@ export const readerStep: PipelineStep = {
     log("snapshot saved", {
       key,
       products: snapshot.products.length,
-      pages: snapshot.pages.length,
+      pages: snapshot.pages.filter((p) => p.role !== "blog_post").length,
+      blogPosts: snapshot.pages.filter((p) => p.role === "blog_post").length,
+      collections: snapshot.collections.length,
       urls: snapshot.urls.length,
       requests: snapshot.stats.requests,
       flags: snapshot.flags.map((f) => f.code),
