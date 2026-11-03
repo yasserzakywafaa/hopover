@@ -93,6 +93,16 @@ export const listMoves = (limit = 50) =>
 export const updateMove = (moveId: ObjectId, set: Partial<Move>) =>
   moves().updateOne({ _id: moveId }, { $set: { ...set, updatedAt: new Date() } });
 
+export const getMoveByPaymentIntent = (paymentIntentId: string) =>
+  moves().findOne({ "payment.paymentIntentId": paymentIntentId });
+
+/**
+ * A paid move is a customer record (payment, store token, handover report):
+ * drop the preview's expiry so the TTL index never deletes it.
+ */
+export const keepMoveData = (moveId: ObjectId) =>
+  moves().updateOne({ _id: moveId }, { $unset: { personalDataExpiresAt: "" } });
+
 /** Records a step transition and, when it ends, its duration in metrics.minutesPerStep. */
 export const setStepStatus = async (
   moveId: ObjectId,

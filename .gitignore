@@ -50,3 +50,4 @@ yarn-error.log*
 
 # Local video renders
 brag-output/
+brag-output-tech/
