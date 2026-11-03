@@ -14,6 +14,8 @@ export const useActivity = (move: PublicMove): string => {
   if (move.status === "failed") return t("move.activity.failed");
   if (move.stalled) return t("move.activity.stalled");
   const running = move.steps.find((s) => s.status === "running");
+  // Mover waiting for a free preview store (shown instead of a plain "queued").
+  if (!running && move.steps.some((s) => s.status === "queued" && s.progress?.label === "waitingForStore")) return t("move.activity.waitingForStore");
   if (!running) return t("move.activity.queued");
   const label = running.progress?.label ?? "";
   const [code, detail] = label.split(":");
