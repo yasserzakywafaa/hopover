@@ -162,7 +162,8 @@ export const moverStep: PipelineStep = {
 
     await progress(n + 3, total, "shopifyPages");
     for (const [handle, id] of await movePages(shop, snapshot, log)) ids.pages.set(handle, id);
-    const pageTitles = snapshot.pages.filter((p) => p.role !== "blog_post").map((p) => p.title).filter(Boolean);
+    // The home page is not news on the feed (its title is usually just the shop name).
+    const pageTitles = snapshot.pages.filter((p) => p.role !== "blog_post" && p.role !== "home" && p.title && p.title !== snapshot.site.title).map((p) => p.title);
     if (pageTitles.length) await live(pageTitles.slice(0, 8).map((title) => ({ kind: "page" as const, title })));
     await optional("Contact page", async () => {
       ids.pages.set("contact", await ensureContactPage(shop, snapshot, log));
