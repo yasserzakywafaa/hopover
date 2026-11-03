@@ -62,7 +62,19 @@ export interface PublicMoveStep {
   percent: number;
 }
 
+/** Something that just landed in the Shopify store (status page live feed). */
+export interface LiveItem {
+  kind: "store" | "theme" | "product" | "collection" | "page" | "blog" | "menu";
+  title: string;
+  imageUrl?: string;
+  price?: { amount: number; currency: string };
+  at: string;
+}
+
 export interface MoveSummary {
+  /** Free preview limits; the paid move brings everything. */
+  limits?: { products: number; pages: number; posts: number };
+  live?: LiveItem[];
   site?: { title?: string; logoUrl?: string; faviconUrl?: string };
   found?: {
     products: number;

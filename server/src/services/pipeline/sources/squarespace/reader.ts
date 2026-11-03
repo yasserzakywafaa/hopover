@@ -13,15 +13,17 @@ import { detectSquarespaceFromHtml } from "./detect";
 const ABOUT_PATTERN = /(^|\/)(about|about-us|our-story|story|info|ueber-uns|uber-uns|a-propos|qui-sommes-nous|chi-siamo)(\/|$)|^\/about-[^/]+$/i;
 /** Navigation labels that name the about page whatever its URL. */
 const ABOUT_LABEL = /^(about|about us|our story|über uns|ueber uns|à propos|a propos|qui sommes-nous|chi siamo|sobre nosotros|over ons|om oss)$/i;
-const PREVIEW_PRODUCTS = 12;
+/** Free preview limits (shown to the merchant as PREVIEW_LIMITS): enough to judge, fast and cheap. */
+export const PREVIEW_LIMITS = { products: 8, pages: 8, posts: 3 } as const;
+const PREVIEW_PRODUCTS = PREVIEW_LIMITS.products;
 const MAX_COLLECTION_CANDIDATES = 12;
 const MAX_PRODUCTS_FULL = 1000;
 /** Internal pages linked from header/footer navigation. */
-const MAX_NAV_PAGES = { preview: 20, full: 100 } as const;
+const MAX_NAV_PAGES = { preview: PREVIEW_LIMITS.pages, full: 100 } as const;
 /** Blog posts, all blogs together. */
-const MAX_POSTS = { preview: 5, full: 500 } as const;
+const MAX_POSTS = { preview: PREVIEW_LIMITS.posts, full: 500 } as const;
 /** Category listing pages read to learn which product is in which category (7.1). */
-const MAX_CATEGORY_PAGES = { preview: 12, full: 60 } as const;
+const MAX_CATEGORY_PAGES = { preview: 6, full: 60 } as const;
 /** Index pages of large sitemap sections outside the navigation, read once to classify them (events, blog, store). */
 const MAX_SECTION_CHECKS = 6;
 /** Paths that are never content pages. */

@@ -7,6 +7,7 @@ import {
   MoveSummary,
   PAID_TIERS,
   PaidTier,
+  LiveItem,
   PublicMove,
   StepProgress,
 } from "../../models/types";
@@ -120,7 +121,7 @@ export const rebuildPreview = async (moveId: ObjectId): Promise<boolean> => {
         "steps.checker": { status: "queued", attempts: 0 },
         updatedAt: now,
       },
-      $unset: { previewReplacedAt: "", poolWaitSince: "" },
+      $unset: { previewReplacedAt: "", poolWaitSince: "", "summary.live": "" },
     },
   );
   return result.modifiedCount === 1;
@@ -275,6 +276,13 @@ export const toPublicMove = (move: Move): PublicMove => {
     updatedAt: move.updatedAt,
   };
 };
+
+/** Keeps the newest 40 live items. */
+export const pushLive = (moveId: ObjectId, items: Omit<LiveItem, "at">[]) =>
+  moves().updateOne(
+    { _id: moveId },
+    { $push: { "summary.live": { $each: items.map((i) => ({ ...i, at: new Date() })), $slice: -40 } } as never, $set: { updatedAt: new Date() } },
+  );
 
 /** Sub-progress while a step runs (cheap single-field update). */
 export const setStepProgress = (moveId: ObjectId, step: MoveStepName, progress: StepProgress) =>

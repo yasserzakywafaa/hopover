@@ -109,20 +109,31 @@ export const moveProducts = async (
   ctx: { locationId?: string; onlineStoreId?: string },
   log: Log,
   progress: Progress,
+  onMoved?: (product: Snapshot["products"][number]) => Promise<unknown> | void,
+  /** Products written at once; Shopify's cost limits are fine with a few in flight. */
+  concurrency = 3,
 ) => {
   const ids = new Map<string, string>(); // sourceId → Shopify product id
   const products = snapshot.products.filter((p) => p.kind !== "gift_card");
-  for (const [index, product] of products.entries()) {
-    await progress(index, products.length, `shopifyProducts:${index + 1}/${products.length}`);
-    const data = await shopifyGql(shop, PRODUCT_SET, { input: productInput(product, ctx.locationId), identifier: { handle: product.handle } });
-    assertNoUserErrors(`productSet ${product.handle}`, data.productSet.userErrors);
-    const id = data.productSet.product.id as string;
-    ids.set(product.sourceId, id);
-    if (ctx.onlineStoreId) {
-      const pub = await shopifyGql(shop, PUBLISH, { id, input: [{ publicationId: ctx.onlineStoreId }] });
-      assertNoUserErrors(`publish ${product.handle}`, pub.publishablePublish.userErrors);
+  let next = 0;
+  let done = 0;
+  const worker = async () => {
+    while (next < products.length) {
+      const product = products[next++];
+      const data = await shopifyGql(shop, PRODUCT_SET, { input: productInput(product, ctx.locationId), identifier: { handle: product.handle } });
+      assertNoUserErrors(`productSet ${product.handle}`, data.productSet.userErrors);
+      const id = data.productSet.product.id as string;
+      ids.set(product.sourceId, id);
+      if (ctx.onlineStoreId) {
+        const pub = await shopifyGql(shop, PUBLISH, { id, input: [{ publicationId: ctx.onlineStoreId }] });
+        assertNoUserErrors(`publish ${product.handle}`, pub.publishablePublish.userErrors);
+      }
+      done++;
+      await progress(done, products.length, `shopifyProducts:${done}/${products.length}`);
+      await onMoved?.(product);
     }
-  }
+  };
+  await Promise.all(Array.from({ length: Math.min(concurrency, products.length) }, worker));
   log("products moved", { count: ids.size });
   return ids;
 };

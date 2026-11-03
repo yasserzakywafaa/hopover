@@ -18,7 +18,7 @@ import { moveBlogs } from "../mover/blog";
 import { moveMenus } from "../mover/menus";
 import { moveRedirects } from "../mover/redirects";
 import { holdPreviewStore, leasePreviewStore, markStoreWiped } from "../../shopify/previewPool";
-import { markPreviewsReplaced, updateMove } from "../../moves/moveService";
+import { markPreviewsReplaced, pushLive, updateMove } from "../../moves/moveService";
 import { wipePreviewStore } from "../mover/wipe";
 
 /** A preview waits this long for a free pool store before a person is asked to look. */
@@ -76,6 +76,12 @@ export const moverStep: PipelineStep = {
       await report(done, t, label);
     };
 
+    // Live feed for the status page; never fails the move.
+    const live = async (items: Parameters<typeof pushLive>[1]) => {
+      await pushLive(move._id, items).catch(() => undefined);
+    };
+    const siteTitle = snapshot.site.title || "Your store";
+
     await progress(0, total, "shopifyConnect");
     const ctx = await connect(shop, log);
     if (ctx.missing.length) {
@@ -90,7 +96,10 @@ export const moverStep: PipelineStep = {
       await markStoreWiped(shop, move._id);
     }
 
-    const productIds = await moveProducts(shop, snapshot, ctx, log, (done, _t, label) => progress(1 + done, total, label));
+    await live([{ kind: "store", title: siteTitle }]);
+    const productIds = await moveProducts(shop, snapshot, ctx, log, (done, _t, label) => progress(1 + done, total, label), (product) =>
+      live([{ kind: "product", title: product.title, imageUrl: product.images[0]?.url, price: product.variants[0]?.salePrice ?? product.variants[0]?.price }]),
+    );
     const ids = emptyMovedIds();
     for (const product of snapshot.products) {
       const id = productIds.get(product.sourceId);
@@ -102,10 +111,13 @@ export const moverStep: PipelineStep = {
     const manifest = await getJson<{ homeGrid?: { title: string; productUrls: string[] } }>(`${prefix}/theme/manifest.json`).catch(() => undefined);
     const featured = await ensureFeaturedCollection(shop, snapshot, productIds, ctx.onlineStoreId, log, manifest?.homeGrid);
     if (featured.id) ids.collections.set(featured.handle, featured.id);
+    if (snapshot.collections.length) await live(snapshot.collections.slice(0, 6).map((c) => ({ kind: "collection" as const, title: c.title })));
     log("featured collection", { handle: featured.handle, fallback: featured.fallback });
 
     await progress(n + 2, total, "shopifyPages");
     for (const [handle, id] of await movePages(shop, snapshot, log)) ids.pages.set(handle, id);
+    const pageTitles = snapshot.pages.filter((p) => p.role !== "blog_post").map((p) => p.title).filter(Boolean);
+    if (pageTitles.length) await live(pageTitles.slice(0, 8).map((title) => ({ kind: "page" as const, title })));
     // Drop this step's own notes from an earlier run so a retry does not repeat them.
     const notes = (move.designNotes ?? []).filter((note) => !/^(Blog: |Menus: |Redirects: |(Contact page|Blog|Menus|Redirects|Old theme cleanup) failed: )/.test(note));
     // Blog, menus, contact page and redirects are worth having but must not cost the move: note failures and go on.
@@ -126,6 +138,7 @@ export const moverStep: PipelineStep = {
       const blog = await moveBlogs(shop, snapshot, log, () => progress(n + 3, total, "shopifyBlog"));
       blog.blogs.forEach((id, handle) => ids.blogs.set(handle, id));
       blog.articles.forEach((id, key) => ids.articles.set(key, id));
+      if (blog.articles.size) await live([{ kind: "blog", title: `${blog.articles.size}` }]);
       if (blog.blogs.size) notes.push(`Blog: ${blog.articles.size} article${blog.articles.size === 1 ? "" : "s"} in ${blog.blogs.size} blog${blog.blogs.size === 1 ? "" : "s"}.`);
     });
 
@@ -168,6 +181,7 @@ export const moverStep: PipelineStep = {
           : {},
       );
       await applyPageTemplates(shop, prefix, snapshot, log);
+      await live([{ kind: "theme", title: siteTitle }]);
     } catch (error) {
       // Products are in; a theme failure (e.g. missing theme-write exemption) needs a person, but keep what worked.
       const message = (error as Error).message;

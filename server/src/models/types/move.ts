@@ -149,6 +149,14 @@ export interface Move {
   personalDataExpiresAt?: Date;
 }
 
+export interface LiveItem {
+  kind: "store" | "theme" | "product" | "collection" | "page" | "blog" | "menu";
+  title: string;
+  imageUrl?: string;
+  price?: { amount: number; currency: string };
+  at: Date;
+}
+
 export interface MoveSummary {
   site?: { title?: string; logoUrl?: string; faviconUrl?: string };
   found?: {
@@ -163,6 +171,10 @@ export interface MoveSummary {
   productSample?: { title: string; imageUrl?: string; price?: { amount: number; currency: string }; url: string }[];
   /** Out-of-scope or attention items from the Reader (brief §7). */
   notes?: { code: string; detail: string }[];
+  /** Free preview limits (products, pages, blog posts), shown so the merchant knows the paid move brings the rest. */
+  limits?: { products: number; pages: number; posts: number };
+  /** Live feed for the status page: the newest things that landed in the Shopify store. */
+  live?: LiveItem[];
   design?: {
     colors: string[];
     fonts: { heading: string; body: string; headingShopify?: string; bodyShopify?: string };

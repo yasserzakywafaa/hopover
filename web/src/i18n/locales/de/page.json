@@ -370,8 +370,8 @@
       "shopifyBlog": "Deine Blogbeiträge werden übertragen",
       "shopifyMenus": "Deine Menüs werden erstellt",
       "shopifyRedirects": "Deine alten Links werden weitergeleitet",
-      "waitingForStore": "Warte auf einen freien Vorschau-Shop (meist ein paar Minuten)",
-      "shopifyWipe": "Dein privater Vorschau-Shop wird geleert",
+      "waitingForStore": "Dein privater Shopify-Shop wird vorbereitet",
+      "shopifyWipe": "Dein privater Shopify-Shop wird vorbereitet",
       "moved": "Fertig. Alles ist in Ihrem Shopify-Shop.",
       "productsApi": "Alle Produkte werden von Squarespace gelesen",
       "productsApiN": "Alle Produkte werden von Squarespace gelesen · {{n}} bisher",
@@ -718,6 +718,22 @@
       "upstream_error": "Squarespace hat nicht geantwortet. Bitte versuche es in einer Minute erneut.",
       "already_paid": "Dieser Umzug ist bereits bezahlt.",
       "too_many_requests": "Zu viele Versuche. Bitte warte ein paar Minuten."
+    },
+    "live": {
+      "label": "Live",
+      "title": "Landet gerade in deinem Shopify-Shop",
+      "titleDone": "In deiner Shopify-Vorschau",
+      "limits": "Kostenlose Vorschau: bis zu {{products}} Produkte, {{pages}} Seiten und {{posts}} Blogartikel.",
+      "limitsMore": "Dein Shop hat {{count}} Produkte. Der bezahlte Umzug bringt alle, mit allen Seiten und Artikeln.",
+      "onShopify": "Auf Shopify",
+      "kinds": {
+        "store": "Privater Shopify-Shop bereit",
+        "theme": "Dein Design ist online",
+        "collection": "Kollektion",
+        "page": "Seite",
+        "blog": "Blogartikel umgezogen: {{title}}",
+        "menu": "Menü"
+      }
     }
   },
   "installApp": {
