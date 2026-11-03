@@ -370,8 +370,8 @@
       "shopifyBlog": "Moving your blog posts",
       "shopifyMenus": "Building your menus",
       "shopifyRedirects": "Redirecting your old links",
-      "waitingForStore": "Waiting for a free preview store (usually a few minutes)",
-      "shopifyWipe": "Clearing your private preview store",
+      "waitingForStore": "Preparing your private Shopify store",
+      "shopifyWipe": "Preparing your private Shopify store",
       "moved": "Done. Everything is in your Shopify store.",
       "productsApi": "Reading every product from Squarespace",
       "productsApiN": "Reading every product from Squarespace · {{n}} so far",
@@ -718,6 +718,22 @@
       "upstream_error": "Squarespace didn't answer. Please try again in a minute.",
       "already_paid": "This move is already paid.",
       "too_many_requests": "Too many tries. Please wait a few minutes."
+    },
+    "live": {
+      "label": "Live",
+      "title": "Landing in your Shopify store",
+      "titleDone": "In your Shopify preview",
+      "limits": "Free preview: up to {{products}} products, {{pages}} pages and {{posts}} blog posts.",
+      "limitsMore": "Your shop has {{count}} products. The paid move brings every one, with all pages and posts.",
+      "onShopify": "On Shopify",
+      "kinds": {
+        "store": "Private Shopify store ready",
+        "theme": "Your design is live",
+        "collection": "Collection",
+        "page": "Page",
+        "blog": "Blog posts moved: {{title}}",
+        "menu": "Menu"
+      }
     }
   },
   "installApp": {

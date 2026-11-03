@@ -370,8 +370,8 @@
       "shopifyBlog": "Transfert de vos articles de blog",
       "shopifyMenus": "Création de vos menus",
       "shopifyRedirects": "Redirection de vos anciens liens",
-      "waitingForStore": "En attente d'une boutique d'aperçu libre (en général quelques minutes)",
-      "shopifyWipe": "Nettoyage de votre boutique d'aperçu privée",
+      "waitingForStore": "Préparation de votre boutique Shopify privée",
+      "shopifyWipe": "Préparation de votre boutique Shopify privée",
       "moved": "Terminé. Tout est dans votre boutique Shopify.",
       "productsApi": "Lecture de tous les produits depuis Squarespace",
       "productsApiN": "Lecture de tous les produits depuis Squarespace · {{n}} lus",
@@ -718,6 +718,22 @@
       "upstream_error": "Squarespace n'a pas répondu. Réessayez dans une minute.",
       "already_paid": "Ce transfert est déjà payé.",
       "too_many_requests": "Trop de tentatives. Patientez quelques minutes."
+    },
+    "live": {
+      "label": "En direct",
+      "title": "Arrive dans votre boutique Shopify",
+      "titleDone": "Dans votre aperçu Shopify",
+      "limits": "Aperçu gratuit : jusqu'à {{products}} produits, {{pages}} pages et {{posts}} articles de blog.",
+      "limitsMore": "Votre boutique compte {{count}} produits. Le transfert payant les apporte tous, avec toutes les pages et tous les articles.",
+      "onShopify": "Sur Shopify",
+      "kinds": {
+        "store": "Boutique Shopify privée prête",
+        "theme": "Votre design est en ligne",
+        "collection": "Collection",
+        "page": "Page",
+        "blog": "Articles de blog transférés : {{title}}",
+        "menu": "Menu"
+      }
     }
   },
   "installApp": {

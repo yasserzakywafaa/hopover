@@ -3,6 +3,7 @@ import { PipelineStep, StepError } from "../types";
 import { RobotsDisallowedError } from "../http/politeFetch";
 import { setSummary } from "../../moves/moveService";
 import { summarizeSnapshot } from "../summary";
+import { PREVIEW_LIMITS } from "../sources/squarespace/reader";
 import { getObject, putJson } from "../../storage/objectStore";
 import { decryptSecret } from "../../security/secretBox";
 import { mergeFullProducts } from "../sources/squarespace/fullProducts";
@@ -47,7 +48,7 @@ export const readerStep: PipelineStep = {
 
     const key = `moves/${move._id.toHexString()}/snapshot-${snapshot.mode}.json`;
     await putJson(key, snapshot);
-    await setSummary(move._id, summarizeSnapshot(snapshot));
+    await setSummary(move._id, { ...summarizeSnapshot(snapshot), ...(snapshot.mode === "preview" ? { limits: { ...PREVIEW_LIMITS } } : {}) });
     log("snapshot saved", {
       key,
       products: snapshot.products.length,

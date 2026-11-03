@@ -5,6 +5,7 @@ import BeforeAfter from "./features/BeforeAfter";
 import DesignExtract from "./features/DesignExtract";
 import FidelityScore from "./features/FidelityScore";
 import FoundStats from "./features/FoundStats";
+import LiveFeed from "./features/LiveFeed";
 import MoveHeader from "./features/MoveHeader";
 import Page from "src/components/shared/Page/Page";
 import ProductSample from "./features/ProductSample";
@@ -82,10 +83,11 @@ const MoveStatusContent = () => {
       {showChecklist && <MoveChecklist move={move} token={token} />}
       {summary?.compare?.roles.length ? <BeforeAfter token={token} roles={summary.compare.roles} /> : null}
       {move.preview && summary?.fidelity ? <FidelityScore fidelity={summary.fidelity} /> : null}
+      {summary && previewPhase && <LiveFeed summary={summary} done={move.status !== "running"} />}
       <FoundStats found={summary?.found} />
       {summary?.design?.screens.length ? <StoreScreens token={token} screens={summary.design.screens} host={host} /> : null}
       {summary?.design && <DesignExtract design={summary.design} />}
-      {summary?.productSample?.length ? <ProductSample products={summary.productSample} total={summary.found?.products} /> : null}
+      {summary?.productSample?.length && !summary.live?.some((i) => i.kind === "product") ? <ProductSample products={summary.productSample} total={summary.found?.products} /> : null}
       {summary?.notes && !report && <MoveNotes notes={summary.notes} />}
       <TrustStrip />
     </Page>
