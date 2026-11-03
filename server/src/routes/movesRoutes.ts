@@ -21,6 +21,7 @@ movesRouter.get(END_POINTS.MOVES.STATUS, MovesController.getMoveStatusHandler);
 movesRouter.get(END_POINTS.MOVES.SCREEN, MovesController.getMoveScreenHandler);
 movesRouter.post(END_POINTS.MOVES.REBUILD_PREVIEW, createMoveLimiter, MovesController.rebuildPreviewHandler);
 movesRouter.get(END_POINTS.ADMIN.MOVES, adminAuthMiddleware, MovesController.listMovesHandler);
+movesRouter.get(END_POINTS.ADMIN.PREVIEW_STORES, adminAuthMiddleware, MovesController.previewStoresHandler);
 
 // Paid full move (PAID_MOVE.md)
 const paidLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 30, standardHeaders: true, legacyHeaders: false, message: { error: "too_many_requests" } });

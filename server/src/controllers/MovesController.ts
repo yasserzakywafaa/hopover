@@ -11,6 +11,10 @@ import {
 import { RobotsDisallowedError } from "../services/pipeline/http/politeFetch";
 import { detectSquarespace } from "../services/pipeline/sources/squarespace/detect";
 import { enqueueMoveStep } from "../services/pipeline/orchestrator";
+import { REQUIRED_SCOPES } from "../services/pipeline/mover/mover";
+import { getAccessToken } from "../services/shopify/shopifyClient";
+import { poolReport } from "../services/shopify/previewPool";
+import { themeAccessPassword } from "../services/shopify/themeCli";
 import { getObject } from "../services/storage/objectStore";
 import { isWellFormedToken } from "../services/moves/moveToken";
 import { sendMoveStartedEmail } from "../services/moves/moveEmails";
@@ -142,6 +146,20 @@ export const rebuildPreviewHandler = async (request: Request, response: Response
   }
 };
 
-const MovesController = { createMoveHandler, getMoveStatusHandler, getMoveScreenHandler, listMovesHandler, rebuildPreviewHandler };
+/** GET /api/v1/admin/preview-stores: is each pool store ready (app + scopes + Theme Access), and who holds it. */
+export const previewStoresHandler = async (_request: Request, response: Response, next: NextFunction) => {
+  try {
+    const stores = await poolReport(async (shop) => {
+      const { scopes } = await getAccessToken(shop);
+      const missing = REQUIRED_SCOPES.filter((s) => !scopes.includes(s) && !(s.startsWith("read_") && scopes.includes(s.replace("read_", "write_"))));
+      return { ok: true, missing };
+    }, (shop) => Boolean(themeAccessPassword(shop)));
+    response.set("Cache-Control", "no-store").json({ ready: stores.filter((s) => s.ready).length, total: stores.length, stores });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const MovesController = { createMoveHandler, getMoveStatusHandler, getMoveScreenHandler, listMovesHandler, rebuildPreviewHandler, previewStoresHandler };
 
 export default MovesController;

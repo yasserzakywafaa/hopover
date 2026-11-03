@@ -16,6 +16,7 @@ const END_POINTS = {
   },
   ADMIN: {
     MOVES: "/api/v1/admin/moves",
+    PREVIEW_STORES: "/api/v1/admin/preview-stores",
     MARK_PAID: "/api/v1/admin/moves/:id/mark-paid",
     CONNECT_DEV_STORE: "/api/v1/admin/moves/:id/connect-dev-store",
   },
