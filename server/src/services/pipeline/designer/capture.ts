@@ -12,6 +12,8 @@ export const DESKTOP = { width: 1440, height: 900 };
 export const MOBILE = { width: 390, height: 844 };
 export const MAX_SHOT_HEIGHT = { desktop: 9000, mobile: 12000 };
 const NAV_TIMEOUT_MS = 45_000;
+/** Most Squarespace pages are quiet within 1–3 s of "load". */
+const IDLE_WAIT_MS = 5_000;
 
 /** A real browser UA so the site renders normally, plus our bot name so the owner can see who we are. */
 export const browserUserAgent = (mobile: boolean) =>
@@ -46,12 +48,14 @@ const settle = async (page: Page) => {
 };
 
 export const open = async (page: Page, url: string) => {
+  // "load", then a short wait for the network to go quiet. Pages with analytics
+  // or chat widgets never go fully idle: waiting for that cost 45 s plus a reload.
   try {
-    await page.goto(url, { waitUntil: "networkidle", timeout: NAV_TIMEOUT_MS });
+    await page.goto(url, { waitUntil: "load", timeout: NAV_TIMEOUT_MS });
   } catch {
     await page.goto(url, { waitUntil: "domcontentloaded", timeout: NAV_TIMEOUT_MS });
-    await page.waitForTimeout(3000);
   }
+  await page.waitForLoadState("networkidle", { timeout: IDLE_WAIT_MS }).catch(() => undefined);
   await settle(page);
 };
 
