@@ -1,3 +1,4 @@
+import { logPoolReadiness } from "./services/shopify/poolHealth";
 import { closeDatabase, databaseInit } from "./models/mongoDb";
 import express, { NextFunction, Request, Response } from "express";
 
@@ -157,6 +158,8 @@ const startServer = async () => {
       await databaseInit();
       isDatabaseUp = true;
       await agendaInit();
+      // Not awaited: a slow Shopify answer must not hold up the start.
+      void logPoolReadiness();
     } catch (error) {
       console.error("❌ Database/Agenda init failed:", error);
     }

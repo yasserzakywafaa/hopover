@@ -51,3 +51,11 @@ test("retired stores are ignored", () => {
   const pool: PreviewStore[] = [{ _id: "old", moveId: null, retired: true }];
   assert.deepEqual(chooseStore(pool, me, now), { kind: "wait" });
 });
+
+test("placeholder Theme Access passwords count as not set", async () => {
+  const { isThemeAccessPassword } = await import("../src/services/shopify/themeCli");
+  assert.equal(isThemeAccessPassword("shptka_REPLACE_ME"), false);
+  assert.equal(isThemeAccessPassword("TODO"), false);
+  assert.equal(isThemeAccessPassword(""), false);
+  assert.equal(isThemeAccessPassword("shptka_0123456789abcdef0123456789abcdef"), true);
+});
