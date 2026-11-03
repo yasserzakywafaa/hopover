@@ -3,6 +3,7 @@ import * as os from "os";
 import * as path from "path";
 
 import { execFile } from "child_process";
+import { devStores } from "./shopifyClient";
 import { getDawnZip } from "./dawnZip";
 import { unzipSync } from "fflate";
 
@@ -17,12 +18,14 @@ const CLI = path.join(__dirname, "../../../node_modules/.bin/shopify");
 
 export const themeAccessPassword = (shop: string): string | undefined => {
   // One password per store: SHOPIFY_THEME_ACCESS_PASSWORDS="store1.myshopify.com=shptka_…,store2…=…"
-  // or SHOPIFY_THEME_ACCESS_PASSWORD for a pool of one.
+  // or SHOPIFY_THEME_ACCESS_PASSWORD for the first store in SHOPIFY_DEV_STORES.
   const perStore = (process.env.SHOPIFY_THEME_ACCESS_PASSWORDS ?? "")
     .split(",")
     .map((pair) => pair.trim().split("="))
     .find(([domain]) => domain === shop)?.[1];
-  return perStore || process.env.SHOPIFY_THEME_ACCESS_PASSWORD || undefined;
+  if (perStore) return perStore;
+  // The single password belongs to the first pool store only (hopover-test-1): never try it on other stores.
+  return shop === devStores()[0] ? process.env.SHOPIFY_THEME_ACCESS_PASSWORD || undefined : undefined;
 };
 
 const run = (args: string[], env: Record<string, string>, timeoutMs: number) =>
