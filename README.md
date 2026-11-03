@@ -48,4 +48,16 @@ yarn test                                                             # unit tes
 
 The 10 week-1 test stores are in `server/scripts/test-stores.json`.
 
+## Preview store pool
+
+Free previews run in Shopify dev stores owned by Swissli (never handed to merchants; a paid move goes into the merchant's own store). Each store holds one preview at a time; a new preview takes a free store, else the idle one leased longest ago (wiped first; the older preview gets a "rebuild" button).
+
+Add stores (on your own computer, Shopify CLI login opens in the browser):
+
+```bash
+cd server && node scripts/create-preview-stores.mjs --count 10 --start 2
+```
+
+For each store it prints three clicks: install the Hopover app, install Theme Access (password `shptka_…`), set the shared storefront password. Then add the domains to `SHOPIFY_DEV_STORES` and the passwords to `SHOPIFY_THEME_ACCESS_PASSWORDS` on Railway (no deploy needed). Check with `GET /api/v1/admin/preview-stores` (admin key): every store should say `"ready": true`.
+
 See [`PLAN.md`](PLAN.md) for the build plan and [`DECISIONS.md`](DECISIONS.md) for decisions taken along the way.

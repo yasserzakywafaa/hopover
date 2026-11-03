@@ -117,3 +117,28 @@ export const releasePreviewStoresOf = (moveId: ObjectId) => stores().updateMany(
 
 /** Does this move still hold the store? */
 export const holdsPreviewStore = async (shop: string, moveId: ObjectId) => Boolean(await stores().findOne({ _id: shop, moveId }));
+
+/**
+ * Admin view of the pool: for each store, can Hopover use it? (app installed
+ * with every scope, Theme Access password set) and who holds it. No secrets.
+ */
+export const poolReport = async (check: (shop: string) => Promise<{ ok: boolean; missing: string[]; error?: string }>, hasThemeAccess: (shop: string) => boolean) => {
+  await syncPool();
+  const now = Date.now();
+  const all = await stores().find({ retired: { $ne: true } }).toArray();
+  return Promise.all(
+    all.map(async (s) => {
+      const app = await check(s._id).catch((error: Error) => ({ ok: false, missing: [] as string[], error: error.message.slice(0, 200) }));
+      const themeAccess = hasThemeAccess(s._id);
+      return {
+        shop: s._id,
+        ready: app.ok && !app.missing.length && themeAccess,
+        app,
+        themeAccess,
+        moveId: s.moveId?.toHexString() ?? null,
+        busy: Boolean(s.busyUntil && s.busyUntil.getTime() > now),
+        leasedAt: s.leasedAt ?? null,
+      };
+    }),
+  );
+};
