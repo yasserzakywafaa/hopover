@@ -2,6 +2,7 @@ import { Box, Link, Typography } from "@mui/material";
 
 import APP_CONSTANTS from "src/application/shared/app_constants";
 import Logo from "../Logo";
+import { NICHES, nicheSegment } from "src/Pages/Niche/niches";
 import { routes } from "src/application/routes";
 import { useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
 import { useNavigate } from "react-router-dom";
@@ -12,6 +13,7 @@ const { SWISSLI_URL } = APP_CONSTANTS;
 /** Swissli-style footer: hairline rows, mono labels, product-of-Swissli line. */
 const Footer = () => {
   const { t } = useTranslation("common");
+  const { t: tPage } = useTranslation("page");
   const navigate = useNavigate();
   const localizedPath = useLocalizedPath();
 
@@ -28,6 +30,14 @@ const Footer = () => {
         { label: t("nav.pricing"), href: localizedPath(routes.pricing), segment: routes.pricing },
         { label: t("nav.compare"), href: `${localizedPath(routes.features)}#compare`, segment: null },
       ],
+    },
+    {
+      title: t("footer.movesFor"),
+      links: NICHES.map((niche) => ({
+        label: tPage(`niches.${niche}.link`),
+        href: localizedPath(nicheSegment(niche)),
+        segment: nicheSegment(niche) as string | null,
+      })),
     },
     {
       title: t("footer.company"),
@@ -51,7 +61,7 @@ const Footer = () => {
           borderLeft: { md: "1px solid var(--line)" },
           borderRight: { md: "1px solid var(--line)" },
           display: "grid",
-          gridTemplateColumns: { xs: "1fr", md: "2fr 1fr 1fr" },
+          gridTemplateColumns: { xs: "1fr", md: "2fr 1fr 1fr 1fr" },
         }}
       >
         <Box sx={{ p: "var(--pad)", display: "flex", flexDirection: "column", gap: 2 }}>

@@ -2,7 +2,9 @@ import { Alert, Box, Button, Checkbox, FormControlLabel, FormHelperText, TextFie
 
 import { ArrowForward } from "@mui/icons-material";
 import { PREVIEW_SECTION_ID } from "src/components/shared/ApplicationBar/ApplicationBar";
+import { trackEvent } from "src/shared/utils/ga4";
 import { useFeaturesContext } from "../store/Provider";
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 /** The URL box: the one thing the landing page asks for. */
@@ -13,6 +15,14 @@ const StartMoveForm = ({ idSuffix = "" }: { idSuffix?: string }) => {
     manager: { handleSubmitStartMove },
   } = useFeaturesContext();
   const { form, errors, isSubmitting } = state;
+
+  const started = useRef(false);
+  // First interaction with the form: someone is filling it in.
+  const markStarted = (field: string) => {
+    if (started.current) return;
+    started.current = true;
+    trackEvent("preview_form_start", { field });
+  };
 
   const errorText = (key?: string) => (key ? t(`features.form.errors.${key}`) : undefined);
 
@@ -37,6 +47,7 @@ const StartMoveForm = ({ idSuffix = "" }: { idSuffix?: string }) => {
         placeholder={t("features.form.urlPlaceholder")}
         value={form.sourceUrl}
         onChange={(event) => updateForm("sourceUrl", event.target.value)}
+        onFocus={() => markStarted("url")}
         error={!!errors.sourceUrl}
         helperText={errorText(errors.sourceUrl)}
         required
@@ -50,6 +61,7 @@ const StartMoveForm = ({ idSuffix = "" }: { idSuffix?: string }) => {
         placeholder={t("features.form.emailPlaceholder")}
         value={form.email}
         onChange={(event) => updateForm("email", event.target.value)}
+        onFocus={() => markStarted("email")}
         error={!!errors.email}
         helperText={errorText(errors.email)}
         required

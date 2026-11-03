@@ -18,6 +18,7 @@ import OfferCard from "./features/paid/OfferCard";
 import ReturnBanner, { useReturnParams } from "./features/paid/ReturnBanner";
 import { PublicMove } from "src/shared/types/move";
 import { useEffect } from "react";
+import { useMoveFunnelEvents } from "./features/useMoveFunnelEvents";
 import { useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -55,6 +56,8 @@ const MoveStatusContent = () => {
     };
   }, [token, working, awaitingPayment]);
 
+  useMoveFunnelEvents(token, move, paid && returned.paid);
+
   if (isNotFound || !move) {
     return (
       <Page title={t("move.pageTitle")} noIndex isLoading={isLoading}>
@@ -77,7 +80,7 @@ const MoveStatusContent = () => {
       <StepRail move={move} />
       {move.status === "needs_person" && <NeedsPersonPanel />}
       {report && <HandoverPanel report={report} shop={move.target?.shop} notes={summary?.notes} />}
-      {move.preview && previewPhase && <PreviewReadyPanel preview={move.preview} filling={move.previewFilling} />}
+      {move.preview && previewPhase && <PreviewReadyPanel preview={move.preview} filling={move.previewFilling} token={token} />}
       {move.previewReplaced && previewPhase && <PreviewReplacedPanel token={token} />}
       {showOffer && <OfferCard move={move} token={token} />}
       {showChecklist && <MoveChecklist move={move} token={token} />}

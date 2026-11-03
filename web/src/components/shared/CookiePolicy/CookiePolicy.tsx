@@ -13,12 +13,24 @@ const CONSENT_KEY = APP_CONSTANTS.LOCAL_STORAGE.COOKIE_CONSENT;
 const CookiePolicy = () => {
   const { t } = useTranslation("common");
   const localizedPath = useLocalizedPath();
-  const [visible, setVisible] = useState(
-    () => !localStorage.getItem(CONSENT_KEY),
-  );
+  const [visible, setVisible] = useState(() => {
+    try {
+      return !localStorage.getItem(CONSENT_KEY);
+    } catch {
+      return true;
+    }
+  });
 
-  const handleAcknowledge = () => {
-    localStorage.setItem(CONSENT_KEY, "accepted");
+  // Google Consent Mode v2: the defaults are set in index.html; this records the choice.
+  const choose = (choice: "accepted" | "declined") => () => {
+    try {
+      localStorage.setItem(CONSENT_KEY, choice);
+    } catch {
+      // Storage blocked: the choice still applies to this visit.
+    }
+    // client-core types gtag for js/config/event only; consent uses the same function.
+    const gtag = window.gtag as unknown as ((...args: unknown[]) => void) | undefined;
+    gtag?.("consent", "update", { analytics_storage: choice === "accepted" ? "granted" : "denied" });
     setVisible(false);
   };
 
@@ -61,14 +73,12 @@ const CookiePolicy = () => {
           />
         </Typography>
 
-        <Box sx={{ flexShrink: 0 }}>
-          <Button
-            variant="contained"
-            color="primary"
-            size="small"
-            onClick={handleAcknowledge}
-          >
+        <Box sx={{ flexShrink: 0, display: "flex", flexDirection: "column", gap: 1 }}>
+          <Button variant="contained" color="primary" size="small" onClick={choose("accepted")}>
             {t("cookiePolicy.ok")}
+          </Button>
+          <Button variant="text" size="small" onClick={choose("declined")} sx={{ color: "text.secondary" }}>
+            {t("cookiePolicy.decline")}
           </Button>
         </Box>
       </Paper>

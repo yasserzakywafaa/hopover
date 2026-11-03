@@ -3,6 +3,7 @@ import { Box, Button, Typography } from "@mui/material";
 import { ArrowForward } from "@mui/icons-material";
 import { PREVIEW_SECTION_ID } from "src/components/shared/ApplicationBar/ApplicationBar";
 import { scrollToSection } from "@yasserzakywafaa/client-core/web";
+import { trackEvent } from "src/shared/utils/ga4";
 import { useTranslation } from "react-i18next";
 
 /** The inverse block that closes the page (Swissli ClosingCta). */
@@ -35,7 +36,10 @@ const ClosingCta = () => {
         color="primary"
         size="large"
         endIcon={<ArrowForward />}
-        onClick={() => scrollToSection(PREVIEW_SECTION_ID)}
+        onClick={() => {
+          trackEvent("cta_click", { cta: "closing" });
+          scrollToSection(PREVIEW_SECTION_ID);
+        }}
       >
         {t("features.closing.cta")}
       </Button>

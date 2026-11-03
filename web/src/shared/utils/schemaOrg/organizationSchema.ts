@@ -6,12 +6,16 @@ import { routes } from "src/application/routes";
 
 const DEFAULT_LOCALE = localeConfig.defaultLocale;
 
+/** Stable ids so every page's JSON-LD points at the same Organization. */
+export const ORGANIZATION_ID = `${getAbsoluteUrl("")}#organization`;
+
 /** Organization schema: Hopover, a product of Swissli. No ratings until we have real reviews. */
 export const createOrganizationSchemaForSite = (
   locale: string = DEFAULT_LOCALE,
 ): object => ({
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": ORGANIZATION_ID,
   name: "Hopover",
   url: getAbsoluteUrl(""),
   logo: getImageUrl("/icons/icon_512x512.png"),
@@ -26,34 +30,73 @@ export const createOrganizationSchemaForSite = (
     "@type": "ContactPoint",
     contactType: "Customer Service",
     url: getAbsoluteUrl(localizedPath(routes.contact, locale)),
+    availableLanguage: ["English", "German", "French"],
   },
 });
 
-/** Service schema with the two fixed-price offers. */
+interface ServiceOptions {
+  /** Defaults to the general service; niche pages pass their own. */
+  name?: string;
+  description?: string;
+  /** e.g. "Squarespace store owners selling jewelry". */
+  audience?: string;
+  /** Path of the page the service is described on. */
+  path?: string;
+}
+
+/** Service schema with the free preview and the two fixed-price offers. */
 export const createMigrationServiceSchema = (
   locale: string = DEFAULT_LOCALE,
+  options: ServiceOptions = {},
+): object => {
+  const pricingUrl = getAbsoluteUrl(localizedPath(routes.pricing, locale));
+  const offer = (name: string, price: string, description: string) => ({
+    "@type": "Offer",
+    name,
+    description,
+    price,
+    priceCurrency: "USD",
+    availability: "https://schema.org/InStock",
+    url: pricingUrl,
+  });
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: options.name ?? "Squarespace to Shopify migration with design",
+    description:
+      options.description ??
+      "Moves a Squarespace store to Shopify with its design, products, variants, images with alt text, reviews, pages, blog posts and 301 redirects. A free preview store is built first; you pay only if you like it.",
+    serviceType: "E-commerce store migration (Squarespace to Shopify)",
+    provider: { "@id": ORGANIZATION_ID },
+    brand: { "@type": "Brand", name: "Hopover" },
+    areaServed: "Worldwide",
+    availableLanguage: ["en", "de", "fr"],
+    url: getAbsoluteUrl(options.path ?? localizedPath(routes.features, locale)),
+    ...(options.audience && { audience: { "@type": "BusinessAudience", audienceType: options.audience } }),
+    offers: [
+      offer("Free preview", "0", "A private Shopify preview store in your design with up to 8 products, 8 pages and 3 blog posts, ready in about 5 minutes."),
+      offer("Switch", "49", "Up to 100 products, built from your live site, within 24 hours."),
+      offer("Standard", "649", "Up to 1,000 products, customers, order history and discount codes, checked by a person, within 48 hours."),
+    ],
+  };
+};
+
+/** The four steps as a HowTo (answer engines quote these directly). */
+export const createHowToSchema = (
+  name: string,
+  steps: { title: string; body: string }[],
+  path: string,
 ): object => ({
   "@context": "https://schema.org",
-  "@type": "Service",
-  name: "Squarespace to Shopify migration with design",
-  serviceType: "E-commerce store migration",
-  provider: { "@type": "Organization", name: "Hopover" },
-  areaServed: "Worldwide",
-  url: getAbsoluteUrl(localizedPath(routes.features, locale)),
-  offers: [
-    {
-      "@type": "Offer",
-      name: "Switch: up to 100 products, built from your live site",
-      price: "49",
-      priceCurrency: "USD",
-      url: getAbsoluteUrl(localizedPath(routes.pricing, locale)),
-    },
-    {
-      "@type": "Offer",
-      name: "Standard: up to 1,000 products, checked by a person",
-      price: "649",
-      priceCurrency: "USD",
-      url: getAbsoluteUrl(localizedPath(routes.pricing, locale)),
-    },
-  ],
+  "@type": "HowTo",
+  name,
+  totalTime: "P2D",
+  estimatedCost: { "@type": "MonetaryAmount", currency: "USD", value: "49" },
+  url: getAbsoluteUrl(path),
+  step: steps.map((step, index) => ({
+    "@type": "HowToStep",
+    position: index + 1,
+    name: step.title,
+    text: step.body,
+  })),
 });

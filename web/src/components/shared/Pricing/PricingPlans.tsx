@@ -3,6 +3,8 @@ import { Box, Button, Typography } from "@mui/material";
 import { ArrowForward } from "@mui/icons-material";
 import { PREVIEW_SECTION_ID } from "../ApplicationBar/ApplicationBar";
 import { routes } from "src/application/routes";
+import { scrollToSection } from "@yasserzakywafaa/client-core/web";
+import { trackEvent } from "src/shared/utils/ga4";
 import { useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -26,11 +28,14 @@ const PricingPlans = () => {
   const plans = t("pricing.plans", { returnObjects: true }) as Plan[];
 
   const handleClick = (index: number) => () => {
+    trackEvent("pricing_plan_click", { plan: ["switch", "standard", "quote"][index] ?? String(index) });
     if (index === plans.length - 1) {
       navigate(localizedPath(routes.contact));
       return;
     }
-    navigate(`${localizedPath(routes.features)}#${PREVIEW_SECTION_ID}`);
+    // Landing and niche pages have the form: scroll to it; elsewhere go home first.
+    if (document.getElementById(PREVIEW_SECTION_ID)) scrollToSection(PREVIEW_SECTION_ID);
+    else navigate(`${localizedPath(routes.features)}#${PREVIEW_SECTION_ID}`);
   };
 
   return (

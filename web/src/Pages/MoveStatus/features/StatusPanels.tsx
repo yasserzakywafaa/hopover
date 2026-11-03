@@ -2,6 +2,7 @@ import { ArrowOutward, InfoOutlined, LockOutlined, PaymentsOutlined, ScheduleOut
 import { Box, Button, Typography } from "@mui/material";
 import { MoveSummary, PublicMove } from "src/shared/types/move";
 
+import { moveRef, trackEvent } from "src/shared/utils/ga4";
 import { useMoveStatusContext } from "../store/Provider";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -49,7 +50,7 @@ export const MoveNotes = ({ notes }: { notes: NonNullable<MoveSummary["notes"]> 
 };
 
 /** Preview ready: link and password (before/after comes with the Checker). */
-export const PreviewReadyPanel = ({ preview, filling }: { preview: NonNullable<PublicMove["preview"]>; filling?: boolean }) => {
+export const PreviewReadyPanel = ({ preview, filling, token }: { preview: NonNullable<PublicMove["preview"]>; filling?: boolean; token: string }) => {
   const { t } = useTranslation("page");
   return (
     <Box component="section" sx={{ p: "var(--pad)", borderBottom: "1px solid var(--line)", bgcolor: "var(--block-bg)", color: "var(--block-fg)" }}>
@@ -65,7 +66,14 @@ export const PreviewReadyPanel = ({ preview, filling }: { preview: NonNullable<P
             </Box>
           </Typography>
         </Box>
-        <Button color="primary" href={preview.url} target="_blank" rel="noopener" endIcon={<ArrowOutward />}>
+        <Button
+          color="primary"
+          href={preview.url}
+          target="_blank"
+          rel="noopener"
+          endIcon={<ArrowOutward />}
+          onClick={() => trackEvent("preview_open", { move_ref: moveRef(token), filling: Boolean(filling) })}
+        >
           {t("move.previewOpen")}
         </Button>
       </Box>
@@ -85,6 +93,7 @@ export const PreviewReplacedPanel = ({ token }: { token: string }) => {
   const rebuild = async () => {
     setBusy(true);
     setFailed(false);
+    trackEvent("preview_rebuild", { move_ref: moveRef(token) });
     const result = await handleRebuildPreview(token);
     setBusy(false);
     if (!result.ok) setFailed(true);

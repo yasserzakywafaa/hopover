@@ -2,6 +2,7 @@ import { Accordion, AccordionDetails, AccordionSummary, Typography } from "@mui/
 
 import { Add } from "@mui/icons-material";
 import Section from "src/components/shared/Section/Section";
+import { trackEvent } from "src/shared/utils/ga4";
 import { useTranslation } from "react-i18next";
 
 export interface FaqItem {
@@ -9,15 +10,19 @@ export interface FaqItem {
   a: string;
 }
 
-const Faq = () => {
+/** Niche pages pass their own questions first; the general ones follow. */
+const Faq = ({ items: extra = [] }: { items?: FaqItem[] }) => {
   const { t } = useTranslation("page");
-  const items = t("features.faq.items", { returnObjects: true }) as FaqItem[];
+  const items = [...extra, ...(t("features.faq.items", { returnObjects: true }) as FaqItem[])];
 
   return (
     <Section id="faq" label={t("features.faq.label")} title={t("features.faq.title")} flush>
       <div style={{ borderTop: "1px solid var(--line)" }}>
         {items.map((item) => (
-          <Accordion key={item.q}>
+          <Accordion
+            key={item.q}
+            onChange={(_, expanded) => expanded && trackEvent("faq_open", { question: item.q.slice(0, 100) })}
+          >
             <AccordionSummary expandIcon={<Add fontSize="small" />} sx={{ px: "var(--pad)" }}>
               <Typography variant="h5" component="h3">
                 {item.q}

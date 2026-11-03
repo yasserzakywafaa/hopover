@@ -13,6 +13,8 @@ export {
 export {
   createOrganizationSchemaForSite,
   createMigrationServiceSchema,
+  createHowToSchema,
+  ORGANIZATION_ID,
 } from "./organizationSchema";
 export { createContactPageSchema } from "./contactPageSchema";
 export { createBreadcrumbSchema } from "./breadcrumbSchema";

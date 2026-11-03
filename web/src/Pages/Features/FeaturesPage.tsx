@@ -1,5 +1,6 @@
 import {
   createFAQPageSchema,
+  createHowToSchema,
   createMigrationServiceSchema,
   createOrganizationSchemaForSite,
   useSchemaOrg,
@@ -11,6 +12,7 @@ import Compare from "./features/Compare";
 import Faq, { FaqItem } from "./features/Faq";
 import { FeaturesContextProvider } from "./store/Provider";
 import Hero from "./features/Hero";
+import NicheLinks from "../Niche/NicheLinks";
 import HowItWorks from "./features/HowItWorks";
 import Page from "src/components/shared/Page/Page";
 import PricingPlans from "src/components/shared/Pricing/PricingPlans";
@@ -36,7 +38,18 @@ const FeaturesPage = () => {
     );
   }, [t, localizedPath]);
 
+  const howToSchema = useMemo(
+    () =>
+      createHowToSchema(
+        t("features.steps.title"),
+        t("features.steps.items", { returnObjects: true }) as { title: string; body: string }[],
+        localizedPath(routes.features),
+      ),
+    [t, localizedPath],
+  );
+
   useSchemaOrg(organizationSchema, "organization-schema");
+  useSchemaOrg(howToSchema, "howto-schema");
   useSchemaOrg(serviceSchema, "service-schema");
   useSchemaOrg(faqSchema, "faq-page-schema");
 
@@ -59,6 +72,7 @@ const FeaturesPage = () => {
         >
           <PricingPlans />
         </Section>
+        <NicheLinks />
         <Faq />
         <ClosingCta />
       </Page>
