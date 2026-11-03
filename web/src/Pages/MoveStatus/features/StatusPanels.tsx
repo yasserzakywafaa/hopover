@@ -2,6 +2,8 @@ import { ArrowOutward, InfoOutlined, LockOutlined, PaymentsOutlined, ScheduleOut
 import { Box, Button, Typography } from "@mui/material";
 import { MoveSummary, PublicMove } from "src/shared/types/move";
 
+import { useMoveStatusContext } from "../store/Provider";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 /** Calm panel when a step waits for a person: not an error the merchant caused. */
@@ -65,6 +67,50 @@ export const PreviewReadyPanel = ({ preview }: { preview: NonNullable<PublicMove
         </Box>
         <Button color="primary" href={preview.url} target="_blank" rel="noopener" endIcon={<ArrowOutward />}>
           {t("move.previewOpen")}
+        </Button>
+      </Box>
+    </Box>
+  );
+};
+
+/** The preview's pool store went to another shop: one click builds it again (saved snapshot, a few minutes). */
+export const PreviewReplacedPanel = ({ token }: { token: string }) => {
+  const { t } = useTranslation("page");
+  const {
+    manager: { handleRebuildPreview },
+  } = useMoveStatusContext();
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  const rebuild = async () => {
+    setBusy(true);
+    setFailed(false);
+    const result = await handleRebuildPreview(token);
+    setBusy(false);
+    if (!result.ok) setFailed(true);
+  };
+
+  return (
+    <Box component="section" sx={{ p: "var(--pad)", borderBottom: "1px solid var(--line)", bgcolor: "var(--surface-panel)" }}>
+      <Box sx={{ display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center", justifyContent: "space-between" }}>
+        <Box sx={{ maxWidth: 620 }}>
+          <Typography variant="label" component="p" sx={{ mb: 1 }}>
+            {t("move.previewReplaced.label")}
+          </Typography>
+          <Typography variant="h4" component="h2">
+            {t("move.previewReplaced.title")}
+          </Typography>
+          <Typography variant="body2" sx={{ mt: 1 }}>
+            {t("move.previewReplaced.body")}
+          </Typography>
+          {failed && (
+            <Typography variant="body2" role="alert" sx={{ mt: 1, color: "var(--red)" }}>
+              {t("move.previewReplaced.error")}
+            </Typography>
+          )}
+        </Box>
+        <Button color="primary" onClick={rebuild} disabled={busy}>
+          {t("move.previewReplaced.button")}
         </Button>
       </Box>
     </Box>

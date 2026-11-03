@@ -126,6 +126,10 @@ export interface Move {
   /** Font swaps and other things a person should know about the design. */
   designNotes?: string[];
   shopify?: { storeDomain: string; previewPassword: string; themeId?: string };
+  /** Another move took over this preview's pool store: the link no longer shows this store (rebuild to see it again). */
+  previewReplacedAt?: Date;
+  /** Since when the Mover waits for a free preview store. */
+  poolWaitSince?: Date;
   /** Missing on old moves: treat as "preview". */
   phase?: MovePhase;
   payment?: MovePayment;
@@ -224,6 +228,8 @@ export interface PublicMove {
   stalled?: boolean;
   summary?: MoveSummary;
   preview?: { url: string; password: string };
+  /** The preview store went to another move; the merchant can rebuild the preview. */
+  previewReplaced?: boolean;
   phase: MovePhase;
   /** False until Stripe keys are set on the server. */
   paymentsEnabled: boolean;

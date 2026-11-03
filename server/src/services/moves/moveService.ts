@@ -93,6 +93,39 @@ export const listMoves = (limit = 50) =>
 export const updateMove = (moveId: ObjectId, set: Partial<Move>) =>
   moves().updateOne({ _id: moveId }, { $set: { ...set, updatedAt: new Date() } });
 
+/** A run that only waited (no free preview store) gives its attempt back. */
+export const uncountAttempt = (moveId: ObjectId, step: MoveStepName) =>
+  moves().updateOne({ _id: moveId, [`steps.${step}.attempts`]: { $gt: 0 } }, { $inc: { [`steps.${step}.attempts`]: -1 } });
+
+/** A pool store is about to be wiped for `keep`: every other preview it showed is gone (also ones from before the pool). */
+export const markPreviewsReplaced = (shop: string, keep: ObjectId) =>
+  moves().updateMany(
+    { _id: { $ne: keep }, "shopify.storeDomain": shop, phase: { $ne: "full" }, previewReplacedAt: { $not: { $type: "date" } } },
+    { $set: { previewReplacedAt: new Date(), updatedAt: new Date() } },
+  );
+
+/**
+ * The preview's pool store went to another move: build it again from the
+ * saved snapshot and theme (Mover + Checker only; Reader and Designer are kept).
+ * Returns false when there is nothing to rebuild.
+ */
+export const rebuildPreview = async (moveId: ObjectId): Promise<boolean> => {
+  const now = new Date();
+  const result = await moves().updateOne(
+    { _id: moveId, status: "preview_ready", previewReplacedAt: { $type: "date" }, phase: { $ne: "full" } },
+    {
+      $set: {
+        status: "running",
+        "steps.mover": { status: "queued", attempts: 0 },
+        "steps.checker": { status: "queued", attempts: 0 },
+        updatedAt: now,
+      },
+      $unset: { previewReplacedAt: "", poolWaitSince: "" },
+    },
+  );
+  return result.modifiedCount === 1;
+};
+
 export const getMoveByPaymentIntent = (paymentIntentId: string) =>
   moves().findOne({ "payment.paymentIntentId": paymentIntentId });
 
@@ -234,9 +267,10 @@ export const toPublicMove = (move: Move): PublicMove => {
     stalled,
     summary: move.summary,
     preview:
-      move.status === "preview_ready" && move.shopify
+      move.status === "preview_ready" && move.shopify && !move.previewReplacedAt
         ? { url: `https://${move.shopify.storeDomain}`, password: move.shopify.previewPassword }
         : undefined,
+    previewReplaced: phase === "preview" && move.status === "preview_ready" && Boolean(move.previewReplacedAt) || undefined,
     createdAt: move.createdAt,
     updatedAt: move.updatedAt,
   };

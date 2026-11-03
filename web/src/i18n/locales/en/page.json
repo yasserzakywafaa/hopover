@@ -370,6 +370,8 @@
       "shopifyBlog": "Moving your blog posts",
       "shopifyMenus": "Building your menus",
       "shopifyRedirects": "Redirecting your old links",
+      "waitingForStore": "Waiting for a free preview store (usually a few minutes)",
+      "shopifyWipe": "Clearing your private preview store",
       "moved": "Done. Everything is in your Shopify store.",
       "productsApi": "Reading every product from Squarespace",
       "productsApiN": "Reading every product from Squarespace · {{n}} so far",
@@ -466,6 +468,13 @@
     },
     "previewReady": "Your preview is ready",
     "previewOpen": "Open preview",
+    "previewReplaced": {
+      "label": "Your preview",
+      "title": "Your preview store was reused",
+      "body": "To keep things private, each preview store holds one shop at a time, and another shop's preview now uses yours. Everything we read from your site is saved, so we can build it again in a few minutes.",
+      "button": "Build my preview again",
+      "error": "Something went wrong. Try again in a minute."
+    },
     "previewPassword": "Store password",
     "notFound": "We couldn't find this move. Check the link in your email.",
     "refreshing": "This page updates by itself.",

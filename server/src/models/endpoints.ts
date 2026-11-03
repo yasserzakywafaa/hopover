@@ -12,6 +12,7 @@ const END_POINTS = {
     SOURCE_CSV: "/api/v1/moves/:token/source/csv",
     THEME_ACCESS: "/api/v1/moves/:token/theme-access",
     FULL: "/api/v1/moves/:token/full",
+    REBUILD_PREVIEW: "/api/v1/moves/:token/preview/rebuild",
   },
   ADMIN: {
     MOVES: "/api/v1/admin/moves",

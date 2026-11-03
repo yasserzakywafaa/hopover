@@ -1,0 +1,53 @@
+import { PreviewStore, chooseStore } from "../src/services/shopify/previewPool";
+
+import { ObjectId } from "mongodb";
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+const now = new Date("2026-11-03T12:00:00Z");
+const ago = (min: number) => new Date(now.getTime() - min * 60_000);
+const later = (min: number) => new Date(now.getTime() + min * 60_000);
+const me = new ObjectId();
+const a = new ObjectId();
+const b = new ObjectId();
+
+test("a retry keeps its own store, even while busy", () => {
+  const pool: PreviewStore[] = [
+    { _id: "s1", moveId: a, leasedAt: ago(5), busyUntil: null },
+    { _id: "s2", moveId: me, leasedAt: ago(1), busyUntil: later(30) },
+  ];
+  const choice = chooseStore(pool, me, now);
+  assert.equal(choice.kind, "own");
+  assert.equal(choice.kind === "own" && choice.store._id, "s2");
+});
+
+test("a free store comes before taking over someone's preview", () => {
+  const pool: PreviewStore[] = [
+    { _id: "s1", moveId: a, leasedAt: ago(500), busyUntil: null },
+    { _id: "s2", moveId: null },
+  ];
+  assert.deepEqual(chooseStore(pool, me, now), { kind: "free", store: pool[1] });
+});
+
+test("with no free store, the idle store leased longest ago is taken over", () => {
+  const pool: PreviewStore[] = [
+    { _id: "s1", moveId: a, leasedAt: ago(10), busyUntil: null },
+    { _id: "s2", moveId: b, leasedAt: ago(60), busyUntil: ago(1) },
+  ];
+  const choice = chooseStore(pool, me, now);
+  assert.equal(choice.kind, "evict");
+  assert.ok(choice.kind === "evict" && choice.store._id === "s2" && choice.evicted.equals(b));
+});
+
+test("busy stores are never taken: wait", () => {
+  const pool: PreviewStore[] = [
+    { _id: "s1", moveId: a, leasedAt: ago(10), busyUntil: later(20) },
+    { _id: "s2", moveId: b, leasedAt: ago(60), busyUntil: later(1) },
+  ];
+  assert.deepEqual(chooseStore(pool, me, now), { kind: "wait" });
+});
+
+test("retired stores are ignored", () => {
+  const pool: PreviewStore[] = [{ _id: "old", moveId: null, retired: true }];
+  assert.deepEqual(chooseStore(pool, me, now), { kind: "wait" });
+});

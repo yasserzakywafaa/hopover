@@ -11,6 +11,7 @@ import { sendPreviewReadyEmail, sendStoreMovedEmail } from "../../moves/moveEmai
 import { buildStoreReport } from "../checker/storeReport";
 import { decryptSecret } from "../../security/secretBox";
 import { useStoreToken } from "../../shopify/shopifyClient";
+import { holdPreviewStore, releasePreviewStore } from "../../shopify/previewPool";
 
 /**
  * Checker (brief §4): the judge. Screenshots the Shopify preview at the same
@@ -25,6 +26,12 @@ export const checkerStep: PipelineStep = {
     if (move.phase === "full") return checkFullMove({ move, log, progress });
     if (!move.shopify) return { outcome: "blocked", reason: "No Shopify preview store to check" };
     if (!move.snapshotKey) return { outcome: "blocked", reason: "No snapshot from the Reader" };
+    const shop = move.shopify.storeDomain;
+    // Rare: the store went to another move between Mover and Checker. The merchant can rebuild the preview.
+    if (!(await holdPreviewStore(shop, move._id))) {
+      log("preview store taken over before the check", { shop });
+      return { outcome: "done", set: { status: "preview_ready", previewReplacedAt: new Date() } };
+    }
 
     const snapshot = await loadSnapshot(move.snapshotKey);
     const prefix = `moves/${move._id.toHexString()}`;
@@ -72,6 +79,8 @@ export const checkerStep: PipelineStep = {
     }
     await setSummary(move._id, summary);
 
+    // Built and checked: from now on another move may take this store over.
+    await releasePreviewStore(shop, move._id);
     const token = moveToken(move);
     if (token) await sendPreviewReadyEmail(move, token).catch((error) => log("preview email failed", { error: String(error) }));
     return { outcome: "done", set: { status: "preview_ready" } };

@@ -28,6 +28,7 @@ export enum DBNamesEnum {
 
 export enum DBCollectionsEnum {
   moves = "moves",
+  previewStores = "previewStores",
 }
 
 const { IS_DEV, MONGODB_URI_DEV, IS_PROD, MONGODB_URI_PROD, MONGODB_URI } =

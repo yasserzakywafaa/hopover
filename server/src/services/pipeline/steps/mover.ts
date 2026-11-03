@@ -17,6 +17,12 @@ import { loadSnapshot } from "../designer/designer";
 import { moveBlogs } from "../mover/blog";
 import { moveMenus } from "../mover/menus";
 import { moveRedirects } from "../mover/redirects";
+import { holdPreviewStore, leasePreviewStore, markStoreWiped } from "../../shopify/previewPool";
+import { markPreviewsReplaced, updateMove } from "../../moves/moveService";
+import { wipePreviewStore } from "../mover/wipe";
+
+/** A preview waits this long for a free pool store before a person is asked to look. */
+const POOL_WAIT_LIMIT_MS = 6 * 3_600_000;
 
 /**
  * Mover (brief §4): writes the snapshot and the Dawn theme into a Shopify
@@ -25,27 +31,63 @@ import { moveRedirects } from "../mover/redirects";
  */
 export const moverStep: PipelineStep = {
   name: "mover",
-  run: async ({ move, log, progress }) => {
+  run: async ({ move, log, progress: report }) => {
     if (!isShopifyConfigured()) return { outcome: "blocked", reason: "SHOPIFY_CLIENT_ID / SHOPIFY_CLIENT_SECRET not set" };
     const full = move.phase === "full";
-    // Preview: the dev store pool (one store for now). Full move: the merchant's own store.
-    const shop = full ? move.target?.shop : move.shopify?.storeDomain ?? devStores()[0];
-    if (!shop) return { outcome: "blocked", reason: full ? "The merchant's Shopify store is not connected" : "SHOPIFY_DEV_STORES is empty: create a dev store and add its domain" };
+    if (!move.snapshotKey) return { outcome: "blocked", reason: "No snapshot from the Reader" };
+    if (!full && !devStores().length) return { outcome: "blocked", reason: "SHOPIFY_DEV_STORES is empty: create a dev store and add its domain" };
+
+    // Preview: lease a store from the pool (one preview per store). Full move: the merchant's own store.
+    let shop: string | undefined;
+    let needsWipe = false;
+    if (full) {
+      shop = move.target?.shop;
+    } else {
+      const lease = await leasePreviewStore(move._id);
+      if ("wait" in lease) {
+        const since = move.poolWaitSince ?? new Date();
+        if (Date.now() - since.getTime() > POOL_WAIT_LIMIT_MS) {
+          return { outcome: "blocked", reason: `No preview store free for ${POOL_WAIT_LIMIT_MS / 3_600_000} h: add dev stores to SHOPIFY_DEV_STORES` };
+        }
+        if (!move.poolWaitSince) await updateMove(move._id, { poolWaitSince: since });
+        return { outcome: "wait", reason: "Every preview store is busy", retryInSeconds: 60, label: "waitingForStore" };
+      }
+      shop = lease.shop;
+      needsWipe = lease.needsWipe;
+      if (lease.evicted) log("took over a preview store", { shop, from: lease.evicted.toHexString() });
+    }
+    if (!shop) return { outcome: "blocked", reason: "The merchant's Shopify store is not connected" };
     if (full && move.target?.via === "oauth") {
       if (!move.target.accessTokenEnc) return { outcome: "blocked", reason: `No access token for ${shop}: the merchant should connect the store again` };
       useStoreToken(shop, decryptSecret(move.target.accessTokenEnc), move.target.scopes);
     }
-    if (!move.snapshotKey) return { outcome: "blocked", reason: "No snapshot from the Reader" };
-
     const snapshot = await loadSnapshot(move.snapshotKey);
     const prefix = `moves/${move._id.toHexString()}`;
     const n = snapshot.products.length;
     const total = n + 7;
 
+    // Every progress report also keeps the pool store busy (at most once a minute).
+    let heldAt = 0;
+    const progress = async (done: number, t: number, label?: string) => {
+      if (!full && Date.now() - heldAt > 60_000) {
+        heldAt = Date.now();
+        if (!(await holdPreviewStore(shop!, move._id))) throw new Error(`Lost the preview store ${shop} to another move`);
+      }
+      await report(done, t, label);
+    };
+
     await progress(0, total, "shopifyConnect");
     const ctx = await connect(shop, log);
     if (ctx.missing.length) {
       return { outcome: "blocked", reason: `The Shopify app is missing scopes: ${ctx.missing.join(", ")}. Add them in the Dev Dashboard (new version), then approve them on ${shop}.` };
+    }
+
+    if (needsWipe) {
+      await progress(0, total, "shopifyWipe");
+      const replaced = await markPreviewsReplaced(shop, move._id);
+      if (replaced.modifiedCount) log("older previews on this store marked as replaced", { count: replaced.modifiedCount });
+      await wipePreviewStore(shop, log);
+      await markStoreWiped(shop, move._id);
     }
 
     const productIds = await moveProducts(shop, snapshot, ctx, log, (done, _t, label) => progress(1 + done, total, label));
@@ -144,6 +186,8 @@ export const moverStep: PipelineStep = {
       set: {
         shopify: { storeDomain: shop, previewPassword: password, themeId },
         designNotes: notes,
+        previewReplacedAt: undefined,
+        poolWaitSince: undefined,
       },
     };
   },
