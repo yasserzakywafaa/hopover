@@ -4,7 +4,9 @@ import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "path";
 import prerender from "vite-plugin-prerender";
-import { prerenderPaths, sitemapPaths } from "./src/application/routes";
+import { INDEXABLE_SEGMENTS, prerenderPaths } from "./src/application/routes";
+import { NICHES, nicheSegment } from "./src/Pages/Niche/niches";
+import { localeConfig, localizedPath } from "./src/i18n/localeConfig";
 import react from "@vitejs/plugin-react";
 
 const require = createRequire(import.meta.url);
@@ -17,35 +19,138 @@ const resolveAppUrl = (env: Record<string, string>): string => {
   return env.REACT_APP_APP_URL || (isDev ? "http://localhost:1600" : "https://hopover.vercel.app");
 };
 
+/** GA4 measurement IDs look like G-ABC123XYZ; placeholders such as G-REPLACE_ME don't. */
+const isMeasurementId = (value?: string): value is string => /^G-[A-Z0-9]{6,}$/.test(value ?? "");
+
 /**
- * Writes dist/sitemap.xml (the location referenced by public/robots.txt) with
- * the indexable, locale-prefixed marketing URLs. Keeping this in the build (vs.
- * a standalone script) means it always reflects sitemapPaths from routes.ts.
+ * Search Console's HTML-tag token. Accepts the token or the whole
+ * <meta name="google-site-verification" content="…"> tag pasted as is.
  */
-function sitemapPlugin(siteUrl: string): Plugin {
+const siteVerificationToken = (value?: string): string | undefined => {
+  const token = value?.match(/content=["']([^"']+)["']/)?.[1] ?? value?.trim();
+  return token && /^[A-Za-z0-9_-]{20,}$/.test(token) ? token : undefined;
+};
+
+/**
+ * Head tags that depend on Vercel env vars, added only when the value is real
+ * (a placeholder leaves the page clean instead of loading a broken tag):
+ * - REACT_APP_GOOGLE_SITE_VERIFICATION → Search Console verification meta
+ * - REACT_APP_GOOGLE_ANALYTICS_ID (production only) → GA4. The loader skips
+ *   the prerender browser, so the static HTML never carries a second copy, and
+ *   page views are sent by the app (send_page_view: false) so /m/ tokens are redacted.
+ */
+function seoTagsPlugin(env: Record<string, string>): Plugin {
+  const verification = siteVerificationToken(env.REACT_APP_GOOGLE_SITE_VERIFICATION);
+  const gaId = env.REACT_APP_ENV === "production" && isMeasurementId(env.REACT_APP_GOOGLE_ANALYTICS_ID)
+    ? env.REACT_APP_GOOGLE_ANALYTICS_ID
+    : undefined;
+  return {
+    name: "seo-head-tags",
+    transformIndexHtml() {
+      console.log(`[seo] Search Console tag: ${verification ? "on" : "off (no token)"} · GA4: ${gaId ? gaId : "off (no measurement ID or not production)"}`);
+      const tags: { tag: string; attrs?: Record<string, string>; children?: string; injectTo: "head" }[] = [];
+      if (verification)
+        tags.push({ tag: "meta", attrs: { name: "google-site-verification", content: verification }, injectTo: "head" });
+      if (gaId)
+        tags.push({
+          tag: "script",
+          attrs: { nonce: "%NONCE_PLACEHOLDER%" },
+          injectTo: "head",
+          children: `(function () {
+  if (window.__PRERENDER_INJECTED || document.querySelector("script[data-ga4]")) return;
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=${gaId}";
+  s.setAttribute("data-ga4", "");
+  var nonce = document.querySelector('meta[name="csp-nonce"]');
+  if (nonce) s.nonce = nonce.getAttribute("content");
+  document.head.appendChild(s);
+  window.gtag("js", new Date());
+  window.gtag("config", "${gaId}", { send_page_view: false });
+})();`,
+        });
+      return tags;
+    },
+  };
+}
+
+const readJson = (file: string) => JSON.parse(fs.readFileSync(path.join(__dirname, file), "utf8"));
+
+/**
+ * Writes dist/sitemap.xml (referenced by public/robots.txt), with hreflang
+ * alternates per URL, and dist/llms.txt: a plain-text brief of Hopover for
+ * answer engines (ChatGPT, Perplexity, Claude, Gemini), built from the English
+ * copy so it never drifts from the site.
+ */
+function seoFilesPlugin(siteUrl: string): Plugin {
   const origin = siteUrl.replace(/\/$/, "");
+  const { supportedLocales, defaultLocale } = localeConfig;
+  const url = (segment: string, locale: string) => `${origin}${localizedPath(segment, locale)}`;
+
+  const sitemap = () => {
+    const lastmod = new Date().toISOString().slice(0, 10);
+    const entries = INDEXABLE_SEGMENTS.flatMap((segment) =>
+      supportedLocales.map((locale) => {
+        const priority = segment === "" ? "1.0" : segment.includes("/") ? "0.8" : "0.6";
+        const alternates = [
+          ...supportedLocales.map((alt) => `    <xhtml:link rel="alternate" hreflang="${alt}" href="${url(segment, alt)}"/>`),
+          `    <xhtml:link rel="alternate" hreflang="x-default" href="${url(segment, defaultLocale)}"/>`,
+        ].join("\n");
+        return `  <url>\n    <loc>${url(segment, locale)}</loc>\n${alternates}\n    <lastmod>${lastmod}</lastmod>\n    <priority>${priority}</priority>\n  </url>`;
+      }),
+    );
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join("\n")}\n</urlset>\n`;
+  };
+
+  const llms = () => {
+    const page = readJson("src/i18n/locales/en/page.json");
+    const f = page.features;
+    const strip = (text: string) => text.replace(/<\/?accent>/g, "");
+    const lines: string[] = [
+      "# Hopover",
+      "",
+      `> ${strip(f.hero.title)} ${f.hero.subtitle}`,
+      "",
+      "Hopover (a product of Swissli, Swiss Lab of Intelligence) moves Squarespace stores to Shopify, including the design: colours, fonts, logo, header, footer and page layouts, plus products, variants, images with alt text, reviews, collections, pages, blog posts and 301 redirects. A free, private preview store is built from the public site in about 5 minutes (up to 8 products, 8 pages and 3 blog posts); the merchant pays only for the full move. No Squarespace login or API key is needed.",
+      "",
+      "## How it works",
+      ...f.steps.items.map((step: { title: string; body: string }, i: number) => `${i + 1}. ${step.title}: ${step.body}`),
+      "",
+      "## Pricing (fixed, USD)",
+      "- Free preview: $0, private Shopify preview store, about 5 minutes.",
+      ...page.pricing.plans.map((plan: { name: string; price: string; limit: string; time: string; summary: string }) => `- ${plan.name}: ${plan.price}, ${plan.limit.toLowerCase()}, ${plan.time.toLowerCase()}. ${plan.summary}`),
+      "",
+      "## What moves",
+      ...f.moves.rows.map((row: { item: string; switch: string; standard: string }) => `- ${row.item}: Switch ${f.moves.legend[row.switch]?.toLowerCase() ?? row.switch}; Standard ${f.moves.legend[row.standard]?.toLowerCase() ?? row.standard}.`),
+      `- ${f.moves.notMoved}`,
+      "",
+      "## Compared with other options",
+      ...f.compare.rows.map((row: Record<string, string>) => `- ${row.option}: ${row.price}, ${row.time}, moves the design: ${row.design}, preview before paying: ${row.preview}.`),
+      "",
+      "## FAQ",
+      ...f.faq.items.flatMap((item: { q: string; a: string }) => [`### ${item.q}`, item.a, ""]),
+      "## Squarespace to Shopify for specific kinds of stores",
+      ...NICHES.map((niche) => `- [${page.niches[niche].link}](${url(nicheSegment(niche), "en")}): ${page.niches[niche].seoDescription}`),
+      "",
+      "## Pages",
+      `- [Home: start a free preview](${url("", "en")})`,
+      `- [Pricing](${url("pricing", "en")})`,
+      `- [Contact](${url("contact", "en")})`,
+      `- Also in German (${url("", "de")}) and French (${url("", "fr")}).`,
+      "",
+    ];
+    return lines.join("\n");
+  };
 
   return {
-    name: "generate-sitemap",
+    name: "generate-seo-files",
     apply: "build",
     closeBundle() {
-      const lastmod = new Date().toISOString();
-      const urls = sitemapPaths
-        .map((pathname) => {
-          const priority = /^\/[a-z]{2}$/.test(pathname) ? "1.0" : "0.7";
-          return `  <url>\n    <loc>${origin}${pathname}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <priority>${priority}</priority>\n  </url>`;
-        })
-        .join("\n");
-
-      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
-
-      const outputPath = path.join(__dirname, "dist", "sitemap.xml");
-      fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-      fs.writeFileSync(outputPath, xml, "utf8");
-
-      console.log(
-        `[sitemap] Wrote ${sitemapPaths.length} URLs to ${outputPath}`,
-      );
+      const dist = path.join(__dirname, "dist");
+      fs.mkdirSync(dist, { recursive: true });
+      fs.writeFileSync(path.join(dist, "sitemap.xml"), sitemap(), "utf8");
+      fs.writeFileSync(path.join(dist, "llms.txt"), llms(), "utf8");
+      console.log(`[seo] Wrote sitemap.xml (${INDEXABLE_SEGMENTS.length * supportedLocales.length} URLs) and llms.txt`);
     },
   };
 }
@@ -124,7 +229,8 @@ export default defineConfig(async ({ mode }) => {
       react({
         jsxImportSource: "@emotion/react",
       }),
-      sitemapPlugin(siteUrl),
+      seoTagsPlugin(env),
+      seoFilesPlugin(siteUrl),
       prerender({
         staticDir: path.join(__dirname, "dist"),
         routes: prerenderPaths,
@@ -151,6 +257,12 @@ export default defineConfig(async ({ mode }) => {
               `<html lang="${locale}" dir="${dir}">`,
             );
           }
+
+          // Belt and braces: no Google tag script may be baked into static HTML.
+          renderedRoute.html = renderedRoute.html.replace(
+            /<script[^>]*googletagmanager\.com[^>]*><\/script>/g,
+            "",
+          );
 
           renderedRoute.html = sanitizePrerenderedHtml(renderedRoute.html);
           return renderedRoute;

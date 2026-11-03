@@ -31,10 +31,12 @@
     "company": "Entreprise",
     "privacyPolicy": "Confidentialité",
     "termsAndConditions": "Conditions générales",
-    "productOf": "Un produit de"
+    "productOf": "Un produit de",
+    "movesFor": "Migrations pour"
   },
   "cookiePolicy": {
-    "message": "Nous utilisons des cookies pour mesurer le trafic. Voir notre <privacyLink>politique de confidentialité</privacyLink>.",
-    "ok": "OK"
+    "message": "Nous utilisons des cookies d'analyse pour voir quelles pages sont utiles. D'accord ? Voir notre <privacyLink>politique de confidentialité</privacyLink>.",
+    "ok": "Accepter",
+    "decline": "Refuser"
   }
 }

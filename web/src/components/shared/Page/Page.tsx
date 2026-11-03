@@ -59,8 +59,11 @@ const Page = (params: PageProps) => {
     return () => clearTimeout(timer);
   }, [location.hash]);
 
+  // Every tab and search result says whose page it is.
+  const fullTitle = /hopover/i.test(title) ? title : `${title} | Hopover`;
+
   usePageSeo({
-    title,
+    title: fullTitle,
     noIndex,
     seo,
     getAppUrl: () => APP_CONSTANTS.APP_URL,

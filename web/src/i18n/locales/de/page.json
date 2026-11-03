@@ -1,11 +1,11 @@
 {
   "features": {
-    "pageTitle": "Squarespace zu Shopify, inklusive Design",
-    "seoDescription": "Ziehen Sie Ihren Squarespace-Shop mit Design, Produkten, Bewertungen, Blog und SEO-Weiterleitungen zu Shopify um. Sehen Sie den neuen Shop, bevor Sie bezahlen.",
+    "pageTitle": "Squarespace zu Shopify umziehen, inklusive Design",
+    "seoDescription": "Ziehen Sie Ihren Squarespace-Shop mit Design, Produkten, Bewertungen, Blog und SEO-Weiterleitungen zu Shopify um. Gratis-Vorschau in etwa 5 Minuten, Fixpreis ab $49.",
     "hero": {
       "label": "Squarespace → Shopify",
       "title": "Ihr Squarespace-Shop auf Shopify. <accent>Ihr Design kommt mit.</accent>",
-      "subtitle": "Fügen Sie Ihre Shop-URL ein. Nach etwa 15 Minuten erhalten Sie einen privaten Link zu einem Shopify-Shop, der wie Ihrer aussieht. Sie zahlen nur, wenn er Ihnen gefällt.",
+      "subtitle": "Fügen Sie Ihre Shop-URL ein. Nach etwa 5 Minuten erhalten Sie einen privaten Link zu einem Shopify-Shop, der wie Ihrer aussieht. Sie zahlen nur, wenn er Ihnen gefällt.",
       "points": [
         "Kein Login, kein API-Schlüssel",
         "Inklusive Bewertungen, Alt-Texte und Blog",
@@ -21,7 +21,7 @@
       "ownsSite": "Mir gehört diese Website, oder ich habe die Erlaubnis des Inhabers.",
       "submit": "Vorschau erstellen",
       "submitting": "Wird gestartet…",
-      "note": "Wir lesen nur öffentliche Seiten: Startseite, Shop, drei Produkte und «Über uns». An Ihrer Squarespace-Website wird nichts verändert.",
+      "note": "Wir lesen nur öffentliche Seiten, und die Gratis-Vorschau umfasst höchstens 8 Produkte, 8 Seiten und 3 Blogbeiträge. An Ihrer Squarespace-Website wird nichts verändert.",
       "errors": {
         "url": "Geben Sie die Adresse Ihres Shops ein, z. B. https://ihrshop.ch",
         "email": "Geben Sie eine gültige E-Mail-Adresse ein",
@@ -40,8 +40,8 @@
           "body": "Kein Konto, kein API-Schlüssel, keine Exporte. Wir lesen Ihre öffentliche Website wie ein Besucher."
         },
         {
-          "title": "Vorschau in ~15 Minuten",
-          "body": "Ein privater Shopify-Shop mit Startseite, Shop, drei Produkten und «Über uns», in Ihrem Design."
+          "title": "Vorschau in etwa 5 Minuten",
+          "body": "Ein privater Shopify-Shop in Ihrem Design. Sie sehen live, wie Ihre Produkte ankommen; der Shop öffnet nach wenigen Minuten."
         },
         {
           "title": "Bezahlen, wir ziehen den Rest um",
@@ -195,7 +195,7 @@
         },
         {
           "q": "Was enthält die Vorschau?",
-          "a": "Startseite, Shop-Seite, drei Produkte und «Über uns», auf Shopify in Ihrem Design nachgebaut. Privat und passwortgeschützt."
+          "a": "Ihr Design, Ihre Startseite und bis zu 8 Produkte, 8 Seiten und 3 Blogbeiträge, in etwa 5 Minuten auf Shopify nachgebaut. Privat und passwortgeschützt. Der ganze Umzug bringt den Rest."
         },
         {
           "q": "Wie genau ist das Design?",
@@ -212,13 +212,13 @@
       ]
     },
     "closing": {
-      "title": "Sehen Sie Ihren Shop in 15 Minuten auf Shopify.",
+      "title": "Sehen Sie Ihren Shop in etwa 5 Minuten auf Shopify.",
       "subtitle": "Gratis, privat, ohne Login.",
       "cta": "Gratis-Vorschau"
     }
   },
   "pricing": {
-    "pageTitle": "Preise",
+    "pageTitle": "Preise für den Umzug von Squarespace zu Shopify",
     "seoDescription": "Fixpreise für den Umzug eines Squarespace-Shops zu Shopify inklusive Design. $49 bis 100 Produkte, $649 bis 1'000 Produkte mit Prüfung durch eine Person.",
     "label": "Preise",
     "title": "Fixpreis. Vor dem Checkout sichtbar.",
@@ -755,5 +755,392 @@
     "windowsStep1": "Chrome",
     "windowsFromChrome": "oben neben der URL,",
     "windowsButton": "Installieren"
+  },
+  "niches": {
+    "common": {
+      "whyLabel": "Warum es passt",
+      "listLabel": "Shops, die wir umziehen",
+      "listTitle": "Gemacht für die Art Shop, die Sie führen.",
+      "listSubtitle": "Gleicher Umzug, gleicher Preis für jeden Shop. Jede Seite zeigt, worauf es bei dieser Art Shop ankommt.",
+      "relatedLabel": "Weitere Shops, die wir umziehen",
+      "breadcrumb": "Squarespace zu Shopify",
+      "audience": "Squarespace-Shopbetreiber, die {{name}} verkaufen"
+    },
+    "handmade": {
+      "name": "Handmade-Shops",
+      "link": "Handmade & Kunsthandwerk",
+      "pageTitle": "Handmade-Shop von Squarespace zu Shopify umziehen, mit Design",
+      "seoDescription": "Ziehen Sie Ihren Handmade- oder Kunsthandwerk-Shop von Squarespace zu Shopify um: mit Design, Produktfotos, Varianten, Bewertungen und Ihrer Geschichte. Gratis-Vorschau in etwa 5 Minuten, ab $49.",
+      "hero": {
+        "label": "Squarespace → Shopify · Handmade",
+        "title": "Ihr Handmade-Shop auf Shopify. <accent>Sieht immer noch aus wie Ihrer.</accent>",
+        "subtitle": "Ihr Shop wirkt persönlich. Fügen Sie die URL ein und sehen Sie ihn in etwa 5 Minuten auf Shopify: Ihre Farben, Schriften, Fotos und Ihre Geschichte. Sie zahlen nur, wenn er Ihnen gefällt.",
+        "points": [
+          "Jedes Foto, in Reihenfolge, mit Alt-Text",
+          "Varianten wie Farbe, Grösse und Finish",
+          "Ihre «Über uns»-Seite und Geschichte"
+        ]
+      },
+      "why": {
+        "title": "Was ein Handmade-Shop beim Umzug nicht verlieren darf.",
+        "items": [
+          {
+            "title": "Ihr Look",
+            "body": "Wer Handgemachtes kauft, kauft auch das Gefühl. Wir übernehmen Farben, Schriften, Logo, Header, Footer und Abschnittsreihenfolge, damit der Shop nach Ihnen aussieht."
+          },
+          {
+            "title": "Ihre Fotos und Texte",
+            "body": "Produktfotos bleiben in Ihrer Reihenfolge, mit Alt-Text. Lange Beschreibungen, Pflegehinweise und Ihre «Über uns»-Seite ziehen unverändert mit."
+          },
+          {
+            "title": "Ihre Bewertungen und Rankings",
+            "body": "Bewertungen auf Ihren Produktseiten kommen mit, und jede alte URL erhält eine 301-Weiterleitung, damit Kundschaft und Google Sie weiterhin finden."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Kann Hopover Einzelstücke und Produkte auf Bestellung umziehen?",
+          "a": "Ja. Jedes Stück wird ein Shopify-Produkt mit Fotos, Preis und Beschreibung. Hinweise zur Anfertigung bleiben erhalten, Optionen wie Farbe oder Grösse werden Shopify-Varianten."
+        },
+        {
+          "q": "Ich verkaufe nur einige Dutzend Artikel. Welcher Plan passt?",
+          "a": "Switch für $49 umfasst bis zu 100 Produkte und ist innert 24 Stunden fertig. Vorher sehen Sie eine Gratis-Vorschau Ihres Shops auf Shopify."
+        },
+        {
+          "q": "Ziehen auch meine Markt- und Wiederverkäufer-Seiten mit?",
+          "a": "Ja. Normale Seiten, Blogbeiträge und Galerien ziehen mit Ihrem Design um. Mitgliederbereiche und Scheduling (Acuity) nicht; was wir nicht umziehen können, zeigen wir vor der Zahlung."
+        }
+      ]
+    },
+    "jewelry": {
+      "name": "Schmuck-Shops",
+      "link": "Schmuck",
+      "pageTitle": "Schmuck-Shop von Squarespace zu Shopify umziehen, mit Design",
+      "seoDescription": "Ziehen Sie Ihren Squarespace-Schmuckshop zu Shopify um: jedes Produktfoto, Metall- und Grössenvarianten, Bewertungen und SEO-Weiterleitungen. Gratis-Vorschau in etwa 5 Minuten.",
+      "hero": {
+        "label": "Squarespace → Shopify · Schmuck",
+        "title": "Ihr Schmuck-Shop auf Shopify. <accent>Jedes Detail bleibt scharf.</accent>",
+        "subtitle": "Schmuck verkauft sich über Nahaufnahmen und Vertrauen. Fügen Sie Ihre URL ein und sehen Sie Ihren Shop in etwa 5 Minuten auf Shopify, mit Design, Produktbildern und Bewertungen. Sie zahlen nur, wenn er Ihnen gefällt.",
+        "points": [
+          "Alle Produktbilder, in Reihenfolge",
+          "Metall, Grösse und Stein als Varianten",
+          "Bewertungen und 301-Weiterleitungen inklusive"
+        ]
+      },
+      "why": {
+        "title": "Was ein Schmuck-Shop beim Umzug braucht.",
+        "items": [
+          {
+            "title": "Nahaufnahmen",
+            "body": "Jedes Produktbild zieht in Originalreihenfolge und -qualität mit Alt-Text um, auch Titel- und Variantenbilder, die der Squarespace-Export auslässt."
+          },
+          {
+            "title": "Sinnvolle Optionen",
+            "body": "Ringgrössen, Metalle, Längen und Steine werden Shopify-Varianten mit eigenen Preisen, damit Kundinnen und Kunden genau das Richtige wählen."
+          },
+          {
+            "title": "Vertrauen",
+            "body": "Bewertungen, Grössenratgeber, Pflegeseiten und Ihre Markengeschichte ziehen mit dem Design um, damit der Shop vom ersten Tag an etabliert wirkt."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Zieht Hopover Ringgrössen und Metalloptionen mit um?",
+          "a": "Ja. Optionen wie Grösse, Metall oder Stein werden Shopify-Varianten mit Preisen und Aktionspreisen. Lagerbestände pro Variante sind in Standard enthalten; in Switch füllen Sie eine kurze, vorausgefüllte Tabelle aus."
+        },
+        {
+          "q": "Verlieren meine Produktbilder an Qualität?",
+          "a": "Nein. Wir übernehmen die Originalbilder von Ihrer Website, in Reihenfolge und mit Alt-Text. Shopify liefert dann für jedes Gerät die passende Grösse."
+        },
+        {
+          "q": "Behalte ich meine Google-Rankings für Produktseiten?",
+          "a": "Ja. Produkttitel, SEO-Beschreibungen und URL-Slugs ziehen mit, und jede alte URL erhält eine 301-Weiterleitung, die wir vor der Übergabe prüfen."
+        }
+      ]
+    },
+    "clothing": {
+      "name": "Modelabels",
+      "link": "Mode & Bekleidung",
+      "pageTitle": "Modelabel von Squarespace zu Shopify umziehen, mit Design",
+      "seoDescription": "Ziehen Sie Ihren Squarespace-Modeshop zu Shopify um: Grössen- und Farbvarianten, Lookbooks, Kollektionen und SEO-Weiterleitungen. Gratis-Vorschau in etwa 5 Minuten.",
+      "hero": {
+        "label": "Squarespace → Shopify · Mode",
+        "title": "Ihr Modeshop auf Shopify. <accent>Gleicher Look, mehr Raum zum Wachsen.</accent>",
+        "subtitle": "Fügen Sie Ihre Shop-URL ein und sehen Sie ihn in etwa 5 Minuten auf Shopify: Design, Kollektionen, Grössen- und Farbvarianten und Lookbook-Seiten. Sie zahlen nur, wenn er Ihnen gefällt.",
+        "points": [
+          "Grössen- und Farbvarianten",
+          "Kollektionen aus Ihren Kategorien",
+          "Lookbooks und Grössentabellen"
+        ]
+      },
+      "why": {
+        "title": "Was ein Modelabel beim Umzug braucht.",
+        "items": [
+          {
+            "title": "Passende Varianten",
+            "body": "Grössen und Farben werden Shopify-Varianten mit Preisen, Aktionspreisen und Variantenbildern, damit zu jeder Farbe das richtige Foto erscheint."
+          },
+          {
+            "title": "Kollektionen und Drops",
+            "body": "Ihre Squarespace-Kategorien und Tags werden Shopify-Kollektionen, bereit für Saisons, Drops und Sales."
+          },
+          {
+            "title": "Die Marke rund ums Produkt",
+            "body": "Lookbooks, Galerien, Grössentabellen und Ihre «Über uns»-Seite ziehen mit Schriften, Farben und Layout um."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Ziehen Variantenbilder pro Farbe mit?",
+          "a": "Ja. Der Squarespace-Export lässt Variantenbilder aus; wir lesen sie von Ihrem Shop und ordnen sie der richtigen Shopify-Variante zu."
+        },
+        {
+          "q": "Wie viele Produkte kann ich umziehen?",
+          "a": "Switch ($49) zieht bis zu 100 Produkte innert 24 Stunden um. Standard ($649) bis zu 1000, dazu Kundschaft, Bestellhistorie und Rabattcodes, mit Prüfung durch eine Person."
+        },
+        {
+          "q": "Ziehen Grössentabelle und Retourenseite mit?",
+          "a": "Ja. Alle normalen Seiten ziehen mit Ihrem Design um, und ihre alten URLs leiten auf die neuen weiter."
+        }
+      ]
+    },
+    "bags": {
+      "name": "Taschen- und Accessoire-Marken",
+      "link": "Taschen & Accessoires",
+      "pageTitle": "Taschen- oder Accessoire-Shop von Squarespace zu Shopify umziehen",
+      "seoDescription": "Ziehen Sie Ihren Squarespace-Shop für Taschen, Lederwaren oder Accessoires zu Shopify um: mit Design, Farbvarianten, Produktgalerien und Bewertungen. Gratis-Vorschau in etwa 5 Minuten.",
+      "hero": {
+        "label": "Squarespace → Shopify · Taschen & Accessoires",
+        "title": "Ihr Taschen- und Accessoire-Shop auf Shopify. <accent>Design inklusive.</accent>",
+        "subtitle": "Lederwaren, Shopper, Rucksäcke oder kleine Accessoires: Fügen Sie Ihre URL ein und sehen Sie Ihren Shop in etwa 5 Minuten auf Shopify, mit Design, Galerien und Bewertungen. Sie zahlen nur, wenn er Ihnen gefällt.",
+        "points": [
+          "Farb- und Materialvarianten",
+          "Vollständige Produktgalerien",
+          "Bewertungen und Weiterleitungen inklusive"
+        ]
+      },
+      "why": {
+        "title": "Was ein Accessoire-Shop beim Umzug braucht.",
+        "items": [
+          {
+            "title": "Galerien, die verkaufen",
+            "body": "Detailaufnahmen, Innenansichten und Lifestyle-Fotos ziehen in Reihenfolge mit Alt-Text um, damit jede Produktseite die ganze Geschichte erzählt."
+          },
+          {
+            "title": "Farben und Materialien",
+            "body": "Farb-, Material- und Beschlagoptionen werden Shopify-Varianten, jede mit eigenem Bild und Preis."
+          },
+          {
+            "title": "Kollektionen für Shopify",
+            "body": "Kategorien wie Shopper, Rucksäcke und Portemonnaies werden Shopify-Kollektionen, und Ihre Startseite behält ihre hervorgehobenen Produkte."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Behält jede Taschenfarbe ihre eigenen Fotos?",
+          "a": "Ja. Jede Farbe wird eine Shopify-Variante, und wir ordnen die Variantenbilder von Ihrem Shop zu, die der Squarespace-Export auslässt."
+        },
+        {
+          "q": "Ziehen Masse und Pflegehinweise mit?",
+          "a": "Ja. Beschreibungen ziehen unverändert mit, inklusive Masse, Materialien und Pflegehinweise. Gewichte und SKUs sind in Standard enthalten; in Switch füllen Sie eine kurze, vorausgefüllte Tabelle aus."
+        },
+        {
+          "q": "Sehe ich das Ergebnis vor der Zahlung?",
+          "a": "Ja. Die Gratis-Vorschau baut einen Teil Ihres Shops in etwa 5 Minuten auf einem privaten Shopify-Shop nach. Sie zahlen nur, wenn Sie den ganzen Umzug wollen."
+        }
+      ]
+    },
+    "home-decor": {
+      "name": "Wohnaccessoire-Shops",
+      "link": "Wohnen & Deko",
+      "pageTitle": "Wohn- und Deko-Shop von Squarespace zu Shopify umziehen, mit Design",
+      "seoDescription": "Ziehen Sie Ihren Squarespace-Shop für Wohnaccessoires oder Interior zu Shopify um: mit Design, grossen Produktfotos, Raum-Kollektionen und SEO-Weiterleitungen. Gratis-Vorschau in etwa 5 Minuten.",
+      "hero": {
+        "label": "Squarespace → Shopify · Wohnen & Deko",
+        "title": "Ihr Deko-Shop auf Shopify. <accent>Fühlt sich immer noch wie zu Hause an.</accent>",
+        "subtitle": "Fügen Sie Ihre URL ein und sehen Sie Ihren Interior-Shop in etwa 5 Minuten auf Shopify: breite Fotos, Raum-Kollektionen, Ihre Schriften und Farben. Sie zahlen nur, wenn er Ihnen gefällt.",
+        "points": [
+          "Grosse Lifestyle-Fotos, in Reihenfolge",
+          "Kollektionen nach Raum und Stil",
+          "Blog- und Inspirationsseiten"
+        ]
+      },
+      "why": {
+        "title": "Was ein Deko-Shop beim Umzug braucht.",
+        "items": [
+          {
+            "title": "Fotos mit Raum",
+            "body": "Breite Lifestyle-Bilder und Produktfotos ziehen in Reihenfolge mit Alt-Text um, und die Abschnitte Ihrer Startseite behalten ihr Layout."
+          },
+          {
+            "title": "Nach Raum einkaufen",
+            "body": "Kategorien wie Wohnzimmer, Küche oder Schlafzimmer werden Shopify-Kollektionen, die Kundschaft gleich durchstöbern kann."
+          },
+          {
+            "title": "Inspiration, die rankt",
+            "body": "Blogbeiträge, Stilratgeber und Galerien ziehen mit SEO-Titeln um, und jede alte URL leitet auf die neue Seite weiter."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Ziehen Blog und Stilratgeber mit?",
+          "a": "Ja. Blogbeiträge ziehen mit Bildern, Datum und SEO-Titeln um, und jede alte Blog-URL erhält eine 301-Weiterleitung."
+        },
+        {
+          "q": "Kann Hopover Produkte mit Grössen und Ausführungen umziehen?",
+          "a": "Ja. Optionen wie Grösse, Farbe oder Ausführung werden Shopify-Varianten mit eigenen Preisen und Bildern."
+        },
+        {
+          "q": "Was, wenn ich grosse Artikel mit Spezialversand verkaufe?",
+          "a": "Produkte, Preise und Gewichte ziehen mit (Gewichte in Standard, in Switch über eine kurze Tabelle). Versandtarife legen Sie in Ihrem neuen Shopify-Shop fest; wir zeigen, was Ihre Eingabe braucht."
+        }
+      ]
+    },
+    "art-prints": {
+      "name": "Kunstschaffende und Print-Shops",
+      "link": "Kunst & Prints",
+      "pageTitle": "Kunst- oder Print-Shop von Squarespace zu Shopify umziehen, mit Design",
+      "seoDescription": "Ziehen Sie Ihren Squarespace-Shop für Kunst, Prints oder Fotografie zu Shopify um: Portfolio-Design, Formatvarianten, Galerien und SEO-Weiterleitungen. Gratis-Vorschau in etwa 5 Minuten.",
+      "hero": {
+        "label": "Squarespace → Shopify · Kunst & Prints",
+        "title": "Ihr Kunst-Shop auf Shopify. <accent>Ihr Portfolio-Look kommt mit.</accent>",
+        "subtitle": "Fügen Sie Ihre URL ein und sehen Sie Prints, Originale und Galerieseiten in etwa 5 Minuten auf Shopify, in Ihrem eigenen Design. Sie zahlen nur, wenn er Ihnen gefällt.",
+        "points": [
+          "Formate und Papiere als Varianten",
+          "Galerie- und Portfolioseiten",
+          "Ihre Schriften, Farben und Ihr Layout"
+        ]
+      },
+      "why": {
+        "title": "Was ein Kunst-Shop beim Umzug braucht.",
+        "items": [
+          {
+            "title": "Die Werke, richtig gezeigt",
+            "body": "Werkbilder ziehen in Reihenfolge und voller Qualität mit Alt-Text um, und Ihre Galerieseiten behalten ihr Layout."
+          },
+          {
+            "title": "Formate und Editionen",
+            "body": "Formate, Papiere und Rahmen werden Shopify-Varianten mit eigenen Preisen; Originale ziehen als Einzelprodukte um."
+          },
+          {
+            "title": "Ihr Portfolio und Ihre Geschichte",
+            "body": "«Über mich», Ausstellungen und Auftragsseiten ziehen mit Ihrem Design um, damit der Shop weiter nach Ihrem Atelier aussieht."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Ziehen digitale Downloads mit?",
+          "a": "Nein. Download-Dateien ziehen in keinem Plan mit; wir zeigen sie vor der Zahlung, damit Sie sie in eine Shopify-App für digitale Downloads laden können. Physische Prints und Originale ziehen mit."
+        },
+        {
+          "q": "Behalten meine Galerieseiten ihren Look?",
+          "a": "Ja. Galerieseiten ziehen mit Bildern, Reihenfolge und Ihrem Design um. Klar dasselbe Layout, aber nicht pixelgenau."
+        },
+        {
+          "q": "Ich verkaufe Print-on-Demand. Zieht das mit?",
+          "a": "Produkte, Bilder und Preise ziehen mit. Die Print-on-Demand-Verbindung ist eine App, die Sie in Shopify meist mit wenigen Klicks neu verbinden."
+        }
+      ]
+    },
+    "beauty": {
+      "name": "Beauty- und Skincare-Marken",
+      "link": "Beauty & Skincare",
+      "pageTitle": "Beauty- oder Skincare-Shop von Squarespace zu Shopify umziehen",
+      "seoDescription": "Ziehen Sie Ihren Squarespace-Shop für Beauty, Skincare oder Wellness zu Shopify um: mit Design, Produktbewertungen, Inhaltsstoffen und SEO-Weiterleitungen. Gratis-Vorschau in etwa 5 Minuten.",
+      "hero": {
+        "label": "Squarespace → Shopify · Beauty & Skincare",
+        "title": "Ihre Skincare-Marke auf Shopify. <accent>Mit Glow und mit Bewertungen.</accent>",
+        "subtitle": "Fügen Sie Ihre URL ein und sehen Sie Ihren Beauty-Shop in etwa 5 Minuten auf Shopify, mit Design, Produktseiten und den Bewertungen Ihrer Kundschaft. Sie zahlen nur, wenn er Ihnen gefällt.",
+        "points": [
+          "Produktbewertungen inklusive",
+          "Grössen und Düfte als Varianten",
+          "Inhaltsstoffe und Anwendung"
+        ]
+      },
+      "why": {
+        "title": "Was eine Beauty-Marke beim Umzug braucht.",
+        "items": [
+          {
+            "title": "Bewertungen, die überzeugen",
+            "body": "Bewertungen auf Ihren Produktseiten ziehen zu Shopify um, etwas, das der Squarespace-Export nicht enthält."
+          },
+          {
+            "title": "Klare Produktdetails",
+            "body": "Inhaltsstoffe, Anwendung und Grössen ziehen unverändert in jeder Beschreibung mit, zusammen mit allen Produktbildern."
+          },
+          {
+            "title": "Ein klarer, vertrauter Look",
+            "body": "Farben, Schriften, Logo und Seitenlayouts kommen mit, damit Stammkundschaft die Marke sofort erkennt."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Ziehen meine Produktbewertungen zu Shopify um?",
+          "a": "Ja. Wir lesen die Bewertungen auf Ihren Produktseiten und fügen sie den passenden Shopify-Produkten hinzu."
+        },
+        {
+          "q": "Kann ich Abos umziehen?",
+          "a": "Noch nicht. Abos und gespeicherte Zahlungsmittel ziehen in keinem Plan mit. Wir zeigen sie vor der Zahlung, und Ihre normalen Produkte ziehen wie gewohnt um."
+        },
+        {
+          "q": "Werden Grössen und Düfte zu Varianten?",
+          "a": "Ja. Optionen wie Grösse, Duft oder Farbton werden Shopify-Varianten mit eigenen Preisen und Bildern."
+        }
+      ]
+    },
+    "ceramics": {
+      "name": "Keramik- und Töpferateliers",
+      "link": "Keramik & Töpferei",
+      "pageTitle": "Keramik- oder Töpfer-Shop von Squarespace zu Shopify umziehen",
+      "seoDescription": "Ziehen Sie Ihren Squarespace-Shop für Keramik oder Töpferei zu Shopify um: mit Design, Produktfotos, Glasurvarianten und Atelierseiten. Gratis-Vorschau in etwa 5 Minuten, ab $49.",
+      "hero": {
+        "label": "Squarespace → Shopify · Keramik",
+        "title": "Ihr Keramik-Shop auf Shopify. <accent>In Form wie zuvor.</accent>",
+        "subtitle": "Fügen Sie Ihre URL ein und sehen Sie den Shop Ihres Ateliers in etwa 5 Minuten auf Shopify: Fotos, Glasuren, Ateliergeschichte und Design. Sie zahlen nur, wenn er Ihnen gefällt.",
+        "points": [
+          "Glasuren und Grössen als Varianten",
+          "Jedes Foto, mit Alt-Text",
+          "Atelier-, Kurs- und «Über uns»-Seiten"
+        ]
+      },
+      "why": {
+        "title": "Was ein Keramikatelier beim Umzug braucht.",
+        "items": [
+          {
+            "title": "Stücke, die echt wirken",
+            "body": "Jede Ansicht jedes Stücks zieht in Reihenfolge mit Alt-Text um, damit Glasur, Textur und Grösse sichtbar bleiben."
+          },
+          {
+            "title": "Serien und Einzelstücke",
+            "body": "Einzelstücke ziehen als einzelne Produkte um; wiederkehrende Formen behalten Glasur- und Grössenoptionen als Varianten."
+          },
+          {
+            "title": "Das Atelier dahinter",
+            "body": "«Über uns», Ateliergeschichte, Verkaufsstellen und Blog ziehen mit Ihrem Design um. Nur Kursbuchungen über Scheduling (Acuity) markieren wir."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Kann Hopover meine Kursbuchungen umziehen?",
+          "a": "Kursseiten ziehen mit, Buchungen über Squarespace Scheduling (Acuity) nicht. Wir zeigen das vor der Zahlung; eine Shopify-Buchungs-App kann übernehmen."
+        },
+        {
+          "q": "Ziehen ausverkaufte Stücke mit?",
+          "a": "Ja. Jedes Produkt Ihres Shops zieht mit Fotos und Beschreibung um, damit Sie ausverkaufte Stücke als Portfolio behalten oder nachproduzieren können."
+        },
+        {
+          "q": "Wie lange dauert der Umzug?",
+          "a": "Die Gratis-Vorschau ist in etwa 5 Minuten bereit. Der ganze Umzug dauert bei Switch bis zu 24 Stunden, bei Standard bis zu 48 Stunden."
+        }
+      ]
+    }
   }
 }

@@ -22,6 +22,7 @@ import { localeConfig } from "src/i18n/localeConfig";
 import { ALL_PUBLIC_SEGMENTS, routes } from "./routes";
 import { useAppResolvedThemeMode } from "./hooks/useAppResolvedThemeMode";
 import { useApplicationContext } from "./store/Provider";
+import { NICHE_BASE } from "../Pages/Niche/niches";
 
 const FeaturesPage = lazy(() => import("../Pages/Features/FeaturesPage"));
 const PricingPage = lazy(() => import("../Pages/Pricing/Pricing"));
@@ -29,6 +30,7 @@ const ContactPage = lazy(() => import("../Pages/Contact/Contact"));
 const PrivacyPolicyPage = lazy(
   () => import("../Pages/PrivacyPolicy/PrivacyPolicy"),
 );
+const NichePage = lazy(() => import("../Pages/Niche/NichePage"));
 const MoveStatusPage = lazy(() => import("../Pages/MoveStatus/MoveStatus"));
 const TermsAndConditionsPage = lazy(
   () => import("../Pages/TermsAndConditions/TermsAndConditions"),
@@ -75,6 +77,7 @@ const AppContent = () => {
               <Route index element={<FeaturesPage />} />
               <Route path={routes.pricing} element={<PricingPage />} />
               <Route path={routes.contact} element={<ContactPage />} />
+              <Route path={`${NICHE_BASE}/:niche`} element={<NichePage />} />
               <Route
                 path={routes.privacyPolicy}
                 element={<PrivacyPolicyPage />}

@@ -31,10 +31,12 @@
     "company": "Company",
     "privacyPolicy": "Privacy policy",
     "termsAndConditions": "Terms and conditions",
-    "productOf": "A product of"
+    "productOf": "A product of",
+    "movesFor": "Moves for"
   },
   "cookiePolicy": {
-    "message": "We use cookies to measure site traffic. See our <privacyLink>privacy policy</privacyLink>.",
-    "ok": "OK"
+    "message": "We use analytics cookies to see which pages help people. Is that OK? See our <privacyLink>privacy policy</privacyLink>.",
+    "ok": "Accept",
+    "decline": "Decline"
   }
 }

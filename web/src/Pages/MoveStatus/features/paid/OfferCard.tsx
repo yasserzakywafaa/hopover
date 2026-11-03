@@ -7,6 +7,7 @@ import { useContactPath, useUsd } from "./helpers";
 import { ErrorLine } from "./ui";
 import { Link as RouterLink } from "react-router-dom";
 import { useMoveStatusContext } from "../../store/Provider";
+import { moveRef, trackEvent } from "src/shared/utils/ga4";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -33,7 +34,7 @@ const OfferAction = ({ move, token }: { move: PublicMove; token: string }) => {
 
   if ("quote" in offer)
     return (
-      <Button component={RouterLink} to={contactPath} color="primary" endIcon={<ArrowForward />} sx={fullWidth}>
+      <Button component={RouterLink} to={contactPath} onClick={() => trackEvent("cta_click", { cta: "quote" })} color="primary" endIcon={<ArrowForward />} sx={fullWidth}>
         {t("move.offer.quoteCta")}
       </Button>
     );
@@ -54,6 +55,13 @@ const OfferAction = ({ move, token }: { move: PublicMove; token: string }) => {
     );
 
   const pay = async () => {
+    // GA4 recommended event: someone wants the full move and goes to pay.
+    trackEvent("begin_checkout", {
+      currency: "USD",
+      value: offer.priceUsd,
+      plan: offer.tier,
+      move_ref: moveRef(token),
+    });
     setBusy(true);
     setError(undefined);
     const result = await manager.handleCheckout(token);

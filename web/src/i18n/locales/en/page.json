@@ -1,11 +1,11 @@
 {
   "features": {
-    "pageTitle": "Squarespace to Shopify, design included",
-    "seoDescription": "Move your Squarespace store to Shopify with your design, products, reviews, blog and SEO redirects. See your new Shopify store before you pay.",
+    "pageTitle": "Squarespace to Shopify migration, design included",
+    "seoDescription": "Move your Squarespace store to Shopify with your design, products, reviews, blog and SEO redirects. Free preview in about 5 minutes, fixed price from $49.",
     "hero": {
       "label": "Squarespace → Shopify",
       "title": "Move your Squarespace store to Shopify. <accent>Your design comes too.</accent>",
-      "subtitle": "Paste your store URL. In about 15 minutes you get a private link to a Shopify store that looks like yours. Pay only if you like it.",
+      "subtitle": "Paste your store URL. In about 5 minutes you get a private link to a Shopify store that looks like yours. Pay only if you like it.",
       "points": [
         "No login, no API key",
         "Reviews, alt text and blog included",
@@ -21,7 +21,7 @@
       "ownsSite": "I own this site, or I have the owner's permission to copy it.",
       "submit": "Build my preview",
       "submitting": "Starting…",
-      "note": "We only read public pages: home, shop, three products and about. Nothing is changed on your Squarespace site.",
+      "note": "We only read public pages, and the free preview stops at 8 products, 8 pages and 3 blog posts. Nothing is changed on your Squarespace site.",
       "errors": {
         "url": "Enter your store's web address, for example https://yourstore.com",
         "email": "Enter a valid email address",
@@ -40,8 +40,8 @@
           "body": "No account, no API key, no exports. We read your public site the way a visitor does."
         },
         {
-          "title": "Preview in ~15 minutes",
-          "body": "A private Shopify store with your home page, shop, three products and about page, in your design."
+          "title": "Preview in about 5 minutes",
+          "body": "A private Shopify store in your design. Watch your products land live; the store opens in a few minutes."
         },
         {
           "title": "Pay and we move the rest",
@@ -195,7 +195,7 @@
         },
         {
           "q": "What does the preview include?",
-          "a": "Your home page, shop page, three products and about page, rebuilt on Shopify in your design. It is private and password-protected."
+          "a": "Your design, your home page and up to 8 products, 8 pages and 3 blog posts, rebuilt on Shopify in about 5 minutes. It is private and password-protected. The full move brings everything else."
         },
         {
           "q": "How exact is the design?",
@@ -212,13 +212,13 @@
       ]
     },
     "closing": {
-      "title": "See your store on Shopify in 15 minutes.",
+      "title": "See your store on Shopify in about 5 minutes.",
       "subtitle": "Free, private, no login.",
       "cta": "Get a free preview"
     }
   },
   "pricing": {
-    "pageTitle": "Pricing",
+    "pageTitle": "Squarespace to Shopify migration pricing",
     "seoDescription": "Fixed prices for moving a Squarespace store to Shopify with its design. $49 for up to 100 products, $649 for up to 1,000 products with a person checking.",
     "label": "Pricing",
     "title": "Fixed price. Shown before checkout.",
@@ -274,7 +274,7 @@
     "breadcrumbPricing": "Pricing"
   },
   "contact": {
-    "pageTitle": "Contact",
+    "pageTitle": "Contact the Squarespace to Shopify team",
     "label": "Contact",
     "title": "Talk to a person",
     "subtitle": "Questions about your store, a quote for a large store, or anything else. We answer within one working day.",
@@ -755,5 +755,392 @@
     "windowsStep1": "Chrome",
     "windowsFromChrome": "at the top next to the URL,",
     "windowsButton": "Install"
+  },
+  "niches": {
+    "common": {
+      "whyLabel": "Why it fits",
+      "listLabel": "Stores we move",
+      "listTitle": "Built for the kind of shop you run.",
+      "listSubtitle": "Same move and same price for every store. Each page shows what matters most for that kind of shop.",
+      "relatedLabel": "Other stores we move",
+      "breadcrumb": "Squarespace to Shopify",
+      "audience": "Squarespace store owners selling {{name}}"
+    },
+    "handmade": {
+      "name": "Handmade shops",
+      "link": "Handmade & crafts",
+      "pageTitle": "Move a handmade Squarespace shop to Shopify, design included",
+      "seoDescription": "Move your handmade or craft shop from Squarespace to Shopify with your design, product photos, variants, reviews and maker story. Free preview in about 5 minutes, from $49.",
+      "hero": {
+        "label": "Squarespace → Shopify · Handmade",
+        "title": "Your handmade shop on Shopify. <accent>Still looks like yours.</accent>",
+        "subtitle": "You built a shop that feels personal. Paste its URL and see it rebuilt on Shopify in about 5 minutes: your colours, fonts, photos and maker story. Pay only if you like it.",
+        "points": [
+          "Every photo, in order, with alt text",
+          "Variants like colour, size and finish",
+          "Your about page and maker story"
+        ]
+      },
+      "why": {
+        "title": "What a handmade shop can't lose in a move.",
+        "items": [
+          {
+            "title": "Your look",
+            "body": "Handmade buyers buy the feeling as much as the product. We carry over your colours, fonts, logo, header, footer and section order, so the shop still feels like you."
+          },
+          {
+            "title": "Your photos and words",
+            "body": "Product photos stay in your order with their alt text. Long descriptions, care notes and your about page move as written."
+          },
+          {
+            "title": "Your reviews and rankings",
+            "body": "Reviews shown on your product pages come along, and every old URL gets a 301 redirect, so customers and Google still find you."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Can Hopover move one-of-a-kind and made-to-order products?",
+          "a": "Yes. Each item moves as a Shopify product with its photos, price and description. Made-to-order notes stay as written, and options such as colour or size become Shopify variants."
+        },
+        {
+          "q": "I only sell a few dozen items. Which plan do I need?",
+          "a": "Switch, at $49, covers up to 100 products and is done within 24 hours. You see a free preview of your shop on Shopify first."
+        },
+        {
+          "q": "Will my craft fair and wholesale pages move too?",
+          "a": "Yes. Regular pages, blog posts and galleries move with your design. Member areas and Scheduling (Acuity) don't; we list anything we can't move before you pay."
+        }
+      ]
+    },
+    "jewelry": {
+      "name": "Jewelry stores",
+      "link": "Jewelry",
+      "pageTitle": "Move a jewelry store from Squarespace to Shopify, design included",
+      "seoDescription": "Move your Squarespace jewelry store to Shopify with every product photo, metal and size variants, reviews and SEO redirects. See a free preview in about 5 minutes.",
+      "hero": {
+        "label": "Squarespace → Shopify · Jewelry",
+        "title": "Move your jewelry store to Shopify. <accent>Every detail stays sharp.</accent>",
+        "subtitle": "Jewelry sells on close-up photos and trust. Paste your URL and see your store on Shopify in about 5 minutes, with your design, product images and reviews. Pay only if you like it.",
+        "points": [
+          "All product images, in order",
+          "Metal, size and stone options as variants",
+          "Reviews and 301 redirects included"
+        ]
+      },
+      "why": {
+        "title": "What a jewelry store needs from a move.",
+        "items": [
+          {
+            "title": "Close-up photos",
+            "body": "Every product image moves in its original order and quality, with alt text, including the featured and variant images Squarespace's export skips."
+          },
+          {
+            "title": "Options that make sense",
+            "body": "Ring sizes, metals, lengths and stones become Shopify variants with their own prices, so customers pick exactly what they want."
+          },
+          {
+            "title": "Trust signals",
+            "body": "Reviews, sizing guides, care pages and your brand story move with the design, so the store looks established on day one."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Does Hopover move ring sizes and metal options?",
+          "a": "Yes. Options such as size, metal or stone become Shopify variants with their prices and sale prices. Stock counts per variant are included in Standard; in Switch you fill a short pre-filled table."
+        },
+        {
+          "q": "Will my product images lose quality?",
+          "a": "No. We copy the original images from your live site, in order, with their alt text. Shopify then serves the right size for each device."
+        },
+        {
+          "q": "Can I keep my Google rankings for product pages?",
+          "a": "Yes. Product titles, SEO descriptions and URL slugs move, and every old URL gets a 301 redirect that we check before handover."
+        }
+      ]
+    },
+    "clothing": {
+      "name": "Clothing brands",
+      "link": "Clothing & fashion",
+      "pageTitle": "Move a clothing brand from Squarespace to Shopify, design included",
+      "seoDescription": "Move your Squarespace clothing or fashion store to Shopify with size and colour variants, lookbooks, collections and SEO redirects. Free preview in about 5 minutes.",
+      "hero": {
+        "label": "Squarespace → Shopify · Clothing",
+        "title": "Your fashion store on Shopify. <accent>Same look, more room to grow.</accent>",
+        "subtitle": "Paste your store URL and see it rebuilt on Shopify in about 5 minutes: your design, collections, size and colour variants, and lookbook pages. Pay only if you like it.",
+        "points": [
+          "Size and colour variants",
+          "Collections from your categories",
+          "Lookbooks and size guides"
+        ]
+      },
+      "why": {
+        "title": "What a fashion brand needs from a move.",
+        "items": [
+          {
+            "title": "Variants that match",
+            "body": "Sizes and colours become Shopify variants with their prices, sale prices and variant images, so the right photo shows for each colour."
+          },
+          {
+            "title": "Collections and drops",
+            "body": "Your Squarespace categories and tags become Shopify collections, ready for seasons, drops and sales."
+          },
+          {
+            "title": "The brand around the product",
+            "body": "Lookbooks, galleries, size guides and your about page move with your fonts, colours and layout."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Do variant images move with each colour?",
+          "a": "Yes. Squarespace's export leaves variant images out; we read them from your live store and attach them to the right Shopify variant."
+        },
+        {
+          "q": "How many products can I move?",
+          "a": "Switch ($49) moves up to 100 products within 24 hours. Standard ($649) moves up to 1,000, plus customers, order history and discount codes, with a person checking the result."
+        },
+        {
+          "q": "Will my size guide and returns pages move?",
+          "a": "Yes. All regular pages move with your design, and their old URLs redirect to the new ones."
+        }
+      ]
+    },
+    "bags": {
+      "name": "Bag and accessory brands",
+      "link": "Bags & accessories",
+      "pageTitle": "Move a bag or accessories store from Squarespace to Shopify",
+      "seoDescription": "Move your Squarespace bag, leather goods or accessories store to Shopify with your design, colour variants, product galleries and reviews. Free preview in about 5 minutes.",
+      "hero": {
+        "label": "Squarespace → Shopify · Bags & accessories",
+        "title": "Move your bag and accessories store to Shopify. <accent>Design included.</accent>",
+        "subtitle": "Leather goods, totes, backpacks or small accessories: paste your URL and see your store on Shopify in about 5 minutes, with your design, galleries and reviews. Pay only if you like it.",
+        "points": [
+          "Colour and material variants",
+          "Full product galleries",
+          "Reviews and redirects included"
+        ]
+      },
+      "why": {
+        "title": "What an accessories store needs from a move.",
+        "items": [
+          {
+            "title": "Galleries that sell",
+            "body": "Detail shots, interior views and lifestyle photos move in order, with alt text, so each product page still tells the full story."
+          },
+          {
+            "title": "Colours and materials",
+            "body": "Colour, material and hardware options become Shopify variants, each with its own image and price."
+          },
+          {
+            "title": "Collections ready for Shopify",
+            "body": "Categories like totes, backpacks and wallets become Shopify collections, and your home page keeps its featured products."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Will each bag colour keep its own photos?",
+          "a": "Yes. Each colour becomes a Shopify variant, and we attach the variant images from your live store, which Squarespace's export leaves out."
+        },
+        {
+          "q": "Do dimensions and care details move?",
+          "a": "Yes. Descriptions move as written, including dimensions, materials and care notes. Weights and SKUs are included in Standard; in Switch you fill a short pre-filled table."
+        },
+        {
+          "q": "Can I see the result before paying?",
+          "a": "Yes. The free preview rebuilds part of your store on a private Shopify store in about 5 minutes. You only pay if you want the full move."
+        }
+      ]
+    },
+    "home-decor": {
+      "name": "Home decor stores",
+      "link": "Home decor",
+      "pageTitle": "Move a home decor store from Squarespace to Shopify, design included",
+      "seoDescription": "Move your Squarespace home decor or interiors store to Shopify with your design, large product photos, room collections and SEO redirects. Free preview in about 5 minutes.",
+      "hero": {
+        "label": "Squarespace → Shopify · Home decor",
+        "title": "Move your home decor store to Shopify. <accent>It still feels like home.</accent>",
+        "subtitle": "Paste your URL and see your interiors store rebuilt on Shopify in about 5 minutes: wide photos, room collections, your fonts and colours. Pay only if you like it.",
+        "points": [
+          "Large lifestyle photos, in order",
+          "Room and style collections",
+          "Blog and inspiration pages"
+        ]
+      },
+      "why": {
+        "title": "What a home decor store needs from a move.",
+        "items": [
+          {
+            "title": "Photos with space",
+            "body": "Wide lifestyle images and product shots move in order with alt text, and your home page sections keep their layout."
+          },
+          {
+            "title": "Shop by room",
+            "body": "Categories such as living room, kitchen or bedroom become Shopify collections customers browse the same way."
+          },
+          {
+            "title": "Inspiration that ranks",
+            "body": "Blog posts, style guides and galleries move with their SEO titles, and each old URL redirects to its new page."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Will my blog and style guides move too?",
+          "a": "Yes. Blog posts move with their images, dates and SEO titles, and every old blog URL gets a 301 redirect."
+        },
+        {
+          "q": "Can Hopover move products with sizes and finishes?",
+          "a": "Yes. Options such as size, colour or finish become Shopify variants with their own prices and images."
+        },
+        {
+          "q": "What if I sell large items with special shipping?",
+          "a": "Products, prices and weights move (weights in Standard, or a short table in Switch). Shipping rates are set in your new Shopify store; we flag anything that needs your input."
+        }
+      ]
+    },
+    "art-prints": {
+      "name": "Artists and print shops",
+      "link": "Art & prints",
+      "pageTitle": "Move an art or print shop from Squarespace to Shopify, design included",
+      "seoDescription": "Move your Squarespace art, print or photography shop to Shopify with your portfolio design, print size variants, galleries and SEO redirects. Free preview in about 5 minutes.",
+      "hero": {
+        "label": "Squarespace → Shopify · Art & prints",
+        "title": "Move your art shop to Shopify. <accent>Your portfolio look comes too.</accent>",
+        "subtitle": "Paste your URL and see your prints, originals and gallery pages on Shopify in about 5 minutes, in your own design. Pay only if you like it.",
+        "points": [
+          "Print sizes and papers as variants",
+          "Gallery and portfolio pages",
+          "Your fonts, colours and layout"
+        ]
+      },
+      "why": {
+        "title": "What an artist's shop needs from a move.",
+        "items": [
+          {
+            "title": "The work, shown properly",
+            "body": "Artwork images move in order and full quality, with alt text, and your gallery pages keep their layout."
+          },
+          {
+            "title": "Sizes and editions",
+            "body": "Print sizes, papers and frames become Shopify variants with their own prices; originals move as single products."
+          },
+          {
+            "title": "Your portfolio and story",
+            "body": "About, exhibition and commission pages move with your design, so the shop still reads like your studio."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Do digital downloads move?",
+          "a": "No. Digital download files are not moved in any plan; we flag them before you pay so you can upload them to a Shopify digital downloads app. Physical prints and originals move."
+        },
+        {
+          "q": "Will my gallery pages keep their look?",
+          "a": "Yes. Gallery pages move with their images, order and your design. It is clearly the same layout, though not pixel-perfect."
+        },
+        {
+          "q": "I sell print-on-demand. Does that move?",
+          "a": "Your products, images and prices move. The print-on-demand connection itself is an app you reconnect in Shopify, usually in a few clicks."
+        }
+      ]
+    },
+    "beauty": {
+      "name": "Beauty and skincare brands",
+      "link": "Beauty & skincare",
+      "pageTitle": "Move a beauty or skincare store from Squarespace to Shopify",
+      "seoDescription": "Move your Squarespace beauty, skincare or wellness store to Shopify with your design, product reviews, ingredient details and SEO redirects. Free preview in about 5 minutes.",
+      "hero": {
+        "label": "Squarespace → Shopify · Beauty & skincare",
+        "title": "Move your skincare brand to Shopify. <accent>Keep the glow, and the reviews.</accent>",
+        "subtitle": "Paste your URL and see your beauty store on Shopify in about 5 minutes, with your design, product pages and the reviews your customers left. Pay only if you like it.",
+        "points": [
+          "Product reviews included",
+          "Sizes and scents as variants",
+          "Ingredients and how-to-use text"
+        ]
+      },
+      "why": {
+        "title": "What a beauty brand needs from a move.",
+        "items": [
+          {
+            "title": "Reviews that convert",
+            "body": "Reviews shown on your product pages move to Shopify, something Squarespace's export doesn't include."
+          },
+          {
+            "title": "Clear product details",
+            "body": "Ingredients, how-to-use and size details move as written in each description, with all product images."
+          },
+          {
+            "title": "A clean, trusted look",
+            "body": "Your colours, fonts, logo and page layouts carry over, so returning customers recognise the brand straight away."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Do my product reviews move to Shopify?",
+          "a": "Yes. We read the reviews shown on your live product pages and add them to the matching Shopify products."
+        },
+        {
+          "q": "Can I move subscriptions?",
+          "a": "Not yet. Subscriptions and saved payment methods are not moved in any plan. We flag them before you pay, and your one-off products move as usual."
+        },
+        {
+          "q": "Do sizes and scents become variants?",
+          "a": "Yes. Options such as size, scent or shade become Shopify variants with their own prices and images."
+        }
+      ]
+    },
+    "ceramics": {
+      "name": "Ceramics and pottery studios",
+      "link": "Ceramics & pottery",
+      "pageTitle": "Move a ceramics or pottery shop from Squarespace to Shopify",
+      "seoDescription": "Move your Squarespace ceramics or pottery shop to Shopify with your design, product photos, glaze variants and studio pages. Free preview in about 5 minutes, from $49.",
+      "hero": {
+        "label": "Squarespace → Shopify · Ceramics",
+        "title": "Move your pottery shop to Shopify. <accent>Shaped just like before.</accent>",
+        "subtitle": "Paste your URL and see your studio's shop on Shopify in about 5 minutes: your photos, glazes, studio story and design. Pay only if you like it.",
+        "points": [
+          "Glaze and size options as variants",
+          "Every photo, with alt text",
+          "Studio, workshop and about pages"
+        ]
+      },
+      "why": {
+        "title": "What a ceramics studio needs from a move.",
+        "items": [
+          {
+            "title": "Pieces that look real",
+            "body": "Every angle of every piece moves in order with alt text, so buyers still see the glaze, texture and size."
+          },
+          {
+            "title": "Batches and one-offs",
+            "body": "One-of-a-kind pieces move as single products; repeat designs keep their glaze and size options as variants."
+          },
+          {
+            "title": "The studio behind it",
+            "body": "Your about page, studio story, stockists and blog move with your design. Workshop booking through Scheduling (Acuity) is the one thing we flag."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Can Hopover move my workshop bookings?",
+          "a": "Workshop pages move, but Squarespace Scheduling (Acuity) bookings don't. We flag this before you pay; a Shopify booking app can take over."
+        },
+        {
+          "q": "Do sold-out pieces move?",
+          "a": "Yes. Every product on your store moves with its photos and description, so you can keep sold-out pieces as a portfolio or restock them."
+        },
+        {
+          "q": "How long does the move take?",
+          "a": "The free preview is ready in about 5 minutes. The full move takes up to 24 hours on Switch and up to 48 hours on Standard."
+        }
+      ]
+    }
   }
 }

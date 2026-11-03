@@ -40,8 +40,11 @@ export const useFeaturesManager = (store: FeaturesStore): FeaturesManager => {
   const handleSubmitStartMove = async () => {
     const { form } = store.state;
     const errors = validate(form);
-    if (Object.keys(errors).length) {
+    const invalid = Object.keys(errors);
+    trackEvent("build_preview_click", { valid: !invalid.length });
+    if (invalid.length) {
       store.setErrors(errors);
+      trackEvent("preview_form_error", { error: invalid.join(",") });
       return;
     }
 
@@ -52,19 +55,15 @@ export const useFeaturesManager = (store: FeaturesStore): FeaturesManager => {
         email: form.email.trim(),
         ownsSite: form.ownsSite,
       });
-      trackEvent("preview_start");
+      // The key conversion: a real preview started (mark as a key event in GA4).
+      trackEvent("preview_start", { method: "url_form" });
       navigate(routes.move.status(data.token));
     } catch (error) {
       const code = axios.isAxiosError(error) ? error.response?.data?.error : undefined;
       const status = axios.isAxiosError(error) ? error.response?.status : undefined;
-      store.setErrors({
-        form:
-          code === "not_squarespace"
-            ? "notSquarespace"
-            : status === 429
-              ? "rateLimited"
-              : "generic",
-      });
+      const formError = code === "not_squarespace" ? "notSquarespace" : status === 429 ? "rateLimited" : "generic";
+      store.setErrors({ form: formError });
+      trackEvent("preview_form_error", { error: formError });
     } finally {
       store.setIsSubmitting(false);
     }

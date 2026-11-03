@@ -1,4 +1,5 @@
 import { Box, Button, Typography } from "@mui/material";
+import { moveRef, trackEvent } from "src/shared/utils/ga4";
 import { ErrorLine, SectionHead } from "./ui";
 import { FullMissing, PublicMove } from "src/shared/types/move";
 
@@ -29,6 +30,7 @@ const StartMove = ({ move, token }: { move: PublicMove; token: string }) => {
     const result = await manager.handleStartFullMove(token);
     setBusy(false);
     if (!result.ok) setError(result.error);
+    else trackEvent("full_move_start", { move_ref: moveRef(token) });
   };
 
   return (

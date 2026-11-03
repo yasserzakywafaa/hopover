@@ -3,15 +3,21 @@ import { Trans, useTranslation } from "react-i18next";
 
 import StartMoveForm from "./StartMoveForm";
 
+/** i18n key holding { label, title, subtitle, points }: the home page, or a niche page (`niches.<slug>`). */
+interface HeroProps {
+  copyKey?: string;
+}
+
 /** Positioning on the left, the URL box on a raised panel on the right. */
-const Hero = () => {
+const Hero = ({ copyKey = "features" }: HeroProps) => {
   const { t } = useTranslation("page");
-  const points = t("features.hero.points", { returnObjects: true }) as string[];
+  const key = `${copyKey}.hero`;
+  const points = t(`${key}.points`, { returnObjects: true }) as string[];
 
   return (
     <Box
       component="section"
-      aria-label={t("features.hero.label")}
+      aria-label={t(`${key}.label`)}
       sx={{
         display: "grid",
         gridTemplateColumns: { xs: "1fr", md: "7fr 5fr" },
@@ -27,17 +33,17 @@ const Hero = () => {
       >
         <Box>
           <Typography variant="label" component="p" sx={{ mb: 3 }}>
-            {t("features.hero.label")}
+            {t(`${key}.label`)}
           </Typography>
           <Typography variant="h1">
             <Trans
               t={t}
-              i18nKey="features.hero.title"
+              i18nKey={`${key}.title`}
               components={{ accent: <Box component="span" sx={{ color: "primary.main" }} /> }}
             />
           </Typography>
           <Typography variant="lede" sx={{ mt: 3, maxWidth: 560, color: "text.secondary", fontWeight: 400 }}>
-            {t("features.hero.subtitle")}
+            {t(`${key}.subtitle`)}
           </Typography>
         </Box>
 

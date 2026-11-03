@@ -31,10 +31,12 @@
     "company": "Unternehmen",
     "privacyPolicy": "Datenschutz",
     "termsAndConditions": "AGB",
-    "productOf": "Ein Produkt von"
+    "productOf": "Ein Produkt von",
+    "movesFor": "Umzüge für"
   },
   "cookiePolicy": {
-    "message": "Wir verwenden Cookies, um den Website-Traffic zu messen. Siehe <privacyLink>Datenschutz</privacyLink>.",
-    "ok": "OK"
+    "message": "Wir verwenden Analyse-Cookies, um zu sehen, welche Seiten helfen. Einverstanden? Mehr in unserer <privacyLink>Datenschutzerklärung</privacyLink>.",
+    "ok": "Akzeptieren",
+    "decline": "Ablehnen"
   }
 }

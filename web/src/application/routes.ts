@@ -1,3 +1,4 @@
+import { NICHES, nicheSegment } from "../Pages/Niche/niches";
 import { getPrerenderPaths } from "../i18n/localeConfig";
 
 /**
@@ -16,7 +17,12 @@ const publicPages = {
   termsAndConditions: "terms-and-conditions",
 } as const;
 
-export type PublicPageSegment = (typeof publicPages)[keyof typeof publicPages];
+/** Niche landing pages ("squarespace-to-shopify/handmade", …): indexable, same layout as the home page. */
+export const nicheSegments = NICHES.map(nicheSegment);
+
+export type PublicPageSegment =
+  | (typeof publicPages)[keyof typeof publicPages]
+  | (typeof nicheSegments)[number];
 
 export const routes = {
   /** Root path redirects to the active locale via LocaleRedirect. */
@@ -35,14 +41,17 @@ export const routes = {
  * prerendered too so their `noindex` is baked into the static HTML, but they
  * are excluded from the sitemap and hreflang (see INDEXABLE_SEGMENTS).
  */
-export const ALL_PUBLIC_SEGMENTS: PublicPageSegment[] =
-  Object.values(publicPages);
+export const ALL_PUBLIC_SEGMENTS: PublicPageSegment[] = [
+  ...Object.values(publicPages),
+  ...nicheSegments,
+];
 
 /** Public pages that should be indexed: listed in the sitemap and hreflang. */
 export const INDEXABLE_SEGMENTS: PublicPageSegment[] = [
   routes.features,
   routes.pricing,
   routes.contact,
+  ...nicheSegments,
 ];
 
 /** Routes prerendered at build time (locales × all public pages). */

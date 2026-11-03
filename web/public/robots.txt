@@ -1,7 +1,25 @@
 # Hopover (by Swissli)
-Sitemap: https://hopover.vercel.app/sitemap.xml
+# Search engines and AI answer engines are welcome on the public pages.
+# Private move links (status, preview) are never indexed.
 
 User-agent: *
-# Private move links (status, preview) are never indexed
 Disallow: /m/
 Allow: /
+
+# AI search and answer engines: same rules, named so their crawlers know they're welcome.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: DuckAssistBot
+Disallow: /m/
+Allow: /
+
+Sitemap: https://hopover.vercel.app/sitemap.xml

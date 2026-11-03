@@ -56,7 +56,7 @@ const ApplicationBar = () => {
         return;
       default:
         // Landing-page sections: scroll if we are there, otherwise go there first.
-        if (pagesMatch.isFeaturesPage) scrollToSection(id);
+        if (pagesMatch.isFeaturesPage || document.getElementById(id)) scrollToSection(id);
         else navigate(`${localizedPath(routes.features)}#${id}`);
     }
   };

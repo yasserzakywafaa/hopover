@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import { trackEvent } from "src/shared/utils/ga4";
+import { redactPath, trackEvent } from "src/shared/utils/ga4";
 
 const SCROLL_MILESTONES = [25, 50, 75, 100] as const;
 
@@ -30,7 +30,7 @@ const Ga4ScrollDepth = () => {
           firedMilestones.current.add(milestone);
           trackEvent("scroll_depth", {
             percent: milestone,
-            page_path: location.pathname + location.search,
+            page_path: redactPath(location.pathname + location.search),
           });
         }
       }
