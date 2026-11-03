@@ -114,10 +114,6 @@ export const moverStep: PipelineStep = {
     if (snapshot.collections.length) await live(snapshot.collections.slice(0, 6).map((c) => ({ kind: "collection" as const, title: c.title })));
     log("featured collection", { handle: featured.handle, fallback: featured.fallback });
 
-    await progress(n + 2, total, "shopifyPages");
-    for (const [handle, id] of await movePages(shop, snapshot, log)) ids.pages.set(handle, id);
-    const pageTitles = snapshot.pages.filter((p) => p.role !== "blog_post").map((p) => p.title).filter(Boolean);
-    if (pageTitles.length) await live(pageTitles.slice(0, 8).map((title) => ({ kind: "page" as const, title })));
     // Drop this step's own notes from an earlier run so a retry does not repeat them.
     const notes = (move.designNotes ?? []).filter((note) => !/^(Blog: |Menus: |Redirects: |(Contact page|Blog|Menus|Redirects|Old theme cleanup) failed: )/.test(note));
     // Blog, menus, contact page and redirects are worth having but must not cost the move: note failures and go on.
@@ -129,35 +125,8 @@ export const moverStep: PipelineStep = {
         notes.push(`${what} failed: ${(error as Error).message}`);
       }
     };
-    await optional("Contact page", async () => {
-      ids.pages.set("contact", await ensureContactPage(shop, snapshot, log));
-    });
-
-    await progress(n + 3, total, "shopifyBlog");
-    await optional("Blog", async () => {
-      const blog = await moveBlogs(shop, snapshot, log, () => progress(n + 3, total, "shopifyBlog"));
-      blog.blogs.forEach((id, handle) => ids.blogs.set(handle, id));
-      blog.articles.forEach((id, key) => ids.articles.set(key, id));
-      if (blog.articles.size) await live([{ kind: "blog", title: `${blog.articles.size}` }]);
-      if (blog.blogs.size) notes.push(`Blog: ${blog.articles.size} article${blog.articles.size === 1 ? "" : "s"} in ${blog.blogs.size} blog${blog.blogs.size === 1 ? "" : "s"}.`);
-    });
-
-    await progress(n + 4, total, "shopifyMenus");
-    const unmappedNav = new Set<string>();
-    await optional("Menus", async () => {
-      const mapNav = createLinkMapper(snapshot, { onUnmapped: (url) => unmappedNav.add(url) });
-      const menus = await moveMenus(shop, snapshot, mapNav, ids, log);
-      if (unmappedNav.size) log("menu links with no Shopify page (sent to /)", { urls: [...unmappedNav] });
-      notes.push(`Menus: ${menus.menus} (${menus.items} links${unmappedNav.size ? `, ${unmappedNav.size} pointing home because nothing was moved there` : ""}).`);
-    });
-
-    await progress(n + 5, total, "shopifyRedirects");
-    await optional("Redirects", async () => {
-      const r = await moveRedirects(shop, snapshot, createLinkMapper(snapshot), log);
-      notes.push(`Redirects: ${r.created} created, ${r.existing} already there; ${r.unmapped} old URL${r.unmapped === 1 ? "" : "s"} with no Shopify page (not redirected).`);
-    });
-
-    await progress(n + 6, total, "shopifyTheme");
+    // Design next, so the store opens while pages, blog, menus and redirects fill in.
+    await progress(n + 2, total, "shopifyTheme");
     // Only our own pool stores fill up with Hopover themes.
     if (!full) {
       await optional("Old theme cleanup", async () => {
@@ -167,7 +136,7 @@ export const moverStep: PipelineStep = {
     let themeId: string | undefined;
     try {
       themeId = await moveTheme(shop, prefix, move._id.toHexString(), `Hopover · ${snapshot.site.title || "store"}`, log, () =>
-        progress(n + 6, total, "shopifyTheme"),
+        progress(n + 2, total, "shopifyTheme"),
         featured.handle,
         mapLinkHref(snapshot),
         // Merchant store: only their own Theme Access password. A pool store standing in (tests) uses the pool's.
@@ -180,20 +149,62 @@ export const moverStep: PipelineStep = {
             }
           : {},
       );
-      await applyPageTemplates(shop, prefix, snapshot, log);
-      await live([{ kind: "theme", title: siteTitle }]);
     } catch (error) {
       // Products are in; a theme failure (e.g. missing theme-write exemption) needs a person, but keep what worked.
       const message = (error as Error).message;
       log("theme failed", { error: message });
-      return { outcome: "blocked", reason: `Products, collections and pages are in ${shop}, but the theme failed: ${message}` };
+      return { outcome: "blocked", reason: `Products and collections are in ${shop}, but the theme failed: ${message}` };
+    }
+    await live([{ kind: "theme", title: siteTitle }]);
+    const password = process.env.SHOPIFY_DEV_STORE_PASSWORD ?? "";
+    // Preview: the store opens now; the status page says it is still filling up.
+    if (!full) await updateMove(move._id, { shopify: { storeDomain: shop, previewPassword: password, themeId }, previewOpenedAt: new Date() });
+
+    await progress(n + 3, total, "shopifyPages");
+    for (const [handle, id] of await movePages(shop, snapshot, log)) ids.pages.set(handle, id);
+    const pageTitles = snapshot.pages.filter((p) => p.role !== "blog_post").map((p) => p.title).filter(Boolean);
+    if (pageTitles.length) await live(pageTitles.slice(0, 8).map((title) => ({ kind: "page" as const, title })));
+    await optional("Contact page", async () => {
+      ids.pages.set("contact", await ensureContactPage(shop, snapshot, log));
+    });
+
+    await progress(n + 4, total, "shopifyBlog");
+    await optional("Blog", async () => {
+      const blog = await moveBlogs(shop, snapshot, log, () => progress(n + 4, total, "shopifyBlog"));
+      blog.blogs.forEach((id, handle) => ids.blogs.set(handle, id));
+      blog.articles.forEach((id, key) => ids.articles.set(key, id));
+      if (blog.articles.size) await live([{ kind: "blog", title: `${blog.articles.size}` }]);
+      if (blog.blogs.size) notes.push(`Blog: ${blog.articles.size} article${blog.articles.size === 1 ? "" : "s"} in ${blog.blogs.size} blog${blog.blogs.size === 1 ? "" : "s"}.`);
+    });
+
+    await progress(n + 5, total, "shopifyMenus");
+    const unmappedNav = new Set<string>();
+    await optional("Menus", async () => {
+      const mapNav = createLinkMapper(snapshot, { onUnmapped: (url) => unmappedNav.add(url) });
+      const menus = await moveMenus(shop, snapshot, mapNav, ids, log);
+      if (unmappedNav.size) log("menu links with no Shopify page (sent to /)", { urls: [...unmappedNav] });
+      notes.push(`Menus: ${menus.menus} (${menus.items} links${unmappedNav.size ? `, ${unmappedNav.size} pointing home because nothing was moved there` : ""}).`);
+    });
+
+    await progress(n + 6, total, "shopifyRedirects");
+    await optional("Redirects", async () => {
+      const r = await moveRedirects(shop, snapshot, createLinkMapper(snapshot), log);
+      notes.push(`Redirects: ${r.created} created, ${r.existing} already there; ${r.unmapped} old URL${r.unmapped === 1 ? "" : "s"} with no Shopify page (not redirected).`);
+    });
+
+    // Page templates need the pages; a failure here is a theme problem: a person looks.
+    try {
+      await applyPageTemplates(shop, prefix, snapshot, log);
+    } catch (error) {
+      const message = (error as Error).message;
+      log("page templates failed", { error: message });
+      return { outcome: "blocked", reason: `Store is filled, but page templates failed on ${shop}: ${message}` };
     }
 
     if (full) {
       return { outcome: "done", set: { target: { ...move.target!, themeId }, designNotes: notes } };
     }
 
-    const password = process.env.SHOPIFY_DEV_STORE_PASSWORD ?? "";
     if (!password) notes.push("SHOPIFY_DEV_STORE_PASSWORD is not set: the merchant sees no storefront password.");
     return {
       outcome: "done",
