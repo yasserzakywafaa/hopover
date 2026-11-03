@@ -1,7 +1,8 @@
 import { DBCollectionsEnum, getCollection } from "../../models/mongoDb";
 
 import { ObjectId } from "mongodb";
-import { devStores } from "./shopifyClient";
+import { devStores, getAccessToken } from "./shopifyClient";
+import { themeAccessPassword } from "./themeCli";
 
 /**
  * Preview store pool. Each dev store in SHOPIFY_DEV_STORES holds one preview
@@ -64,6 +65,20 @@ export const syncPool = async (domains = devStores()) => {
   await stores().updateMany({ _id: { $nin: domains } }, { $set: { retired: true } });
 };
 
+/**
+ * A store is usable once the Hopover app is installed (client-credentials token
+ * works) and its Theme Access password is set. New stores can sit in
+ * SHOPIFY_DEV_STORES before that: they are skipped until ready. Cached 10 min.
+ */
+const usable = new Map<string, { ok: boolean; at: number }>();
+export const isStoreUsable = async (shop: string, now = Date.now()) => {
+  const cached = usable.get(shop);
+  if (cached && now - cached.at < 10 * 60_000) return cached.ok;
+  const ok = Boolean(themeAccessPassword(shop)) && (await getAccessToken(shop).then(() => true, () => false));
+  usable.set(shop, { ok, at: now });
+  return ok;
+};
+
 export type Lease =
   | { shop: string; needsWipe: boolean; evicted?: ObjectId }
   | { wait: true };
@@ -76,7 +91,11 @@ export type Lease =
 export const leasePreviewStore = async (moveId: ObjectId, now = new Date()): Promise<Lease> => {
   await syncPool();
   for (let attempt = 0; attempt < 5; attempt++) {
-    const choice = chooseStore(await stores().find({}).toArray(), moveId, now);
+    const pool = await stores().find({}).toArray();
+    // Keep our own lease; otherwise only stores that are set up.
+    const ready: PreviewStore[] = [];
+    for (const store of pool) if (store.moveId?.equals(moveId) || (!store.retired && (await isStoreUsable(store._id)))) ready.push(store);
+    const choice = chooseStore(ready, moveId, now);
     if (choice.kind === "wait") return { wait: true };
     const { store } = choice;
     const busyUntil = new Date(now.getTime() + BUSY_MS);

@@ -30,17 +30,19 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const localCli = path.join(here, "../node_modules/.bin/shopify");
 const cli = existsSync(localCli) ? localCli : "shopify";
 
-/** --json prints progress events (one JSON object per line) before the result. */
+/** --json prints progress events (one JSON object per line), then the result (pretty-printed, several lines). */
 const lastJson = (out) => {
-  for (const line of out.trim().split("\n").reverse()) {
-    try {
-      const parsed = JSON.parse(line);
-      if (parsed.store || parsed.error) return parsed;
-    } catch {
-      /* not JSON */
-    }
+  const rest = out
+    .split("\n")
+    .filter((line) => !/^\s*\{.*"type":"progress".*\}\s*$/.test(line))
+    .join("\n");
+  const start = rest.indexOf("{");
+  if (start < 0) return undefined;
+  try {
+    return JSON.parse(rest.slice(start));
+  } catch {
+    return undefined;
   }
-  return undefined;
 };
 
 const created = [];
