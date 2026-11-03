@@ -77,7 +77,7 @@ const MoveStatusContent = () => {
       <StepRail move={move} />
       {move.status === "needs_person" && <NeedsPersonPanel />}
       {report && <HandoverPanel report={report} shop={move.target?.shop} notes={summary?.notes} />}
-      {move.preview && previewPhase && <PreviewReadyPanel preview={move.preview} />}
+      {move.preview && previewPhase && <PreviewReadyPanel preview={move.preview} filling={move.previewFilling} />}
       {move.previewReplaced && previewPhase && <PreviewReplacedPanel token={token} />}
       {showOffer && <OfferCard move={move} token={token} />}
       {showChecklist && <MoveChecklist move={move} token={token} />}

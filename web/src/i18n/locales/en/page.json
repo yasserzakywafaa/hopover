@@ -734,7 +734,8 @@
         "blog": "Blog posts moved: {{title}}",
         "menu": "Menu"
       }
-    }
+    },
+    "previewFilling": "Your store is open. Still filling up…"
   },
   "installApp": {
     "fromBrowser": "From",

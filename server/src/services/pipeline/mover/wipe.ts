@@ -40,10 +40,16 @@ const one =
     variable: (id: string) => Record<string, unknown>,
   ) =>
   async (shop: string, ids: string[]) => {
-    for (const id of ids) {
-      const data = await shopifyGql(shop, mutation, variable(id));
-      assertNoUserErrors(`${what} ${id}`, data[field].userErrors);
-    }
+    // A few deletes in flight: Shopify's cost limit allows it, and the wipe is on the merchant's clock.
+    let next = 0;
+    const worker = async () => {
+      while (next < ids.length) {
+        const id = ids[next++];
+        const data = await shopifyGql(shop, mutation, variable(id));
+        assertNoUserErrors(`${what} ${id}`, data[field].userErrors);
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(4, ids.length) }, worker));
   };
 
 /**

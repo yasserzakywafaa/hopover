@@ -734,7 +734,8 @@
         "blog": "Articles de blog transférés : {{title}}",
         "menu": "Menu"
       }
-    }
+    },
+    "previewFilling": "Votre boutique est ouverte. Elle se remplit encore…"
   },
   "installApp": {
     "fromBrowser": "Dans le",

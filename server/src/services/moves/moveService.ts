@@ -121,7 +121,7 @@ export const rebuildPreview = async (moveId: ObjectId): Promise<boolean> => {
         "steps.checker": { status: "queued", attempts: 0 },
         updatedAt: now,
       },
-      $unset: { previewReplacedAt: "", poolWaitSince: "", "summary.live": "" },
+      $unset: { previewReplacedAt: "", poolWaitSince: "", previewOpenedAt: "", "summary.live": "" },
     },
   );
   return result.modifiedCount === 1;
@@ -174,14 +174,13 @@ export const addModelCost = (moveId: ObjectId, usd: number) =>
 
 /**
  * Typical minutes per step (preview move), used to weight the overall % and
- * to estimate time left. Tuned from the first test runs; the Mover and
- * Checker values are estimates until they exist.
+ * to estimate time left. Measured on production (grainandknot.com, 3 Nov 2026).
  */
 const TYPICAL_MINUTES: Record<MoveStepName, number> = {
-  reader: 0.5,
-  designer: 1.5,
-  mover: 6,
-  checker: 2,
+  reader: 0.3,
+  designer: 0.6,
+  mover: 1.2,
+  checker: 1.2,
 };
 
 /** No update for this long while running = probably a restart; the job resumes by itself. */
@@ -268,9 +267,10 @@ export const toPublicMove = (move: Move): PublicMove => {
     stalled,
     summary: move.summary,
     preview:
-      move.status === "preview_ready" && move.shopify && !move.previewReplacedAt
+      move.shopify && !move.previewReplacedAt && (move.status === "preview_ready" || (move.status === "running" && phase === "preview" && move.previewOpenedAt))
         ? { url: `https://${move.shopify.storeDomain}`, password: move.shopify.previewPassword }
         : undefined,
+    previewFilling: (move.status === "running" && phase === "preview" && Boolean(move.previewOpenedAt) && !move.previewReplacedAt) || undefined,
     previewReplaced: phase === "preview" && move.status === "preview_ready" && Boolean(move.previewReplacedAt) || undefined,
     createdAt: move.createdAt,
     updatedAt: move.updatedAt,

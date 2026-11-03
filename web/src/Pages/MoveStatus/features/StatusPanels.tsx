@@ -49,14 +49,14 @@ export const MoveNotes = ({ notes }: { notes: NonNullable<MoveSummary["notes"]> 
 };
 
 /** Preview ready: link and password (before/after comes with the Checker). */
-export const PreviewReadyPanel = ({ preview }: { preview: NonNullable<PublicMove["preview"]> }) => {
+export const PreviewReadyPanel = ({ preview, filling }: { preview: NonNullable<PublicMove["preview"]>; filling?: boolean }) => {
   const { t } = useTranslation("page");
   return (
     <Box component="section" sx={{ p: "var(--pad)", borderBottom: "1px solid var(--line)", bgcolor: "var(--block-bg)", color: "var(--block-fg)" }}>
       <Box sx={{ display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center", justifyContent: "space-between" }}>
         <Box>
           <Typography variant="h3" component="h2" sx={{ color: "inherit" }}>
-            {t("move.previewReady")}
+            {t(filling ? "move.previewFilling" : "move.previewReady")}
           </Typography>
           <Typography variant="body2" sx={{ mt: 1, color: "inherit", opacity: 0.8 }}>
             {t("move.previewPassword")}:{" "}

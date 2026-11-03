@@ -121,6 +121,8 @@ export interface PublicMove {
   stalled?: boolean;
   summary?: MoveSummary;
   preview?: { url: string; password: string };
+  /** The preview link is open while products and pages are still landing. */
+  previewFilling?: boolean;
   /** The preview store went to another move: offer to rebuild the preview. */
   previewReplaced?: boolean;
   phase: MovePhase;

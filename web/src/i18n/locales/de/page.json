@@ -734,7 +734,8 @@
         "blog": "Blogartikel umgezogen: {{title}}",
         "menu": "Menü"
       }
-    }
+    },
+    "previewFilling": "Dein Shop ist offen. Er füllt sich noch…"
   },
   "installApp": {
     "fromBrowser": "Im",
