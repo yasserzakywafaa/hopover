@@ -112,5 +112,8 @@ export const markStoreWiped = (shop: string, moveId: ObjectId) => stores().updat
 /** Preview built and checked: the store stays this move's, but another move may take it over from now on. */
 export const releasePreviewStore = (shop: string, moveId: ObjectId) => stores().updateOne({ _id: shop, moveId }, { $set: { busyUntil: null } });
 
+/** The move stopped (failed or needs a person): free its store for others right away. */
+export const releasePreviewStoresOf = (moveId: ObjectId) => stores().updateMany({ moveId }, { $set: { busyUntil: null } });
+
 /** Does this move still hold the store? */
 export const holdsPreviewStore = async (shop: string, moveId: ObjectId) => Boolean(await stores().findOne({ _id: shop, moveId }));
