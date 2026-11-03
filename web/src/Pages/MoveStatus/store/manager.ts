@@ -15,6 +15,8 @@ export interface MoveStatusManager {
   handleUploadCsv: (token: string, file: File) => Promise<ActionResult>;
   handleSaveThemeAccess: (token: string, password: string) => Promise<ActionResult>;
   handleStartFullMove: (token: string) => Promise<ActionResult>;
+  /** The preview store went to another move: build the preview again. */
+  handleRebuildPreview: (token: string) => Promise<ActionResult>;
 }
 
 /** The API answers `{ error: "<code>" }`; anything else is a network or unknown error. */
@@ -80,5 +82,7 @@ export const useMoveStatusManager = (store: MoveStatusStore): MoveStatusManager 
 
   const handleStartFullMove = (token: string) => run(token, () => axios.post(END_POINTS.MOVES.FULL(token)));
 
-  return { handleFetchMove, handleCheckout, handleSaveApiKey, handleUploadCsv, handleSaveThemeAccess, handleStartFullMove };
+  const handleRebuildPreview = (token: string) => run(token, () => axios.post(END_POINTS.MOVES.REBUILD_PREVIEW(token)));
+
+  return { handleFetchMove, handleCheckout, handleSaveApiKey, handleUploadCsv, handleSaveThemeAccess, handleStartFullMove, handleRebuildPreview };
 };

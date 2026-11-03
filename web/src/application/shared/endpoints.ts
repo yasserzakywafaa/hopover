@@ -30,6 +30,7 @@ const END_POINTS = {
     SOURCE_CSV: (token: string) => `${publicApiUrl}/api/v1/moves/${encodeURIComponent(token)}/source/csv`,
     THEME_ACCESS: (token: string) => `${publicApiUrl}/api/v1/moves/${encodeURIComponent(token)}/theme-access`,
     FULL: (token: string) => `${publicApiUrl}/api/v1/moves/${encodeURIComponent(token)}/full`,
+    REBUILD_PREVIEW: (token: string) => `${publicApiUrl}/api/v1/moves/${encodeURIComponent(token)}/preview/rebuild`,
   },
   SHOPIFY: {
     /** Browser navigation (not XHR): the server redirects to Shopify's install screen. */

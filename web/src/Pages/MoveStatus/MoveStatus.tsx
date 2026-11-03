@@ -1,4 +1,4 @@
-import { MoveNotes, NeedsPersonPanel, PreviewReadyPanel, TrustStrip } from "./features/StatusPanels";
+import { MoveNotes, NeedsPersonPanel, PreviewReadyPanel, PreviewReplacedPanel, TrustStrip } from "./features/StatusPanels";
 import { MoveStatusContextProvider, useMoveStatusContext } from "./store/Provider";
 
 import BeforeAfter from "./features/BeforeAfter";
@@ -77,6 +77,7 @@ const MoveStatusContent = () => {
       {move.status === "needs_person" && <NeedsPersonPanel />}
       {report && <HandoverPanel report={report} shop={move.target?.shop} notes={summary?.notes} />}
       {move.preview && previewPhase && <PreviewReadyPanel preview={move.preview} />}
+      {move.previewReplaced && previewPhase && <PreviewReplacedPanel token={token} />}
       {showOffer && <OfferCard move={move} token={token} />}
       {showChecklist && <MoveChecklist move={move} token={token} />}
       {summary?.compare?.roles.length ? <BeforeAfter token={token} roles={summary.compare.roles} /> : null}

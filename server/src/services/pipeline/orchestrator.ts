@@ -1,6 +1,6 @@
 import { MOVE_STEPS, MoveStepName } from "../../models/types";
 import { PipelineStep, StepError } from "./types";
-import { getMoveById, setStepProgress, setStepStatus, updateMove } from "../moves/moveService";
+import { getMoveById, setStepProgress, setStepStatus, uncountAttempt, updateMove } from "../moves/moveService";
 
 import { Job } from "agenda";
 import { ObjectId } from "mongodb";
@@ -94,6 +94,16 @@ const runStepJob = async (step: MoveStepName, job: Job<StepJobData>) => {
       await updateMove(moveId, { status: "needs_person" });
       await sendMoveFailedAdminEmail(move, step, result.reason);
       log("blocked", { reason: result.reason });
+      return;
+    }
+
+    if (result.outcome === "wait") {
+      // Back to queued; this run does not use up one of the step's attempts.
+      await setStepStatus(moveId, step, "queued");
+      await uncountAttempt(moveId, step);
+      await setStepProgress(moveId, step, { done: 0, total: 1, label: result.label });
+      await getAgenda().schedule(`in ${result.retryInSeconds} seconds`, jobName(step), job.attrs.data);
+      log("waiting", { reason: result.reason, retryInSeconds: result.retryInSeconds });
       return;
     }
 

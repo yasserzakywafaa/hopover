@@ -370,6 +370,8 @@
       "shopifyBlog": "Deine Blogbeiträge werden übertragen",
       "shopifyMenus": "Deine Menüs werden erstellt",
       "shopifyRedirects": "Deine alten Links werden weitergeleitet",
+      "waitingForStore": "Warte auf einen freien Vorschau-Shop (meist ein paar Minuten)",
+      "shopifyWipe": "Dein privater Vorschau-Shop wird geleert",
       "moved": "Fertig. Alles ist in Ihrem Shopify-Shop.",
       "productsApi": "Alle Produkte werden von Squarespace gelesen",
       "productsApiN": "Alle Produkte werden von Squarespace gelesen · {{n}} bisher",
@@ -466,6 +468,13 @@
     },
     "previewReady": "Deine Vorschau ist bereit",
     "previewOpen": "Vorschau öffnen",
+    "previewReplaced": {
+      "label": "Deine Vorschau",
+      "title": "Dein Vorschau-Shop wurde wiederverwendet",
+      "body": "Damit alles privat bleibt, zeigt jeder Vorschau-Shop immer nur einen Shop, und gerade nutzt die Vorschau eines anderen Shops deinen. Alles, was wir von deiner Seite gelesen haben, ist gespeichert, also bauen wir sie in wenigen Minuten neu.",
+      "button": "Vorschau neu erstellen",
+      "error": "Etwas ist schiefgelaufen. Versuch es in einer Minute noch einmal."
+    },
     "previewPassword": "Shop-Passwort",
     "notFound": "Wir konnten diesen Umzug nicht finden. Prüfe den Link in deiner E-Mail.",
     "refreshing": "Diese Seite aktualisiert sich selbst.",

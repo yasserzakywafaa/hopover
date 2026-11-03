@@ -25,7 +25,9 @@ export type StepResult =
   | { outcome: "done"; set?: Partial<Move> }
   | { outcome: "skipped"; reason: string; set?: Partial<Move> }
   /** Stops the move and asks a person to look (admin email, merchant sees "needs a person"). */
-  | { outcome: "blocked"; reason: string };
+  | { outcome: "blocked"; reason: string }
+  /** Not now (e.g. every preview store is busy): run again later; does not count as a failed attempt. */
+  | { outcome: "wait"; reason: string; retryInSeconds: number; label?: string };
 
 export class StepError extends Error {
   constructor(

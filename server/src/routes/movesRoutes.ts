@@ -19,6 +19,7 @@ const createMoveLimiter = rateLimit({
 movesRouter.post(END_POINTS.MOVES.CREATE, createMoveLimiter, MovesController.createMoveHandler);
 movesRouter.get(END_POINTS.MOVES.STATUS, MovesController.getMoveStatusHandler);
 movesRouter.get(END_POINTS.MOVES.SCREEN, MovesController.getMoveScreenHandler);
+movesRouter.post(END_POINTS.MOVES.REBUILD_PREVIEW, createMoveLimiter, MovesController.rebuildPreviewHandler);
 movesRouter.get(END_POINTS.ADMIN.MOVES, adminAuthMiddleware, MovesController.listMovesHandler);
 
 // Paid full move (PAID_MOVE.md)

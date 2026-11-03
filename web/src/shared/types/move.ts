@@ -109,6 +109,8 @@ export interface PublicMove {
   stalled?: boolean;
   summary?: MoveSummary;
   preview?: { url: string; password: string };
+  /** The preview store went to another move: offer to rebuild the preview. */
+  previewReplaced?: boolean;
   phase: MovePhase;
   /** False until Stripe keys are set on the server. */
   paymentsEnabled: boolean;

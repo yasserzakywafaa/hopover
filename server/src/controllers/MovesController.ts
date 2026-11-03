@@ -3,6 +3,7 @@ import {
   countRecentMovesByEmail,
   createMove,
   getMoveByToken,
+  rebuildPreview,
   listMoves,
   toPublicMove,
 } from "../services/moves/moveService";
@@ -126,6 +127,21 @@ export const listMovesHandler = async (request: Request, response: Response, nex
   }
 };
 
-const MovesController = { createMoveHandler, getMoveStatusHandler, getMoveScreenHandler, listMovesHandler };
+/** POST /api/v1/moves/:token/preview/rebuild: the preview store went to another move; build the preview again. */
+export const rebuildPreviewHandler = async (request: Request, response: Response, next: NextFunction) => {
+  try {
+    const token = String(request.params.token ?? "");
+    if (!isWellFormedToken(token)) return void response.status(404).json({ error: "not_found" });
+    const move = await getMoveByToken(token);
+    if (!move?._id) return void response.status(404).json({ error: "not_found" });
+    if (!(await rebuildPreview(move._id))) return void response.status(409).json({ error: "nothing_to_rebuild" });
+    await enqueueMoveStep(move._id, "mover");
+    response.status(202).json({ ok: true });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const MovesController = { createMoveHandler, getMoveStatusHandler, getMoveScreenHandler, listMovesHandler, rebuildPreviewHandler };
 
 export default MovesController;

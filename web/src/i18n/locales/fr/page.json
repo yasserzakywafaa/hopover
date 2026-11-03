@@ -370,6 +370,8 @@
       "shopifyBlog": "Transfert de vos articles de blog",
       "shopifyMenus": "Création de vos menus",
       "shopifyRedirects": "Redirection de vos anciens liens",
+      "waitingForStore": "En attente d'une boutique d'aperçu libre (en général quelques minutes)",
+      "shopifyWipe": "Nettoyage de votre boutique d'aperçu privée",
       "moved": "Terminé. Tout est dans votre boutique Shopify.",
       "productsApi": "Lecture de tous les produits depuis Squarespace",
       "productsApiN": "Lecture de tous les produits depuis Squarespace · {{n}} lus",
@@ -466,6 +468,13 @@
     },
     "previewReady": "Votre aperçu est prêt",
     "previewOpen": "Ouvrir l'aperçu",
+    "previewReplaced": {
+      "label": "Votre aperçu",
+      "title": "Votre boutique d'aperçu a été réutilisée",
+      "body": "Pour rester privée, chaque boutique d'aperçu n'accueille qu'une boutique à la fois, et l'aperçu d'une autre boutique utilise désormais la vôtre. Tout ce que nous avons lu sur votre site est conservé : nous pouvons le recréer en quelques minutes.",
+      "button": "Recréer mon aperçu",
+      "error": "Un problème est survenu. Réessayez dans une minute."
+    },
     "previewPassword": "Mot de passe de la boutique",
     "notFound": "Nous n'avons pas trouvé cette migration. Vérifiez le lien dans votre e-mail.",
     "refreshing": "Cette page se met à jour toute seule.",
