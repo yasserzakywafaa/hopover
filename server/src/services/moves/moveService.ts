@@ -232,7 +232,7 @@ export const toPublicMove = (move: Move): PublicMove => {
       status: step.status,
       startedAt: step.startedAt,
       endedAt: step.endedAt,
-      progress: step.status === "running" ? step.progress : undefined,
+      progress: step.status === "running" || (step.status === "queued" && step.progress?.label === "waitingForStore") ? step.progress : undefined,
       percent: Math.round(fraction * 100),
     };
   });
