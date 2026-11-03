@@ -9,6 +9,7 @@ import { designerStep } from "./steps/designer";
 import { getAgenda } from "../agenda/agendaService";
 import { moverStep } from "./steps/mover";
 import { readerStep } from "./steps/reader";
+import { releasePreviewStoresOf } from "../shopify/previewPool";
 import { sendMoveFailedAdminEmail } from "../moves/moveEmails";
 
 const STEPS: Record<MoveStepName, PipelineStep> = {
@@ -92,6 +93,7 @@ const runStepJob = async (step: MoveStepName, job: Job<StepJobData>) => {
     if (result.outcome === "blocked") {
       await setStepStatus(moveId, step, "blocked", result.reason);
       await updateMove(moveId, { status: "needs_person" });
+      await releasePreviewStoresOf(moveId).catch(() => undefined);
       await sendMoveFailedAdminEmail(move, step, result.reason);
       log("blocked", { reason: result.reason });
       return;
@@ -131,6 +133,7 @@ const runStepJob = async (step: MoveStepName, job: Job<StepJobData>) => {
     }
     await setStepStatus(moveId, step, "failed", message);
     await updateMove(moveId, { status: "failed" });
+    await releasePreviewStoresOf(moveId).catch(() => undefined);
     await sendMoveFailedAdminEmail(move, step, message);
   }
 };
