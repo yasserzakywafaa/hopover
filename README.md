@@ -58,6 +58,6 @@ Add stores (on your own computer, Shopify CLI login opens in the browser):
 cd server && node scripts/create-preview-stores.mjs --count 10 --start 2
 ```
 
-For each store it prints three clicks: install the Hopover app, install Theme Access (password `shptka_…`), set the shared storefront password. Then add the domains to `SHOPIFY_DEV_STORES` and the passwords to `SHOPIFY_THEME_ACCESS_PASSWORDS` on Railway (no deploy needed). Check with `GET /api/v1/admin/preview-stores` (admin key): every store should say `"ready": true`.
+For each store it prints three clicks: install the Hopover app, install Theme Access (password `shptka_…`), set the store's own storefront password. Then add the domains to `SHOPIFY_DEV_STORES`, the Theme Access passwords to `SHOPIFY_THEME_ACCESS_PASSWORDS` and the storefront passwords to `SHOPIFY_DEV_STORE_PASSWORDS` on Railway (no deploy needed). Check with `GET /api/v1/admin/preview-stores` (admin key): every store should say `"ready": true`.
 
 See [`PLAN.md`](PLAN.md) for the build plan and [`DECISIONS.md`](DECISIONS.md) for decisions taken along the way.
