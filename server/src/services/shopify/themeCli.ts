@@ -3,7 +3,7 @@ import * as os from "os";
 import * as path from "path";
 
 import { execFile } from "child_process";
-import { devStores } from "./shopifyClient";
+import { parseStorePasswords } from "./storefrontPassword";
 import { getDawnZip } from "./dawnZip";
 import { unzipSync } from "fflate";
 
@@ -19,18 +19,10 @@ const CLI = path.join(__dirname, "../../../node_modules/.bin/shopify");
 /** A real Theme Access password; placeholders like "shptka_REPLACE_ME" or "TODO" count as not set. */
 export const isThemeAccessPassword = (value: string | undefined): value is string => /^shptka_[A-Za-z0-9]{16,}$/.test(value?.trim() ?? "");
 
-export const themeAccessPassword = (shop: string): string | undefined => {
-  // One password per store: SHOPIFY_THEME_ACCESS_PASSWORDS="store1.myshopify.com=shptka_…,store2…=…"
-  // or SHOPIFY_THEME_ACCESS_PASSWORD for the first store in SHOPIFY_DEV_STORES.
-  const perStore = (process.env.SHOPIFY_THEME_ACCESS_PASSWORDS ?? "")
-    .split(",")
-    .map((pair) => pair.trim().split("="))
-    .find(([domain]) => domain?.trim() === shop)?.[1]
-    ?.trim();
-  if (isThemeAccessPassword(perStore)) return perStore;
-  // The single password belongs to the first pool store only (hopover-test-1): never try it on other stores.
-  const single = process.env.SHOPIFY_THEME_ACCESS_PASSWORD?.trim();
-  return shop === devStores()[0] && isThemeAccessPassword(single) ? single : undefined;
+/** The store's Theme Access password from SHOPIFY_THEME_ACCESS_PASSWORDS, if it is a real one. */
+export const themeAccessPassword = (shop: string, env: NodeJS.ProcessEnv = process.env): string | undefined => {
+  const password = parseStorePasswords(env.SHOPIFY_THEME_ACCESS_PASSWORDS).get(shop.trim().toLowerCase());
+  return isThemeAccessPassword(password) ? password : undefined;
 };
 
 const run = (args: string[], env: Record<string, string>, timeoutMs: number) =>

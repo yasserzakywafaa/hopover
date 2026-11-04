@@ -60,17 +60,28 @@ test("placeholder Theme Access passwords count as not set", async () => {
   assert.equal(isThemeAccessPassword("shptka_0123456789abcdef0123456789abcdef"), true);
 });
 
-test("each pool store has its own storefront password, with the shared one as fallback", async () => {
-  const { storefrontPassword, parseStorePasswords } = await import("../src/services/shopify/storefrontPassword");
+test("each pool store has its own storefront password; no shared fallback", async () => {
+  const { storefrontPassword, parseStorePasswords, storesNamedIn } = await import("../src/services/shopify/storefrontPassword");
   const env = {
     SHOPIFY_DEV_STORE_PASSWORDS: "a.myshopify.com=pw-a, B.myshopify.com = pw=b ,c.myshopify.com=REPLACE_ME,junk",
     SHOPIFY_DEV_STORE_PASSWORD: "shared",
   } as NodeJS.ProcessEnv;
   assert.equal(storefrontPassword("a.myshopify.com", env), "pw-a");
   assert.equal(storefrontPassword("b.myshopify.com", env), "pw=b");
-  assert.equal(storefrontPassword("c.myshopify.com", env), "shared"); // placeholder ignored
-  assert.equal(storefrontPassword("d.myshopify.com", env), "shared"); // not listed
-  assert.equal(storefrontPassword("d.myshopify.com", { SHOPIFY_DEV_STORE_PASSWORD: "TODO" } as NodeJS.ProcessEnv), "");
-  assert.equal(storefrontPassword("d.myshopify.com", {} as NodeJS.ProcessEnv), "");
+  assert.equal(storefrontPassword("c.myshopify.com", env), ""); // placeholder
+  assert.equal(storefrontPassword("d.myshopify.com", env), ""); // not listed: the old shared variable is ignored
   assert.equal(parseStorePasswords(undefined).size, 0);
+  assert.deepEqual(storesNamedIn(env.SHOPIFY_DEV_STORE_PASSWORDS), ["a.myshopify.com", "b.myshopify.com", "c.myshopify.com"]);
+});
+
+test("Theme Access passwords come only from the per-store list", async () => {
+  const { themeAccessPassword } = await import("../src/services/shopify/themeCli");
+  const real = "shptka_0123456789abcdef0123456789abcdef";
+  const env = {
+    SHOPIFY_THEME_ACCESS_PASSWORDS: `Hopover-Pool-01.myshopify.com=${real},hopover-pool-02.myshopify.com=shptka_REPLACE_ME`,
+    SHOPIFY_THEME_ACCESS_PASSWORD: real,
+  } as NodeJS.ProcessEnv;
+  assert.equal(themeAccessPassword("hopover-pool-01.myshopify.com", env), real);
+  assert.equal(themeAccessPassword("hopover-pool-02.myshopify.com", env), undefined);
+  assert.equal(themeAccessPassword("hopover-pool-03.myshopify.com", env), undefined);
 });

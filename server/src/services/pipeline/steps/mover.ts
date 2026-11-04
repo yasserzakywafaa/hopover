@@ -207,7 +207,7 @@ export const moverStep: PipelineStep = {
       return { outcome: "done", set: { target: { ...move.target!, themeId }, designNotes: notes } };
     }
 
-    if (!password) notes.push(`No storefront password set for ${shop} (SHOPIFY_DEV_STORE_PASSWORDS or SHOPIFY_DEV_STORE_PASSWORD): the merchant sees no password.`);
+    if (!password) notes.push(`No storefront password set for ${shop} in SHOPIFY_DEV_STORE_PASSWORDS: the merchant sees no password.`);
     return {
       outcome: "done",
       set: {

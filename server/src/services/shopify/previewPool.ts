@@ -2,6 +2,8 @@ import { DBCollectionsEnum, getCollection } from "../../models/mongoDb";
 
 import { ObjectId } from "mongodb";
 import { devStores, getAccessToken } from "./shopifyClient";
+import { markPreviewsReplaced } from "../moves/moveService";
+import { storefrontPassword } from "./storefrontPassword";
 import { themeAccessPassword } from "./themeCli";
 
 /**
@@ -62,19 +64,25 @@ export const syncPool = async (domains = devStores()) => {
   for (const domain of domains) {
     await stores().updateOne({ _id: domain }, { $setOnInsert: { moveId: null }, $set: { retired: false } }, { upsert: true });
   }
-  await stores().updateMany({ _id: { $nin: domains } }, { $set: { retired: true } });
+  // A store taken out of the list (e.g. deleted in Shopify): its previews are gone, so offer a rebuild.
+  const leaving = await stores().find({ _id: { $nin: domains }, retired: { $ne: true } }).toArray();
+  if (!leaving.length) return;
+  await stores().updateMany({ _id: { $in: leaving.map((s) => s._id) } }, { $set: { retired: true, moveId: null, busyUntil: null } });
+  for (const store of leaving) await markPreviewsReplaced(store._id, new ObjectId());
 };
 
 /**
  * A store is usable once the Hopover app is installed (client-credentials token
- * works) and its Theme Access password is set. New stores can sit in
+ * works) and its Theme Access and storefront passwords are set. New stores can sit in
  * SHOPIFY_DEV_STORES before that: they are skipped until ready. Cached 10 min.
  */
 const usable = new Map<string, { ok: boolean; at: number }>();
 export const isStoreUsable = async (shop: string, now = Date.now()) => {
   const cached = usable.get(shop);
   if (cached && now - cached.at < 10 * 60_000) return cached.ok;
-  const ok = Boolean(themeAccessPassword(shop)) && (await getAccessToken(shop).then(() => true, () => false));
+  // The merchant needs the storefront password to open the preview, so it counts too.
+  const ok =
+    Boolean(themeAccessPassword(shop)) && Boolean(storefrontPassword(shop)) && (await getAccessToken(shop).then(() => true, () => false));
   usable.set(shop, { ok, at: now });
   return ok;
 };
@@ -141,7 +149,11 @@ export const holdsPreviewStore = async (shop: string, moveId: ObjectId) => Boole
  * Admin view of the pool: for each store, can Hopover use it? (app installed
  * with every scope, Theme Access password set) and who holds it. No secrets.
  */
-export const poolReport = async (check: (shop: string) => Promise<{ ok: boolean; missing: string[]; error?: string }>, hasThemeAccess: (shop: string) => boolean) => {
+export const poolReport = async (
+  check: (shop: string) => Promise<{ ok: boolean; missing: string[]; error?: string }>,
+  hasThemeAccess: (shop: string) => boolean,
+  hasStorefrontPassword: (shop: string) => boolean = (shop) => Boolean(storefrontPassword(shop)),
+) => {
   await syncPool();
   const now = Date.now();
   const all = await stores().find({ retired: { $ne: true } }).toArray();
@@ -149,11 +161,13 @@ export const poolReport = async (check: (shop: string) => Promise<{ ok: boolean;
     all.map(async (s) => {
       const app = await check(s._id).catch((error: Error) => ({ ok: false, missing: [] as string[], error: error.message.slice(0, 200) }));
       const themeAccess = hasThemeAccess(s._id);
+      const storefront = hasStorefrontPassword(s._id);
       return {
         shop: s._id,
-        ready: app.ok && !app.missing.length && themeAccess,
+        ready: app.ok && !app.missing.length && themeAccess && storefront,
         app,
         themeAccess,
+        storefrontPassword: storefront,
         moveId: s.moveId?.toHexString() ?? null,
         busy: Boolean(s.busyUntil && s.busyUntil.getTime() > now),
         leasedAt: s.leasedAt ?? null,
