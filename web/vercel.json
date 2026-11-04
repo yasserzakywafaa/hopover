@@ -15,13 +15,13 @@
     { "src": "^/(.+)/$", "status": 308, "headers": { "Location": "/$1" } },
     {
       "src": "^/$",
-      "has": [{ "type": "header", "key": "accept-language", "value": "^\\s*de" }],
+      "has": [{ "type": "header", "key": "accept-language", "value": { "pre": "de" } }],
       "status": 307,
       "headers": { "Location": "/de", "Vary": "Accept-Language" }
     },
     {
       "src": "^/$",
-      "has": [{ "type": "header", "key": "accept-language", "value": "^\\s*fr" }],
+      "has": [{ "type": "header", "key": "accept-language", "value": { "pre": "fr" } }],
       "status": 307,
       "headers": { "Location": "/fr", "Vary": "Accept-Language" }
     },
