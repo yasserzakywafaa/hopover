@@ -6,6 +6,7 @@ import path from "path";
 import prerender from "vite-plugin-prerender";
 import { INDEXABLE_SEGMENTS, prerenderPaths } from "./src/application/routes";
 import { NICHES, nicheSegment } from "./src/Pages/Niche/niches";
+import { normalizeMeasurementId } from "./src/shared/utils/measurementId";
 import { localeConfig, localizedPath } from "./src/i18n/localeConfig";
 import react from "@vitejs/plugin-react";
 
@@ -19,8 +20,6 @@ const resolveAppUrl = (env: Record<string, string>): string => {
   return env.REACT_APP_APP_URL || (isDev ? "http://localhost:1600" : "https://www.hopover.net");
 };
 
-/** GA4 measurement IDs look like G-ABC123XYZ; placeholders such as G-REPLACE_ME don't. */
-const isMeasurementId = (value?: string): value is string => /^G-[A-Z0-9]{6,}$/.test(value ?? "");
 
 /**
  * Search Console's HTML-tag token. Accepts the token or the whole
@@ -41,10 +40,16 @@ const siteVerificationToken = (value?: string): string | undefined => {
  */
 function seoTagsPlugin(env: Record<string, string>, siteUrl: string): Plugin {
   const verification = siteVerificationToken(env.REACT_APP_GOOGLE_SITE_VERIFICATION);
-  const gaId =
-    env.REACT_APP_ENV === "production" && isMeasurementId(env.REACT_APP_GOOGLE_ANALYTICS_ID)
-      ? env.REACT_APP_GOOGLE_ANALYTICS_ID
-      : undefined;
+  const measurementId = normalizeMeasurementId(env.REACT_APP_GOOGLE_ANALYTICS_ID);
+  const isProduction = env.REACT_APP_ENV === "production";
+  const gaId = isProduction ? measurementId : undefined;
+  const gaStatus = gaId
+    ? gaId
+    : !env.REACT_APP_GOOGLE_ANALYTICS_ID
+      ? "off (REACT_APP_GOOGLE_ANALYTICS_ID is not set)"
+      : !measurementId
+        ? "off (REACT_APP_GOOGLE_ANALYTICS_ID is not a G- measurement ID)"
+        : `off (REACT_APP_ENV is "${env.REACT_APP_ENV ?? ""}", not "production")`;
   const origin = siteUrl.replace(/\/$/, "");
 
   const tags: { tag: string; attrs?: Record<string, string>; children?: string; injectTo: "head" }[] = [];
@@ -74,7 +79,7 @@ function seoTagsPlugin(env: Record<string, string>, siteUrl: string): Plugin {
     transformIndexHtml: {
       order: "pre",
       handler(html: string) {
-        console.log(`[seo] Site ${origin} · Search Console tag: ${verification ? "on" : "off (no token)"} · GA4: ${gaId ?? "off (no measurement ID or not production)"}`);
+        console.log(`[seo] Site ${origin} · Search Console tag: ${verification ? "on" : "off (no token)"} · GA4: ${gaStatus}`);
         // __APP_URL__ in index.html (canonical, og:url/image, JSON-LD) becomes the site origin.
         return { html: html.replace(/__APP_URL__/g, origin), tags };
       },

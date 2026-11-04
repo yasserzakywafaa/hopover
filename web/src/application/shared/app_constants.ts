@@ -1,3 +1,4 @@
+import { normalizeMeasurementId } from "src/shared/utils/measurementId";
 const APP_CONSTANTS = {
   DESIGN: {
     LOCAL_STORAGE_APP_THEME: "appTheme",
@@ -14,7 +15,7 @@ const APP_CONSTANTS = {
   IS_PROD: import.meta.env.REACT_APP_ENV === "production",
 
   // Tracking
-  GOOGLE_ANALYTICS_ID: import.meta.env.REACT_APP_GOOGLE_ANALYTICS_ID,
+  GOOGLE_ANALYTICS_ID: normalizeMeasurementId(import.meta.env.REACT_APP_GOOGLE_ANALYTICS_ID),
 
   // Others
   LOCAL_STORAGE: {
