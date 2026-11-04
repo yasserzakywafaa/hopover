@@ -85,3 +85,12 @@ test("Theme Access passwords come only from the per-store list", async () => {
   assert.equal(themeAccessPassword("hopover-pool-02.myshopify.com", env), undefined);
   assert.equal(themeAccessPassword("hopover-pool-03.myshopify.com", env), undefined);
 });
+
+test("Shopify 5xx and dropped connections count as transient; rejected files and auth errors do not", async () => {
+  const { isTransientShopifyError } = await import("../src/services/shopify/themeCli");
+  assert.equal(isTransientShopifyError(new Error("shopify theme publish failed: │ The Admin GraphQL API responded unsuccessfully with the HTTP status 502 │")), true);
+  assert.equal(isTransientShopifyError(new Error("HTTP status 429")), true);
+  assert.equal(isTransientShopifyError(new Error("read ECONNRESET")), true);
+  assert.equal(isTransientShopifyError(new Error("Shopify rejected theme files: config/settings_data.json: invalid")), false);
+  assert.equal(isTransientShopifyError(new Error("HTTP status 401: Invalid API key or access token")), false);
+});
