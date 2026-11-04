@@ -72,10 +72,11 @@ for (const store of created) {
   console.log(`■ ${store.domain}`);
   console.log(`  1. Install the Hopover app: Dev Dashboard → Apps → Hopover → Install app → pick ${store.name}`);
   console.log(`  2. Install Theme Access, create a password for Hopover (it is emailed as shptka_…): ${admin}/apps → "Theme Access"`);
-  console.log(`  3. Set the storefront password to the same one as the other pool stores: ${admin}/online_store/preferences`);
+  console.log(`  3. Set this store's own storefront password (any value you like, no commas): ${admin}/online_store/preferences`);
   console.log("");
 }
 console.log("Then on Railway (hopover-api → Variables):");
 console.log(`  SHOPIFY_DEV_STORES             add: ${created.map((s) => s.domain).join(",")}`);
 console.log(`  SHOPIFY_THEME_ACCESS_PASSWORDS add: ${created.map((s) => `${s.domain}=shptka_…`).join(",")}`);
+console.log(`  SHOPIFY_DEV_STORE_PASSWORDS    add: ${created.map((s) => `${s.domain}=<its storefront password>`).join(",")}`);
 console.log("\nCheck: GET /api/v1/admin/preview-stores (admin key) lists every store as ready.");

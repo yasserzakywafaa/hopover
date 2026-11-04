@@ -59,3 +59,18 @@ test("placeholder Theme Access passwords count as not set", async () => {
   assert.equal(isThemeAccessPassword(""), false);
   assert.equal(isThemeAccessPassword("shptka_0123456789abcdef0123456789abcdef"), true);
 });
+
+test("each pool store has its own storefront password, with the shared one as fallback", async () => {
+  const { storefrontPassword, parseStorePasswords } = await import("../src/services/shopify/storefrontPassword");
+  const env = {
+    SHOPIFY_DEV_STORE_PASSWORDS: "a.myshopify.com=pw-a, B.myshopify.com = pw=b ,c.myshopify.com=REPLACE_ME,junk",
+    SHOPIFY_DEV_STORE_PASSWORD: "shared",
+  } as NodeJS.ProcessEnv;
+  assert.equal(storefrontPassword("a.myshopify.com", env), "pw-a");
+  assert.equal(storefrontPassword("b.myshopify.com", env), "pw=b");
+  assert.equal(storefrontPassword("c.myshopify.com", env), "shared"); // placeholder ignored
+  assert.equal(storefrontPassword("d.myshopify.com", env), "shared"); // not listed
+  assert.equal(storefrontPassword("d.myshopify.com", { SHOPIFY_DEV_STORE_PASSWORD: "TODO" } as NodeJS.ProcessEnv), "");
+  assert.equal(storefrontPassword("d.myshopify.com", {} as NodeJS.ProcessEnv), "");
+  assert.equal(parseStorePasswords(undefined).size, 0);
+});

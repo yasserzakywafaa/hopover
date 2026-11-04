@@ -7,6 +7,7 @@ const mapLinkHref = (snapshot: Parameters<typeof createLinkMapper>[0]) => {
   return (url: string) => map(url).href;
 };
 import { devStores, isShopifyConfigured, useStoreToken } from "../../shopify/shopifyClient";
+import { storefrontPassword } from "../../shopify/storefrontPassword";
 import { decryptSecret } from "../../security/secretBox";
 import { ensureContactPage, ensureFeaturedCollection } from "../mover/collections";
 
@@ -156,7 +157,7 @@ export const moverStep: PipelineStep = {
       return { outcome: "blocked", reason: `Products and collections are in ${shop}, but the theme failed: ${message}` };
     }
     await live([{ kind: "theme", title: siteTitle }]);
-    const password = process.env.SHOPIFY_DEV_STORE_PASSWORD ?? "";
+    const password = storefrontPassword(shop);
     // Preview: the store opens now; the status page says it is still filling up.
     if (!full) await updateMove(move._id, { shopify: { storeDomain: shop, previewPassword: password, themeId }, previewOpenedAt: new Date() });
 
@@ -206,7 +207,7 @@ export const moverStep: PipelineStep = {
       return { outcome: "done", set: { target: { ...move.target!, themeId }, designNotes: notes } };
     }
 
-    if (!password) notes.push("SHOPIFY_DEV_STORE_PASSWORD is not set: the merchant sees no storefront password.");
+    if (!password) notes.push(`No storefront password set for ${shop} (SHOPIFY_DEV_STORE_PASSWORDS or SHOPIFY_DEV_STORE_PASSWORD): the merchant sees no password.`);
     return {
       outcome: "done",
       set: {
