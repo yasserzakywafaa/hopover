@@ -131,7 +131,7 @@ const TermsAndConditions = () => {
             <ListItem>
               <ListItemText
                 primary="Website"
-                secondary="refers to Hopover, accessible from hopover.vercel.app"
+                secondary="refers to Hopover, accessible from hopover.net"
               />
             </ListItem>
             <ListItem>

@@ -8,7 +8,7 @@ import { ChatCompletionMessageParam } from "openai/resources/chat/completions";
 
 const openRouter = createCoreOpenRouterClient({
   apiKey: CONFIG.OPENROUTER_API_KEY,
-  appUrl: CONFIG.APP_URL || "https://hopover.vercel.app",
+  appUrl: CONFIG.APP_URL || "https://www.hopover.net",
   appTitle: "Hopover",
   defaultMaxTokens: CONFIG.AI_MAX_TOKENS.DEFAULT,
   logger: {

@@ -4,7 +4,7 @@ Hopover moves a Squarespace store to Shopify, **design included**, and shows the
 
 | Part | Stack | Hosting |
 |---|---|---|
-| `web/` | React + Vite + MUI, pre-rendered landing pages | Vercel (`hopover.vercel.app`, root `web/`) |
+| `web/` | React + Vite + MUI, pre-rendered landing pages | Vercel (`www.hopover.net`, root `web/`) |
 | `server/` | Node + Express + TypeScript, MongoDB, Agenda jobs | Railway (`hopover-api`, root `/server`, `server/Dockerfile`) |
 
 Both use `@yasserzakywafaa/*` packages from GitHub Packages: set `GITHUB_PACKAGES_TOKEN`.

@@ -91,8 +91,8 @@ const CONFIG = {
     URL_FETCH: 2000, // URL data fetching
     DEFAULT: 4000, // Default for general content
   },
-  // App Main URL (no custom domain yet: Vercel/Railway URLs)
-  APP_URL: process.env.LOCAL_CLIENT_URL || process.env.APP_URL || "https://hopover.vercel.app",
+  // App Main URL (emails, Stripe/Shopify return links)
+  APP_URL: process.env.LOCAL_CLIENT_URL || process.env.APP_URL || "https://www.hopover.net",
   /** This API's public URL (Shopify downloads the theme ZIP and logo from it). */
   SERVER_URL:
     process.env.LOCAL_SERVER_URL ||

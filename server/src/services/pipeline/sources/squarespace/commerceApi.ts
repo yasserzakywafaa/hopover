@@ -52,7 +52,7 @@ import { originalImageUrl, realAlt } from "./html";
 import { handleFromUrl } from "./products";
 
 export const COMMERCE_API_BASE = "https://api.squarespace.com";
-export const COMMERCE_API_USER_AGENT = "HopoverBot/1.0 (+https://hopover.vercel.app)";
+export const COMMERCE_API_USER_AGENT = "HopoverBot/1.0 (+https://www.hopover.net)";
 
 const PRODUCTS_PATH = "/v2/commerce/products";
 const STORE_PAGES_PATH = "/1.0/commerce/store_pages";

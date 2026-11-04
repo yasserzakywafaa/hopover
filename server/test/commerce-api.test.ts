@@ -54,7 +54,7 @@ test("reads every product across pages with the documented headers", async () =>
   for (const call of api.calls) {
     assert.equal(call.url.origin, "https://api.squarespace.com");
     assert.equal(call.headers.Authorization, "Bearer key_123");
-    assert.equal(call.headers["User-Agent"], "HopoverBot/1.0 (+https://hopover.vercel.app)");
+    assert.equal(call.headers["User-Agent"], "HopoverBot/1.0 (+https://www.hopover.net)");
   }
   assert.ok(progress.some((p) => p.step === "products" && p.read === 5));
   assert.ok(progress.some((p) => p.step === "inventory" && p.read === 4));

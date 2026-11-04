@@ -16,7 +16,7 @@ const { sanitizePrerenderedHtml } = require("./scripts/sanitize-prerender-html.j
 const resolveAppUrl = (env: Record<string, string>): string => {
   const isDev =
     env.REACT_APP_ENV === "local" || env.REACT_APP_ENV === "development";
-  return env.REACT_APP_APP_URL || (isDev ? "http://localhost:1600" : "https://hopover.vercel.app");
+  return env.REACT_APP_APP_URL || (isDev ? "http://localhost:1600" : "https://www.hopover.net");
 };
 
 /** GA4 measurement IDs look like G-ABC123XYZ; placeholders such as G-REPLACE_ME don't. */
@@ -39,24 +39,23 @@ const siteVerificationToken = (value?: string): string | undefined => {
  *   the prerender browser, so the static HTML never carries a second copy, and
  *   page views are sent by the app (send_page_view: false) so /m/ tokens are redacted.
  */
-function seoTagsPlugin(env: Record<string, string>): Plugin {
+function seoTagsPlugin(env: Record<string, string>, siteUrl: string): Plugin {
   const verification = siteVerificationToken(env.REACT_APP_GOOGLE_SITE_VERIFICATION);
-  const gaId = env.REACT_APP_ENV === "production" && isMeasurementId(env.REACT_APP_GOOGLE_ANALYTICS_ID)
-    ? env.REACT_APP_GOOGLE_ANALYTICS_ID
-    : undefined;
-  return {
-    name: "seo-head-tags",
-    transformIndexHtml() {
-      console.log(`[seo] Search Console tag: ${verification ? "on" : "off (no token)"} · GA4: ${gaId ? gaId : "off (no measurement ID or not production)"}`);
-      const tags: { tag: string; attrs?: Record<string, string>; children?: string; injectTo: "head" }[] = [];
-      if (verification)
-        tags.push({ tag: "meta", attrs: { name: "google-site-verification", content: verification }, injectTo: "head" });
-      if (gaId)
-        tags.push({
-          tag: "script",
-          attrs: { nonce: "%NONCE_PLACEHOLDER%" },
-          injectTo: "head",
-          children: `(function () {
+  const gaId =
+    env.REACT_APP_ENV === "production" && isMeasurementId(env.REACT_APP_GOOGLE_ANALYTICS_ID)
+      ? env.REACT_APP_GOOGLE_ANALYTICS_ID
+      : undefined;
+  const origin = siteUrl.replace(/\/$/, "");
+
+  const tags: { tag: string; attrs?: Record<string, string>; children?: string; injectTo: "head" }[] = [];
+  if (verification)
+    tags.push({ tag: "meta", attrs: { name: "google-site-verification", content: verification }, injectTo: "head" });
+  if (gaId)
+    tags.push({
+      tag: "script",
+      attrs: { nonce: "%NONCE_PLACEHOLDER%" },
+      injectTo: "head",
+      children: `(function () {
   if (window.__PRERENDER_INJECTED || document.querySelector("script[data-ga4]")) return;
   var s = document.createElement("script");
   s.async = true;
@@ -68,8 +67,22 @@ function seoTagsPlugin(env: Record<string, string>): Plugin {
   window.gtag("js", new Date());
   window.gtag("config", "${gaId}", { send_page_view: false });
 })();`,
-        });
-      return tags;
+    });
+
+  return {
+    name: "seo-head-tags",
+    transformIndexHtml: {
+      order: "pre",
+      handler(html: string) {
+        console.log(`[seo] Site ${origin} · Search Console tag: ${verification ? "on" : "off (no token)"} · GA4: ${gaId ?? "off (no measurement ID or not production)"}`);
+        // __APP_URL__ in index.html (canonical, og:url/image, JSON-LD) becomes the site origin.
+        return { html: html.replace(/__APP_URL__/g, origin), tags };
+      },
+    },
+    // Same for robots.txt (its Sitemap line).
+    closeBundle() {
+      const robots = path.join(__dirname, "dist", "robots.txt");
+      if (fs.existsSync(robots)) fs.writeFileSync(robots, fs.readFileSync(robots, "utf8").replace(/__APP_URL__/g, origin));
     },
   };
 }
@@ -229,7 +242,7 @@ export default defineConfig(async ({ mode }) => {
       react({
         jsxImportSource: "@emotion/react",
       }),
-      seoTagsPlugin(env),
+      seoTagsPlugin(env, siteUrl),
       seoFilesPlugin(siteUrl),
       prerender({
         staticDir: path.join(__dirname, "dist"),

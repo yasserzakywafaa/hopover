@@ -22,4 +22,4 @@ User-agent: DuckAssistBot
 Disallow: /m/
 Allow: /
 
-Sitemap: https://hopover.vercel.app/sitemap.xml
+Sitemap: __APP_URL__/sitemap.xml

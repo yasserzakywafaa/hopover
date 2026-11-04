@@ -34,7 +34,7 @@ const APP_CONSTANTS = {
     import.meta.env.REACT_APP_APP_URL ||
     (import.meta.env.REACT_APP_ENV === "local"
       ? "http://localhost:1600"
-      : "https://hopover.vercel.app"),
+      : "https://www.hopover.net"),
 };
 
 export default APP_CONSTANTS;
