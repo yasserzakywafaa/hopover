@@ -1,16 +1,14 @@
 /**
- * The storefront password shown to the merchant with their preview link.
- *
- * Each pool store can have its own:
- *   SHOPIFY_DEV_STORE_PASSWORDS="a.myshopify.com=pw-a,b.myshopify.com=pw-b"
- * A store not listed (or listed with a placeholder) falls back to the single
- * SHOPIFY_DEV_STORE_PASSWORD. Passwords must not contain a comma.
+ * Per-store secrets for the preview pool, one entry per store:
+ *   SHOPIFY_DEV_STORE_PASSWORDS="a.myshopify.com=pw-a,b.myshopify.com=pw-b"     (storefront, shown to the merchant)
+ *   SHOPIFY_THEME_ACCESS_PASSWORDS="a.myshopify.com=shptka_…,b.myshopify.com=shptka_…"
+ * Store names match case-insensitively. Passwords must not contain a comma.
  */
 
-/** "REPLACE_ME", "TODO" and empty count as not set, so a placeholder is never shown to a merchant. */
+/** "REPLACE_ME", "TODO" and empty count as not set, so a placeholder is never used. */
 export const isPlaceholderPassword = (value: string | undefined): boolean => {
   const v = value?.trim() ?? "";
-  return !v || /^(replace[_-]?me|todo|changeme|placeholder|xxx+)$/i.test(v);
+  return !v || /^(shptka_)?(replace[_-]?me|todo|changeme|placeholder|xxx+)$/i.test(v);
 };
 
 /** Parses "domain=password,domain=password". Only the first "=" splits, so a password may contain "=". */
@@ -26,9 +24,12 @@ export const parseStorePasswords = (raw: string | undefined): Map<string, string
   return map;
 };
 
-export const storefrontPassword = (shop: string, env: NodeJS.ProcessEnv = process.env): string => {
-  const own = parseStorePasswords(env.SHOPIFY_DEV_STORE_PASSWORDS).get(shop.trim().toLowerCase());
-  if (own) return own;
-  const shared = env.SHOPIFY_DEV_STORE_PASSWORD;
-  return isPlaceholderPassword(shared) ? "" : shared!.trim();
-};
+/** Every store named in a password list, placeholders included (to spot names that match no pool store). */
+export const storesNamedIn = (raw: string | undefined): string[] =>
+  (raw ?? "")
+    .split(",")
+    .map((pair) => pair.slice(0, Math.max(pair.indexOf("="), 0)).trim().toLowerCase())
+    .filter(Boolean);
+
+export const storefrontPassword = (shop: string, env: NodeJS.ProcessEnv = process.env): string =>
+  parseStorePasswords(env.SHOPIFY_DEV_STORE_PASSWORDS).get(shop.trim().toLowerCase()) ?? "";
