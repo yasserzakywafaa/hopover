@@ -8,6 +8,7 @@ const mapLinkHref = (snapshot: Parameters<typeof createLinkMapper>[0]) => {
 };
 import { devStores, isShopifyConfigured, useStoreToken } from "../../shopify/shopifyClient";
 import { storefrontPassword } from "../../shopify/storefrontPassword";
+import { isTransientShopifyError } from "../../shopify/themeCli";
 import { decryptSecret } from "../../security/secretBox";
 import { ensureContactPage, ensureFeaturedCollection } from "../mover/collections";
 
@@ -154,6 +155,8 @@ export const moverStep: PipelineStep = {
       // Products are in; a theme failure (e.g. missing theme-write exemption) needs a person, but keep what worked.
       const message = (error as Error).message;
       log("theme failed", { error: message });
+      // Shopify down for a moment even after the CLI's own retries: let the step retry (same store, idempotent) instead of calling a person.
+      if (isTransientShopifyError(error)) throw error;
       return { outcome: "blocked", reason: `Products and collections are in ${shop}, but the theme failed: ${message}` };
     }
     await live([{ kind: "theme", title: siteTitle }]);

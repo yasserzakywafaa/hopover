@@ -45,6 +45,30 @@ const run = (args: string[], env: Record<string, string>, timeoutMs: number) =>
     );
   });
 
+/**
+ * Shopify's side failing for a moment (502/503/504, 429, a dropped connection):
+ * worth another try. Anything else (bad password, rejected files) is not.
+ */
+export const isTransientShopifyError = (error: unknown): boolean =>
+  /HTTP status (429|5\d\d)|\b(502|503|504) (Bad Gateway|Service Unavailable|Gateway Time-?out)|ECONNRESET|ETIMEDOUT|EAI_AGAIN|socket hang up|network (error|timeout)|Throttled/i.test(
+    (error as Error)?.message ?? String(error),
+  );
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Runs a CLI command, retrying Shopify's transient failures (3 tries: now, +3 s, +10 s). */
+const runWithRetry = async (args: string[], env: Record<string, string>, timeoutMs: number, delays = [3_000, 10_000]) => {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await run(args, env, timeoutMs);
+    } catch (error) {
+      if (attempt >= delays.length || !isTransientShopifyError(error)) throw error;
+      console.log(`shopify ${args.slice(0, 2).join(" ")}: Shopify error, retrying in ${delays[attempt] / 1000}s`, { error: (error as Error).message.slice(0, 200) });
+      await sleep(delays[attempt]);
+    }
+  }
+};
+
 export class ThemePushError extends Error {
   constructor(public readonly fileErrors: string[]) {
     super(`Shopify rejected theme files: ${fileErrors.join(" | ").slice(0, 600)}`);
@@ -101,7 +125,7 @@ export const pushThemeWithCli = async (
     }
 
     const env = { SHOPIFY_CLI_THEME_TOKEN: password, SHOPIFY_FLAG_STORE: shop };
-    const out = await run(["theme", "push", "--path", dir, "--unpublished", "--theme", themeName, "--json"], env, 10 * 60_000);
+    const out = await runWithRetry(["theme", "push", "--path", dir, "--unpublished", "--theme", themeName, "--json"], env, 10 * 60_000);
     const json = parsePushResult(out);
     const id = json?.theme?.id;
     if (!id) throw new Error(`theme push gave no theme id: ${out.slice(0, 300)}`);
@@ -111,7 +135,7 @@ export const pushThemeWithCli = async (
     if (errors.length) throw new ThemePushError(errors.map(([file, list]) => `${file}: ${([] as string[]).concat(list as string[]).join("; ")}`));
 
     // A merchant's own store keeps its live theme: the full move installs ours unpublished.
-    if (publish) await run(["theme", "publish", "--theme", String(id), "--force"], env, 2 * 60_000);
+    if (publish) await runWithRetry(["theme", "publish", "--theme", String(id), "--force"], env, 2 * 60_000);
     return String(id);
   } finally {
     if (beat) clearInterval(beat);
