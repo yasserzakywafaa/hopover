@@ -5,7 +5,8 @@ const getPublicURL = (): string => {
     APP_CONSTANTS;
 
   if (!IS_LOCAL && IS_DEV && !IS_PROD && DEV_API_URL) return DEV_API_URL;
-  if (!IS_LOCAL && !IS_DEV && IS_PROD && PROD_API_URL) return PROD_API_URL;
+  // Production API: REACT_APP_PROD_API_URL if set, else our own domain.
+  if (!IS_LOCAL && !IS_DEV && IS_PROD) return PROD_API_URL || "https://api.hopover.net";
 
   return `http://localhost:${DEV_SERVER_PORT || "16000"}`;
 };

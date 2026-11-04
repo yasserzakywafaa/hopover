@@ -51,10 +51,10 @@ Errors are `{ error: "<code>" }`: `payments_not_configured` (503), `not_ready` (
 ## What you need to set up (owner)
 - **Stripe:** `STRIPE_TEST_SECRET_KEY`, `STRIPE_TEST_PUB_KEY`, `STRIPE_TEST_WEBHOOK_SECRET` (and the
   `LIVE` ones for production) in Railway. Webhook endpoint:
-  `https://hopover-api-production.up.railway.app/api/v1/payments/webhook`, event
+  `https://api.hopover.net/api/v1/payments/webhook`, event
   `checkout.session.completed` (+ `charge.refunded`).
 - **Shopify app:** in the Dev Dashboard, add the redirect URL
-  `https://hopover-api-production.up.railway.app/api/v1/shopify/callback`, set distribution so
+  `https://api.hopover.net/api/v1/shopify/callback`, set distribution so
   merchants can install it (public, unlisted), and request the theme-write exemption (or merchants
   paste a Theme Access password).
 
