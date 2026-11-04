@@ -23,7 +23,7 @@ const getAllowedOrigins = (): string[] => {
     return parse(PUBLIC_URLS_CLIENT_PROD);
   }
 
-  return ["https://hopover.vercel.app"];
+  return ["https://www.hopover.net", "https://hopover.net", "https://hopover.vercel.app"];
 };
 
 const allowedOrigins = getAllowedOrigins();
@@ -54,7 +54,7 @@ const corsConfig = createCors({
 
 /**
  * server-core treats every *.vercel.app origin as a preview, including our
- * production host (hopover.vercel.app). Explicitly allowed origins skip the
+ * old production host (hopover.vercel.app). Explicitly allowed origins skip the
  * preview-secret check; only unlisted preview hosts must send the secret.
  */
 export const verifyPreviewSecret: RequestHandler = (request, response, next) => {

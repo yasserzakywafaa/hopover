@@ -1,5 +1,5 @@
 const _this = this;
-const version = "20261031-102213"; // Increment this on every deploy
+const version = "20261104-163015"; // Increment this on every deploy
 const host = _this.location.origin;
 const CACHE_NAME = `boilerplate-v${version}`;
 const urlsToCache = ["/", "/settings", "/index.html"];
