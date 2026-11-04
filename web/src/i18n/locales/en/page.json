@@ -296,7 +296,9 @@
     "privacyTitle": "Privacy policy",
     "termsPageTitle": "Terms and conditions",
     "termsTitle": "Terms and conditions",
-    "lastUpdated": "Last updated"
+    "lastUpdated": "Last updated",
+    "privacyDescription": "How Hopover collects, uses and protects your data when you preview or move a Squarespace store to Shopify, including analytics and your privacy rights.",
+    "termsDescription": "The terms for using Hopover, the Squarespace to Shopify migration service by Swissli: using the service, your content, liability, governing law and contact."
   },
   "move": {
     "pageTitle": "Your move",
@@ -769,8 +771,8 @@
     "handmade": {
       "name": "Handmade shops",
       "link": "Handmade & crafts",
-      "pageTitle": "Move a handmade Squarespace shop to Shopify, design included",
-      "seoDescription": "Move your handmade or craft shop from Squarespace to Shopify with your design, product photos, variants, reviews and maker story. Free preview in about 5 minutes, from $49.",
+      "pageTitle": "Move a handmade shop from Squarespace to Shopify",
+      "seoDescription": "Move your handmade or craft shop from Squarespace to Shopify with your design, photos, variants, reviews and maker story. Free preview in about 5 minutes.",
       "hero": {
         "label": "Squarespace → Shopify · Handmade",
         "title": "Your handmade shop on Shopify. <accent>Still looks like yours.</accent>",
@@ -816,8 +818,8 @@
     "jewelry": {
       "name": "Jewelry stores",
       "link": "Jewelry",
-      "pageTitle": "Move a jewelry store from Squarespace to Shopify, design included",
-      "seoDescription": "Move your Squarespace jewelry store to Shopify with every product photo, metal and size variants, reviews and SEO redirects. See a free preview in about 5 minutes.",
+      "pageTitle": "Move a jewelry store from Squarespace to Shopify",
+      "seoDescription": "Move your Squarespace jewelry store to Shopify with every photo, metal and size variants, reviews and SEO redirects. Free preview in about 5 minutes.",
       "hero": {
         "label": "Squarespace → Shopify · Jewelry",
         "title": "Move your jewelry store to Shopify. <accent>Every detail stays sharp.</accent>",
@@ -863,8 +865,8 @@
     "clothing": {
       "name": "Clothing brands",
       "link": "Clothing & fashion",
-      "pageTitle": "Move a clothing brand from Squarespace to Shopify, design included",
-      "seoDescription": "Move your Squarespace clothing or fashion store to Shopify with size and colour variants, lookbooks, collections and SEO redirects. Free preview in about 5 minutes.",
+      "pageTitle": "Move a clothing brand from Squarespace to Shopify",
+      "seoDescription": "Move your Squarespace fashion store to Shopify with size and colour variants, lookbooks, collections and SEO redirects. Free preview in about 5 minutes.",
       "hero": {
         "label": "Squarespace → Shopify · Clothing",
         "title": "Your fashion store on Shopify. <accent>Same look, more room to grow.</accent>",
@@ -910,8 +912,8 @@
     "bags": {
       "name": "Bag and accessory brands",
       "link": "Bags & accessories",
-      "pageTitle": "Move a bag or accessories store from Squarespace to Shopify",
-      "seoDescription": "Move your Squarespace bag, leather goods or accessories store to Shopify with your design, colour variants, product galleries and reviews. Free preview in about 5 minutes.",
+      "pageTitle": "Move a bag store from Squarespace to Shopify",
+      "seoDescription": "Move your Squarespace bag or accessories store to Shopify with your design, colour variants, galleries and reviews. Free preview in about 5 minutes.",
       "hero": {
         "label": "Squarespace → Shopify · Bags & accessories",
         "title": "Move your bag and accessories store to Shopify. <accent>Design included.</accent>",
@@ -957,8 +959,8 @@
     "home-decor": {
       "name": "Home decor stores",
       "link": "Home decor",
-      "pageTitle": "Move a home decor store from Squarespace to Shopify, design included",
-      "seoDescription": "Move your Squarespace home decor or interiors store to Shopify with your design, large product photos, room collections and SEO redirects. Free preview in about 5 minutes.",
+      "pageTitle": "Move a home decor shop from Squarespace to Shopify",
+      "seoDescription": "Move your Squarespace home decor store to Shopify with your design, large product photos, room collections and SEO redirects. Free preview in 5 minutes.",
       "hero": {
         "label": "Squarespace → Shopify · Home decor",
         "title": "Move your home decor store to Shopify. <accent>It still feels like home.</accent>",
@@ -1004,8 +1006,8 @@
     "art-prints": {
       "name": "Artists and print shops",
       "link": "Art & prints",
-      "pageTitle": "Move an art or print shop from Squarespace to Shopify, design included",
-      "seoDescription": "Move your Squarespace art, print or photography shop to Shopify with your portfolio design, print size variants, galleries and SEO redirects. Free preview in about 5 minutes.",
+      "pageTitle": "Move an art print shop from Squarespace to Shopify",
+      "seoDescription": "Move your Squarespace art, print or photo shop to Shopify with your portfolio design, size variants, galleries and SEO redirects. Free preview in 5 minutes.",
       "hero": {
         "label": "Squarespace → Shopify · Art & prints",
         "title": "Move your art shop to Shopify. <accent>Your portfolio look comes too.</accent>",
@@ -1051,8 +1053,8 @@
     "beauty": {
       "name": "Beauty and skincare brands",
       "link": "Beauty & skincare",
-      "pageTitle": "Move a beauty or skincare store from Squarespace to Shopify",
-      "seoDescription": "Move your Squarespace beauty, skincare or wellness store to Shopify with your design, product reviews, ingredient details and SEO redirects. Free preview in about 5 minutes.",
+      "pageTitle": "Move a beauty store from Squarespace to Shopify",
+      "seoDescription": "Move your Squarespace beauty or skincare store to Shopify with your design, reviews, ingredient details and SEO redirects. Free preview in about 5 minutes.",
       "hero": {
         "label": "Squarespace → Shopify · Beauty & skincare",
         "title": "Move your skincare brand to Shopify. <accent>Keep the glow, and the reviews.</accent>",
@@ -1098,8 +1100,8 @@
     "ceramics": {
       "name": "Ceramics and pottery studios",
       "link": "Ceramics & pottery",
-      "pageTitle": "Move a ceramics or pottery shop from Squarespace to Shopify",
-      "seoDescription": "Move your Squarespace ceramics or pottery shop to Shopify with your design, product photos, glaze variants and studio pages. Free preview in about 5 minutes, from $49.",
+      "pageTitle": "Move a ceramics shop from Squarespace to Shopify",
+      "seoDescription": "Move your Squarespace ceramics or pottery shop to Shopify with your design, photos, glaze variants and studio pages. Free preview in 5 minutes, from $49.",
       "hero": {
         "label": "Squarespace → Shopify · Ceramics",
         "title": "Move your pottery shop to Shopify. <accent>Shaped just like before.</accent>",

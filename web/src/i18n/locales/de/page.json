@@ -1,7 +1,7 @@
 {
   "features": {
     "pageTitle": "Squarespace zu Shopify umziehen, inklusive Design",
-    "seoDescription": "Ziehen Sie Ihren Squarespace-Shop mit Design, Produkten, Bewertungen, Blog und SEO-Weiterleitungen zu Shopify um. Gratis-Vorschau in etwa 5 Minuten, Fixpreis ab $49.",
+    "seoDescription": "Ihr Squarespace-Shop zu Shopify: mit Design, Produkten, Bewertungen, Blog und SEO-Weiterleitungen. Gratis-Vorschau in etwa 5 Minuten, Fixpreis ab $49.",
     "hero": {
       "label": "Squarespace → Shopify",
       "title": "Ihr Squarespace-Shop auf Shopify. <accent>Ihr Design kommt mit.</accent>",
@@ -274,7 +274,7 @@
     "breadcrumbPricing": "Preise"
   },
   "contact": {
-    "pageTitle": "Kontakt",
+    "pageTitle": "Kontakt zum Squarespace-zu-Shopify-Team",
     "label": "Kontakt",
     "title": "Sprechen Sie mit einer Person",
     "subtitle": "Fragen zu Ihrem Shop, eine Offerte für einen grossen Shop oder etwas anderes. Wir antworten innerhalb eines Arbeitstags.",
@@ -296,7 +296,9 @@
     "privacyTitle": "Datenschutzerklärung",
     "termsPageTitle": "AGB",
     "termsTitle": "Allgemeine Geschäftsbedingungen",
-    "lastUpdated": "Zuletzt aktualisiert"
+    "lastUpdated": "Zuletzt aktualisiert",
+    "privacyDescription": "Wie Hopover Ihre Daten erhebt, nutzt und schützt, wenn Sie einen Squarespace-Shop zu Shopify umziehen, inklusive Analyse und Ihrer Datenschutzrechte.",
+    "termsDescription": "Die Nutzungsbedingungen von Hopover, dem Umzugsservice von Squarespace zu Shopify von Swissli: Nutzung, Ihre Inhalte, Haftung, anwendbares Recht und Kontakt."
   },
   "move": {
     "pageTitle": "Dein Umzug",
@@ -769,8 +771,8 @@
     "handmade": {
       "name": "Handmade-Shops",
       "link": "Handmade & Kunsthandwerk",
-      "pageTitle": "Handmade-Shop von Squarespace zu Shopify umziehen, mit Design",
-      "seoDescription": "Ziehen Sie Ihren Handmade- oder Kunsthandwerk-Shop von Squarespace zu Shopify um: mit Design, Produktfotos, Varianten, Bewertungen und Ihrer Geschichte. Gratis-Vorschau in etwa 5 Minuten, ab $49.",
+      "pageTitle": "Squarespace zu Shopify: Handmade-Shop umziehen",
+      "seoDescription": "Ihr Handmade-Shop von Squarespace zu Shopify: mit Design, Produktfotos, Varianten, Bewertungen und Ihrer Geschichte. Gratis-Vorschau in etwa 5 Minuten.",
       "hero": {
         "label": "Squarespace → Shopify · Handmade",
         "title": "Ihr Handmade-Shop auf Shopify. <accent>Sieht immer noch aus wie Ihrer.</accent>",
@@ -816,8 +818,8 @@
     "jewelry": {
       "name": "Schmuck-Shops",
       "link": "Schmuck",
-      "pageTitle": "Schmuck-Shop von Squarespace zu Shopify umziehen, mit Design",
-      "seoDescription": "Ziehen Sie Ihren Squarespace-Schmuckshop zu Shopify um: jedes Produktfoto, Metall- und Grössenvarianten, Bewertungen und SEO-Weiterleitungen. Gratis-Vorschau in etwa 5 Minuten.",
+      "pageTitle": "Squarespace zu Shopify: Schmuck-Shop umziehen",
+      "seoDescription": "Ihr Schmuckshop von Squarespace zu Shopify: jedes Produktfoto, Metall- und Grössenvarianten, Bewertungen und SEO-Weiterleitungen. Gratis-Vorschau in 5 Minuten.",
       "hero": {
         "label": "Squarespace → Shopify · Schmuck",
         "title": "Ihr Schmuck-Shop auf Shopify. <accent>Jedes Detail bleibt scharf.</accent>",
@@ -863,8 +865,8 @@
     "clothing": {
       "name": "Modelabels",
       "link": "Mode & Bekleidung",
-      "pageTitle": "Modelabel von Squarespace zu Shopify umziehen, mit Design",
-      "seoDescription": "Ziehen Sie Ihren Squarespace-Modeshop zu Shopify um: Grössen- und Farbvarianten, Lookbooks, Kollektionen und SEO-Weiterleitungen. Gratis-Vorschau in etwa 5 Minuten.",
+      "pageTitle": "Squarespace zu Shopify: Modelabel umziehen",
+      "seoDescription": "Ihr Modeshop von Squarespace zu Shopify: Grössen- und Farbvarianten, Lookbooks, Kollektionen und SEO-Weiterleitungen. Gratis-Vorschau in etwa 5 Minuten.",
       "hero": {
         "label": "Squarespace → Shopify · Mode",
         "title": "Ihr Modeshop auf Shopify. <accent>Gleicher Look, mehr Raum zum Wachsen.</accent>",
@@ -910,8 +912,8 @@
     "bags": {
       "name": "Taschen- und Accessoire-Marken",
       "link": "Taschen & Accessoires",
-      "pageTitle": "Taschen- oder Accessoire-Shop von Squarespace zu Shopify umziehen",
-      "seoDescription": "Ziehen Sie Ihren Squarespace-Shop für Taschen, Lederwaren oder Accessoires zu Shopify um: mit Design, Farbvarianten, Produktgalerien und Bewertungen. Gratis-Vorschau in etwa 5 Minuten.",
+      "pageTitle": "Squarespace zu Shopify: Taschen-Shop umziehen",
+      "seoDescription": "Ihr Shop für Taschen oder Accessoires von Squarespace zu Shopify: mit Design, Farbvarianten, Galerien und Bewertungen. Gratis-Vorschau in etwa 5 Minuten.",
       "hero": {
         "label": "Squarespace → Shopify · Taschen & Accessoires",
         "title": "Ihr Taschen- und Accessoire-Shop auf Shopify. <accent>Design inklusive.</accent>",
@@ -957,8 +959,8 @@
     "home-decor": {
       "name": "Wohnaccessoire-Shops",
       "link": "Wohnen & Deko",
-      "pageTitle": "Wohn- und Deko-Shop von Squarespace zu Shopify umziehen, mit Design",
-      "seoDescription": "Ziehen Sie Ihren Squarespace-Shop für Wohnaccessoires oder Interior zu Shopify um: mit Design, grossen Produktfotos, Raum-Kollektionen und SEO-Weiterleitungen. Gratis-Vorschau in etwa 5 Minuten.",
+      "pageTitle": "Squarespace zu Shopify: Deko-Shop umziehen",
+      "seoDescription": "Ihr Wohn- und Deko-Shop von Squarespace zu Shopify: mit Design, grossen Produktfotos, Raum-Kollektionen und SEO-Weiterleitungen. Gratis-Vorschau in 5 Minuten.",
       "hero": {
         "label": "Squarespace → Shopify · Wohnen & Deko",
         "title": "Ihr Deko-Shop auf Shopify. <accent>Fühlt sich immer noch wie zu Hause an.</accent>",
@@ -1004,8 +1006,8 @@
     "art-prints": {
       "name": "Kunstschaffende und Print-Shops",
       "link": "Kunst & Prints",
-      "pageTitle": "Kunst- oder Print-Shop von Squarespace zu Shopify umziehen, mit Design",
-      "seoDescription": "Ziehen Sie Ihren Squarespace-Shop für Kunst, Prints oder Fotografie zu Shopify um: Portfolio-Design, Formatvarianten, Galerien und SEO-Weiterleitungen. Gratis-Vorschau in etwa 5 Minuten.",
+      "pageTitle": "Squarespace zu Shopify: Kunst-Shop umziehen",
+      "seoDescription": "Ihr Kunst-, Print- oder Foto-Shop von Squarespace zu Shopify: Portfolio-Design, Formatvarianten, Galerien und SEO-Weiterleitungen. Gratis-Vorschau in 5 Minuten.",
       "hero": {
         "label": "Squarespace → Shopify · Kunst & Prints",
         "title": "Ihr Kunst-Shop auf Shopify. <accent>Ihr Portfolio-Look kommt mit.</accent>",
@@ -1051,8 +1053,8 @@
     "beauty": {
       "name": "Beauty- und Skincare-Marken",
       "link": "Beauty & Skincare",
-      "pageTitle": "Beauty- oder Skincare-Shop von Squarespace zu Shopify umziehen",
-      "seoDescription": "Ziehen Sie Ihren Squarespace-Shop für Beauty, Skincare oder Wellness zu Shopify um: mit Design, Produktbewertungen, Inhaltsstoffen und SEO-Weiterleitungen. Gratis-Vorschau in etwa 5 Minuten.",
+      "pageTitle": "Squarespace zu Shopify: Beauty-Shop umziehen",
+      "seoDescription": "Ihr Beauty- oder Skincare-Shop von Squarespace zu Shopify: mit Design, Bewertungen, Inhaltsstoffen und SEO-Weiterleitungen. Gratis-Vorschau in etwa 5 Minuten.",
       "hero": {
         "label": "Squarespace → Shopify · Beauty & Skincare",
         "title": "Ihre Skincare-Marke auf Shopify. <accent>Mit Glow und mit Bewertungen.</accent>",
@@ -1098,8 +1100,8 @@
     "ceramics": {
       "name": "Keramik- und Töpferateliers",
       "link": "Keramik & Töpferei",
-      "pageTitle": "Keramik- oder Töpfer-Shop von Squarespace zu Shopify umziehen",
-      "seoDescription": "Ziehen Sie Ihren Squarespace-Shop für Keramik oder Töpferei zu Shopify um: mit Design, Produktfotos, Glasurvarianten und Atelierseiten. Gratis-Vorschau in etwa 5 Minuten, ab $49.",
+      "pageTitle": "Squarespace zu Shopify: Keramik-Shop umziehen",
+      "seoDescription": "Ihr Keramik- oder Töpfer-Shop von Squarespace zu Shopify: mit Design, Produktfotos, Glasurvarianten und Atelierseiten. Gratis-Vorschau in 5 Minuten, ab $49.",
       "hero": {
         "label": "Squarespace → Shopify · Keramik",
         "title": "Ihr Keramik-Shop auf Shopify. <accent>In Form wie zuvor.</accent>",

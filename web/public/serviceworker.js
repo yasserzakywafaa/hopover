@@ -1,8 +1,9 @@
 const _this = this;
 const version = "20261104-163015"; // Increment this on every deploy
 const host = _this.location.origin;
-const CACHE_NAME = `boilerplate-v${version}`;
-const urlsToCache = ["/", "/settings", "/index.html"];
+const CACHE_NAME = `hopover-v${version}`;
+// "/" and /index.html redirect to a locale (vercel.json), so precache the English home.
+const urlsToCache = ["/en"];
 
 // Install service worker
 const onInstall = (event) => {
@@ -32,7 +33,12 @@ const onFetch = (event) => {
   const { url, method } = event.request;
 
   // Only handle GET requests for same-origin requests
-  if (method !== "GET" || !url.includes(host)) {
+  if (method !== "GET" || !url.startsWith(host)) {
+    return;
+  }
+
+  // Private move links (/m/:token) are never cached: they hold a merchant's preview.
+  if (new URL(url).pathname.startsWith("/m/")) {
     return;
   }
 
@@ -43,11 +49,13 @@ const onFetch = (event) => {
     event.respondWith(
       fetch(event.request)
         .then((networkResponse) => {
-          // Clone and cache the response
-          const cacheCopy = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, cacheCopy);
-          });
+          // Cache real pages only: never a 404 or a redirect.
+          if (networkResponse.ok && !networkResponse.redirected) {
+            const cacheCopy = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(event.request, cacheCopy);
+            });
+          }
           return networkResponse;
         })
         .catch(() => {
@@ -71,10 +79,12 @@ const onFetch = (event) => {
     event.respondWith(
       fetch(event.request)
         .then((networkResponse) => {
-          const cacheCopy = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, cacheCopy);
-          });
+          if (networkResponse.ok) {
+            const cacheCopy = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(event.request, cacheCopy);
+            });
+          }
           return networkResponse;
         })
         .catch(() => {

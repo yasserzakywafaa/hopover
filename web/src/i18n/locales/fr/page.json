@@ -1,7 +1,7 @@
 {
   "features": {
     "pageTitle": "Migrer de Squarespace à Shopify, design compris",
-    "seoDescription": "Migrez votre boutique Squarespace vers Shopify avec votre design, vos produits, avis, blog et redirections SEO. Aperçu gratuit en 5 minutes environ, prix fixe dès 49 $.",
+    "seoDescription": "Migrez votre boutique Squarespace vers Shopify avec votre design, produits, avis, blog et redirections SEO. Aperçu gratuit en 5 minutes, prix fixe dès 49 $.",
     "hero": {
       "label": "Squarespace → Shopify",
       "title": "Votre boutique Squarespace sur Shopify. <accent>Votre design suit.</accent>",
@@ -274,7 +274,7 @@
     "breadcrumbPricing": "Tarifs"
   },
   "contact": {
-    "pageTitle": "Contact",
+    "pageTitle": "Contacter l'équipe Squarespace vers Shopify",
     "label": "Contact",
     "title": "Parlez à une personne",
     "subtitle": "Une question sur votre boutique, un devis pour une grande boutique ou autre chose. Nous répondons sous un jour ouvré.",
@@ -296,7 +296,9 @@
     "privacyTitle": "Politique de confidentialité",
     "termsPageTitle": "Conditions générales",
     "termsTitle": "Conditions générales",
-    "lastUpdated": "Dernière mise à jour"
+    "lastUpdated": "Dernière mise à jour",
+    "privacyDescription": "Comment Hopover collecte, utilise et protège vos données lors de la migration d'une boutique Squarespace vers Shopify, y compris l'analyse et vos droits.",
+    "termsDescription": "Les conditions d'utilisation de Hopover, le service de migration Squarespace vers Shopify de Swissli : usage, vos contenus, responsabilité, droit applicable."
   },
   "move": {
     "pageTitle": "Votre migration",
@@ -769,8 +771,8 @@
     "handmade": {
       "name": "Boutiques artisanales",
       "link": "Fait main & artisanat",
-      "pageTitle": "Migrer une boutique artisanale de Squarespace vers Shopify, design inclus",
-      "seoDescription": "Migrez votre boutique fait main ou artisanale de Squarespace vers Shopify avec votre design, vos photos, variantes, avis et votre histoire. Aperçu gratuit en 5 minutes environ, dès 49 $.",
+      "pageTitle": "Boutique artisanale : Squarespace vers Shopify",
+      "seoDescription": "Migrez votre boutique artisanale de Squarespace vers Shopify avec votre design, vos photos, variantes, avis et votre histoire. Aperçu gratuit en 5 minutes.",
       "hero": {
         "label": "Squarespace → Shopify · Fait main",
         "title": "Votre boutique artisanale sur Shopify. <accent>Toujours à votre image.</accent>",
@@ -816,8 +818,8 @@
     "jewelry": {
       "name": "Bijouteries en ligne",
       "link": "Bijoux",
-      "pageTitle": "Migrer une boutique de bijoux de Squarespace vers Shopify, design inclus",
-      "seoDescription": "Migrez votre boutique de bijoux Squarespace vers Shopify avec chaque photo, variantes de métal et de taille, avis et redirections SEO. Aperçu gratuit en 5 minutes environ.",
+      "pageTitle": "Boutique de bijoux : Squarespace vers Shopify",
+      "seoDescription": "Migrez votre boutique de bijoux Squarespace vers Shopify avec chaque photo, variantes de métal et de taille, avis et redirections SEO. Aperçu gratuit.",
       "hero": {
         "label": "Squarespace → Shopify · Bijoux",
         "title": "Votre boutique de bijoux sur Shopify. <accent>Chaque détail reste net.</accent>",
@@ -863,8 +865,8 @@
     "clothing": {
       "name": "Marques de mode",
       "link": "Mode & vêtements",
-      "pageTitle": "Migrer une marque de mode de Squarespace vers Shopify, design inclus",
-      "seoDescription": "Migrez votre boutique de mode Squarespace vers Shopify avec variantes de taille et de couleur, lookbooks, collections et redirections SEO. Aperçu gratuit en 5 minutes environ.",
+      "pageTitle": "Marque de mode : Squarespace vers Shopify",
+      "seoDescription": "Migrez votre boutique de mode Squarespace vers Shopify avec tailles et couleurs, lookbooks, collections et redirections SEO. Aperçu gratuit en 5 minutes.",
       "hero": {
         "label": "Squarespace → Shopify · Mode",
         "title": "Votre boutique de mode sur Shopify. <accent>Même style, plus de place pour grandir.</accent>",
@@ -910,8 +912,8 @@
     "bags": {
       "name": "Marques de sacs et d'accessoires",
       "link": "Sacs & accessoires",
-      "pageTitle": "Migrer une boutique de sacs ou d'accessoires de Squarespace vers Shopify",
-      "seoDescription": "Migrez votre boutique Squarespace de sacs, maroquinerie ou accessoires vers Shopify avec votre design, variantes de couleur, galeries produit et avis. Aperçu gratuit en 5 minutes environ.",
+      "pageTitle": "Boutique de sacs : Squarespace vers Shopify",
+      "seoDescription": "Migrez votre boutique de sacs ou d'accessoires Squarespace vers Shopify avec votre design, couleurs, galeries et avis. Aperçu gratuit en 5 minutes environ.",
       "hero": {
         "label": "Squarespace → Shopify · Sacs & accessoires",
         "title": "Votre boutique de sacs et d'accessoires sur Shopify. <accent>Design inclus.</accent>",
@@ -957,8 +959,8 @@
     "home-decor": {
       "name": "Boutiques de décoration",
       "link": "Décoration",
-      "pageTitle": "Migrer une boutique de décoration de Squarespace vers Shopify, design inclus",
-      "seoDescription": "Migrez votre boutique Squarespace de décoration ou d'intérieur vers Shopify avec votre design, de grandes photos, des collections par pièce et des redirections SEO. Aperçu gratuit en 5 minutes environ.",
+      "pageTitle": "Boutique déco : Squarespace vers Shopify",
+      "seoDescription": "Migrez votre boutique de décoration Squarespace vers Shopify avec votre design, de grandes photos, collections par pièce et redirections SEO. Aperçu gratuit.",
       "hero": {
         "label": "Squarespace → Shopify · Décoration",
         "title": "Votre boutique déco sur Shopify. <accent>On s'y sent toujours chez soi.</accent>",
@@ -1004,8 +1006,8 @@
     "art-prints": {
       "name": "Artistes et boutiques de tirages",
       "link": "Art & tirages",
-      "pageTitle": "Migrer une boutique d'art ou de tirages de Squarespace vers Shopify",
-      "seoDescription": "Migrez votre boutique Squarespace d'art, de tirages ou de photographie vers Shopify avec votre design de portfolio, variantes de format, galeries et redirections SEO. Aperçu gratuit en 5 minutes environ.",
+      "pageTitle": "Boutique d'art : Squarespace vers Shopify",
+      "seoDescription": "Migrez votre boutique d'art, de tirages ou de photo Squarespace vers Shopify avec votre portfolio, formats, galeries et redirections SEO. Aperçu gratuit.",
       "hero": {
         "label": "Squarespace → Shopify · Art & tirages",
         "title": "Votre boutique d'art sur Shopify. <accent>Le style de votre portfolio suit.</accent>",
@@ -1051,8 +1053,8 @@
     "beauty": {
       "name": "Marques de beauté et de soins",
       "link": "Beauté & soins",
-      "pageTitle": "Migrer une boutique beauté ou soins de Squarespace vers Shopify",
-      "seoDescription": "Migrez votre boutique Squarespace de beauté, soins ou bien-être vers Shopify avec votre design, les avis produits, les ingrédients et les redirections SEO. Aperçu gratuit en 5 minutes environ.",
+      "pageTitle": "Boutique beauté : Squarespace vers Shopify",
+      "seoDescription": "Migrez votre boutique beauté ou soins Squarespace vers Shopify avec votre design, avis, ingrédients et redirections SEO. Aperçu gratuit en 5 minutes.",
       "hero": {
         "label": "Squarespace → Shopify · Beauté & soins",
         "title": "Votre marque de soins sur Shopify. <accent>Gardez l'éclat, et les avis.</accent>",
@@ -1098,8 +1100,8 @@
     "ceramics": {
       "name": "Ateliers de céramique et de poterie",
       "link": "Céramique & poterie",
-      "pageTitle": "Migrer une boutique de céramique ou de poterie de Squarespace vers Shopify",
-      "seoDescription": "Migrez votre boutique Squarespace de céramique ou de poterie vers Shopify avec votre design, vos photos, variantes d'émail et pages d'atelier. Aperçu gratuit en 5 minutes environ, dès 49 $.",
+      "pageTitle": "Boutique de céramique : Squarespace vers Shopify",
+      "seoDescription": "Migrez votre boutique de céramique ou de poterie Squarespace vers Shopify avec votre design, photos, émaux et pages d'atelier. Aperçu gratuit, dès 49 $.",
       "hero": {
         "label": "Squarespace → Shopify · Céramique",
         "title": "Votre boutique de poterie sur Shopify. <accent>Façonnée comme avant.</accent>",

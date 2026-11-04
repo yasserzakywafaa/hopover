@@ -2,11 +2,36 @@
   "outputDirectory": "dist",
   "routes": [
     {
-      "src": "/(pricing|contact|privacy-policy|terms-and-conditions)/?",
+      "src": "/(.*)",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "X-Frame-Options": "DENY",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(self \"https://js.stripe.com\")"
+      },
+      "continue": true
+    },
+    { "src": "^/(?:(.*)/)?index\\.html$", "status": 308, "headers": { "Location": "/$1" } },
+    { "src": "^/(.+)/$", "status": 308, "headers": { "Location": "/$1" } },
+    {
+      "src": "^/$",
+      "has": [{ "type": "header", "key": "accept-language", "value": "^\\s*de" }],
+      "status": 307,
+      "headers": { "Location": "/de", "Vary": "Accept-Language" }
+    },
+    {
+      "src": "^/$",
+      "has": [{ "type": "header", "key": "accept-language", "value": "^\\s*fr" }],
+      "status": 307,
+      "headers": { "Location": "/fr", "Vary": "Accept-Language" }
+    },
+    { "src": "^/$", "status": 307, "headers": { "Location": "/en", "Vary": "Accept-Language" } },
+    {
+      "src": "/(pricing|contact|privacy-policy|terms-and-conditions)",
       "status": 308,
       "headers": { "Location": "/en/$1" }
     },
-    { "src": "/how-it-works/?", "status": 308, "headers": { "Location": "/en" } },
+    { "src": "/how-it-works", "status": 308, "headers": { "Location": "/en" } },
     {
       "src": "/assets/(.*)",
       "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
@@ -24,6 +49,7 @@
     },
     { "handle": "filesystem" },
     { "src": "/assets/(.*)", "status": 404 },
-    { "src": "/(.*)", "dest": "/index.html" }
+    { "src": "^/m/[^/]+$", "dest": "/index.html" },
+    { "src": "/(.*)", "dest": "/index.html", "status": 404, "headers": { "X-Robots-Tag": "noindex" } }
   ]
 }
