@@ -9,6 +9,7 @@ import {
 } from "@mui/material";
 import { createWebPageSchema, useSchemaOrg } from "src/shared/utils/schemaOrg";
 
+import APP_CONSTANTS from "src/application/shared/app_constants";
 import Page from "src/components/shared/Page/Page";
 import { routes } from "src/application/routes";
 import { useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
@@ -52,9 +53,10 @@ const TermsAndConditions = () => {
       className="terms-and-conditions-page"
       isLoading={false}
       noIndex
+      seo={{ description: t("legal.termsDescription"), segment: routes.termsAndConditions }}
     >
       <Container sx={{ mt: 3 }}>
-        <Typography variant="h4" gutterBottom>
+        <Typography variant="h4" component="h1" gutterBottom>
           {t("legal.termsTitle")}
         </Typography>
         <Typography variant="subtitle1" gutterBottom color="primary">
@@ -517,7 +519,7 @@ const TermsAndConditions = () => {
                     href={localizedPath(routes.contact)}
                     onClick={handleLinkClick(localizedPath(routes.contact))}
                   >
-                    {`${window.location.origin}/contact`}
+                    {`${APP_CONSTANTS.APP_URL}${localizedPath(routes.contact)}`}
                   </Link>
                 }
               />

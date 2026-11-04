@@ -17,11 +17,11 @@ export const createContactPageSchema = (
     "@type": "ContactPage",
     name: "Contact Us",
     description:
-      "Get in touch with Metriz team. We're here to help you with any questions about our AI-powered project creation platform.",
+      "Get in touch with the Hopover team. We're here to help with any question about moving your Squarespace store to Shopify.",
     url: contactUrl,
     mainEntity: {
       "@type": "Organization",
-      name: "Metriz",
+      name: "Hopover",
       url: getAbsoluteUrl(""),
     },
   };

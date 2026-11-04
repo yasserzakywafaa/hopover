@@ -11,6 +11,7 @@ import {
 } from "@mui/material";
 import { createWebPageSchema, useSchemaOrg } from "src/shared/utils/schemaOrg";
 
+import APP_CONSTANTS from "src/application/shared/app_constants";
 import Page from "src/components/shared/Page/Page";
 import { routes } from "src/application/routes";
 import { useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
@@ -41,7 +42,7 @@ const PrivacyPolicyPage = () => {
       "Privacy Policy",
       "This Privacy Policy describes Our policies and procedures on the collection, use, and disclosure of your information when you use the Service and tells you about your privacy rights and how the law protects you.",
       localizedPath(routes.privacyPolicy),
-      new Date("01/07/2024"),
+      new Date("2026-11-04"),
     );
   }, [localizedPath]);
 
@@ -54,15 +55,16 @@ const PrivacyPolicyPage = () => {
       className="privacy-policy-page"
       isLoading={false}
       noIndex
+      seo={{ description: t("legal.privacyDescription"), segment: routes.privacyPolicy }}
     >
       <Container sx={{ mt: 3 }}>
-        <Typography variant="h4" gutterBottom>
+        <Typography variant="h4" component="h1" gutterBottom>
           {t("legal.privacyTitle")}
         </Typography>
         <Typography variant="subtitle1" color="primary" gutterBottom>
           {t("legal.lastUpdated")}{" "}
           <span className="bold">
-            {formatLocalizedDate(new Date("01/07/2024"), locale, {
+            {formatLocalizedDate(new Date("2026-11-04"), locale, {
               dateStyle: "short",
             })}
           </span>
@@ -164,7 +166,7 @@ const PrivacyPolicyPage = () => {
                     href={localizedPath(routes.features)}
                     onClick={handleLinkClick(localizedPath(routes.features))}
                   >
-                    {window.location.origin}
+                    {APP_CONSTANTS.APP_URL}
                   </Link>
                 }
               />
@@ -260,6 +262,26 @@ const PrivacyPolicyPage = () => {
             remain on your personal computer or mobile device when you go
             offline, while Session Cookies are deleted as soon as you close your
             web browser.
+          </Typography>
+
+          <Typography variant="subtitle1">Analytics</Typography>
+          <Typography>
+            We use Google Analytics 4 (Google Ireland Limited) to understand
+            which pages help visitors and where they drop off, for example
+            whether a visitor opened a page, filled in the form or started a
+            preview. We do not use advertising features, and advertising
+            storage is always switched off. In the EEA, the United Kingdom and
+            Switzerland, analytics only runs after you press Accept on the
+            cookie banner; if you press Decline, no analytics cookies are set.
+            You can change your choice at any time by clearing this site's
+            data in your browser. Private preview links are reported to
+            analytics without their secret part.
+          </Typography>
+
+          <Typography variant="subtitle1">Contact Us</Typography>
+          <Typography>
+            If you have any questions about this Privacy Policy, please use the
+            contact form on our Contact page.
           </Typography>
         </Box>
       </Container>
