@@ -149,3 +149,10 @@ test("checks: hero and products are left out when the source has none", () => {
   assert.equal(keys.includes("products"), false);
   assert.equal(keys.includes("buttons"), false);
 });
+
+test("withTimeout passes a fast result through and rejects a hung one by name", async () => {
+  const { withTimeout } = await import("../src/services/pipeline/checker/afterScreens");
+  assert.equal(await withTimeout(Promise.resolve("ok"), 1000, "fast"), "ok");
+  await assert.rejects(withTimeout(new Promise(() => undefined), 20, "shopify home (desktop)"), /shopify home \(desktop\) timed out/);
+  await assert.rejects(withTimeout(Promise.reject(new Error("boom")), 1000, "x"), /boom/);
+});

@@ -81,6 +81,28 @@ export const stillPage = async (page: Page) => {
   await page.waitForTimeout(400);
 };
 
+/** Hard limit for one Shopify page (open, settle, read, screenshot, upload). */
+export const PAGE_TIMEOUT_MS = 120_000;
+
+/**
+ * Rejects when `work` takes longer than `ms`. Playwright's evaluate() and a
+ * stuck browser have no timeout of their own, so without this a hang leaves
+ * the step silent until its job lock expires (and the retry hangs too).
+ */
+export const withTimeout = async <T>(work: Promise<T>, ms: number, what: string): Promise<T> => {
+  let timer: NodeJS.Timeout | undefined;
+  try {
+    return await Promise.race([
+      work,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error(`${what} timed out after ${Math.round(ms / 1000)}s`)), ms);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+};
+
 /** Dev and client-transfer stores sit behind a storefront password: enter it once per context. */
 export const unlockStorefront = async (context: BrowserContext, origin: string, password: string) => {
   const page = await context.newPage();
@@ -115,35 +137,53 @@ export const captureAfterScreens = async (
   onPage?: (done: number) => void | Promise<void>,
 ): Promise<AfterCapture> => {
   const origin = `https://${storeDomain}`;
-  const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+  log("opening the shopify preview", { pages: Object.keys(paths).length });
+  const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-dev-shm-usage"], timeout: 60_000 });
   try {
     const desktop = await browser.newContext({ viewport: DESKTOP, userAgent: browserUserAgent(false) });
     const mobile = await browser.newContext({ viewport: MOBILE, userAgent: browserUserAgent(true), isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
-    for (const context of [desktop, mobile]) await unlockStorefront(context, origin, password);
+    for (const context of [desktop, mobile]) await withTimeout(unlockStorefront(context, origin, password), 60_000, "storefront unlock");
 
     const roles: string[] = [];
     const facts: Record<string, StorefrontFacts> = {};
     for (const [role, path] of Object.entries(paths)) {
+      let captured = 0;
       for (const [device, context] of [["desktop", desktop], ["mobile", mobile]] as const) {
         const page = await context.newPage();
-        await openStorefront(page, `${origin}${path}`, log);
-        await stillPage(page);
-        if (device === "desktop") {
-          facts[role] = await inspectStorefront(page).catch((error) => {
-            log(`could not read shopify ${role}`, { error: String(error) });
-            return undefined as unknown as StorefrontFacts;
-          });
-          if (!facts[role]) delete facts[role];
+        try {
+          await withTimeout(
+            (async () => {
+              await openStorefront(page, `${origin}${path}`, log);
+              await stillPage(page);
+              if (device === "desktop") {
+                facts[role] = await inspectStorefront(page).catch((error) => {
+                  log(`could not read shopify ${role}`, { error: String(error) });
+                  return undefined as unknown as StorefrontFacts;
+                });
+                if (!facts[role]) delete facts[role];
+              }
+              await putObject(afterScreenKey(storagePrefix, role, device), await screenshot(page, MAX_SHOT_HEIGHT[device]), "image/jpeg");
+            })(),
+            PAGE_TIMEOUT_MS,
+            `shopify ${role} (${device})`,
+          );
+          captured++;
+        } catch (error) {
+          // One slow page must not stall the preview: skip it, keep the rest.
+          log(`skipped shopify ${role} (${device})`, { error: String(error) });
+        } finally {
+          await withTimeout(page.close(), 15_000, "page close").catch(() => undefined);
         }
-        await putObject(afterScreenKey(storagePrefix, role, device), await screenshot(page, MAX_SHOT_HEIGHT[device]), "image/jpeg");
-        await page.close();
       }
-      roles.push(role);
-      log(`captured shopify ${role}`);
+      // The before/after slider needs both widths of a page.
+      if (captured === 2) {
+        roles.push(role);
+        log(`captured shopify ${role}`);
+      }
       await onPage?.(roles.length);
     }
     return { roles, facts };
   } finally {
-    await browser.close();
+    await withTimeout(browser.close(), 15_000, "browser close").catch(() => undefined);
   }
 };
