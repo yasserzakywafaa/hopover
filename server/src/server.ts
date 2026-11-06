@@ -13,6 +13,7 @@ import cookieParser from "cookie-parser";
 import handleCorsConfig from "./cors-config";
 import helmet from "helmet";
 import movesRoutes from "./routes/movesRoutes";
+import blogRoutes from "./routes/blogRoutes";
 import paymentsRoutes from "./routes/paymentsRoutes";
 import END_POINTS from "./models/endpoints";
 import { stripeWebhookHandler } from "./controllers/PaidMoveController";
@@ -106,6 +107,7 @@ expressApp.use(assetsRoutes);
 expressApp.use(contactRoutes);
 expressApp.use(paymentsRoutes);
 expressApp.use(movesRoutes);
+expressApp.use(blogRoutes);
 // MCP connector for AI tools (Claude, ChatGPT…): publish blog posts. Keys in MCP_KEYS.
 expressApp.use(createMcpRouter({ name: "hopover", version: "1.0.0", keys: CONFIG.MCP_KEYS, registerTools: registerBlogTools }));
 

@@ -42,6 +42,7 @@ const Footer = () => {
     {
       title: t("footer.company"),
       links: [
+        { label: t("nav.blog"), href: localizedPath(routes.blog), segment: routes.blog },
         { label: t("nav.contact"), href: localizedPath(routes.contact), segment: routes.contact },
         { label: t("footer.privacyPolicy"), href: localizedPath(routes.privacyPolicy), segment: routes.privacyPolicy },
         { label: t("footer.termsAndConditions"), href: localizedPath(routes.termsAndConditions), segment: routes.termsAndConditions },
