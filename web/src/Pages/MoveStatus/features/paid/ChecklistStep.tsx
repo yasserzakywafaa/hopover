@@ -12,14 +12,7 @@ interface ChecklistStepProps {
 }
 
 /** One row of the numbered checklist: marker, title, short body, then the step's controls. */
-const ChecklistStep = ({
-  index,
-  state,
-  title,
-  tag,
-  body,
-  children,
-}: ChecklistStepProps) => (
+const ChecklistStep = ({ index, state, title, tag, body, children }: ChecklistStepProps) => (
   <Box
     component="li"
     aria-current={state === "next" ? "step" : undefined}
@@ -34,28 +27,12 @@ const ChecklistStep = ({
   >
     <StepMarker state={state} index={index} />
     <Box sx={{ minWidth: 0 }}>
-      <Box
-        sx={{
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "baseline",
-          columnGap: 1.5,
-          rowGap: 0.5,
-          minHeight: 32,
-          alignContent: "center",
-        }}
-      >
+      <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", columnGap: 1.5, rowGap: 0.5, minHeight: 32, alignContent: "center" }}>
         <Typography variant="h5" component="h3" sx={{ fontSize: 17 }}>
           {title}
         </Typography>
         {tag && (
-          <Typography
-            variant="label"
-            sx={{
-              fontSize: 11,
-              color: state === "done" ? undefined : "var(--red)",
-            }}
-          >
+          <Typography variant="label" sx={{ fontSize: 11, color: state === "done" ? undefined : "var(--red)" }}>
             {tag}
           </Typography>
         )}

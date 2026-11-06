@@ -1,13 +1,4 @@
-import {
-  ArrowOutward,
-  Check,
-  ContentCopy,
-  InfoOutlined,
-  LockOutlined,
-  PaymentsOutlined,
-  ScheduleOutlined,
-  VisibilityOffOutlined,
-} from "@mui/icons-material";
+import { ArrowOutward, Check, ContentCopy, InfoOutlined, LockOutlined, PaymentsOutlined, ScheduleOutlined, VisibilityOffOutlined } from "@mui/icons-material";
 import { Box, Button, Typography } from "@mui/material";
 import { MoveSummary, PublicMove } from "src/shared/types/move";
 
@@ -20,24 +11,8 @@ import { useTranslation } from "react-i18next";
 export const NeedsPersonPanel = () => {
   const { t } = useTranslation("page");
   return (
-    <Box
-      component="section"
-      sx={{
-        p: "var(--pad)",
-        borderBottom: "1px solid var(--line)",
-        bgcolor: "var(--surface-panel)",
-        display: "flex",
-        gap: 2.5,
-      }}
-    >
-      <Box
-        sx={{
-          width: 4,
-          alignSelf: "stretch",
-          bgcolor: "var(--red)",
-          flexShrink: 0,
-        }}
-      />
+    <Box component="section" sx={{ p: "var(--pad)", borderBottom: "1px solid var(--line)", bgcolor: "var(--surface-panel)", display: "flex", gap: 2.5 }}>
+      <Box sx={{ width: 4, alignSelf: "stretch", bgcolor: "var(--red)", flexShrink: 0 }} />
       <Box>
         <Typography variant="label" component="p" sx={{ mb: 1 }}>
           {t("move.waiting.label")}
@@ -54,35 +29,18 @@ export const NeedsPersonPanel = () => {
 };
 
 /** Out-of-scope items in plain words (neutral, not red). */
-export const MoveNotes = ({
-  notes,
-}: {
-  notes: NonNullable<MoveSummary["notes"]>;
-}) => {
+export const MoveNotes = ({ notes }: { notes: NonNullable<MoveSummary["notes"]> }) => {
   const { t } = useTranslation("page");
   if (!notes.length) return null;
   return (
-    <Box
-      component="section"
-      sx={{ p: "var(--pad)", borderBottom: "1px solid var(--line)" }}
-    >
+    <Box component="section" sx={{ p: "var(--pad)", borderBottom: "1px solid var(--line)" }}>
       <Typography variant="label" component="p" sx={{ mb: 2 }}>
         {t("move.notes.label")}
       </Typography>
-      <Box
-        component="ul"
-        sx={{ m: 0, p: 0, listStyle: "none", display: "grid", gap: 1.25 }}
-      >
+      <Box component="ul" sx={{ m: 0, p: 0, listStyle: "none", display: "grid", gap: 1.25 }}>
         {notes.map((note) => (
-          <Typography
-            component="li"
-            variant="body2"
-            key={note.code}
-            sx={{ display: "flex", gap: 1.25, alignItems: "flex-start" }}
-          >
-            <InfoOutlined
-              sx={{ fontSize: 18, mt: "2px", color: "text.secondary" }}
-            />
+          <Typography component="li" variant="body2" key={note.code} sx={{ display: "flex", gap: 1.25, alignItems: "flex-start" }}>
+            <InfoOutlined sx={{ fontSize: 18, mt: "2px", color: "text.secondary" }} />
             {t(`move.notes.codes.${note.code}`, note.detail)}
           </Typography>
         ))}
@@ -92,15 +50,7 @@ export const MoveNotes = ({
 };
 
 /** Preview ready: link and password, shown as a card beside the progress in the header. */
-export const PreviewReadyPanel = ({
-  preview,
-  filling,
-  token,
-}: {
-  preview: NonNullable<PublicMove["preview"]>;
-  filling?: boolean;
-  token: string;
-}) => {
+export const PreviewReadyPanel = ({ preview, filling, token }: { preview: NonNullable<PublicMove["preview"]>; filling?: boolean; token: string }) => {
   const { t } = useTranslation("page");
   const [copied, setCopied] = useState(false);
 
@@ -129,18 +79,10 @@ export const PreviewReadyPanel = ({
       }}
     >
       <Box>
-        <Typography
-          id="preview-ready-title"
-          variant="h4"
-          component="h2"
-          sx={{ color: "inherit" }}
-        >
+        <Typography id="preview-ready-title" variant="h4" component="h2" sx={{ color: "inherit" }}>
           {t(filling ? "move.previewFilling" : "move.previewReady")}
         </Typography>
-        <Typography
-          variant="body2"
-          sx={{ mt: 0.5, color: "inherit", opacity: 0.75 }}
-        >
+        <Typography variant="body2" sx={{ mt: 0.5, color: "inherit", opacity: 0.75 }}>
           {t("move.previewHint")}
         </Typography>
       </Box>
@@ -158,32 +100,14 @@ export const PreviewReadyPanel = ({
         }}
       >
         <Box sx={{ minWidth: 0 }}>
-          <Typography
-            variant="label"
-            component="p"
-            sx={{ color: "inherit", opacity: 0.7 }}
-          >
+          <Typography variant="label" component="p" sx={{ color: "inherit", opacity: 0.7 }}>
             {t("move.previewPassword")}
           </Typography>
-          <Box
-            component="code"
-            sx={{
-              fontFamily: "'Geist Mono', monospace",
-              fontWeight: 600,
-              fontSize: 16,
-              overflowWrap: "anywhere",
-            }}
-          >
+          <Box component="code" sx={{ fontFamily: "'Geist Mono', monospace", fontWeight: 600, fontSize: 16, overflowWrap: "anywhere" }}>
             {preview.password}
           </Box>
         </Box>
-        <Button
-          size="small"
-          onClick={copy}
-          startIcon={copied ? <Check /> : <ContentCopy />}
-          sx={{ color: "inherit", flexShrink: 0 }}
-          aria-live="polite"
-        >
+        <Button size="small" onClick={copy} startIcon={copied ? <Check /> : <ContentCopy />} sx={{ color: "inherit", flexShrink: 0 }} aria-live="polite">
           {copied ? t("move.previewCopied") : t("move.previewCopy")}
         </Button>
       </Box>
@@ -194,12 +118,7 @@ export const PreviewReadyPanel = ({
         target="_blank"
         rel="noopener"
         endIcon={<ArrowOutward />}
-        onClick={() =>
-          trackEvent("preview_open", {
-            move_ref: moveRef(token),
-            filling: Boolean(filling),
-          })
-        }
+        onClick={() => trackEvent("preview_open", { move_ref: moveRef(token), filling: Boolean(filling) })}
         sx={{ width: "100%", justifyContent: "space-between" }}
       >
         {t("move.previewOpen")}
@@ -227,23 +146,8 @@ export const PreviewReplacedPanel = ({ token }: { token: string }) => {
   };
 
   return (
-    <Box
-      component="section"
-      sx={{
-        p: "var(--pad)",
-        borderBottom: "1px solid var(--line)",
-        bgcolor: "var(--surface-panel)",
-      }}
-    >
-      <Box
-        sx={{
-          display: "flex",
-          flexWrap: "wrap",
-          gap: 3,
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
-      >
+    <Box component="section" sx={{ p: "var(--pad)", borderBottom: "1px solid var(--line)", bgcolor: "var(--surface-panel)" }}>
+      <Box sx={{ display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center", justifyContent: "space-between" }}>
         <Box sx={{ maxWidth: 620 }}>
           <Typography variant="label" component="p" sx={{ mb: 1 }}>
             {t("move.previewReplaced.label")}
@@ -255,11 +159,7 @@ export const PreviewReplacedPanel = ({ token }: { token: string }) => {
             {t("move.previewReplaced.body")}
           </Typography>
           {failed && (
-            <Typography
-              variant="body2"
-              role="alert"
-              sx={{ mt: 1, color: "var(--red)" }}
-            >
+            <Typography variant="body2" role="alert" sx={{ mt: 1, color: "var(--red)" }}>
               {t("move.previewReplaced.error")}
             </Typography>
           )}
@@ -282,26 +182,14 @@ export const TrustStrip = () => {
     { icon: <PaymentsOutlined />, key: "pay" },
   ];
   return (
-    <Box
-      component="section"
-      sx={{
-        display: "grid",
-        gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(4, 1fr)" },
-      }}
-    >
+    <Box component="section" sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(4, 1fr)" } }}>
       {items.map((item, index) => (
         <Box
           key={item.key}
           sx={{
             p: "var(--pad-cell)",
-            borderLeft: {
-              xs: index % 2 ? "1px solid var(--line)" : "none",
-              md: index ? "1px solid var(--line)" : "none",
-            },
-            borderTop: {
-              xs: index > 1 ? "1px solid var(--line)" : "none",
-              md: "none",
-            },
+            borderLeft: { xs: index % 2 ? "1px solid var(--line)" : "none", md: index ? "1px solid var(--line)" : "none" },
+            borderTop: { xs: index > 1 ? "1px solid var(--line)" : "none", md: "none" },
             display: "flex",
             gap: 1.5,
             alignItems: "flex-start",
@@ -310,10 +198,7 @@ export const TrustStrip = () => {
         >
           {item.icon}
           <Box>
-            <Typography
-              variant="body2"
-              sx={{ color: "text.primary", fontWeight: 500 }}
-            >
+            <Typography variant="body2" sx={{ color: "text.primary", fontWeight: 500 }}>
               {t(`move.trust.${item.key}.title`)}
             </Typography>
             <Typography variant="body2" sx={{ fontSize: 13 }}>

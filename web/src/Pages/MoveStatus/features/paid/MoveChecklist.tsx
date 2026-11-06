@@ -14,10 +14,7 @@ import { useUsd } from "./helpers";
 
 /** The server says what's missing; older servers don't, so work it out the same way. */
 const missingFor = (move: PublicMove): FullMissing[] =>
-  move.fullMissing ?? [
-    ...(move.payment?.status === "paid" ? [] : (["payment"] as const)),
-    ...(move.target?.connectedAt ? [] : (["store"] as const)),
-  ];
+  move.fullMissing ?? [...(move.payment?.status === "paid" ? [] : (["payment"] as const)), ...(move.target?.connectedAt ? [] : (["store"] as const))];
 
 const StartMove = ({ move, token }: { move: PublicMove; token: string }) => {
   const { t } = useTranslation("page");
@@ -37,49 +34,17 @@ const StartMove = ({ move, token }: { move: PublicMove; token: string }) => {
   };
 
   return (
-    <Box
-      sx={{
-        p: "var(--pad-cell)",
-        borderTop: "1px solid var(--line)",
-        bgcolor: "var(--surface-panel)",
-      }}
-    >
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: { xs: "column", md: "row" },
-          alignItems: { xs: "stretch", md: "center" },
-          justifyContent: "space-between",
-          gap: 2.5,
-        }}
-      >
+    <Box sx={{ p: "var(--pad-cell)", borderTop: "1px solid var(--line)", bgcolor: "var(--surface-panel)" }}>
+      <Box sx={{ display: "flex", flexDirection: { xs: "column", md: "row" }, alignItems: { xs: "stretch", md: "center" }, justifyContent: "space-between", gap: 2.5 }}>
         <Box sx={{ minWidth: 0 }}>
           <Typography variant="h5" component="p">
-            {ready
-              ? t("move.checklist.start.readyTitle")
-              : t("move.checklist.start.waitTitle")}
+            {ready ? t("move.checklist.start.readyTitle") : t("move.checklist.start.waitTitle")}
           </Typography>
           <Typography variant="body2" sx={{ mt: 0.5, maxWidth: 560 }}>
-            {ready
-              ? t("move.checklist.start.readyBody")
-              : missing
-                  .map((m) => t(`move.checklist.start.missing.${m}`))
-                  .join(" ")}
+            {ready ? t("move.checklist.start.readyBody") : missing.map((m) => t(`move.checklist.start.missing.${m}`)).join(" ")}
           </Typography>
         </Box>
-        <Button
-          color="primary"
-          disabled={!ready}
-          loading={busy}
-          loadingPosition="end"
-          endIcon={<ArrowForward />}
-          onClick={start}
-          sx={{
-            flexShrink: 0,
-            justifyContent: "space-between",
-            minWidth: { md: 220 },
-          }}
-        >
+        <Button color="primary" disabled={!ready} loading={busy} loadingPosition="end" endIcon={<ArrowForward />} onClick={start} sx={{ flexShrink: 0, justifyContent: "space-between", minWidth: { md: 220 } }}>
           {t("move.checklist.start.cta")}
         </Button>
       </Box>
@@ -89,49 +54,22 @@ const StartMove = ({ move, token }: { move: PublicMove; token: string }) => {
 };
 
 /** After payment: connect the store, choose where products come from, then start the full move. */
-const MoveChecklist = ({
-  move,
-  token,
-}: {
-  move: PublicMove;
-  token: string;
-}) => {
+const MoveChecklist = ({ move, token }: { move: PublicMove; token: string }) => {
   const { t } = useTranslation("page");
   const usd = useUsd();
   const connected = Boolean(move.target?.connectedAt);
-  const sourced =
-    move.productSource?.kind === "api" || move.productSource?.kind === "csv";
+  const sourced = move.productSource?.kind === "api" || move.productSource?.kind === "csv";
   const payment = move.payment;
   const paidLabel = payment
-    ? t("move.checklist.paid", {
-        plan: t(`move.checklist.tiers.${payment.tier}`),
-        price: usd(Math.round(payment.amountTotal / 100)),
-      })
+    ? t("move.checklist.paid", { plan: t(`move.checklist.tiers.${payment.tier}`), price: usd(Math.round(payment.amountTotal / 100)) })
     : t("move.checklist.label");
 
   return (
-    <Box
-      component="section"
-      id="move-checklist"
-      sx={{ borderBottom: "1px solid var(--line)" }}
-    >
-      <SectionHead
-        accent
-        label={paidLabel}
-        title={t("move.checklist.title")}
-        body={t("move.checklist.body")}
-      />
+    <Box component="section" id="move-checklist" sx={{ borderBottom: "1px solid var(--line)" }}>
+      <SectionHead accent label={paidLabel} title={t("move.checklist.title")} body={t("move.checklist.body")} />
       <Box component="ol" sx={{ listStyle: "none", m: 0, p: 0 }}>
-        <ConnectStoreStep
-          move={move}
-          token={token}
-          state={connected ? "done" : "next"}
-        />
-        <ProductSourceStep
-          move={move}
-          token={token}
-          state={sourced ? "done" : connected ? "next" : "later"}
-        />
+        <ConnectStoreStep move={move} token={token} state={connected ? "done" : "next"} />
+        <ProductSourceStep move={move} token={token} state={sourced ? "done" : connected ? "next" : "later"} />
         <ThemeAccessStep move={move} token={token} />
       </Box>
       <StartMove move={move} token={token} />

@@ -4,8 +4,7 @@ import { PublicMove } from "src/shared/types/move";
 import { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 
-const host = (url: string) =>
-  url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 /** Live line under the bar: what the running step is doing right now. */
 export const useActivity = (move: PublicMove): string => {
@@ -17,13 +16,7 @@ export const useActivity = (move: PublicMove): string => {
   if (move.stalled) return t("move.activity.stalled");
   const running = move.steps.find((s) => s.status === "running");
   // Mover waiting for a free preview store (shown instead of a plain "queued").
-  if (
-    !running &&
-    move.steps.some(
-      (s) => s.status === "queued" && s.progress?.label === "waitingForStore",
-    )
-  )
-    return t("move.activity.waitingForStore");
+  if (!running && move.steps.some((s) => s.status === "queued" && s.progress?.label === "waitingForStore")) return t("move.activity.waitingForStore");
   if (!running) return t("move.activity.queued");
   const label = running.progress?.label ?? "";
   const [code, detail] = label.split(":");
@@ -36,10 +29,7 @@ export const useActivity = (move: PublicMove): string => {
   }
   if (code) {
     const key = detail ? `move.activity.${code}N` : `move.activity.${code}`;
-    return t(key, {
-      n: detail,
-      defaultValue: t(`move.steps.${running.name}.title`),
-    });
+    return t(key, { n: detail, defaultValue: t(`move.steps.${running.name}.title`) });
   }
   return t(`move.steps.${running.name}.title`);
 };
@@ -49,20 +39,8 @@ const HeaderTitle = ({ move }: { move: PublicMove }) => {
   const { t } = useTranslation("page");
   const shop = move.target?.shop;
   const moved = move.status === "moved";
-  if (move.phase !== "full")
-    return (
-      <>
-        {move.status === "preview_ready"
-          ? t("move.titleReady")
-          : t("move.title")}
-      </>
-    );
-  if (!shop)
-    return (
-      <>
-        {moved ? t("move.full.titleMovedNoShop") : t("move.full.titleNoShop")}
-      </>
-    );
+  if (move.phase !== "full") return <>{move.status === "preview_ready" ? t("move.titleReady") : t("move.title")}</>;
+  if (!shop) return <>{moved ? t("move.full.titleMovedNoShop") : t("move.full.titleNoShop")}</>;
   // The domain goes on its own line in mono: a 27-character host can't wrap nicely at h1 size.
   return (
     <Trans
@@ -96,12 +74,7 @@ const ProgressBar = ({ percent, live }: { percent: number; live: boolean }) => (
     aria-valuemin={0}
     aria-valuemax={100}
     aria-valuenow={percent}
-    sx={{
-      position: "relative",
-      height: 4,
-      bgcolor: "var(--line)",
-      overflow: "hidden",
-    }}
+    sx={{ position: "relative", height: 4, bgcolor: "var(--line)", overflow: "hidden" }}
   >
     <Box
       sx={{
@@ -115,12 +88,8 @@ const ProgressBar = ({ percent, live }: { percent: number; live: boolean }) => (
             content: '""',
             position: "absolute",
             inset: 0,
-            background:
-              "linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent)",
-            "@keyframes sweep": {
-              from: { transform: "translateX(-100%)" },
-              to: { transform: "translateX(100%)" },
-            },
+            background: "linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent)",
+            "@keyframes sweep": { from: { transform: "translateX(-100%)" }, to: { transform: "translateX(100%)" } },
             animation: "sweep 1.6s linear infinite",
             "@media (prefers-reduced-motion: reduce)": { animation: "none" },
           },
@@ -135,23 +104,14 @@ const ProgressBar = ({ percent, live }: { percent: number; live: boolean }) => (
  * `aside` (the preview card) sits beside the progress on desktop so the link
  * and password are visible without scrolling.
  */
-const MoveHeader = ({
-  move,
-  aside,
-}: {
-  move: PublicMove;
-  aside?: ReactNode;
-}) => {
+const MoveHeader = ({ move, aside }: { move: PublicMove; aside?: ReactNode }) => {
   const { t } = useTranslation("page");
   const activity = useActivity(move);
   const site = move.summary?.site;
   const live = move.status === "running" || move.status === "moving";
   const full = move.phase === "full";
   const shop = move.target?.shop;
-  const minutesAgo = Math.max(
-    0,
-    Math.round((Date.now() - new Date(move.createdAt).getTime()) / 60000),
-  );
+  const minutesAgo = Math.max(0, Math.round((Date.now() - new Date(move.createdAt).getTime()) / 60000));
   const icon = site?.faviconUrl ?? site?.logoUrl;
 
   return (
@@ -160,12 +120,7 @@ const MoveHeader = ({
         sx={{
           p: "var(--pad)",
           display: "grid",
-          gridTemplateColumns: {
-            xs: "minmax(0, 1fr)",
-            md: aside
-              ? "minmax(0, 1.45fr) minmax(300px, 1fr)"
-              : "minmax(0, 1fr)",
-          },
+          gridTemplateColumns: { xs: "minmax(0, 1fr)", md: aside ? "minmax(0, 1.45fr) minmax(300px, 1fr)" : "minmax(0, 1fr)" },
           gap: { xs: 3, md: 5 },
           alignItems: "center",
         }}
@@ -174,29 +129,14 @@ const MoveHeader = ({
           <Typography variant="label" component="p" sx={{ mb: 1.5 }}>
             {full ? t("move.full.label") : t("move.label")}
           </Typography>
-          <Typography
-            variant="h1"
-            sx={{
-              fontSize: { xs: 30, md: 40 },
-              lineHeight: 1.1,
-              overflowWrap: "anywhere",
-            }}
-          >
+          <Typography variant="h1" sx={{ fontSize: { xs: 30, md: 40 }, lineHeight: 1.1, overflowWrap: "anywhere" }}>
             <HeaderTitle move={move} />
           </Typography>
           <Typography variant="body2" sx={{ mt: 1.5, maxWidth: 560 }}>
             {t("move.keepLink")}
           </Typography>
 
-          <Box
-            sx={{
-              mt: 3,
-              display: "flex",
-              alignItems: "center",
-              gap: 1.5,
-              minWidth: 0,
-            }}
-          >
+          <Box sx={{ mt: 3, display: "flex", alignItems: "center", gap: 1.5, minWidth: 0 }}>
             <Box
               sx={{
                 width: 36,
@@ -210,58 +150,23 @@ const MoveHeader = ({
               }}
             >
               {icon ? (
-                <Box
-                  component="img"
-                  src={icon}
-                  alt=""
-                  sx={{
-                    maxWidth: "80%",
-                    maxHeight: "80%",
-                    objectFit: "contain",
-                  }}
-                />
+                <Box component="img" src={icon} alt="" sx={{ maxWidth: "80%", maxHeight: "80%", objectFit: "contain" }} />
               ) : (
-                <Typography sx={{ color: "#121212", fontWeight: 700 }}>
-                  {(site?.title ?? host(move.sourceUrl))[0]?.toUpperCase()}
-                </Typography>
+                <Typography sx={{ color: "#121212", fontWeight: 700 }}>{(site?.title ?? host(move.sourceUrl))[0]?.toUpperCase()}</Typography>
               )}
             </Box>
             <Box sx={{ minWidth: 0 }}>
-              <Typography
-                variant="body1"
-                component="p"
-                sx={{
-                  color: "text.primary",
-                  fontWeight: 600,
-                  lineHeight: 1.25,
-                }}
-              >
+              <Typography variant="body1" component="p" sx={{ color: "text.primary", fontWeight: 600, lineHeight: 1.25 }}>
                 {site?.title ?? host(move.sourceUrl)}
               </Typography>
-              <Typography
-                variant="body2"
-                sx={{ fontSize: 13, overflowWrap: "anywhere" }}
-              >
-                <Box
-                  component="span"
-                  sx={{
-                    fontFamily: "'Geist Mono', monospace",
-                    color: "text.primary",
-                  }}
-                >
+              <Typography variant="body2" sx={{ fontSize: 13, overflowWrap: "anywhere" }}>
+                <Box component="span" sx={{ fontFamily: "'Geist Mono', monospace", color: "text.primary" }}>
                   {host(move.sourceUrl)}
                 </Box>
-                {move.squarespaceVersion &&
-                  ` · Squarespace ${move.squarespaceVersion}`}
+                {move.squarespaceVersion && ` · Squarespace ${move.squarespaceVersion}`}
                 {" → "}
                 {full && shop ? (
-                  <Box
-                    component="span"
-                    sx={{
-                      fontFamily: "'Geist Mono', monospace",
-                      color: "text.primary",
-                    }}
-                  >
+                  <Box component="span" sx={{ fontFamily: "'Geist Mono', monospace", color: "text.primary" }}>
                     {shop}
                   </Box>
                 ) : (
@@ -272,29 +177,10 @@ const MoveHeader = ({
           </Box>
 
           <Box sx={{ mt: 3 }}>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "baseline",
-                justifyContent: "space-between",
-                gap: 2,
-                mb: 1,
-              }}
-            >
-              <Typography
-                sx={{
-                  fontSize: { xs: 32, md: 40 },
-                  lineHeight: 1,
-                  fontWeight: 700,
-                  letterSpacing: "-1.5px",
-                  color: "text.primary",
-                }}
-              >
+            <Box sx={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 2, mb: 1 }}>
+              <Typography sx={{ fontSize: { xs: 32, md: 40 }, lineHeight: 1, fontWeight: 700, letterSpacing: "-1.5px", color: "text.primary" }}>
                 {move.percent}
-                <Box
-                  component="span"
-                  sx={{ fontSize: "0.5em", color: "text.secondary", ml: 0.5 }}
-                >
+                <Box component="span" sx={{ fontSize: "0.5em", color: "text.secondary", ml: 0.5 }}>
                   %
                 </Box>
               </Typography>
@@ -302,23 +188,12 @@ const MoveHeader = ({
               {live && (
                 <Typography variant="label" sx={{ textAlign: "right" }}>
                   {t("move.startedAgo", { count: minutesAgo })}
-                  {move.minutesLeft !== undefined &&
-                    ` · ${t("move.minutesLeft", { count: move.minutesLeft })}`}
+                  {move.minutesLeft !== undefined && ` · ${t("move.minutesLeft", { count: move.minutesLeft })}`}
                 </Typography>
               )}
             </Box>
             <ProgressBar percent={move.percent} live={live} />
-            <Typography
-              variant="body2"
-              aria-live="polite"
-              sx={{
-                mt: 1,
-                color: "text.primary",
-                display: "flex",
-                gap: 1,
-                alignItems: "center",
-              }}
-            >
+            <Typography variant="body2" aria-live="polite" sx={{ mt: 1, color: "text.primary", display: "flex", gap: 1, alignItems: "center" }}>
               {live && (
                 <Box
                   component="span"

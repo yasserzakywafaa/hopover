@@ -6,17 +6,7 @@ import { useTranslation } from "react-i18next";
 
 type Device = "desktop" | "mobile";
 
-const Toggle = <T extends string>({
-  items,
-  value,
-  onChange,
-  label,
-}: {
-  items: T[];
-  value: T;
-  onChange: (v: T) => void;
-  label: (v: T) => string;
-}) => (
+const Toggle = <T extends string>({ items, value, onChange, label }: { items: T[]; value: T; onChange: (v: T) => void; label: (v: T) => string }) => (
   <Box role="tablist" sx={{ display: "flex", border: "1px solid var(--line)" }}>
     {items.map((item, i) => (
       <ButtonBase
@@ -42,13 +32,7 @@ const Toggle = <T extends string>({
   </Box>
 );
 
-const Tag = ({
-  children,
-  side,
-}: {
-  children: React.ReactNode;
-  side: "left" | "right";
-}) => (
+const Tag = ({ children, side }: { children: React.ReactNode; side: "left" | "right" }) => (
   <Typography
     component="span"
     sx={{
@@ -87,9 +71,7 @@ const BeforeAfter = ({ token, roles }: { token: string; roles: string[] }) => {
   const moveTo = (clientX: number) => {
     const rect = frame.current?.getBoundingClientRect();
     if (!rect) return;
-    setSplit(
-      Math.min(100, Math.max(0, ((clientX - rect.left) / rect.width) * 100)),
-    );
+    setSplit(Math.min(100, Math.max(0, ((clientX - rect.left) / rect.width) * 100)));
   };
 
   const before = END_POINTS.MOVES.SCREEN(token, current, device);
@@ -97,23 +79,9 @@ const BeforeAfter = ({ token, roles }: { token: string; roles: string[] }) => {
 
   return (
     <Box component="section" sx={{ borderBottom: "1px solid var(--line)" }}>
-      <Box
-        sx={{
-          p: "var(--pad)",
-          pb: 3,
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "flex-end",
-          gap: 2,
-          flexWrap: "wrap",
-        }}
-      >
+      <Box sx={{ p: "var(--pad)", pb: 3, display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 2, flexWrap: "wrap" }}>
         <Box>
-          <Typography
-            variant="label"
-            component="p"
-            sx={{ mb: 1.5, color: "var(--red)" }}
-          >
+          <Typography variant="label" component="p" sx={{ mb: 1.5, color: "var(--red)" }}>
             {t("move.compare.label")}
           </Typography>
           <Typography variant="h3" component="h2">
@@ -124,29 +92,12 @@ const BeforeAfter = ({ token, roles }: { token: string; roles: string[] }) => {
           </Typography>
         </Box>
         <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
-          <Toggle
-            items={roles}
-            value={current}
-            onChange={setRole}
-            label={(r) => t(`move.pages.${r}`, r)}
-          />
-          <Toggle<Device>
-            items={["desktop", "mobile"]}
-            value={device}
-            onChange={setDevice}
-            label={(d) => t(`move.compare.${d}`)}
-          />
+          <Toggle items={roles} value={current} onChange={setRole} label={(r) => t(`move.pages.${r}`, r)} />
+          <Toggle<Device> items={["desktop", "mobile"]} value={device} onChange={setDevice} label={(d) => t(`move.compare.${d}`)} />
         </Box>
       </Box>
 
-      <Box
-        sx={{
-          px: "var(--pad)",
-          pb: "var(--pad)",
-          display: "flex",
-          justifyContent: "center",
-        }}
-      >
+      <Box sx={{ px: "var(--pad)", pb: "var(--pad)", display: "flex", justifyContent: "center" }}>
         <Box
           ref={frame}
           onPointerDown={(e) => {
@@ -167,46 +118,17 @@ const BeforeAfter = ({ token, roles }: { token: string; roles: string[] }) => {
             userSelect: "none",
           }}
         >
-          <Box
-            component="img"
-            src={after}
-            alt={t("move.compare.after")}
-            draggable={false}
-            sx={{
-              position: "absolute",
-              inset: 0,
-              width: "100%",
-              display: "block",
-            }}
-          />
+          <Box component="img" src={after} alt={t("move.compare.after")} draggable={false} sx={{ position: "absolute", inset: 0, width: "100%", display: "block" }} />
           <Box
             component="img"
             src={before}
             alt={t("move.compare.before")}
             draggable={false}
-            sx={{
-              position: "absolute",
-              inset: 0,
-              width: "100%",
-              display: "block",
-              clipPath: `inset(0 ${100 - split}% 0 0)`,
-            }}
+            sx={{ position: "absolute", inset: 0, width: "100%", display: "block", clipPath: `inset(0 ${100 - split}% 0 0)` }}
           />
           <Tag side="left">{t("move.compare.before")}</Tag>
           <Tag side="right">{t("move.compare.after")}</Tag>
-          <Box
-            sx={{
-              position: "absolute",
-              top: 0,
-              bottom: 0,
-              left: `${split}%`,
-              width: 2,
-              ml: "-1px",
-              bgcolor: "#FAFAF8",
-              zIndex: 3,
-              pointerEvents: "none",
-            }}
-          >
+          <Box sx={{ position: "absolute", top: 0, bottom: 0, left: `${split}%`, width: 2, ml: "-1px", bgcolor: "#FAFAF8", zIndex: 3, pointerEvents: "none" }}>
             <Box
               sx={{
                 position: "absolute",
@@ -233,19 +155,8 @@ const BeforeAfter = ({ token, roles }: { token: string; roles: string[] }) => {
             max={100}
             value={split}
             aria-label={t("move.compare.drag")}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-              setSplit(Number(e.target.value))
-            }
-            sx={{
-              position: "absolute",
-              inset: 0,
-              width: "100%",
-              height: "100%",
-              opacity: 0,
-              m: 0,
-              cursor: "ew-resize",
-              zIndex: 4,
-            }}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSplit(Number(e.target.value))}
+            sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0, m: 0, cursor: "ew-resize", zIndex: 4 }}
           />
         </Box>
       </Box>

@@ -8,27 +8,18 @@ import { useEffect } from "react";
  * per move and browser session: the store opened early, the preview finished,
  * the payment came back confirmed.
  */
-export const useMoveFunnelEvents = (
-  token: string,
-  move: PublicMove | null,
-  paidOnReturn: boolean,
-) => {
+export const useMoveFunnelEvents = (token: string, move: PublicMove | null, paidOnReturn: boolean) => {
   const ref = moveRef(token);
   const storeOpen = Boolean(move?.preview && move.previewFilling);
   const ready = move?.status === "preview_ready" && Boolean(move.preview);
   const payment = move?.payment;
 
   useEffect(() => {
-    if (storeOpen)
-      trackOnce(`store_open:${ref}`, "preview_store_open", { move_ref: ref });
+    if (storeOpen) trackOnce(`store_open:${ref}`, "preview_store_open", { move_ref: ref });
   }, [storeOpen, ref]);
 
   useEffect(() => {
-    if (ready)
-      trackOnce(`ready:${ref}`, "preview_ready", {
-        move_ref: ref,
-        fidelity: move?.summary?.fidelity?.score,
-      });
+    if (ready) trackOnce(`ready:${ref}`, "preview_ready", { move_ref: ref, fidelity: move?.summary?.fidelity?.score });
   }, [ready, ref]);
 
   useEffect(() => {

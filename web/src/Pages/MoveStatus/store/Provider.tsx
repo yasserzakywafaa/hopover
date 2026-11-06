@@ -12,22 +12,20 @@ export interface MoveStatusContextProviderProps {
 }
 
 const MoveStatusContext = createContext<MoveStatusContextProps | undefined>(
-  undefined,
+  undefined
 );
 
 export const useMoveStatusContext = () => {
   const context = useContext(MoveStatusContext);
   if (!context) {
     throw new Error(
-      "useMoveStatusContext must be used within an MoveStatusContextProvider",
+      "useMoveStatusContext must be used within an MoveStatusContextProvider"
     );
   }
   return context;
 };
 
-export const MoveStatusContextProvider = (
-  params: MoveStatusContextProviderProps,
-) => {
+export const MoveStatusContextProvider = (params: MoveStatusContextProviderProps) => {
   const store = useMoveStatusStore();
   const manager = useMoveStatusManager(store);
 

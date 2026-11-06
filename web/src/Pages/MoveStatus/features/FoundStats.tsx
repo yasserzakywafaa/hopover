@@ -4,36 +4,17 @@ import { MoveSummary } from "src/shared/types/move";
 import { useCountUp } from "./useCountUp";
 import { useTranslation } from "react-i18next";
 
-const Tile = ({
-  value,
-  label,
-  index,
-}: {
-  value: number;
-  label: string;
-  index: number;
-}) => {
+const Tile = ({ value, label, index }: { value: number; label: string; index: number }) => {
   const shown = useCountUp(value);
   return (
     <Box
       sx={{
         p: "var(--pad-cell)",
         borderTop: "1px solid var(--line)",
-        borderLeft: {
-          xs: index % 2 ? "1px solid var(--line)" : "none",
-          md: index % 4 ? "1px solid var(--line)" : "none",
-        },
+        borderLeft: { xs: index % 2 ? "1px solid var(--line)" : "none", md: index % 4 ? "1px solid var(--line)" : "none" },
       }}
     >
-      <Typography
-        sx={{
-          fontSize: { xs: 34, md: 44 },
-          lineHeight: 1,
-          fontWeight: 700,
-          letterSpacing: "-1.5px",
-          color: "text.primary",
-        }}
-      >
+      <Typography sx={{ fontSize: { xs: 34, md: 44 }, lineHeight: 1, fontWeight: 700, letterSpacing: "-1.5px", color: "text.primary" }}>
         {shown.toLocaleString()}
       </Typography>
       <Typography variant="label" component="p" sx={{ mt: 1.25 }}>
@@ -68,25 +49,11 @@ const FoundStats = ({ found }: { found?: MoveSummary["found"] }) => {
           {t("move.found.body")}
         </Typography>
       </Box>
-      <Box
-        sx={{
-          display: "grid",
-          gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(4, 1fr)" },
-        }}
-      >
+      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(4, 1fr)" } }}>
         {found
-          ? items.map((item, index) => (
-              <Tile key={item.label} index={index} {...item} />
-            ))
+          ? items.map((item, index) => <Tile key={item.label} index={index} {...item} />)
           : [0, 1, 2, 3].map((i) => (
-              <Box
-                key={i}
-                sx={{
-                  p: "var(--pad-cell)",
-                  borderTop: "1px solid var(--line)",
-                  borderLeft: { md: i ? "1px solid var(--line)" : "none" },
-                }}
-              >
+              <Box key={i} sx={{ p: "var(--pad-cell)", borderTop: "1px solid var(--line)", borderLeft: { md: i ? "1px solid var(--line)" : "none" } }}>
                 <Skeleton variant="rectangular" width="50%" height={40} />
                 <Skeleton width="70%" sx={{ mt: 1 }} />
               </Box>
