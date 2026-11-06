@@ -72,25 +72,29 @@ const MoveStatusContent = () => {
   const showOffer = move.status === "preview_ready" && previewPhase && !paid && Boolean(move.offer);
   const showChecklist = move.status === "preview_ready" && previewPhase && paid;
   const report = move.status === "moved" ? summary?.fullReport : undefined;
+  const previewCard = move.preview && previewPhase ? <PreviewReadyPanel preview={move.preview} filling={move.previewFilling} token={token} /> : undefined;
+  const hasCompare = Boolean(summary?.compare?.roles.length);
 
   return (
     <Page title={t("move.pageTitle")} noIndex isLoading={isLoading}>
       <ReturnBanner returned={returned} paymentConfirmed={paid} />
-      <MoveHeader move={move} />
+      <MoveHeader move={move} aside={previewCard} />
       <StepRail move={move} />
       {move.status === "needs_person" && <NeedsPersonPanel />}
       {report && <HandoverPanel report={report} shop={move.target?.shop} notes={summary?.notes} />}
-      {move.preview && previewPhase && <PreviewReadyPanel preview={move.preview} filling={move.previewFilling} token={token} />}
       {move.previewReplaced && previewPhase && <PreviewReplacedPanel token={token} />}
       {showOffer && <OfferCard move={move} token={token} />}
       {showChecklist && <MoveChecklist move={move} token={token} />}
-      {summary?.compare?.roles.length ? <BeforeAfter token={token} roles={summary.compare.roles} /> : null}
+      {hasCompare ? <BeforeAfter token={token} roles={summary!.compare!.roles} /> : null}
       {move.preview && summary?.fidelity ? <FidelityScore fidelity={summary.fidelity} /> : null}
       {summary && previewPhase && <LiveFeed summary={summary} done={move.status !== "running"} />}
       <FoundStats found={summary?.found} />
-      {summary?.design?.screens.length ? <StoreScreens token={token} screens={summary.design.screens} host={host} /> : null}
+      {/* "What we're rebuilding" only until Before / After can show the result side by side. */}
+      {!hasCompare && summary?.design?.screens.length ? <StoreScreens token={token} screens={summary.design.screens} host={host} /> : null}
       {summary?.design && <DesignExtract design={summary.design} />}
-      {summary?.productSample?.length && !summary.live?.some((i) => i.kind === "product") ? <ProductSample products={summary.productSample} total={summary.found?.products} /> : null}
+      {summary?.productSample?.length && !summary.live?.some((i) => i.kind === "product") ? (
+        <ProductSample products={summary.productSample} total={summary.found?.products} />
+      ) : null}
       {summary?.notes && !report && <MoveNotes notes={summary.notes} />}
       <TrustStrip />
     </Page>

@@ -1,7 +1,8 @@
-import { Box, Typography } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 import { CheckCircle } from "@mui/icons-material";
 import { LiveItem, MoveSummary } from "src/shared/types/move";
 
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 const formatPrice = (price: LiveItem["price"], locale: string) => {
@@ -24,6 +25,9 @@ const unique = (items: LiveItem[]) => {
   });
 };
 
+const MILESTONES_FOLDED = 6;
+const PRODUCTS_FOLDED = 4;
+
 const appear = {
   animation: "liveIn 420ms ease-out both",
   "@keyframes liveIn": { from: { opacity: 0, transform: "translateY(8px)" }, to: { opacity: 1, transform: "none" } },
@@ -41,7 +45,13 @@ const LiveFeed = ({ summary, done }: { summary: MoveSummary; done: boolean }) =>
   const milestones = items.filter((i) => i.kind !== "product");
   const limits = summary.limits;
   const total = summary.found?.products;
+  const [expanded, setExpanded] = useState(false);
   if (!items.length && !limits) return null;
+  // While it runs everything shows (it's the live show); once done, fold to one row each to cut scrolling.
+  const folded = done && !expanded;
+  const shownMilestones = folded ? milestones.slice(0, MILESTONES_FOLDED) : milestones;
+  const shownProducts = folded ? products.slice(0, PRODUCTS_FOLDED) : products;
+  const hidden = milestones.length - shownMilestones.length + products.length - shownProducts.length;
 
   return (
     <Box component="section" aria-live="polite" sx={{ borderBottom: "1px solid var(--line)" }}>
@@ -50,7 +60,14 @@ const LiveFeed = ({ summary, done }: { summary: MoveSummary; done: boolean }) =>
           {!done && (
             <Box
               component="span"
-              sx={{ width: 8, height: 8, borderRadius: "50%", bgcolor: "var(--red)", animation: "pulse 1.4s ease-in-out infinite", "@keyframes pulse": { "50%": { opacity: 0.25 } } }}
+              sx={{
+                width: 8,
+                height: 8,
+                borderRadius: "50%",
+                bgcolor: "var(--red)",
+                animation: "pulse 1.4s ease-in-out infinite",
+                "@keyframes pulse": { "50%": { opacity: 0.25 } },
+              }}
             />
           )}
           {t("move.live.label")}
@@ -66,7 +83,7 @@ const LiveFeed = ({ summary, done }: { summary: MoveSummary; done: boolean }) =>
         )}
         {milestones.length > 0 && (
           <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0, mt: 2, display: "flex", flexWrap: "wrap", gap: 1 }}>
-            {milestones.map((item) => (
+            {shownMilestones.map((item) => (
               <Box
                 component="li"
                 key={`${item.kind}:${item.title}`}
@@ -83,7 +100,7 @@ const LiveFeed = ({ summary, done }: { summary: MoveSummary; done: boolean }) =>
       </Box>
       {products.length > 0 && (
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(2, 1fr)", sm: "repeat(4, 1fr)" }, borderTop: "1px solid var(--line)" }}>
-          {products.map((product, index) => (
+          {shownProducts.map((product, index) => (
             <Box
               key={product.title}
               sx={{
@@ -104,7 +121,20 @@ const LiveFeed = ({ summary, done }: { summary: MoveSummary; done: boolean }) =>
                   />
                 )}
                 <Box
-                  sx={{ position: "absolute", left: 8, top: 8, display: "inline-flex", alignItems: "center", gap: 0.5, px: 1, py: 0.25, bgcolor: "rgba(255,255,255,0.94)", color: "#111", fontSize: 12, fontWeight: 600 }}
+                  sx={{
+                    position: "absolute",
+                    left: 8,
+                    top: 8,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 0.5,
+                    px: 1,
+                    py: 0.25,
+                    bgcolor: "rgba(255,255,255,0.94)",
+                    color: "#111",
+                    fontSize: 12,
+                    fontWeight: 600,
+                  }}
                 >
                   <CheckCircle sx={{ fontSize: 14, color: "#111" }} />
                   {t("move.live.onShopify")}
@@ -116,6 +146,13 @@ const LiveFeed = ({ summary, done }: { summary: MoveSummary; done: boolean }) =>
               <Typography variant="body2">{formatPrice(product.price, i18n.language)}</Typography>
             </Box>
           ))}
+        </Box>
+      )}
+      {done && (hidden > 0 || expanded) && (
+        <Box sx={{ px: "var(--pad)", py: 1.5, borderTop: "1px solid var(--line)" }}>
+          <Button size="small" variant="text" onClick={() => setExpanded((v) => !v)} aria-expanded={expanded}>
+            {expanded ? t("move.live.showLess") : t("move.live.showAll", { count: milestones.length + products.length })}
+          </Button>
         </Box>
       )}
     </Box>

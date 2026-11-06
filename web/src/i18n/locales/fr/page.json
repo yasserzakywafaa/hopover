@@ -735,9 +735,14 @@
         "page": "Page",
         "blog": "Articles de blog transférés : {{title}}",
         "menu": "Menu"
-      }
+      },
+      "showAll": "Tout afficher ({{count}})",
+      "showLess": "Afficher moins"
     },
-    "previewFilling": "Votre boutique est ouverte. Elle se remplit encore…"
+    "previewFilling": "Votre boutique est ouverte. Elle se remplit encore…",
+    "previewCopy": "Copier le mot de passe",
+    "previewCopied": "Copié",
+    "previewHint": "Ouvre votre aperçu Shopify dans un nouvel onglet."
   },
   "installApp": {
     "fromBrowser": "Dans le",
