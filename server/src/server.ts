@@ -1,5 +1,6 @@
 import { logPoolReadiness } from "./services/shopify/poolHealth";
-import { closeDatabase, databaseInit } from "./models/mongoDb";
+import { closeDatabase, database, databaseInit } from "./models/mongoDb";
+import { createBlogMcp } from "@yasserzakywafaa/server-core";
 import { checkStripeTierPrices } from "./services/payments/tierPrices";
 import express, { NextFunction, Request, Response } from "express";
 
@@ -13,13 +14,10 @@ import cookieParser from "cookie-parser";
 import handleCorsConfig from "./cors-config";
 import helmet from "helmet";
 import movesRoutes from "./routes/movesRoutes";
-import blogRoutes from "./routes/blogRoutes";
 import paymentsRoutes from "./routes/paymentsRoutes";
 import END_POINTS from "./models/endpoints";
 import { stripeWebhookHandler } from "./controllers/PaidMoveController";
 import rateLimit from "express-rate-limit";
-import { createMcpRouter } from "./mcp/mcpRouter";
-import { registerBlogTools } from "./mcp/tools/blogTools";
 
 const expressApp = express();
 
@@ -107,17 +105,9 @@ expressApp.use(assetsRoutes);
 expressApp.use(contactRoutes);
 expressApp.use(paymentsRoutes);
 expressApp.use(movesRoutes);
-expressApp.use(blogRoutes);
-// MCP connector for AI tools (Claude, ChatGPT…): publish blog posts. Keys in MCP_KEYS; see MCP.md.
-expressApp.use(
-  createMcpRouter({
-    name: CONFIG.MCP_SITE_NAME,
-    version: "1.0.0",
-    keys: CONFIG.MCP_KEYS,
-    registerTools: (server, caller) =>
-      registerBlogTools(server, caller, { name: CONFIG.MCP_SITE_NAME, url: CONFIG.APP_URL, about: CONFIG.MCP_SITE_ABOUT }),
-  }),
-);
+// Blog: MCP connector for AI tools (Claude, ChatGPT…) + public read API, from server-core.
+// Settings from env: MCP_KEYS, MCP_SITE_NAME, MCP_SITE_ABOUT, BLOG_LANGUAGES, VERCEL_DEPLOY_HOOK_URL (see MCP.md).
+expressApp.use(createBlogMcp({ getDb: () => database, siteUrl: CONFIG.APP_URL }));
 
 // 404 Handler
 expressApp.use((req: Request, res: Response) => {

@@ -29,7 +29,6 @@ export enum DBNamesEnum {
 export enum DBCollectionsEnum {
   moves = "moves",
   previewStores = "previewStores",
-  blogPosts = "blogPosts",
 }
 
 const { IS_DEV, MONGODB_URI_DEV, IS_PROD, MONGODB_URI_PROD, MONGODB_URI } =
@@ -78,14 +77,6 @@ const createIndexes = async (db: Db): Promise<void> => {
     );
   } catch (error) {
     console.error("❌ Error creating index:", error);
-  }
-  try {
-    const blogPosts = db.collection(DBCollectionsEnum.blogPosts);
-    await blogPosts.createIndex({ language: 1, slug: 1 }, { unique: true });
-    await blogPosts.createIndex({ status: 1, language: 1, publishedAt: -1 });
-    await blogPosts.createIndex({ author: 1, createdAt: -1 });
-  } catch (error) {
-    console.error("❌ Error creating blog index:", error);
   }
 };
 

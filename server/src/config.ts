@@ -85,11 +85,6 @@ const CONFIG = {
 
   // Internal admin endpoints
   ADMIN_API_KEY: process.env.ADMIN_API_KEY,
-  /** MCP connector keys, "name:key,name:key" (see src/mcp/mcpKeys.ts). */
-  MCP_KEYS: process.env.MCP_KEYS,
-  /** How the MCP tools describe this site to AI tools, so posts stay on topic. */
-  MCP_SITE_NAME: process.env.MCP_SITE_NAME || "Hopover",
-  MCP_SITE_ABOUT: process.env.MCP_SITE_ABOUT,
 
   // AI Token Limits (1 token ≈ 0.75 words, 1 word ≈ 1.33 tokens)
   AI_MAX_TOKENS: {

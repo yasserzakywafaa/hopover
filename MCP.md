@@ -48,8 +48,6 @@ Titles not in Latin letters (e.g. Arabic) need a `slug` in Latin letters; the to
 
 ## Where the code is
 
-- `server/src/mcp/`: generic MCP router and keys. Add other tools next to `tools/blogTools.ts`.
-- `server/src/services/blog/`: storage, checks, the Vercel rebuild.
-- `server/src/controllers/BlogController.ts`: public read API (published posts only).
+- **Server: `@yasserzakywafaa/server-core` ≥ 0.6.0** (`createBlogMcp`): MCP endpoint, keys, rate limit (in MongoDB), tools, storage, checks, the Vercel rebuild and the public read API. The app adds one line: `app.use(createBlogMcp({ getDb: () => database, siteUrl: CONFIG.APP_URL }))`, plus `@modelcontextprotocol/sdk` and `zod`. See the server-core README for every option.
 - `web/src/Pages/Blog/`: list and post pages, Markdown rendering (tables, code, quotes, task lists).
 - `web/vite.config.ts`: prerenders each post and adds it to the sitemap.
