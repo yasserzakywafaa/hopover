@@ -1,49 +1,55 @@
-# Hopover MCP connector
+# MCP connector: AI tools publish the blog
 
-AI tools (Claude, ChatGPT, …) connect to Hopover and publish blog posts. The AI
-writes the post; Hopover only checks it and saves it in the `blogPosts` collection.
+Claude, ChatGPT and other AI tools connect to the API over MCP and publish blog
+posts. The AI writes the post; the app only checks it and saves it in the
+`blogPosts` collection. The web app shows it at `/<language>/blog/<slug>`.
+
+## Set up a new project
+
+1. **Server env** (Railway or `.env`):
+   - `MCP_KEYS="jane-doe:<key>,john:<key>"`: one key per person, each at least 32 characters (`openssl rand -hex 24`). The name is the byline: `jane-doe` → "Jane Doe".
+   - `MCP_SITE_NAME` and `MCP_SITE_ABOUT`: how the tools describe the site to the AI, so posts stay on topic.
+   - `VERCEL_DEPLOY_HOOK_URL`: Vercel → Project → Settings → Git → Deploy Hooks (branch `master`). Rebuilds the site a few minutes after a published post changes, so the post is prerendered and in the sitemap.
+   - Optional: `MCP_DAILY_POSTS` (default 20).
+2. **Web env** (Vercel): `REACT_APP_PROD_API_URL` must point at the API; the build reads published posts from it.
+3. **Languages**: `BLOG_LANGUAGES=en,de,fr` in the server env, same as the web locales.
+4. **Look and links**: `web/src/Pages/Blog/BlogTheme.tsx` is the only project-specific blog file (theme, where the call to action goes, publisher). The copy is under `blog` in `web/src/i18n/locales/*/page.json`.
+
+Every other MCP and blog file is shared as is between projects: copy updates over unchanged.
 
 ## Connect (no code)
 
-You get a personal link from Yasser: `https://api.hopover.net/mcp/<your-key>`.
-Keep it private, like a password: anyone with the link can publish.
+Send each person their link privately: `https://<api-domain>/mcp/<their-key>`. It works like a password.
 
-- **Claude** (claude.ai or the desktop app): Settings → Connectors → Add custom connector →
-  name it "Hopover", paste the link → Add. In a chat, turn on "Hopover" from the tools menu.
-- **ChatGPT**: Settings → Apps & Connectors → Advanced → turn on Developer mode →
-  Create → paste the link, Authentication "No authentication" → Create.
-- **Claude Code**: `claude mcp add --transport http hopover https://api.hopover.net/mcp/<your-key>`
+- **Claude** (claude.ai or desktop): Settings → Connectors → Add custom connector → paste the link.
+- **ChatGPT**: Settings → Apps & Connectors → Advanced → Developer mode → Create → paste the link, Authentication "No authentication".
+- **Claude Code**: `claude mcp add --transport http <name> https://<api-domain>/mcp/<key>`
 
-Then just ask: *"Write a 1,200-word post about moving a Squarespace store to Shopify and publish it on Hopover."*
+Then ask, for example: *"Write a 1,200-word post about … and publish it on the blog."*
 
 ## Tools
 
 | Tool | What it does |
 |---|---|
 | `create_post` | Saves a new post (Markdown). Published unless `publish: false`. |
-| `update_post` | Changes fields of a post; `publish` true/false publishes or hides it. |
+| `update_post` | Changes fields; `publish` true/false publishes or hides it. |
 | `list_posts` | Newest posts (no body), to avoid repeating topics. |
 | `get_post` | One post with its body. |
 | `delete_post` | Deletes a post for good. |
 
-## Where posts appear
+Titles not in Latin letters (e.g. Arabic) need a `slug` in Latin letters; the tool tells the AI so.
 
-Published posts show at `https://www.hopover.net/<language>/blog/<slug>` (list: `/en/blog`, `/de/blog`, `/fr/blog`),
-right away. Each change to a published post also starts a Vercel build a few minutes later
-(`VERCEL_DEPLOY_HOOK_URL` in Railway), which prerenders the post for Google and adds it to the sitemap.
-The byline is the key name: `yasser-zaky` shows as "Yasser Zaky".
+## Protection
 
-## Keys and protection
+- Unknown or missing key → 401. Remove someone's entry from `MCP_KEYS` and redeploy to revoke them.
+- 300 requests per 15 minutes per key; `MCP_DAILY_POSTS` new posts per key per 24 hours.
+- Every post stores `author` and `updatedBy`; the server log records each change.
+- Scripts, iframes, forms, inline event handlers and `javascript:` links are refused; the page drops raw HTML when it renders.
 
-- **One key per person** in Railway: `MCP_KEYS="yasser:<key>,partner:<key>"`.
-  Make a key with `openssl rand -hex 24` (at least 32 characters). Shorter keys are ignored.
-- **Revoke**: remove that person's entry and redeploy. Their link stops working at once.
-- **Traceable**: every post stores who created it (`author`) and who last changed it (`updatedBy`); the server log records each change.
-- **Limits**: 300 requests per 15 minutes per key, and `MCP_DAILY_POSTS` (default 20) new posts per key per 24 hours.
-- **Untrusted content**: scripts, iframes, forms, inline event handlers and `javascript:` links are refused. The blog page must still sanitise Markdown when it renders.
+## Where the code is
 
-## Reuse in another project
-
-`server/src/mcp/` is generic: `createMcpRouter({ name, version, keys, registerTools })`
-mounts `POST /mcp` (Bearer header) and `POST /mcp/:key` (key in the link). Copy the folder,
-then write that project's tools like `server/src/mcp/tools/blogTools.ts`.
+- `server/src/mcp/`: generic MCP router and keys. Add other tools next to `tools/blogTools.ts`.
+- `server/src/services/blog/`: storage, checks, the Vercel rebuild.
+- `server/src/controllers/BlogController.ts`: public read API (published posts only).
+- `web/src/Pages/Blog/`: list and post pages, Markdown rendering (tables, code, quotes, task lists).
+- `web/vite.config.ts`: prerenders each post and adds it to the sitemap.

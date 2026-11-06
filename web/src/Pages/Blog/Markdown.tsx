@@ -8,7 +8,6 @@ import { PrismLight as SyntaxHighlighter } from "react-syntax-highlighter";
 import ReactMarkdown from "react-markdown";
 import bash from "react-syntax-highlighter/dist/esm/languages/prism/bash";
 import css from "react-syntax-highlighter/dist/esm/languages/prism/css";
-import { fontMono } from "src/application/shared/themes";
 import javascript from "react-syntax-highlighter/dist/esm/languages/prism/javascript";
 import json from "react-syntax-highlighter/dist/esm/languages/prism/json";
 import jsx from "react-syntax-highlighter/dist/esm/languages/prism/jsx";
@@ -18,6 +17,7 @@ import remarkGfm from "remark-gfm";
 import tsx from "react-syntax-highlighter/dist/esm/languages/prism/tsx";
 import typescript from "react-syntax-highlighter/dist/esm/languages/prism/typescript";
 import yaml from "react-syntax-highlighter/dist/esm/languages/prism/yaml";
+import { fontMono, labelSx } from "./BlogTheme";
 import { useTheme } from "@mui/material/styles";
 import { useTranslation } from "react-i18next";
 
@@ -79,9 +79,9 @@ const CodeBlock = ({ language, code }: { language?: string; code: string }) => {
         component="figcaption"
         sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", px: 2, minHeight: 40, borderBottom: "1px solid var(--line)" }}
       >
-        <Typography variant="label">{language || t("blog.code")}</Typography>
+        <Typography sx={labelSx}>{language || t("blog.code")}</Typography>
         <Tooltip title={copied ? t("blog.copied") : t("blog.copy")}>
-          <IconButton size="small" onClick={copy} aria-label={t("blog.copy")} sx={{ borderRadius: 0, mr: -1 }}>
+          <IconButton size="small" onClick={copy} aria-label={t("blog.copy")} sx={{ borderRadius: 0, marginInlineEnd: -1 }}>
             {copied ? <CheckOutlined fontSize="inherit" /> : <ContentCopyOutlined fontSize="inherit" />}
           </IconButton>
         </Tooltip>
@@ -163,7 +163,7 @@ const components: Components = {
       component="ul"
       sx={{
         my: 2.25,
-        pl: className?.includes("contains-task-list") ? 0 : 3,
+        paddingInlineStart: className?.includes("contains-task-list") ? 0 : 3,
         listStyle: className?.includes("contains-task-list") ? "none" : undefined,
         "& li::marker": { color: "var(--red)" },
       }}
@@ -172,7 +172,11 @@ const components: Components = {
     </Box>
   ),
   ol: ({ children, start }) => (
-    <Box component="ol" start={start} sx={{ my: 2.25, pl: 3.5, "& li::marker": { color: "text.secondary", fontFamily: fontMono, fontSize: "0.9em" } }}>
+    <Box
+      component="ol"
+      start={start}
+      sx={{ my: 2.25, paddingInlineStart: 3.5, "& li::marker": { color: "text.secondary", fontFamily: fontMono, fontSize: "0.9em" } }}
+    >
       {children}
     </Box>
   ),
@@ -183,9 +187,9 @@ const components: Components = {
         fontSize: { xs: 17, md: 18 },
         lineHeight: 1.7,
         my: 0.75,
-        pl: 0.5,
+        paddingInlineStart: 0.5,
         "& > p": { my: 0.5 },
-        ...(className?.includes("task-list-item") && { display: "flex", alignItems: "baseline", gap: 1.25, pl: 0 }),
+        ...(className?.includes("task-list-item") && { display: "flex", alignItems: "baseline", gap: 1.25, paddingInlineStart: 0 }),
       }}
     >
       {children}
@@ -219,9 +223,9 @@ const components: Components = {
       sx={{
         m: 0,
         my: 3.5,
-        pl: 3,
+        paddingInlineStart: 3,
         py: 0.5,
-        borderLeft: "3px solid var(--red)",
+        borderInlineStart: "3px solid var(--red)",
         "& p": { fontSize: { xs: 19, md: 21 }, lineHeight: 1.55, color: "text.primary", fontWeight: 500, letterSpacing: "-0.01em" },
       }}
     >
@@ -254,8 +258,8 @@ const components: Components = {
           borderCollapse: "collapse",
           fontSize: 15,
           lineHeight: 1.5,
-          "& th, & td": { px: 2, py: 1.5, textAlign: "left", verticalAlign: "top", borderBottom: "1px solid var(--line)" },
-          "& th + th, & td + td": { borderLeft: "1px solid var(--line)" },
+          "& th, & td": { px: 2, py: 1.5, textAlign: "start", verticalAlign: "top", borderBottom: "1px solid var(--line)" },
+          "& th + th, & td + td": { borderInlineStart: "1px solid var(--line)" },
           "& tbody tr:last-of-type td": { borderBottom: 0 },
           "& th": {
             fontFamily: fontMono,

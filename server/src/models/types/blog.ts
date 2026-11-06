@@ -1,7 +1,19 @@
 import { ObjectId } from "mongodb";
 
-export const BLOG_LANGUAGES = ["en", "de", "fr"] as const;
-export type BlogLanguage = (typeof BLOG_LANGUAGES)[number];
+/**
+ * Languages posts can be written in: BLOG_LANGUAGES="en,de,fr" (default en,de,fr,ar).
+ * Keep it in line with the web app's locales (web/src/i18n/locales), or posts
+ * in a missing language have no page.
+ */
+const parseLanguages = (raw: string | undefined): [string, ...string[]] => {
+  const list = (raw ?? "")
+    .split(",")
+    .map((code) => code.trim().toLowerCase())
+    .filter((code) => /^[a-z]{2}$/.test(code));
+  return list.length ? (list as [string, ...string[]]) : ["en", "de", "fr", "ar"];
+};
+export const BLOG_LANGUAGES = parseLanguages(process.env.BLOG_LANGUAGES);
+export type BlogLanguage = string;
 export type BlogStatus = "draft" | "published";
 
 /** A blog post written by an AI tool through the MCP connector. `body` is Markdown. */

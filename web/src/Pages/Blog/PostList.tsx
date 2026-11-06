@@ -6,6 +6,7 @@ import { BlogPostSummary } from "./blogData";
 import { Link } from "react-router-dom";
 import { routes } from "src/application/routes";
 import { useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
+import { flipInRtl } from "./BlogTheme";
 import { useTranslation } from "react-i18next";
 
 /** Editorial list: date and reading time on the left, headline and summary on the right, hairlines between. */
@@ -48,9 +49,12 @@ const PostList = ({ posts, locale, headingLevel = "h2" }: { posts: BlogPostSumma
               </Typography>
               <Box sx={{ mt: 2, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 2, flexWrap: "wrap" }}>
                 <Tags tags={post.tags.slice(0, 4)} />
-                <Typography variant="body2" sx={{ display: "flex", alignItems: "center", gap: 0.75, color: "text.primary", fontWeight: 500, ml: "auto" }}>
+                <Typography
+                  variant="body2"
+                  sx={{ display: "flex", alignItems: "center", gap: 0.75, color: "text.primary", fontWeight: 500, marginInlineStart: "auto" }}
+                >
                   {t("blog.readMore")}
-                  <ArrowForward className="post-arrow" sx={{ fontSize: 16, transition: "transform 160ms ease" }} />
+                  <ArrowForward className="post-arrow" sx={[{ fontSize: 16, transition: "transform 160ms ease" }, flipInRtl]} />
                 </Typography>
               </Box>
             </Box>

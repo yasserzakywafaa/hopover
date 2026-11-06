@@ -1,11 +1,11 @@
 import { Box, Typography } from "@mui/material";
 import { EMBED_ID, embedJson, listKey, useBlogList } from "./blogData";
-import { createBreadcrumbSchema, getAbsoluteUrl, ORGANIZATION_ID, useSchemaOrg } from "src/shared/utils/schemaOrg";
+import BlogTheme, { blogPublisher, labelSx } from "./BlogTheme";
+import { createBreadcrumbSchema, getAbsoluteUrl, useSchemaOrg } from "src/shared/utils/schemaOrg";
 import { useLocaleContext, useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
 
 import Page from "src/components/shared/Page/Page";
 import PostList from "./PostList";
-import Section from "src/components/shared/Section/Section";
 import { routes } from "src/application/routes";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -33,7 +33,7 @@ const BlogIndex = () => {
       description: t("blog.seoDescription"),
       url: getAbsoluteUrl(localizedPath(routes.blog)),
       inLanguage: locale,
-      publisher: { "@id": ORGANIZATION_ID },
+      publisher: blogPublisher(),
       blogPost: posts
         .slice(0, 20)
         .map((post) => ({
@@ -51,16 +51,29 @@ const BlogIndex = () => {
 
   return (
     <Page title={t("blog.pageTitle")} seo={{ description: t("blog.seoDescription"), segment: routes.blog }}>
-      <Section id="blog" label={t("blog.label")} title={t("blog.title")} subtitle={t("blog.subtitle")} flush isPageTitle>
-        <Box sx={{ borderTop: "1px solid var(--line)", minHeight: 240 }}>
-          {list.status === "ready" && posts.length > 0 && <PostList posts={posts} locale={locale} />}
-          {((list.status === "ready" && posts.length === 0) || list.status === "error") && (
-            <Typography variant="body1" sx={{ p: "var(--pad)", color: "text.secondary" }}>
-              {list.status === "error" ? t("blog.error") : t("blog.empty")}
+      <BlogTheme>
+        <Box component="section" aria-labelledby="blog-title">
+          <Box sx={{ p: "var(--pad)", py: { xs: 5, md: 7 } }}>
+            <Typography component="p" sx={{ ...labelSx, mb: 2 }}>
+              {t("blog.label")}
             </Typography>
-          )}
+            <Typography variant="h1" id="blog-title" sx={{ fontSize: "clamp(34px, 4.6vw, 56px)", lineHeight: 1.05, maxWidth: 760 }}>
+              {t("blog.title")}
+            </Typography>
+            <Typography variant="body1" sx={{ mt: 2, maxWidth: 640, color: "text.secondary", fontSize: { xs: 17, md: 19 } }}>
+              {t("blog.subtitle")}
+            </Typography>
+          </Box>
+          <Box sx={{ borderTop: "1px solid var(--line)", minHeight: 200 }}>
+            {list.status === "ready" && posts.length > 0 && <PostList posts={posts} locale={locale} />}
+            {((list.status === "ready" && posts.length === 0) || list.status === "error") && (
+              <Typography variant="body1" sx={{ p: "var(--pad)", color: "text.secondary" }}>
+                {list.status === "error" ? t("blog.error") : t("blog.empty")}
+              </Typography>
+            )}
+          </Box>
         </Box>
-      </Section>
+      </BlogTheme>
       {list.status === "ready" && <script type="application/json" id={EMBED_ID} dangerouslySetInnerHTML={embedJson(listKey(locale), posts)} />}
     </Page>
   );

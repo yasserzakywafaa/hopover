@@ -108,8 +108,16 @@ expressApp.use(contactRoutes);
 expressApp.use(paymentsRoutes);
 expressApp.use(movesRoutes);
 expressApp.use(blogRoutes);
-// MCP connector for AI tools (Claude, ChatGPT…): publish blog posts. Keys in MCP_KEYS.
-expressApp.use(createMcpRouter({ name: "hopover", version: "1.0.0", keys: CONFIG.MCP_KEYS, registerTools: registerBlogTools }));
+// MCP connector for AI tools (Claude, ChatGPT…): publish blog posts. Keys in MCP_KEYS; see MCP.md.
+expressApp.use(
+  createMcpRouter({
+    name: CONFIG.MCP_SITE_NAME,
+    version: "1.0.0",
+    keys: CONFIG.MCP_KEYS,
+    registerTools: (server, caller) =>
+      registerBlogTools(server, caller, { name: CONFIG.MCP_SITE_NAME, url: CONFIG.APP_URL, about: CONFIG.MCP_SITE_ABOUT }),
+  }),
+);
 
 // 404 Handler
 expressApp.use((req: Request, res: Response) => {

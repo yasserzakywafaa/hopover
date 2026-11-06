@@ -1,6 +1,7 @@
 import { Box, Typography } from "@mui/material";
 import { RefObject, useEffect, useState } from "react";
 
+import { labelSx } from "./BlogTheme";
 import { useTranslation } from "react-i18next";
 
 interface Entry {
@@ -41,10 +42,10 @@ const TableOfContents = ({ articleRef, deps }: { articleRef: RefObject<HTMLEleme
 
   return (
     <Box component="nav" aria-label={t("blog.onThisPage")} sx={{ position: "sticky", top: "calc(var(--header-h) + 32px)" }}>
-      <Typography variant="label" component="p" sx={{ mb: 2 }}>
+      <Typography component="p" sx={{ ...labelSx, mb: 2 }}>
         {t("blog.onThisPage")}
       </Typography>
-      <Box component="ol" sx={{ listStyle: "none", m: 0, p: 0, borderLeft: "1px solid var(--line)" }}>
+      <Box component="ol" sx={{ listStyle: "none", m: 0, p: 0, borderInlineStart: "1px solid var(--line)" }}>
         {entries.map((entry) => (
           <Box component="li" key={entry.id}>
             <Box
@@ -53,9 +54,9 @@ const TableOfContents = ({ articleRef, deps }: { articleRef: RefObject<HTMLEleme
               sx={{
                 display: "block",
                 py: 0.75,
-                pl: entry.level === 3 ? 3.5 : 2,
-                ml: "-1px",
-                borderLeft: "1px solid",
+                paddingInlineStart: entry.level === 3 ? 3.5 : 2,
+                marginInlineStart: "-1px",
+                borderInlineStart: "1px solid",
                 borderColor: active === entry.id ? "var(--red)" : "transparent",
                 fontSize: entry.level === 3 ? 13.5 : 14,
                 lineHeight: 1.45,
