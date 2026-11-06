@@ -1,6 +1,7 @@
 import { Box, Typography } from "@mui/material";
 
 import { BlogPostSummary, formatDate } from "./blogData";
+import { labelSx } from "./BlogTheme";
 import { useTranslation } from "react-i18next";
 
 /** The date, then the reading time under it, in mono labels. */
@@ -8,10 +9,10 @@ export const PostDateLine = ({ post, locale }: { post: BlogPostSummary; locale: 
   const { t } = useTranslation("page");
   return (
     <Box sx={{ display: "flex", flexDirection: { xs: "row", md: "column" }, gap: { xs: 1.5, md: 0.5 }, flexWrap: "wrap" }}>
-      <Typography variant="label" component="time" dateTime={post.publishedAt} sx={{ color: "text.primary" }}>
+      <Typography component="time" dateTime={post.publishedAt} sx={{ ...labelSx, color: "text.primary" }}>
         {formatDate(post.publishedAt, locale)}
       </Typography>
-      <Typography variant="label" component="span">
+      <Typography sx={labelSx} component="span">
         {t("blog.minRead", { count: post.readingMinutes })}
       </Typography>
     </Box>
@@ -48,7 +49,7 @@ export const Tags = ({ tags }: { tags: string[] }) =>
   tags.length ? (
     <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, display: "flex", flexWrap: "wrap", gap: 1 }}>
       {tags.map((tag) => (
-        <Typography key={tag} component="li" variant="label" sx={{ px: 1, py: 0.25, border: "1px solid var(--line)", fontSize: 11, color: "text.secondary" }}>
+        <Typography key={tag} component="li" sx={{ ...labelSx, px: 1, py: 0.25, border: "1px solid var(--line)", fontSize: 11, color: "text.secondary" }}>
           {tag}
         </Typography>
       ))}

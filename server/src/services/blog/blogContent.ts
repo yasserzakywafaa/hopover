@@ -1,6 +1,6 @@
 /** Pure helpers for blog posts written by AI tools (no database, easy to test). */
 
-/** "Moving from Squarespace — 2026!" → "moving-from-squarespace-2026" */
+/** "Launching our AI tool — 2026!" → "launching-our-ai-tool-2026" */
 export const slugify = (text: string): string =>
   text
     .normalize("NFKD")

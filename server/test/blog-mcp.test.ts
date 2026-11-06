@@ -53,7 +53,14 @@ test("unsafe Markdown is refused with a reason", () => {
 test("MCP endpoint: refuses unknown keys, lists tools with a URL key or a Bearer header", async () => {
   const app = express();
   app.use(express.json());
-  app.use(createMcpRouter({ name: "hopover", version: "test", keys: `yasser:${KEY_A}`, registerTools: registerBlogTools }));
+  app.use(
+    createMcpRouter({
+      name: "hopover",
+      version: "test",
+      keys: `yasser:${KEY_A}`,
+      registerTools: (s: unknown, c: unknown) => registerBlogTools(s, c, { name: "Test", url: "https://example.com" }),
+    }),
+  );
   const server = app.listen(0);
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
   try {

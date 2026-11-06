@@ -5,7 +5,12 @@ import { McpCaller } from "../mcpRouter";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 
-const SITE = "https://www.hopover.net";
+/** The website the posts appear on. `about` tells the AI what the site is, so it writes on topic. */
+export interface BlogSite {
+  name: string;
+  url: string;
+  about?: string;
+}
 
 const text = (value: unknown) => ({ content: [{ type: "text" as const, text: typeof value === "string" ? value : JSON.stringify(value, null, 2) }] });
 
@@ -16,15 +21,21 @@ const run = async (action: () => Promise<unknown>) => {
   } catch (error) {
     if (error instanceof BlogInputError) return { ...text(error.message), isError: true };
     console.error("❌ MCP blog tool failed:", (error as Error).message);
-    return { ...text("Something went wrong on the Hopover side. Try again in a minute."), isError: true };
+    return { ...text("Something went wrong on the server. Try again in a minute."), isError: true };
   }
 };
 
-const language = z.enum(BLOG_LANGUAGES).describe("Language of the post: en, de or fr");
+const language = z.enum(BLOG_LANGUAGES).describe(`Language of the post: ${BLOG_LANGUAGES.join(", ")}`);
 const fields = {
   title: z.string().trim().min(5).max(160).describe("Headline, ideally 50–70 characters"),
   body: z.string().min(200).max(100_000).describe("The full article in Markdown (## headings, lists, links). No HTML scripts, iframes or forms."),
-  slug: z.string().max(80).optional().describe("URL part, e.g. 'move-squarespace-to-shopify'. Made from the title when left out."),
+  slug: z
+    .string()
+    .max(80)
+    .optional()
+    .describe(
+      "URL part in Latin letters, e.g. 'getting-started-guide'. Made from the title when left out; required when the title isn't in Latin letters (e.g. Arabic): use a short English slug.",
+    ),
   excerpt: z.string().max(300).optional().describe("1–2 sentence summary for the blog list. Made from the body when left out."),
   tags: z.array(z.string().max(40)).max(10).optional().describe("Up to 10 short topic tags"),
   coverImageUrl: z.string().url().max(2000).optional().describe("https:// URL of a cover image"),
@@ -32,21 +43,22 @@ const fields = {
   seoDescription: z.string().max(170).optional().describe("Meta description for search results, up to 160 characters"),
 };
 
-/** Blog tools: the AI writes the post, Hopover only checks it and stores it. */
-export const registerBlogTools = (server: McpServer, caller: McpCaller) => {
+/** Blog tools: the AI writes the post, the app only checks it and stores it. */
+export const registerBlogTools = (server: McpServer, caller: McpCaller, site: BlogSite) => {
+  const origin = site.url.replace(/\/$/, "");
   server.registerTool(
     "create_post",
     {
       title: "Publish a blog post",
       description:
-        "Save a new blog post on hopover.net (a service that moves Squarespace stores to Shopify). You write the whole article; this stores it. " +
+        `Save a new blog post on ${site.name} (${origin})${site.about ? `: ${site.about}` : ""}. You write the whole article; this stores it. ` +
         "Published by default; set publish=false to save it as a draft. Call list_posts first to avoid repeating a topic.",
       inputSchema: { ...fields, language: language.default("en"), publish: z.boolean().default(true).describe("false saves it as a draft") },
     },
     (input) =>
       run(async () => {
         const post = await createPost(input, caller.name);
-        return { ok: true, url: `${SITE}${toPublicPost(post).path}`, post: toPublicPost(post) };
+        return { ok: true, url: `${origin}${toPublicPost(post).path}`, post: toPublicPost(post) };
       }),
   );
 

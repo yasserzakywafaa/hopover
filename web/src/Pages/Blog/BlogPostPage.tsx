@@ -3,11 +3,11 @@ import { ArrowBack, ArrowForward } from "@mui/icons-material";
 import { AuthorMark, Tags } from "./PostMeta";
 import { BlogPost, EMBED_ID, embedJson, formatDate, postKey, useBlogList, useBlogPost } from "./blogData";
 import { Link, useParams } from "react-router-dom";
-import { ORGANIZATION_ID, createBreadcrumbSchema, getAbsoluteUrl, useSchemaOrg } from "src/shared/utils/schemaOrg";
+import BlogTheme, { blogCtaPath, blogPublisher, flipInRtl, labelSx } from "./BlogTheme";
+import { createBreadcrumbSchema, getAbsoluteUrl, useSchemaOrg } from "src/shared/utils/schemaOrg";
 import { useEffect, useMemo, useRef } from "react";
 import { useLocaleContext, useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
 
-import { PREVIEW_SECTION_ID } from "src/components/shared/ApplicationBar/ApplicationBar";
 import Markdown from "./Markdown";
 import Page from "src/components/shared/Page/Page";
 import PostList from "./PostList";
@@ -59,20 +59,22 @@ const NotFound = () => {
   const localizedPath = useLocalizedPath();
   return (
     <Page title={t("blog.notFoundTitle")} noIndex>
-      <Box sx={{ p: "var(--pad)", py: { xs: 8, md: 12 }, maxWidth: 640 }}>
-        <Typography variant="label" component="p" sx={{ mb: 2 }}>
-          404
-        </Typography>
-        <Typography variant="h1" sx={{ fontSize: "clamp(32px, 4vw, 48px)" }}>
-          {t("blog.notFoundTitle")}
-        </Typography>
-        <Typography variant="body1" sx={{ mt: 2, color: "text.secondary" }}>
-          {t("blog.notFoundBody")}
-        </Typography>
-        <Button component={Link} to={localizedPath(routes.blog)} variant="outlined" startIcon={<ArrowBack />} sx={{ mt: 4 }}>
-          {t("blog.backToBlog")}
-        </Button>
-      </Box>
+      <BlogTheme>
+        <Box sx={{ p: "var(--pad)", py: { xs: 8, md: 12 }, maxWidth: 640 }}>
+          <Typography component="p" sx={{ ...labelSx, mb: 2 }}>
+            404
+          </Typography>
+          <Typography variant="h1" sx={{ fontSize: "clamp(32px, 4vw, 48px)" }}>
+            {t("blog.notFoundTitle")}
+          </Typography>
+          <Typography variant="body1" sx={{ mt: 2, color: "text.secondary" }}>
+            {t("blog.notFoundBody")}
+          </Typography>
+          <Button component={Link} to={localizedPath(routes.blog)} variant="outlined" startIcon={<ArrowBack sx={flipInRtl} />} sx={{ mt: 4 }}>
+            {t("blog.backToBlog")}
+          </Button>
+        </Box>
+      </BlogTheme>
     </Page>
   );
 };
@@ -117,7 +119,7 @@ const BlogPostPage = () => {
             mainEntityOfPage: { "@type": "WebPage", "@id": getAbsoluteUrl(url) },
             url: getAbsoluteUrl(url),
             author: { "@type": "Person", name: post.author },
-            publisher: { "@id": ORGANIZATION_ID },
+            publisher: blogPublisher(),
           }
         : null,
     [post, url],
@@ -130,9 +132,11 @@ const BlogPostPage = () => {
     return (
       <Page title={t("blog.label")} isLoading={loaded.status === "loading"} noIndex>
         {loaded.status === "error" && (
-          <Typography variant="body1" sx={{ p: "var(--pad)", color: "text.secondary" }}>
-            {t("blog.error")}
-          </Typography>
+          <BlogTheme>
+            <Typography variant="body1" sx={{ p: "var(--pad)", color: "text.secondary" }}>
+              {t("blog.error")}
+            </Typography>
+          </BlogTheme>
         )}
       </Page>
     );
@@ -142,102 +146,102 @@ const BlogPostPage = () => {
 
   return (
     <Page title={post.seoTitle || post.title} seo={{ description: post.seoDescription || post.excerpt, segment: routes.blogPost(post.slug) }}>
-      <Box component="article" ref={articleRef} lang={post.language}>
-        {/* Header */}
-        <Box component="header" sx={{ p: "var(--pad)", pt: { xs: 4, md: 6 }, pb: { xs: 4, md: 6 }, borderBottom: "1px solid var(--line)" }}>
-          <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 2, flexWrap: "wrap", mb: { xs: 4, md: 5 } }}>
-            <Typography
-              variant="label"
-              component={Link}
-              to={localizedPath(routes.blog)}
-              sx={{ display: "inline-flex", alignItems: "center", gap: 1, "&:hover": { color: "text.primary" } }}
-            >
-              <ArrowBack sx={{ fontSize: 14 }} />
-              {t("blog.backToBlog")}
-            </Typography>
-            <Tags tags={post.tags} />
-          </Box>
-          <Typography variant="h1" sx={{ fontSize: "clamp(34px, 4.6vw, 56px)", lineHeight: 1.05, maxWidth: 860 }}>
-            {post.title}
-          </Typography>
-          {post.excerpt && (
-            <Typography sx={{ mt: 3, maxWidth: 720, fontSize: { xs: 19, md: 22 }, lineHeight: 1.45, color: "text.secondary", letterSpacing: "-0.01em" }}>
-              {post.excerpt}
-            </Typography>
-          )}
-          <Box sx={{ mt: { xs: 4, md: 5 }, display: "flex", alignItems: "center", gap: 2, flexWrap: "wrap" }}>
-            <AuthorMark name={post.author} />
-            <Box sx={{ mr: "auto" }}>
-              <Typography variant="body2" sx={{ color: "text.primary", fontWeight: 500 }}>
-                {t("blog.by", { author: post.author })}
+      <BlogTheme>
+        <Box component="article" ref={articleRef} lang={post.language} dir={post.language === "ar" ? "rtl" : undefined}>
+          {/* Header */}
+          <Box component="header" sx={{ p: "var(--pad)", pt: { xs: 4, md: 6 }, pb: { xs: 4, md: 6 }, borderBottom: "1px solid var(--line)" }}>
+            <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 2, flexWrap: "wrap", mb: { xs: 4, md: 5 } }}>
+              <Typography
+                component={Link}
+                to={localizedPath(routes.blog)}
+                sx={{ ...labelSx, display: "inline-flex", alignItems: "center", gap: 1, "&:hover": { color: "text.primary" } }}
+              >
+                <ArrowBack sx={[{ fontSize: 14 }, flipInRtl]} />
+                {t("blog.backToBlog")}
               </Typography>
-              <Typography variant="body2" sx={{ color: "text.secondary" }}>
-                <Box component="time" dateTime={post.publishedAt}>
-                  {formatDate(post.publishedAt, locale)}
-                </Box>
-                <Box component="span" aria-hidden sx={{ mx: 1 }}>
-                  ·
-                </Box>
-                {t("blog.minRead", { count: post.readingMinutes })}
-              </Typography>
+              <Tags tags={post.tags} />
             </Box>
-            {updated && (
-              <Typography variant="label" component="p">
-                {t("blog.updated", { date: formatDate(post.updatedAt, locale) })}
+            <Typography variant="h1" sx={{ fontSize: "clamp(34px, 4.6vw, 56px)", lineHeight: 1.05, maxWidth: 860 }}>
+              {post.title}
+            </Typography>
+            {post.excerpt && (
+              <Typography sx={{ mt: 3, maxWidth: 720, fontSize: { xs: 19, md: 22 }, lineHeight: 1.45, color: "text.secondary", letterSpacing: "-0.01em" }}>
+                {post.excerpt}
               </Typography>
             )}
-          </Box>
-        </Box>
-
-        {/* Body with an "On this page" column on wide screens */}
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", lg: "minmax(0, 1fr) 260px" } }}>
-          <Box sx={{ p: "var(--pad)", py: { xs: 5, md: 7 }, minWidth: 0 }}>
-            <Box sx={{ maxWidth: 700 }}>
-              <Markdown>{post.body}</Markdown>
+            <Box sx={{ mt: { xs: 4, md: 5 }, display: "flex", alignItems: "center", gap: 2, flexWrap: "wrap" }}>
+              <AuthorMark name={post.author} />
+              <Box sx={{ marginInlineEnd: "auto" }}>
+                <Typography variant="body2" sx={{ color: "text.primary", fontWeight: 500 }}>
+                  {t("blog.by", { author: post.author })}
+                </Typography>
+                <Typography variant="body2" sx={{ color: "text.secondary" }}>
+                  <Box component="time" dateTime={post.publishedAt}>
+                    {formatDate(post.publishedAt, locale)}
+                  </Box>
+                  <Box component="span" aria-hidden sx={{ mx: 1 }}>
+                    ·
+                  </Box>
+                  {t("blog.minRead", { count: post.readingMinutes })}
+                </Typography>
+              </Box>
+              {updated && (
+                <Typography sx={labelSx} component="p">
+                  {t("blog.updated", { date: formatDate(post.updatedAt, locale) })}
+                </Typography>
+              )}
             </Box>
           </Box>
-          <Box component="aside" sx={{ display: { xs: "none", lg: "block" }, borderLeft: "1px solid var(--line)", p: "var(--pad-cell)", py: 7 }}>
-            <TableOfContents articleRef={articleRef} deps={post.body} />
+
+          {/* Body with an "On this page" column on wide screens */}
+          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", lg: "minmax(0, 1fr) 260px" } }}>
+            <Box sx={{ p: "var(--pad)", py: { xs: 5, md: 7 }, minWidth: 0 }}>
+              <Box sx={{ maxWidth: 700 }}>
+                <Markdown>{post.body}</Markdown>
+              </Box>
+            </Box>
+            <Box component="aside" sx={{ display: { xs: "none", lg: "block" }, borderInlineStart: "1px solid var(--line)", p: "var(--pad-cell)", py: 7 }}>
+              <TableOfContents articleRef={articleRef} deps={post.body} />
+            </Box>
           </Box>
         </Box>
-      </Box>
 
-      {/* Call to action */}
-      <Box
-        component="aside"
-        sx={{
-          bgcolor: "var(--block-bg)",
-          color: "var(--block-fg)",
-          p: "var(--pad)",
-          py: { xs: 6, md: 8 },
-          display: "grid",
-          gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1fr) auto" },
-          gap: 3,
-          alignItems: "center",
-        }}
-      >
-        <Box>
-          <Typography variant="h2" component="p" sx={{ color: "inherit" }}>
-            {t("blog.ctaTitle")}
-          </Typography>
-          <Typography variant="body1" sx={{ mt: 1.5, color: "var(--block-body)", maxWidth: 560 }}>
-            {t("blog.ctaBody")}
-          </Typography>
+        {/* Call to action */}
+        <Box
+          component="aside"
+          sx={{
+            bgcolor: "var(--block-bg)",
+            color: "var(--block-fg)",
+            p: "var(--pad)",
+            py: { xs: 6, md: 8 },
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1fr) auto" },
+            gap: 3,
+            alignItems: "center",
+          }}
+        >
+          <Box>
+            <Typography variant="h2" component="p" sx={{ color: "inherit" }}>
+              {t("blog.ctaTitle")}
+            </Typography>
+            <Typography variant="body1" sx={{ mt: 1.5, color: "var(--block-body)", maxWidth: 560 }}>
+              {t("blog.ctaBody")}
+            </Typography>
+          </Box>
+          <Button component={Link} to={blogCtaPath(localizedPath)} variant="contained" color="primary" endIcon={<ArrowForward sx={flipInRtl} />}>
+            {t("blog.ctaButton")}
+          </Button>
         </Box>
-        <Button component={Link} to={`${localizedPath(routes.features)}#${PREVIEW_SECTION_ID}`} variant="contained" color="primary" endIcon={<ArrowForward />}>
-          {t("blog.ctaButton")}
-        </Button>
-      </Box>
 
-      {more.length > 0 && (
-        <Box component="section" aria-labelledby="more-posts" sx={{ borderTop: "1px solid var(--line)" }}>
-          <Typography variant="label" component="h2" id="more-posts" sx={{ display: "block", p: "var(--pad)", pb: 0 }}>
-            {t("blog.morePosts")}
-          </Typography>
-          <PostList posts={more} locale={locale} headingLevel="h3" />
-        </Box>
-      )}
-
+        {more.length > 0 && (
+          <Box component="section" aria-labelledby="more-posts" sx={{ borderTop: "1px solid var(--line)" }}>
+            <Typography component="h2" id="more-posts" sx={{ ...labelSx, display: "block", p: "var(--pad)", pb: 0 }}>
+              {t("blog.morePosts")}
+            </Typography>
+            <PostList posts={more} locale={locale} headingLevel="h3" />
+          </Box>
+        )}
+      </BlogTheme>
       <script type="application/json" id={EMBED_ID} dangerouslySetInnerHTML={embedJson(postKey(locale, slug), post)} />
     </Page>
   );
