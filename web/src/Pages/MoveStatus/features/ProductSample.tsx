@@ -5,17 +5,29 @@ import { useTranslation } from "react-i18next";
 
 type Sample = NonNullable<MoveSummary["productSample"]>;
 
-const formatPrice = (price: { amount: number; currency: string } | undefined, locale: string) => {
+const formatPrice = (
+  price: { amount: number; currency: string } | undefined,
+  locale: string,
+) => {
   if (!price) return "";
   try {
-    return new Intl.NumberFormat(locale, { style: "currency", currency: price.currency }).format(price.amount);
+    return new Intl.NumberFormat(locale, {
+      style: "currency",
+      currency: price.currency,
+    }).format(price.amount);
   } catch {
     return `${price.amount} ${price.currency}`;
   }
 };
 
 /** Three products exactly as read from the live site. */
-const ProductSample = ({ products, total }: { products: Sample; total?: number }) => {
+const ProductSample = ({
+  products,
+  total,
+}: {
+  products: Sample;
+  total?: number;
+}) => {
   const { t, i18n } = useTranslation("page");
   return (
     <Box component="section" sx={{ borderBottom: "1px solid var(--line)" }}>
@@ -54,21 +66,38 @@ const ProductSample = ({ products, total }: { products: Sample; total?: number }
               scrollSnapAlign: "start",
             }}
           >
-            <Box sx={{ aspectRatio: "1 / 1", bgcolor: "#fff", border: "1px solid var(--line)", overflow: "hidden" }}>
+            <Box
+              sx={{
+                aspectRatio: "1 / 1",
+                bgcolor: "#fff",
+                border: "1px solid var(--line)",
+                overflow: "hidden",
+              }}
+            >
               {product.imageUrl && (
                 <Box
                   component="img"
                   src={`${product.imageUrl}${product.imageUrl.includes("?") ? "&" : "?"}format=500w`}
                   alt={product.title}
                   loading="lazy"
-                  sx={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                  sx={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    display: "block",
+                  }}
                 />
               )}
             </Box>
-            <Typography variant="body1" sx={{ mt: 1.5, color: "text.primary", fontWeight: 500 }}>
+            <Typography
+              variant="body1"
+              sx={{ mt: 1.5, color: "text.primary", fontWeight: 500 }}
+            >
               {product.title}
             </Typography>
-            <Typography variant="body2">{formatPrice(product.price, i18n.language)}</Typography>
+            <Typography variant="body2">
+              {formatPrice(product.price, i18n.language)}
+            </Typography>
           </Box>
         ))}
       </Box>

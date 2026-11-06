@@ -1,5 +1,14 @@
-import { MoveNotes, NeedsPersonPanel, PreviewReadyPanel, PreviewReplacedPanel, TrustStrip } from "./features/StatusPanels";
-import { MoveStatusContextProvider, useMoveStatusContext } from "./store/Provider";
+import {
+  MoveNotes,
+  NeedsPersonPanel,
+  PreviewReadyPanel,
+  PreviewReplacedPanel,
+  TrustStrip,
+} from "./features/StatusPanels";
+import {
+  MoveStatusContextProvider,
+  useMoveStatusContext,
+} from "./store/Provider";
 
 import BeforeAfter from "./features/BeforeAfter";
 import DesignExtract from "./features/DesignExtract";
@@ -25,7 +34,8 @@ import { useTranslation } from "react-i18next";
 /** Poll fast while work is happening; stop once a person or the merchant is up. */
 const POLL_MS = 5_000;
 
-const isWorking = (move: PublicMove | null) => move?.status === "running" || move?.status === "moving";
+const isWorking = (move: PublicMove | null) =>
+  move?.status === "running" || move?.status === "moving";
 
 const MoveStatusContent = () => {
   const { t } = useTranslation("page");
@@ -61,7 +71,11 @@ const MoveStatusContent = () => {
   if (isNotFound || !move) {
     return (
       <Page title={t("move.pageTitle")} noIndex isLoading={isLoading}>
-        <Section label={t("move.label")} title={t("move.notFound")} isPageTitle />
+        <Section
+          label={t("move.label")}
+          title={t("move.notFound")}
+          isPageTitle
+        />
       </Page>
     );
   }
@@ -69,28 +83,67 @@ const MoveStatusContent = () => {
   const summary = move.summary;
   const host = move.sourceUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
   const previewPhase = move.phase !== "full";
-  const showOffer = move.status === "preview_ready" && previewPhase && !paid && Boolean(move.offer);
+  const showOffer =
+    move.status === "preview_ready" &&
+    previewPhase &&
+    !paid &&
+    Boolean(move.offer);
   const showChecklist = move.status === "preview_ready" && previewPhase && paid;
   const report = move.status === "moved" ? summary?.fullReport : undefined;
+  const previewCard =
+    move.preview && previewPhase ? (
+      <PreviewReadyPanel
+        preview={move.preview}
+        filling={move.previewFilling}
+        token={token}
+      />
+    ) : undefined;
+  const hasCompare = Boolean(summary?.compare?.roles.length);
 
   return (
     <Page title={t("move.pageTitle")} noIndex isLoading={isLoading}>
       <ReturnBanner returned={returned} paymentConfirmed={paid} />
-      <MoveHeader move={move} />
+      <MoveHeader move={move} aside={previewCard} />
       <StepRail move={move} />
       {move.status === "needs_person" && <NeedsPersonPanel />}
-      {report && <HandoverPanel report={report} shop={move.target?.shop} notes={summary?.notes} />}
-      {move.preview && previewPhase && <PreviewReadyPanel preview={move.preview} filling={move.previewFilling} token={token} />}
-      {move.previewReplaced && previewPhase && <PreviewReplacedPanel token={token} />}
+      {report && (
+        <HandoverPanel
+          report={report}
+          shop={move.target?.shop}
+          notes={summary?.notes}
+        />
+      )}
+      {move.previewReplaced && previewPhase && (
+        <PreviewReplacedPanel token={token} />
+      )}
       {showOffer && <OfferCard move={move} token={token} />}
       {showChecklist && <MoveChecklist move={move} token={token} />}
-      {summary?.compare?.roles.length ? <BeforeAfter token={token} roles={summary.compare.roles} /> : null}
-      {move.preview && summary?.fidelity ? <FidelityScore fidelity={summary.fidelity} /> : null}
-      {summary && previewPhase && <LiveFeed summary={summary} done={move.status !== "running"} />}
+      {hasCompare ? (
+        <BeforeAfter token={token} roles={summary!.compare!.roles} />
+      ) : null}
+      {move.preview && summary?.fidelity ? (
+        <FidelityScore fidelity={summary.fidelity} />
+      ) : null}
+      {summary && previewPhase && (
+        <LiveFeed summary={summary} done={move.status !== "running"} />
+      )}
       <FoundStats found={summary?.found} />
-      {summary?.design?.screens.length ? <StoreScreens token={token} screens={summary.design.screens} host={host} /> : null}
+      {/* "What we're rebuilding" only until Before / After can show the result side by side. */}
+      {!hasCompare && summary?.design?.screens.length ? (
+        <StoreScreens
+          token={token}
+          screens={summary.design.screens}
+          host={host}
+        />
+      ) : null}
       {summary?.design && <DesignExtract design={summary.design} />}
-      {summary?.productSample?.length && !summary.live?.some((i) => i.kind === "product") ? <ProductSample products={summary.productSample} total={summary.found?.products} /> : null}
+      {summary?.productSample?.length &&
+      !summary.live?.some((i) => i.kind === "product") ? (
+        <ProductSample
+          products={summary.productSample}
+          total={summary.found?.products}
+        />
+      ) : null}
       {summary?.notes && !report && <MoveNotes notes={summary.notes} />}
       <TrustStrip />
     </Page>

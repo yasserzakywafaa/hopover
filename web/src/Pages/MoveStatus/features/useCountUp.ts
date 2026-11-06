@@ -6,7 +6,9 @@ export const useCountUp = (target: number, durationMs = 900): number => {
   const from = useRef(0);
 
   useEffect(() => {
-    const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const reduce =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       setValue(target);
       from.current = target;

@@ -10,7 +10,9 @@ export interface MoveStatusStore {
 }
 
 const useMoveStatusStore = (): MoveStatusStore => {
-  const [state, setState] = useState<MoveStatusInitialState>(getMoveStatusInitialState());
+  const [state, setState] = useState<MoveStatusInitialState>(
+    getMoveStatusInitialState(),
+  );
 
   const setMove = (move: PublicMove) =>
     setState({ isLoading: false, isNotFound: false, move });

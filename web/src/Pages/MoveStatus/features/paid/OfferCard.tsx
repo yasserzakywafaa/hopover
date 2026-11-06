@@ -19,7 +19,8 @@ interface PlanCopy {
   features: string[];
 }
 
-const planIndex = (offer: MoveOffer) => ("quote" in offer ? 2 : offer.tier === "switch" ? 0 : 1);
+const planIndex = (offer: MoveOffer) =>
+  "quote" in offer ? 2 : offer.tier === "switch" ? 0 : 1;
 
 /** Pay button, or the "Payments open soon" / quote fallbacks. */
 const OfferAction = ({ move, token }: { move: PublicMove; token: string }) => {
@@ -34,7 +35,14 @@ const OfferAction = ({ move, token }: { move: PublicMove; token: string }) => {
 
   if ("quote" in offer)
     return (
-      <Button component={RouterLink} to={contactPath} onClick={() => trackEvent("cta_click", { cta: "quote" })} color="primary" endIcon={<ArrowForward />} sx={fullWidth}>
+      <Button
+        component={RouterLink}
+        to={contactPath}
+        onClick={() => trackEvent("cta_click", { cta: "quote" })}
+        color="primary"
+        endIcon={<ArrowForward />}
+        sx={fullWidth}
+      >
         {t("move.offer.quoteCta")}
       </Button>
     );
@@ -47,7 +55,12 @@ const OfferAction = ({ move, token }: { move: PublicMove; token: string }) => {
         </Button>
         <Typography variant="body2" sx={{ mt: 1.5 }}>
           {t("move.offer.soonBody")}{" "}
-          <Link component={RouterLink} to={contactPath} underline="always" sx={{ color: "text.primary" }}>
+          <Link
+            component={RouterLink}
+            to={contactPath}
+            underline="always"
+            sx={{ color: "text.primary" }}
+          >
             {t("move.offer.contact")}
           </Link>
         </Typography>
@@ -74,11 +87,27 @@ const OfferAction = ({ move, token }: { move: PublicMove; token: string }) => {
 
   return (
     <Box>
-      <Button color="primary" loading={busy} loadingPosition="end" endIcon={<ArrowForward />} onClick={pay} sx={fullWidth}>
+      <Button
+        color="primary"
+        loading={busy}
+        loadingPosition="end"
+        endIcon={<ArrowForward />}
+        onClick={pay}
+        sx={fullWidth}
+      >
         {t("move.offer.pay", { price: usd(offer.priceUsd) })}
       </Button>
       <ErrorLine code={error} />
-      <Typography variant="body2" sx={{ mt: 1.5, fontSize: 13, display: "flex", gap: 1, alignItems: "flex-start" }}>
+      <Typography
+        variant="body2"
+        sx={{
+          mt: 1.5,
+          fontSize: 13,
+          display: "flex",
+          gap: 1,
+          alignItems: "flex-start",
+        }}
+      >
         <LockOutlined sx={{ fontSize: 16, mt: "3px", flexShrink: 0 }} />
         {t("move.offer.secure")}
       </Typography>
@@ -104,30 +133,71 @@ const OfferCard = ({ move, token }: { move: PublicMove; token: string }) => {
         title={quote ? t("move.offer.quoteTitle") : t("move.offer.title")}
         body={quote ? t("move.offer.quoteBody") : t("move.offer.body")}
       />
-      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "minmax(0, 5fr) minmax(0, 7fr)" } }}>
-        <Box sx={{ p: "var(--pad-cell)", borderTop: "1px solid var(--line)", boxShadow: "inset 0 3px 0 var(--red)", minWidth: 0 }}>
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "1fr",
+            md: "minmax(0, 5fr) minmax(0, 7fr)",
+          },
+        }}
+      >
+        <Box
+          sx={{
+            p: "var(--pad-cell)",
+            borderTop: "1px solid var(--line)",
+            boxShadow: "inset 0 3px 0 var(--red)",
+            minWidth: 0,
+          }}
+        >
           <Typography variant="label" component="p">
             {plan?.name}
           </Typography>
           <Typography variant="display" component="p" sx={{ mt: 1.5 }}>
             {quote ? t("move.offer.quotePrice") : usd(offer.priceUsd)}
           </Typography>
-          <Typography variant="body2" sx={{ mt: 1.5, color: "text.primary", fontWeight: 500 }}>
+          <Typography
+            variant="body2"
+            sx={{ mt: 1.5, color: "text.primary", fontWeight: 500 }}
+          >
             {plan?.limit}
           </Typography>
           <Typography variant="body2">{plan?.time}</Typography>
-          <Typography sx={{ ...mono, mt: 2.5, fontSize: 11, color: "text.secondary" }}>
-            {t("move.offer.found", { count: offer.products, n: offer.products.toLocaleString() })}
+          <Typography
+            sx={{ ...mono, mt: 2.5, fontSize: 11, color: "text.secondary" }}
+          >
+            {t("move.offer.found", {
+              count: offer.products,
+              n: offer.products.toLocaleString(),
+            })}
           </Typography>
         </Box>
-        <Box sx={{ p: "var(--pad-cell)", borderTop: "1px solid var(--line)", borderLeft: { md: "1px solid var(--line)" }, minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
+        <Box
+          sx={{
+            p: "var(--pad-cell)",
+            borderTop: "1px solid var(--line)",
+            borderLeft: { md: "1px solid var(--line)" },
+            minWidth: 0,
+            display: "flex",
+            flexDirection: "column",
+            gap: 3,
+          }}
+        >
           <Box>
             <Typography variant="label" component="p" sx={{ mb: 1.5 }}>
               {t("move.offer.included")}
             </Typography>
-            <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gap: 1 }}>
+            <Box
+              component="ul"
+              sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gap: 1 }}
+            >
               {plan?.features.map((feature) => (
-                <Typography component="li" variant="body2" key={feature} sx={{ display: "flex", gap: 1.25, color: "text.primary" }}>
+                <Typography
+                  component="li"
+                  variant="body2"
+                  key={feature}
+                  sx={{ display: "flex", gap: 1.25, color: "text.primary" }}
+                >
                   <Box component="span" sx={{ color: "var(--red)" }}>
                     ✓
                   </Box>

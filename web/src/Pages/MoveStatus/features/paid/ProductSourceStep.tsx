@@ -11,13 +11,25 @@ import { useTranslation } from "react-i18next";
 const OPTIONS: ProductSource[] = ["api", "csv", "public"];
 
 /** Segmented choice: three square cells on a hairline grid, the chosen one marked red. */
-const SourcePicker = ({ value, onChange }: { value: ProductSource; onChange: (kind: ProductSource) => void }) => {
+const SourcePicker = ({
+  value,
+  onChange,
+}: {
+  value: ProductSource;
+  onChange: (kind: ProductSource) => void;
+}) => {
   const { t } = useTranslation("page");
   return (
     <Box
       role="radiogroup"
       aria-label={t("move.checklist.source.title")}
-      sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" }, gap: "1px", bgcolor: "var(--line)", border: "1px solid var(--line)" }}
+      sx={{
+        display: "grid",
+        gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" },
+        gap: "1px",
+        bgcolor: "var(--line)",
+        border: "1px solid var(--line)",
+      }}
     >
       {OPTIONS.map((kind) => {
         const selected = kind === value;
@@ -40,11 +52,30 @@ const SourcePicker = ({ value, onChange }: { value: ProductSource; onChange: (ki
             <Box sx={{ display: "flex", alignItems: "center", gap: 1.25 }}>
               <Box
                 aria-hidden
-                sx={{ width: 12, height: 12, flexShrink: 0, border: "1px solid", borderColor: selected ? "var(--red)" : "text.disabled", bgcolor: selected ? "var(--red)" : "transparent" }}
+                sx={{
+                  width: 12,
+                  height: 12,
+                  flexShrink: 0,
+                  border: "1px solid",
+                  borderColor: selected ? "var(--red)" : "text.disabled",
+                  bgcolor: selected ? "var(--red)" : "transparent",
+                }}
               />
-              <Typography sx={{ color: "text.primary", fontWeight: 500, fontSize: 15, lineHeight: 1.3 }}>{t(`move.checklist.source.${kind}.name`)}</Typography>
+              <Typography
+                sx={{
+                  color: "text.primary",
+                  fontWeight: 500,
+                  fontSize: 15,
+                  lineHeight: 1.3,
+                }}
+              >
+                {t(`move.checklist.source.${kind}.name`)}
+              </Typography>
             </Box>
-            <Typography variant="body2" sx={{ mt: 0.5, pl: "22px", fontSize: 13 }}>
+            <Typography
+              variant="body2"
+              sx={{ mt: 0.5, pl: "22px", fontSize: 13 }}
+            >
               {t(`move.checklist.source.${kind}.short`)}
             </Typography>
           </ButtonBase>
@@ -73,10 +104,30 @@ const ApiKeyForm = ({ token }: { token: string }) => {
   };
 
   return (
-    <Box component="form" onSubmit={submit} noValidate sx={{ display: "grid", gap: 2.5 }}>
-      <HowTo steps={t("move.checklist.source.api.steps", { returnObjects: true }) as string[]} />
-      <Typography sx={{ ...mono, fontSize: 11, color: "text.secondary" }}>{t("move.checklist.source.api.plan")}</Typography>
-      <Box sx={{ display: "flex", flexDirection: { xs: "column", sm: "row" }, alignItems: { xs: "stretch", sm: "flex-end" }, gap: 2 }}>
+    <Box
+      component="form"
+      onSubmit={submit}
+      noValidate
+      sx={{ display: "grid", gap: 2.5 }}
+    >
+      <HowTo
+        steps={
+          t("move.checklist.source.api.steps", {
+            returnObjects: true,
+          }) as string[]
+        }
+      />
+      <Typography sx={{ ...mono, fontSize: 11, color: "text.secondary" }}>
+        {t("move.checklist.source.api.plan")}
+      </Typography>
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: { xs: "column", sm: "row" },
+          alignItems: { xs: "stretch", sm: "flex-end" },
+          gap: 2,
+        }}
+      >
         <TextField
           type="password"
           label={t("move.checklist.source.api.field")}
@@ -85,7 +136,12 @@ const ApiKeyForm = ({ token }: { token: string }) => {
           autoComplete="off"
           sx={{ maxWidth: { sm: 380 } }}
         />
-        <Button type="submit" loading={busy} disabled={!apiKey.trim()} sx={{ flexShrink: 0 }}>
+        <Button
+          type="submit"
+          loading={busy}
+          disabled={!apiKey.trim()}
+          sx={{ flexShrink: 0 }}
+        >
           {t("move.checklist.source.api.cta")}
         </Button>
       </Box>
@@ -115,14 +171,37 @@ const CsvForm = ({ token }: { token: string }) => {
 
   return (
     <Box sx={{ display: "grid", gap: 2.5 }}>
-      <HowTo steps={t("move.checklist.source.csv.steps", { returnObjects: true }) as string[]} />
-      <Box sx={{ display: "flex", alignItems: "center", gap: 2, flexWrap: "wrap" }}>
-        <Button component="label" variant="outlined" loading={busy} startIcon={<UploadFileOutlined />}>
+      <HowTo
+        steps={
+          t("move.checklist.source.csv.steps", {
+            returnObjects: true,
+          }) as string[]
+        }
+      />
+      <Box
+        sx={{ display: "flex", alignItems: "center", gap: 2, flexWrap: "wrap" }}
+      >
+        <Button
+          component="label"
+          variant="outlined"
+          loading={busy}
+          startIcon={<UploadFileOutlined />}
+        >
           {t("move.checklist.source.csv.cta")}
           <input hidden type="file" accept=".csv,text/csv" onChange={upload} />
         </Button>
         {fileName && (
-          <Typography sx={{ fontFamily: "'Geist Mono', monospace", fontSize: 13, color: "text.secondary", overflowWrap: "anywhere", minWidth: 0 }}>{fileName}</Typography>
+          <Typography
+            sx={{
+              fontFamily: "'Geist Mono', monospace",
+              fontSize: 13,
+              color: "text.secondary",
+              overflowWrap: "anywhere",
+              minWidth: 0,
+            }}
+          >
+            {fileName}
+          </Typography>
         )}
       </Box>
       <ErrorLine code={error} />
@@ -131,13 +210,29 @@ const CsvForm = ({ token }: { token: string }) => {
 };
 
 /** What the saved source reported: "48 products found, 3 hidden". */
-const SourceResult = ({ source }: { source: NonNullable<PublicMove["productSource"]> }) => {
+const SourceResult = ({
+  source,
+}: {
+  source: NonNullable<PublicMove["productSource"]>;
+}) => {
   const { t } = useTranslation("page");
-  if (source.kind === "public" || source.productsInSource === undefined) return null;
+  if (source.kind === "public" || source.productsInSource === undefined)
+    return null;
   return (
-    <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, flexWrap: "wrap", mb: 2.5 }}>
+    <Box
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        gap: 1.5,
+        flexWrap: "wrap",
+        mb: 2.5,
+      }}
+    >
       <CheckBadge />
-      <Typography variant="body2" sx={{ color: "text.primary", fontWeight: 500 }}>
+      <Typography
+        variant="body2"
+        sx={{ color: "text.primary", fontWeight: 500 }}
+      >
         {t("move.checklist.source.result", {
           count: source.productsInSource,
           n: source.productsInSource.toLocaleString(),
@@ -152,7 +247,15 @@ const SourceResult = ({ source }: { source: NonNullable<PublicMove["productSourc
 };
 
 /** Step 2: where the full move reads products from (API key, CSV, or the public site). */
-const ProductSourceStep = ({ move, token, state }: { move: PublicMove; token: string; state: StepState }) => {
+const ProductSourceStep = ({
+  move,
+  token,
+  state,
+}: {
+  move: PublicMove;
+  token: string;
+  state: StepState;
+}) => {
   const { t } = useTranslation("page");
   const saved = move.productSource;
   const [kind, setKind] = useState<ProductSource>(saved?.kind ?? "public");

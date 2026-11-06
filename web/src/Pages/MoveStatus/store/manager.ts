@@ -13,7 +13,10 @@ export interface MoveStatusManager {
   handleCheckout: (token: string) => Promise<ActionResult>;
   handleSaveApiKey: (token: string, apiKey: string) => Promise<ActionResult>;
   handleUploadCsv: (token: string, file: File) => Promise<ActionResult>;
-  handleSaveThemeAccess: (token: string, password: string) => Promise<ActionResult>;
+  handleSaveThemeAccess: (
+    token: string,
+    password: string,
+  ) => Promise<ActionResult>;
   handleStartFullMove: (token: string) => Promise<ActionResult>;
   /** The preview store went to another move: build the preview again. */
   handleRebuildPreview: (token: string) => Promise<ActionResult>;
@@ -29,12 +32,17 @@ const toError = (error: unknown): ActionResult => {
   return { ok: false, error: "generic" };
 };
 
-const isWorking = (move: PublicMove) => move.status === "running" || move.status === "moving";
+const isWorking = (move: PublicMove) =>
+  move.status === "running" || move.status === "moving";
 
-export const useMoveStatusManager = (store: MoveStatusStore): MoveStatusManager => {
+export const useMoveStatusManager = (
+  store: MoveStatusStore,
+): MoveStatusManager => {
   const handleFetchMove = async (token: string) => {
     try {
-      const { data } = await axios.get<PublicMove>(END_POINTS.MOVES.STATUS(token));
+      const { data } = await axios.get<PublicMove>(
+        END_POINTS.MOVES.STATUS(token),
+      );
       store.setMove(data);
       return isWorking(data);
     } catch (error) {
@@ -48,7 +56,10 @@ export const useMoveStatusManager = (store: MoveStatusStore): MoveStatusManager 
   };
 
   /** Run a call, then refresh the move so the page shows what the server saved. */
-  const run = async (token: string, call: () => Promise<unknown>): Promise<ActionResult> => {
+  const run = async (
+    token: string,
+    call: () => Promise<unknown>,
+  ): Promise<ActionResult> => {
     try {
       await call();
     } catch (error) {
@@ -60,7 +71,9 @@ export const useMoveStatusManager = (store: MoveStatusStore): MoveStatusManager 
 
   const handleCheckout = async (token: string): Promise<ActionResult> => {
     try {
-      const { data } = await axios.post<{ url: string }>(END_POINTS.MOVES.CHECKOUT(token));
+      const { data } = await axios.post<{ url: string }>(
+        END_POINTS.MOVES.CHECKOUT(token),
+      );
       window.location.assign(data.url);
       return { ok: true };
     } catch (error) {
@@ -69,20 +82,36 @@ export const useMoveStatusManager = (store: MoveStatusStore): MoveStatusManager 
   };
 
   const handleSaveApiKey = (token: string, apiKey: string) =>
-    run(token, () => axios.post(END_POINTS.MOVES.SOURCE(token), { kind: "api", apiKey }));
+    run(token, () =>
+      axios.post(END_POINTS.MOVES.SOURCE(token), { kind: "api", apiKey }),
+    );
 
   const handleUploadCsv = (token: string, file: File) => {
     const form = new FormData();
     form.append("file", file);
-    return run(token, () => axios.post(END_POINTS.MOVES.SOURCE_CSV(token), form));
+    return run(token, () =>
+      axios.post(END_POINTS.MOVES.SOURCE_CSV(token), form),
+    );
   };
 
   const handleSaveThemeAccess = (token: string, password: string) =>
-    run(token, () => axios.post(END_POINTS.MOVES.THEME_ACCESS(token), { password }));
+    run(token, () =>
+      axios.post(END_POINTS.MOVES.THEME_ACCESS(token), { password }),
+    );
 
-  const handleStartFullMove = (token: string) => run(token, () => axios.post(END_POINTS.MOVES.FULL(token)));
+  const handleStartFullMove = (token: string) =>
+    run(token, () => axios.post(END_POINTS.MOVES.FULL(token)));
 
-  const handleRebuildPreview = (token: string) => run(token, () => axios.post(END_POINTS.MOVES.REBUILD_PREVIEW(token)));
+  const handleRebuildPreview = (token: string) =>
+    run(token, () => axios.post(END_POINTS.MOVES.REBUILD_PREVIEW(token)));
 
-  return { handleFetchMove, handleCheckout, handleSaveApiKey, handleUploadCsv, handleSaveThemeAccess, handleStartFullMove, handleRebuildPreview };
+  return {
+    handleFetchMove,
+    handleCheckout,
+    handleSaveApiKey,
+    handleUploadCsv,
+    handleSaveThemeAccess,
+    handleStartFullMove,
+    handleRebuildPreview,
+  };
 };

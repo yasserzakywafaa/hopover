@@ -25,7 +25,12 @@ export const useReturnParams = (): ReturnParams => {
   }));
 
   useEffect(() => {
-    if (!params.has("paid") && !params.has("connected") && !params.has("shop_error")) return;
+    if (
+      !params.has("paid") &&
+      !params.has("connected") &&
+      !params.has("shop_error")
+    )
+      return;
     const next = new URLSearchParams(params);
     ["paid", "connected", "shop_error"].forEach((key) => next.delete(key));
     setParams(next, { replace: true });
@@ -35,7 +40,13 @@ export const useReturnParams = (): ReturnParams => {
 };
 
 /** Thin strip under the header bar: a red square for news, red text for an error. */
-const ReturnBanner = ({ returned, paymentConfirmed }: { returned: ReturnParams; paymentConfirmed: boolean }) => {
+const ReturnBanner = ({
+  returned,
+  paymentConfirmed,
+}: {
+  returned: ReturnParams;
+  paymentConfirmed: boolean;
+}) => {
   const { t } = useTranslation("page");
   const [open, setOpen] = useState(true);
   const message = returned.shopError
@@ -64,10 +75,23 @@ const ReturnBanner = ({ returned, paymentConfirmed }: { returned: ReturnParams; 
       }}
     >
       <Box sx={{ width: 8, height: 8, bgcolor: "var(--red)", flexShrink: 0 }} />
-      <Typography variant="body2" sx={{ color: error ? "var(--red)" : "text.primary", fontWeight: 500, flex: 1, minWidth: 0 }}>
+      <Typography
+        variant="body2"
+        sx={{
+          color: error ? "var(--red)" : "text.primary",
+          fontWeight: 500,
+          flex: 1,
+          minWidth: 0,
+        }}
+      >
         {message}
       </Typography>
-      <IconButton aria-label={t("move.banner.close")} onClick={() => setOpen(false)} size="small" sx={{ color: "text.secondary" }}>
+      <IconButton
+        aria-label={t("move.banner.close")}
+        onClick={() => setOpen(false)}
+        size="small"
+        sx={{ color: "text.secondary" }}
+      >
         <Close fontSize="small" />
       </IconButton>
     </Box>
