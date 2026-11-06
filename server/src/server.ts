@@ -17,6 +17,8 @@ import paymentsRoutes from "./routes/paymentsRoutes";
 import END_POINTS from "./models/endpoints";
 import { stripeWebhookHandler } from "./controllers/PaidMoveController";
 import rateLimit from "express-rate-limit";
+import { createMcpRouter } from "./mcp/mcpRouter";
+import { registerBlogTools } from "./mcp/tools/blogTools";
 
 const expressApp = express();
 
@@ -104,6 +106,8 @@ expressApp.use(assetsRoutes);
 expressApp.use(contactRoutes);
 expressApp.use(paymentsRoutes);
 expressApp.use(movesRoutes);
+// MCP connector for AI tools (Claude, ChatGPT…): publish blog posts. Keys in MCP_KEYS.
+expressApp.use(createMcpRouter({ name: "hopover", version: "1.0.0", keys: CONFIG.MCP_KEYS, registerTools: registerBlogTools }));
 
 // 404 Handler
 expressApp.use((req: Request, res: Response) => {
