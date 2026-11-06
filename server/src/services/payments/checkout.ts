@@ -5,17 +5,24 @@ import CONFIG from "../../config";
 import { ObjectId } from "mongodb";
 import Stripe from "stripe";
 import { offerFor } from "../moves/moveService";
+import { stripePriceFor } from "./tierPrices";
 
 export class PaymentError extends Error {
-  constructor(public readonly code: "payments_not_configured" | "not_ready" | "quote_needed" | "already_paid", public readonly status: number) {
+  constructor(
+    public readonly code: "payments_not_configured" | "not_ready" | "quote_needed" | "already_paid",
+    public readonly status: number,
+  ) {
     super(code);
   }
 }
 
 const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
-/** One-off Stripe Checkout for the plan this store needs (fixed price, USD). */
-export const createCheckout = async (move: Move & { _id: ObjectId }, token: string): Promise<{ url: string; sessionId: string; tier: PaidTier; amountTotal: number }> => {
+/** One-off Stripe Checkout for the plan this store needs: the Stripe price when it matches, else the same price inline (USD). */
+export const createCheckout = async (
+  move: Move & { _id: ObjectId },
+  token: string,
+): Promise<{ url: string; sessionId: string; tier: PaidTier; amountTotal: number }> => {
   const stripe = getStripe();
   if (!isStripeConfigured || !stripe) throw new PaymentError("payments_not_configured", 503);
   if (move.payment?.status === "paid") throw new PaymentError("already_paid", 409);
@@ -23,23 +30,27 @@ export const createCheckout = async (move: Move & { _id: ObjectId }, token: stri
   const offer = offerFor(move);
   if (!offer || "quote" in offer) throw new PaymentError("quote_needed", 409);
 
-  const amountTotal = PAID_TIERS[offer.tier].priceUsd * 100;
-  const name = offer.tier === "switch" ? "Hopover Switch" : "Hopover Standard";
+  const tier = PAID_TIERS[offer.tier];
+  const amountTotal = tier.priceUsd * 100;
+  const stripePrice = await stripePriceFor(offer.tier);
+  const label = `Hopover ${tier.stripeProduct}: move ${host(move.sourceUrl)} to Shopify`;
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
     customer_email: move.email,
     client_reference_id: move._id.toHexString(),
-    metadata: { moveId: move._id.toHexString(), tier: offer.tier },
-    payment_intent_data: { metadata: { moveId: move._id.toHexString(), tier: offer.tier } },
+    metadata: { moveId: move._id.toHexString(), tier: offer.tier, store: host(move.sourceUrl), products: String(offer.products) },
+    payment_intent_data: { metadata: { moveId: move._id.toHexString(), tier: offer.tier }, description: label },
     line_items: [
-      {
-        quantity: 1,
-        price_data: {
-          currency: "usd",
-          unit_amount: amountTotal,
-          product_data: { name: `${name}: move ${host(move.sourceUrl)} to Shopify`, description: `Up to ${PAID_TIERS[offer.tier].maxProducts} products, design included.` },
-        },
-      },
+      stripePrice
+        ? { quantity: 1, price: stripePrice }
+        : {
+            quantity: 1,
+            price_data: {
+              currency: "usd",
+              unit_amount: amountTotal,
+              product_data: { name: label, description: `Up to ${tier.maxProducts.toLocaleString("en-US")} products, design included.` },
+            },
+          },
     ],
     success_url: `${CONFIG.APP_URL}/m/${token}?paid=1`,
     cancel_url: `${CONFIG.APP_URL}/m/${token}`,

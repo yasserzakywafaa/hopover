@@ -1,5 +1,6 @@
 import { logPoolReadiness } from "./services/shopify/poolHealth";
 import { closeDatabase, databaseInit } from "./models/mongoDb";
+import { checkStripeTierPrices } from "./services/payments/tierPrices";
 import express, { NextFunction, Request, Response } from "express";
 
 import CONFIG from "./config";
@@ -129,6 +130,8 @@ const startServer = async () => {
         ENVIRONMENT: CONFIG.NODE_ENV,
       });
     });
+    // Warm the tier price cache and say in the logs if a Stripe price doesn't match the page.
+    void checkStripeTierPrices().catch(() => undefined);
 
     // Graceful shutdown
     const shutdown = async (signal: string) => {

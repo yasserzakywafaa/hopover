@@ -37,7 +37,7 @@ export const applyStripeEvent = async (event: Stripe.Event): Promise<string> => 
     if (!moveId || !ObjectId.isValid(moveId)) return "ignored: no move";
     if (session.payment_status !== "paid") return "ignored: not paid yet";
     const changed = await markPaid(new ObjectId(moveId), {
-      tier: (session.metadata?.tier as PaidTier) ?? "switch",
+      tier: (session.metadata?.tier as PaidTier) ?? "starter",
       amountTotal: session.amount_total ?? 0,
       currency: session.currency ?? "usd",
       via: "stripe",

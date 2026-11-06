@@ -44,7 +44,7 @@ interface ServiceOptions {
   path?: string;
 }
 
-/** Service schema with the free preview and the two fixed-price offers. */
+/** Service schema with the free preview and the three fixed-price offers (launch prices, same automated move). */
 export const createMigrationServiceSchema = (
   locale: string = DEFAULT_LOCALE,
   options: ServiceOptions = {},
@@ -75,8 +75,9 @@ export const createMigrationServiceSchema = (
     ...(options.audience && { audience: { "@type": "BusinessAudience", audienceType: options.audience } }),
     offers: [
       offer("Free preview", "0", "A private Shopify preview store in your design with up to 8 products, 8 pages and 3 blog posts, ready in about 5 minutes."),
-      offer("Switch", "49", "Up to 100 products, built from your live site, within 24 hours."),
-      offer("Standard", "649", "Up to 1,000 products, customers, order history and discount codes, checked by a person, within 48 hours."),
+      offer("Starter", "49", "Up to 1,000 products, built from your live site, fully automated. Most stores within 24 hours."),
+      offer("Growth", "99", "1,001 to 5,000 products, the same automated move, within 48 hours."),
+      offer("Scale", "499", "5,001 to 20,000 products, the same automated move, within 72 hours."),
     ],
   };
 };

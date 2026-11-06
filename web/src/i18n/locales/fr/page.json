@@ -1,7 +1,7 @@
 {
   "features": {
     "pageTitle": "Migrer de Squarespace à Shopify, design compris",
-    "seoDescription": "Migrez votre boutique Squarespace vers Shopify avec votre design, produits, avis, blog et redirections SEO. Aperçu gratuit en 5 minutes, prix fixe dès 49 $.",
+    "seoDescription": "Migrez votre boutique Squarespace vers Shopify avec votre design, produits, avis, blog et redirections SEO. Aperçu gratuit en 5 minutes, prix fixe dès $49.",
     "hero": {
       "label": "Squarespace → Shopify",
       "title": "Votre boutique Squarespace sur Shopify. <accent>Votre design suit.</accent>",
@@ -45,7 +45,7 @@
         },
         {
           "title": "Payez, nous migrons le reste",
-          "body": "Tous les produits, pages, articles et images, plus des redirections 301 pour chaque ancienne URL. En 24 heures."
+          "body": "Chaque produit, page, article et image, plus des redirections 301 pour chaque ancienne URL. La plupart des boutiques en 24 heures."
         },
         {
           "title": "Remise",
@@ -59,78 +59,51 @@
       "subtitle": "L'export produits de Squarespace omet les avis, les images principales et de variantes, les textes alternatifs et les articles de blog. Nous les lisons sur votre site en ligne.",
       "columns": {
         "item": "Élément",
-        "switch": "Switch",
-        "standard": "Standard"
+        "included": "Toutes les formules"
       },
       "rows": [
         {
           "item": "Votre design : couleurs, polices, logo, en-tête, pied de page, mises en page",
-          "switch": "yes",
-          "standard": "yes"
+          "included": "yes"
         },
         {
           "item": "Produits, variantes, prix, prix soldés",
-          "switch": "yes",
-          "standard": "yes"
+          "included": "yes"
         },
         {
-          "item": "Toutes les images produits, dans l'ordre, avec texte alternatif",
-          "switch": "yes",
-          "standard": "yes"
+          "item": "Toutes les images produit, dans l'ordre, avec texte alternatif",
+          "included": "yes"
         },
         {
           "item": "Avis produits affichés sur votre site",
-          "switch": "yes",
-          "standard": "yes"
+          "included": "yes"
         },
         {
           "item": "Catégories et tags en collections",
-          "switch": "yes",
-          "standard": "yes"
+          "included": "yes"
         },
         {
           "item": "Pages, articles de blog et galeries",
-          "switch": "yes",
-          "standard": "yes"
+          "included": "yes"
         },
         {
           "item": "Titres SEO, descriptions et slugs d'URL",
-          "switch": "yes",
-          "standard": "yes"
+          "included": "yes"
         },
         {
           "item": "Redirections 301 pour chaque ancienne URL",
-          "switch": "yes",
-          "standard": "yes"
+          "included": "yes"
         },
         {
-          "item": "Clients",
-          "switch": "optional",
-          "standard": "yes"
-        },
-        {
-          "item": "Historique des commandes",
-          "switch": "no",
-          "standard": "yes"
-        },
-        {
-          "item": "Stocks, SKU, poids",
-          "switch": "table",
-          "standard": "yes"
-        },
-        {
-          "item": "Codes de réduction",
-          "switch": "no",
-          "standard": "yes"
+          "item": "Stock, SKU, poids",
+          "included": "source"
         }
       ],
       "legend": {
         "yes": "Inclus",
-        "optional": "Importer un CSV clients (1 minute)",
-        "table": "Vous remplissez un court tableau pré-rempli",
-        "no": "Non inclus"
+        "source": "Avec une clé API en lecture seule ou un export CSV des produits"
       },
-      "notMoved": "Non migré, quel que soit le forfait : fichiers téléchargeables, cartes cadeaux, espaces membres, Scheduling/Acuity, cours, abonnements, moyens de paiement enregistrés et sites multilingues. Nous les signalons avant le paiement."
+      "notMoved": "Non transféré, quelle que soit la formule : comptes clients, historique des commandes, codes de réduction, fichiers téléchargeables, cartes cadeaux, espaces membres, Scheduling/Acuity, cours, abonnements, moyens de paiement enregistrés et sites multilingues. Nous vous le signalons avant le paiement."
     },
     "compare": {
       "label": "Comparer",
@@ -175,7 +148,7 @@
         {
           "option": "Hopover",
           "price": "Dès $49",
-          "time": "24–48 heures",
+          "time": "24–72 heures",
           "design": "Oui",
           "preview": "Oui, gratuit"
         }
@@ -187,11 +160,11 @@
       "items": [
         {
           "q": "Faut-il vous donner mes identifiants Squarespace ?",
-          "a": "Non. L'aperçu et la migration Switch sont construits uniquement à partir de votre site public. Standard peut utiliser une clé API en lecture seule (Commerce Advanced) ou trois exports CSV."
+          "a": "Non. L'aperçu et le transfert sont construits depuis votre site public. Pour le stock, les SKU et les poids, vous pouvez ajouter une clé API en lecture seule (Commerce Advanced) ou un export CSV des produits."
         },
         {
           "q": "Vais-je perdre mon référencement Google ?",
-          "a": "Nous créons des redirections 301 à partir de votre sitemap et de chaque URL trouvée, puis vérifions que chaque ancienne URL mène à une page qui fonctionne. Standard inclut un suivi SEO de 90 jours avec rapport hebdomadaire."
+          "a": "Nous créons des redirections 301 depuis votre sitemap et chaque URL trouvée, puis vérifions que chaque ancienne URL mène à une page qui fonctionne."
         },
         {
           "q": "Que contient l'aperçu ?",
@@ -219,51 +192,68 @@
   },
   "pricing": {
     "pageTitle": "Tarifs de migration de Squarespace à Shopify",
-    "seoDescription": "Prix fixes pour migrer une boutique Squarespace vers Shopify avec son design. $49 jusqu'à 100 produits, $649 jusqu'à 1 000 produits avec vérification humaine.",
+    "seoDescription": "Prix fixes pour transférer une boutique Squarespace vers Shopify avec son design, entièrement automatisé. $49 jusqu'à 1 000 produits, $99 jusqu'à 5 000, $499 jusqu'à 20 000.",
     "label": "Tarifs",
     "title": "Prix fixe. Affiché avant le paiement.",
-    "subtitle": "Le prix dépend de la taille de la boutique. Vous voyez la boutique terminée avant de payer.",
-    "freeBanner": "Nos 10 premières migrations sont gratuites, en échange d'un avis et d'une étude de cas avant/après.",
+    "subtitle": "Un seul paiement, selon le nombre de produits de votre boutique. Chaque formule est le même transfert automatisé. Vous voyez votre boutique terminée avant de payer.",
     "plans": [
       {
-        "name": "Switch",
+        "name": "Starter",
         "price": "$49",
-        "limit": "Jusqu'à 100 produits",
-        "time": "En 24 heures",
-        "summary": "Migration de la vitrine, construite depuis votre site en ligne. Entièrement automatisée.",
+        "originalPrice": "$99",
+        "limit": "Jusqu'à 1 000 produits",
+        "time": "La plupart des boutiques en 24 heures",
+        "summary": "Pour la plupart des boutiques. Construit depuis votre site en ligne, entièrement automatisé.",
         "features": [
           "Votre design sur chaque modèle",
-          "Produits, images, textes alternatifs et avis",
+          "Produits, variantes, images, textes alternatifs et avis",
           "Pages, blog et galeries",
           "Redirections 301 pour chaque ancienne URL",
-          "Liste clients optionnelle (un CSV)"
+          "Stock, SKU et poids (avec une clé API ou un export CSV)"
+        ],
+        "cta": "Commencer par un aperçu gratuit",
+        "highlight": "La plupart des boutiques"
+      },
+      {
+        "name": "Growth",
+        "price": "$99",
+        "originalPrice": "$199",
+        "limit": "1 001 à 5 000 produits",
+        "time": "En 48 heures",
+        "summary": "Le même transfert automatisé, pour les catalogues plus grands.",
+        "features": [
+          "Votre design sur chaque modèle",
+          "Produits, variantes, images, textes alternatifs et avis",
+          "Pages, blog et galeries",
+          "Redirections 301 pour chaque ancienne URL",
+          "Stock, SKU et poids (avec une clé API ou un export CSV)"
         ],
         "cta": "Commencer par un aperçu gratuit"
       },
       {
-        "name": "Standard",
-        "price": "$649",
-        "limit": "Jusqu'à 1 000 produits",
-        "time": "En 48 heures",
-        "summary": "Migration complète, vérifiée par une personne.",
+        "name": "Scale",
+        "price": "$499",
+        "originalPrice": "$999",
+        "limit": "5 001 à 20 000 produits",
+        "time": "En 72 heures",
+        "summary": "Le même transfert automatisé, pour les très grands catalogues.",
         "features": [
-          "Tout Switch",
-          "Clients et historique des commandes",
-          "Stocks, SKU, poids et codes de réduction",
-          "Une série de modifications du design",
-          "Suivi SEO de 90 jours avec rapport hebdomadaire"
+          "Votre design sur chaque modèle",
+          "Produits, variantes, images, textes alternatifs et avis",
+          "Pages, blog et galeries",
+          "Redirections 301 pour chaque ancienne URL",
+          "Stock, SKU et poids (avec une clé API ou un export CSV)"
         ],
-        "cta": "Commencer par un aperçu gratuit",
-        "highlight": "Le plus complet"
+        "cta": "Commencer par un aperçu gratuit"
       },
       {
         "name": "Grandes boutiques",
         "price": "Devis",
-        "limit": "Plus de 1 000 produits",
-        "time": "Sur devis",
+        "limit": "Plus de 20 000 produits",
+        "time": "Nous vous le dirons",
         "summary": "Ou tout ce qui sort du périmètre standard.",
         "features": [
-          "Une personne examine votre boutique",
+          "Nous examinons votre boutique",
           "Devis fixe avant tout travail"
         ],
         "cta": "Nous contacter"
@@ -271,7 +261,10 @@
     ],
     "anchors": "Pour comparer : les apps de données coûtent $49–299 et ne migrent pas le design. Les freelances Fiverr facturent environ $250 pour 20 produits avec un design basique. Les agences facturent $1 000–25 000 et prennent 1 à 10 semaines.",
     "breadcrumbHome": "Accueil",
-    "breadcrumbPricing": "Tarifs"
+    "breadcrumbPricing": "Tarifs",
+    "launchPrice": "Prix de lancement",
+    "oneOff": "Paiement unique",
+    "everyPlan": "Inclus dans chaque formule"
   },
   "contact": {
     "pageTitle": "Contacter l'équipe Squarespace vers Shopify",
@@ -434,7 +427,7 @@
         "multilingual": "Votre site a plusieurs langues ; nous en parlerons ensemble.",
         "scheduling": "La prise de rendez-vous (Acuity) n'est pas migrée.",
         "member_areas": "Les espaces membres et cours ne sont pas migrés.",
-        "over_1000_products": "Plus de 1 000 produits : une personne prépare un devis.",
+        "over_1000_products": "Plus de 20 000 produits : nous préparons un devis fixe.",
         "custom_code": "Certains scripts tiers devront être réinstallés dans Shopify.",
         "no_about_page": "Nous n'avons pas trouvé de page À propos.",
         "low_fidelity": "Votre aperçu ne ressemble pas encore assez à votre site actuel. Une personne de notre équipe l'ajuste, vous n'avez rien à faire.",
@@ -560,7 +553,10 @@
       "paid": "Payé · {{plan}} · {{price}}",
       "tiers": {
         "switch": "Switch",
-        "standard": "Standard"
+        "standard": "Standard",
+        "starter": "Starter",
+        "growth": "Growth",
+        "scale": "Scale"
       },
       "title": "Migrer vers votre boutique Shopify",
       "body": "Quelques minutes de préparation, et nous faisons le reste. Nous ne remplaçons jamais le thème utilisé par votre boutique.",
@@ -812,7 +808,7 @@
         },
         {
           "q": "Je vends seulement quelques dizaines d'articles. Quelle offre choisir ?",
-          "a": "Switch, à 49 $, couvre jusqu'à 100 produits et se fait en 24 heures. Vous voyez d'abord un aperçu gratuit de votre boutique sur Shopify."
+          "a": "Starter, à $49, couvre jusqu'à 1 000 produits et la plupart des boutiques sont prêtes en 24 heures. Vous voyez d'abord un aperçu gratuit de votre boutique sur Shopify."
         },
         {
           "q": "Mes pages marchés et revendeurs suivent-elles aussi ?",
@@ -855,7 +851,7 @@
       "faq": [
         {
           "q": "Hopover migre-t-il les tailles de bague et les métaux ?",
-          "a": "Oui. Les options comme la taille, le métal ou la pierre deviennent des variantes Shopify avec prix et prix soldés. Les stocks par variante sont inclus dans Standard ; avec Switch, vous remplissez un court tableau prérempli."
+          "a": "Oui. Les options comme la taille, le métal ou la pierre deviennent des variantes Shopify avec leurs prix et prix soldés. Le stock par variante est transféré si vous ajoutez une clé API en lecture seule ou un export CSV des produits."
         },
         {
           "q": "Mes images perdent-elles en qualité ?",
@@ -906,7 +902,7 @@
         },
         {
           "q": "Combien de produits puis-je migrer ?",
-          "a": "Switch (49 $) migre jusqu'à 100 produits en 24 heures. Standard (649 $) jusqu'à 1 000, plus clients, historique de commandes et codes promo, avec vérification par une personne."
+          "a": "Jusqu'à 20 000 à prix fixe : Starter ($49) jusqu'à 1 000 produits, Growth ($99) jusqu'à 5 000, Scale ($499) jusqu'à 20 000. Chaque formule est le même transfert automatisé."
         },
         {
           "q": "Mon guide des tailles et ma page retours migrent-ils ?",
@@ -953,7 +949,7 @@
         },
         {
           "q": "Les dimensions et l'entretien migrent-ils ?",
-          "a": "Oui. Les descriptions sont reprises telles quelles, dimensions, matières et entretien compris. Poids et SKU sont inclus dans Standard ; avec Switch, vous remplissez un court tableau prérempli."
+          "a": "Oui. Les descriptions sont transférées telles quelles, avec dimensions, matières et conseils d'entretien. Les poids et SKU sont transférés si vous ajoutez une clé API en lecture seule ou un export CSV des produits."
         },
         {
           "q": "Puis-je voir le résultat avant de payer ?",
@@ -1004,7 +1000,7 @@
         },
         {
           "q": "Et si je vends de grands articles avec livraison spéciale ?",
-          "a": "Produits, prix et poids migrent (poids dans Standard, ou un court tableau avec Switch). Les tarifs de livraison se règlent dans votre nouvelle boutique Shopify ; nous signalons ce qui demande votre avis."
+          "a": "Les produits et les prix sont transférés, et les poids aussi si vous ajoutez une clé API en lecture seule ou un export CSV des produits. Les frais de livraison se règlent dans votre nouvelle boutique Shopify ; nous signalons tout ce qui demande votre avis."
         }
       ]
     },
@@ -1106,7 +1102,7 @@
       "name": "Ateliers de céramique et de poterie",
       "link": "Céramique & poterie",
       "pageTitle": "Boutique de céramique : Squarespace vers Shopify",
-      "seoDescription": "Migrez votre boutique de céramique ou de poterie Squarespace vers Shopify avec votre design, photos, émaux et pages d'atelier. Aperçu gratuit, dès 49 $.",
+      "seoDescription": "Migrez votre boutique de céramique ou de poterie Squarespace vers Shopify avec votre design, photos, émaux et pages d'atelier. Aperçu gratuit, dès $49.",
       "hero": {
         "label": "Squarespace → Shopify · Céramique",
         "title": "Votre boutique de poterie sur Shopify. <accent>Façonnée comme avant.</accent>",
@@ -1145,7 +1141,7 @@
         },
         {
           "q": "Combien de temps dure la migration ?",
-          "a": "L'aperçu gratuit est prêt en 5 minutes environ. La migration complète prend jusqu'à 24 heures avec Switch et jusqu'à 48 heures avec Standard."
+          "a": "L'aperçu gratuit est prêt en 5 minutes environ. Le transfert complet prend jusqu'à 24 heures pour la plupart des boutiques, et jusqu'à 72 heures pour les très grandes."
         }
       ]
     }

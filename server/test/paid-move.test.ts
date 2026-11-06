@@ -53,12 +53,18 @@ test("Shopify callback HMAC", () => {
 
 test("offer follows the pricing page limits", () => {
   const move = (products: number) => ({ summary: { found: { products } } }) as never;
-  assert.deepEqual(offerFor(move(33)), { tier: "switch", priceUsd: 49, products: 33 });
-  assert.deepEqual(offerFor(move(100)), { tier: "switch", priceUsd: 49, products: 100 });
-  assert.deepEqual(offerFor(move(101)), { tier: "standard", priceUsd: 649, products: 101 });
-  assert.deepEqual(offerFor(move(1001)), { quote: true, products: 1001 });
+  const starter = { tier: "starter", priceUsd: 49, originalUsd: 99, maxProducts: 1000 };
+  const growth = { tier: "growth", priceUsd: 99, originalUsd: 199, maxProducts: 5000 };
+  const scale = { tier: "scale", priceUsd: 499, originalUsd: 999, maxProducts: 20000 };
+  assert.deepEqual(offerFor(move(33)), { ...starter, products: 33 });
+  assert.deepEqual(offerFor(move(1000)), { ...starter, products: 1000 });
+  assert.deepEqual(offerFor(move(1001)), { ...growth, products: 1001 });
+  assert.deepEqual(offerFor(move(5000)), { ...growth, products: 5000 });
+  assert.deepEqual(offerFor(move(5001)), { ...scale, products: 5001 });
+  assert.deepEqual(offerFor(move(20000)), { ...scale, products: 20000 });
+  assert.deepEqual(offerFor(move(20001)), { quote: true, products: 20001 });
   // A product source that saw hidden products decides the plan.
-  assert.equal(offerFor({ summary: { found: { products: 90 } }, productSource: { kind: "csv", productsInSource: 140 } } as never)?.tier, "standard");
+  assert.equal(offerFor({ summary: { found: { products: 990 } }, productSource: { kind: "csv", productsInSource: 1040 } } as never)?.tier, "growth");
   assert.deepEqual(fullMissing({} as never), ["payment", "store"]);
   assert.deepEqual(fullMissing({ payment: { status: "paid" }, target: { connectedAt: new Date() } } as never), []);
 });
