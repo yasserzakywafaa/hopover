@@ -83,10 +83,12 @@ const MoveStatusContent = () => {
       {move.status === "needs_person" && <NeedsPersonPanel />}
       {report && <HandoverPanel report={report} shop={move.target?.shop} notes={summary?.notes} />}
       {move.previewReplaced && previewPhase && <PreviewReplacedPanel token={token} />}
-      {showOffer && <OfferCard move={move} token={token} />}
+      {/* Paid: the checklist is their next task, so it stays on top. */}
       {showChecklist && <MoveChecklist move={move} token={token} />}
+      {/* Not paid yet: show the result first (before/after, match score), then the offer. */}
       {hasCompare ? <BeforeAfter token={token} roles={summary!.compare!.roles} /> : null}
       {move.preview && summary?.fidelity ? <FidelityScore fidelity={summary.fidelity} /> : null}
+      {showOffer && <OfferCard move={move} token={token} />}
       {summary && previewPhase && <LiveFeed summary={summary} done={move.status !== "running"} />}
       <FoundStats found={summary?.found} />
       {/* "What we're rebuilding" only until Before / After can show the result side by side. */}
