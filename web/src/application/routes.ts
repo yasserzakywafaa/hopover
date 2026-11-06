@@ -13,6 +13,7 @@ const publicPages = {
   features: "",
   pricing: "pricing",
   contact: "contact",
+  blog: "blog",
   privacyPolicy: "privacy-policy",
   termsAndConditions: "terms-and-conditions",
 } as const;
@@ -29,6 +30,8 @@ export const routes = {
   root: "/",
   ...publicPages,
   notfound: "/notfound",
+  /** One blog post (a segment, like the public pages): localizedPath(routes.blogPost(slug)). */
+  blogPost: (slug: string) => `blog/${slug}`,
   /** Private, unguessable move link (status, preview). Not locale-prefixed, noindex. */
   move: {
     base: "/m",
@@ -51,6 +54,7 @@ export const INDEXABLE_SEGMENTS: PublicPageSegment[] = [
   routes.features,
   routes.pricing,
   routes.contact,
+  routes.blog,
   ...nicheSegments,
 ];
 

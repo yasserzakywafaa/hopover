@@ -26,6 +26,13 @@ Then just ask: *"Write a 1,200-word post about moving a Squarespace store to Sho
 | `get_post` | One post with its body. |
 | `delete_post` | Deletes a post for good. |
 
+## Where posts appear
+
+Published posts show at `https://www.hopover.net/<language>/blog/<slug>` (list: `/en/blog`, `/de/blog`, `/fr/blog`),
+right away. Each change to a published post also starts a Vercel build a few minutes later
+(`VERCEL_DEPLOY_HOOK_URL` in Railway), which prerenders the post for Google and adds it to the sitemap.
+The byline is the key name: `yasser-zaky` shows as "Yasser Zaky".
+
 ## Keys and protection
 
 - **One key per person** in Railway: `MCP_KEYS="yasser:<key>,partner:<key>"`.

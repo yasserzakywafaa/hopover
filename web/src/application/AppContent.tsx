@@ -31,6 +31,8 @@ const PrivacyPolicyPage = lazy(
   () => import("../Pages/PrivacyPolicy/PrivacyPolicy"),
 );
 const NichePage = lazy(() => import("../Pages/Niche/NichePage"));
+const BlogIndexPage = lazy(() => import("../Pages/Blog/BlogIndex"));
+const BlogPostPage = lazy(() => import("../Pages/Blog/BlogPostPage"));
 const MoveStatusPage = lazy(() => import("../Pages/MoveStatus/MoveStatus"));
 const TermsAndConditionsPage = lazy(
   () => import("../Pages/TermsAndConditions/TermsAndConditions"),
@@ -77,6 +79,8 @@ const AppContent = () => {
               <Route index element={<FeaturesPage />} />
               <Route path={routes.pricing} element={<PricingPage />} />
               <Route path={routes.contact} element={<ContactPage />} />
+              <Route path={routes.blog} element={<BlogIndexPage />} />
+              <Route path={`${routes.blog}/:slug`} element={<BlogPostPage />} />
               <Route path={`${NICHE_BASE}/:niche`} element={<NichePage />} />
               <Route
                 path={routes.privacyPolicy}

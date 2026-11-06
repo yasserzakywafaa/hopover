@@ -17,7 +17,8 @@ const ApplicationBarDesktopView = (props: ApplicationBarDesktopViewParams) => {
 
   const isActive = (id: string) =>
     (id === "pricing" && pagesMatch.isPricingPage) ||
-    (id === "contact" && pagesMatch.isContactPage);
+    (id === "contact" && pagesMatch.isContactPage) ||
+    (id === "blog" && pagesMatch.isBlogPage);
 
   return (
     <Box

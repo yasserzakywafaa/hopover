@@ -14,6 +14,7 @@ export interface PagesMatch {
   isFeaturesPage: boolean;
   isPricingPage: boolean;
   isContactPage: boolean;
+  isBlogPage: boolean;
 }
 
 /** Nav items, in order. `section` ids scroll on the landing page. */
@@ -22,6 +23,7 @@ export const NAV_ITEMS = [
   { id: "what-moves", labelKey: "nav.whatMoves", section: true },
   { id: "compare", labelKey: "nav.compare", section: true },
   { id: "pricing", labelKey: "nav.pricing", section: false },
+  { id: "blog", labelKey: "nav.blog", section: false },
   { id: "contact", labelKey: "nav.contact", section: false },
 ] as const;
 
@@ -36,6 +38,7 @@ const ApplicationBar = () => {
     isFeaturesPage: !!useMatch({ path: "/:locale", end: true }),
     isPricingPage: !!useMatch("/:locale/pricing"),
     isContactPage: !!useMatch("/:locale/contact"),
+    isBlogPage: !!useMatch("/:locale/blog/*"),
   };
 
   const handleSetDrawer = (isOpen: boolean) => () => setIsDrawerOpen(isOpen);
@@ -53,6 +56,9 @@ const ApplicationBar = () => {
         return;
       case "contact":
         navigate(localizedPath(routes.contact));
+        return;
+      case "blog":
+        navigate(localizedPath(routes.blog));
         return;
       default:
         // Landing-page sections: scroll if we are there, otherwise go there first.

@@ -92,6 +92,43 @@ function seoTagsPlugin(env: Record<string, string>, siteUrl: string): Plugin {
   };
 }
 
+interface BuildBlogPost {
+  language: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  updatedAt: string;
+}
+
+/**
+ * Published blog posts, with bodies, read from the API once per build: each gets
+ * a prerendered page and a sitemap entry. The API is skipped for local builds
+ * unless REACT_APP_BLOG_BUILD_API_URL is set; if it can't be reached the build
+ * goes on without posts (their pages still load from the API in the browser).
+ */
+async function fetchBlogPosts(env: Record<string, string>): Promise<BuildBlogPost[]> {
+  const api =
+    env.REACT_APP_BLOG_BUILD_API_URL ||
+    (env.REACT_APP_ENV === "production" ? env.REACT_APP_PROD_API_URL || "https://api.hopover.net" : env.REACT_APP_ENV === "development" ? env.REACT_APP_DEV_API_URL : "");
+  if (!api) {
+    console.log("[blog] No API for this build: no posts prerendered");
+    return [];
+  }
+  try {
+    const response = await fetch(`${api.replace(/\/$/, "")}/api/v1/blog/posts?limit=500&includeBody=1`, { signal: AbortSignal.timeout(20_000) });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const { posts } = (await response.json()) as { posts: BuildBlogPost[] };
+    const safe = posts.filter((post) => /^[a-z]{2}$/.test(post.language) && /^[a-z0-9-]{1,80}$/.test(post.slug));
+    console.log(`[blog] ${safe.length} published post(s) to prerender`);
+    return safe;
+  } catch (error) {
+    console.warn(`[blog] Couldn't load posts from ${api} (${(error as Error).message}); building without them`);
+    return [];
+  }
+}
+
+const blogPostPath = (post: BuildBlogPost) => `/${post.language}/blog/${post.slug}`;
+
 const readJson = (file: string) => JSON.parse(fs.readFileSync(path.join(__dirname, file), "utf8"));
 
 /**
@@ -100,7 +137,7 @@ const readJson = (file: string) => JSON.parse(fs.readFileSync(path.join(__dirnam
  * answer engines (ChatGPT, Perplexity, Claude, Gemini), built from the English
  * copy so it never drifts from the site.
  */
-function seoFilesPlugin(siteUrl: string): Plugin {
+function seoFilesPlugin(siteUrl: string, posts: BuildBlogPost[]): Plugin {
   const origin = siteUrl.replace(/\/$/, "");
   const { supportedLocales, defaultLocale } = localeConfig;
   const url = (segment: string, locale: string) => `${origin}${localizedPath(segment, locale)}`;
@@ -116,6 +153,12 @@ function seoFilesPlugin(siteUrl: string): Plugin {
         ].join("\n");
         return `  <url>\n    <loc>${url(segment, locale)}</loc>\n${alternates}\n    <lastmod>${lastmod}</lastmod>\n    <priority>${priority}</priority>\n  </url>`;
       }),
+    );
+    // A post exists in one language: its own URL only, no hreflang alternates.
+    entries.push(
+      ...posts.map(
+        (post) => `  <url>\n    <loc>${origin}${blogPostPath(post)}</loc>\n    <lastmod>${post.updatedAt.slice(0, 10)}</lastmod>\n    <priority>0.7</priority>\n  </url>`,
+      ),
     );
     return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join("\n")}\n</urlset>\n`;
   };
@@ -154,8 +197,12 @@ function seoFilesPlugin(siteUrl: string): Plugin {
       `- [Home: start a free preview](${url("", "en")})`,
       `- [Pricing](${url("pricing", "en")})`,
       `- [Contact](${url("contact", "en")})`,
+      `- [Blog](${url("blog", "en")})`,
       `- Also in German (${url("", "de")}) and French (${url("", "fr")}).`,
       "",
+      ...(posts.length
+        ? ["## Blog posts", ...posts.map((post) => `- [${post.title}](${origin}${blogPostPath(post)}) (${post.language}): ${post.excerpt}`), ""]
+        : []),
     ];
     return lines.join("\n");
   };
@@ -168,7 +215,7 @@ function seoFilesPlugin(siteUrl: string): Plugin {
       fs.mkdirSync(dist, { recursive: true });
       fs.writeFileSync(path.join(dist, "sitemap.xml"), sitemap(), "utf8");
       fs.writeFileSync(path.join(dist, "llms.txt"), llms(), "utf8");
-      console.log(`[seo] Wrote sitemap.xml (${INDEXABLE_SEGMENTS.length * supportedLocales.length} URLs) and llms.txt`);
+      console.log(`[seo] Wrote sitemap.xml (${INDEXABLE_SEGMENTS.length * supportedLocales.length + posts.length} URLs) and llms.txt`);
     },
   };
 }
@@ -237,10 +284,11 @@ async function getPuppeteerOptions(): Promise<Record<string, unknown>> {
 }
 
 // https://vitejs.dev/config/
-export default defineConfig(async ({ mode }) => {
+export default defineConfig(async ({ mode, command }) => {
   const env = loadEnv(mode, process.cwd(), "REACT_APP_");
   const puppeteerOptions = await getPuppeteerOptions();
   const siteUrl = resolveAppUrl(env);
+  const blogPosts = command === "build" ? await fetchBlogPosts(env) : [];
 
   return {
     plugins: [
@@ -248,16 +296,18 @@ export default defineConfig(async ({ mode }) => {
         jsxImportSource: "@emotion/react",
       }),
       seoTagsPlugin(env, siteUrl),
-      seoFilesPlugin(siteUrl),
+      seoFilesPlugin(siteUrl, blogPosts),
       prerender({
         staticDir: path.join(__dirname, "dist"),
-        routes: prerenderPaths,
+        routes: [...prerenderPaths, ...blogPosts.map(blogPostPath)],
         renderer: new prerender.PuppeteerRenderer({
           viewport: { width: 1280, height: 800 },
           renderAfterTime: 5000,
           maxConcurrentRoutes: 1,
           skipThirdPartyRequests: true, // blocks js.stripe.com, GA, etc.
-          inject: { isPrerendering: true },
+          // The prerender browser can't call the API (third-party requests are
+          // blocked), so the blog pages read the posts from here.
+          inject: { isPrerendering: true, blog: { posts: blogPosts } },
           ...puppeteerOptions,
         }),
         postProcess(renderedRoute) {

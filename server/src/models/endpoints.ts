@@ -20,6 +20,10 @@ const END_POINTS = {
     MARK_PAID: "/api/v1/admin/moves/:id/mark-paid",
     CONNECT_DEV_STORE: "/api/v1/admin/moves/:id/connect-dev-store",
   },
+  BLOG: {
+    POSTS: "/api/v1/blog/posts",
+    POST: "/api/v1/blog/posts/:language/:slug",
+  },
   PAYMENTS: {
     CONFIG: `/api/v1/payments/config`,
     WEBHOOK: `/api/v1/payments/webhook`,

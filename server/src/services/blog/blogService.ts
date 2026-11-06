@@ -3,6 +3,7 @@ import { DBCollectionsEnum, getCollection } from "../../models/mongoDb";
 import { excerptFrom, isHttpsUrl, slugify, unsafeContentReason } from "./blogContent";
 
 import { ObjectId } from "mongodb";
+import { scheduleSiteRebuild } from "./siteRebuild";
 
 const posts = () => getCollection<BlogPost>(DBCollectionsEnum.blogPosts);
 
@@ -92,6 +93,7 @@ export const createPost = async (input: BlogPostInput, author: string): Promise<
   };
   const { insertedId } = await posts().insertOne(post);
   console.info(`📝 Blog: ${author} created ${status} post /${post.language}/blog/${slug}`);
+  if (status === "published") scheduleSiteRebuild(`published /${post.language}/blog/${slug}`);
   return { ...post, _id: insertedId };
 };
 
@@ -124,6 +126,7 @@ export const updatePost = async (id: string, changes: Partial<BlogPostInput>, ed
   const updated = await posts().findOneAndUpdate({ _id: current._id }, { $set: set }, { returnDocument: "after" });
   if (!updated) throw new BlogInputError(`No post with id "${id}"`);
   console.info(`✏️  Blog: ${editor} updated /${updated.language}/blog/${updated.slug} (${updated.status})`);
+  if (current.status === "published" || updated.status === "published") scheduleSiteRebuild(`updated /${updated.language}/blog/${updated.slug}`);
   return updated;
 };
 
@@ -139,5 +142,46 @@ export const listPosts = async (filters: { language?: BlogLanguage; status?: Blo
 export const deletePost = async (id: string, editor: string): Promise<boolean> => {
   const removed = await posts().findOneAndDelete({ _id: toObjectId(id) });
   if (removed) console.info(`🗑️  Blog: ${editor} deleted /${removed.language}/blog/${removed.slug}`);
+  if (removed?.status === "published") scheduleSiteRebuild(`deleted /${removed.language}/blog/${removed.slug}`);
   return Boolean(removed);
 };
+
+/* ----------------------------- Public website ----------------------------- */
+
+/** "yasser-zaky" → "Yasser Zaky": the MCP key name is the byline. */
+export const authorDisplayName = (name: string): string =>
+  name
+    .split(/[-_]+/)
+    .filter(Boolean)
+    .map((part) => part[0].toUpperCase() + part.slice(1))
+    .join(" ");
+
+/** About 230 words a minute, at least one. */
+export const readingMinutes = (markdown: string): number => Math.max(1, Math.round(markdown.split(/\s+/).filter(Boolean).length / 230));
+
+/** What the website may see: published posts only, no ids or key names. */
+export const toWebsitePost = (post: BlogPost, withBody = false) => ({
+  language: post.language,
+  slug: post.slug,
+  title: post.title,
+  excerpt: post.excerpt,
+  tags: post.tags,
+  author: authorDisplayName(post.author),
+  publishedAt: (post.publishedAt ?? post.createdAt).toISOString(),
+  updatedAt: post.updatedAt.toISOString(),
+  readingMinutes: readingMinutes(post.body),
+  ...(post.coverImageUrl && { coverImageUrl: post.coverImageUrl }),
+  ...(post.seoTitle && { seoTitle: post.seoTitle }),
+  ...(post.seoDescription && { seoDescription: post.seoDescription }),
+  ...(withBody && { body: post.body }),
+});
+
+export const listPublishedPosts = async (filters: { language?: BlogLanguage; limit?: number }): Promise<BlogPost[]> =>
+  posts()
+    .find({ status: "published", ...(filters.language && { language: filters.language }) })
+    .sort({ publishedAt: -1 })
+    .limit(Math.min(Math.max(filters.limit ?? 50, 1), 500))
+    .toArray();
+
+export const getPublishedPost = async (language: BlogLanguage, slug: string): Promise<BlogPost | null> =>
+  posts().findOne({ status: "published", language, slug });

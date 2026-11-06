@@ -17,6 +17,10 @@ const END_POINTS = {
   CONTACT: {
     SUPPORT: `${publicApiUrl}/api/v1/contact-support`,
   },
+  BLOG: {
+    POSTS: (language: string) => `${publicApiUrl}/api/v1/blog/posts?language=${encodeURIComponent(language)}`,
+    POST: (language: string, slug: string) => `${publicApiUrl}/api/v1/blog/posts/${encodeURIComponent(language)}/${encodeURIComponent(slug)}`,
+  },
   PAYMENTS: {
     CONFIG: `${publicApiUrl}/api/v1/payments/config`,
   },

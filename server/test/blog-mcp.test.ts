@@ -84,3 +84,56 @@ test("MCP endpoint: refuses unknown keys, lists tools with a URL key or a Bearer
     server.close();
   }
 });
+
+test("website shape: byline from the key name, reading time, no ids or key names", () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { authorDisplayName, readingMinutes, toWebsitePost } = require("../src/services/blog/blogService");
+  assert.equal(authorDisplayName("yasser-zaky"), "Yasser Zaky");
+  assert.equal(authorDisplayName("saeed"), "Saeed");
+  assert.equal(readingMinutes("word"), 1);
+  assert.equal(readingMinutes("word ".repeat(1150)), 5);
+  const now = new Date("2026-11-06T10:00:00Z");
+  const post = toWebsitePost(
+    {
+      _id: "x",
+      language: "en",
+      slug: "a",
+      title: "T",
+      excerpt: "E",
+      body: "b",
+      tags: [],
+      status: "published",
+      author: "yasser-zaky",
+      updatedBy: "saeed",
+      createdAt: now,
+      updatedAt: now,
+      publishedAt: now,
+    },
+    true,
+  );
+  assert.equal(post.author, "Yasser Zaky");
+  assert.equal(post.body, "b");
+  assert.ok(!("_id" in post) && !("updatedBy" in post) && !("status" in post));
+});
+
+test("public blog API: rejects bad language and slug before any database call", async () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { listPosts, getPost } = require("../src/controllers/BlogController");
+  const res = () => {
+    const r: { code?: number; body?: unknown; status: (c: number) => typeof r; json: (b: unknown) => typeof r; set: () => typeof r } = {
+      status: (c) => ((r.code = c), r),
+      json: (b) => ((r.body = b), r),
+      set: () => r,
+    };
+    return r;
+  };
+  const a = res();
+  await listPosts({ query: { language: "xx" } }, a);
+  assert.equal(a.code, 400);
+  const b = res();
+  await getPost({ params: { language: "en", slug: "../etc" } }, b);
+  assert.equal(b.code, 404);
+  const c = res();
+  await getPost({ params: { language: "es", slug: "ok" } }, c);
+  assert.equal(c.code, 404);
+});
