@@ -34,6 +34,7 @@ test("slugs, excerpts, URLs", () => {
   assert.ok(slugify("x ".repeat(100)).length <= 80);
   assert.equal(excerptFrom("## Intro\n\nHello **world**, see [docs](https://x.y)."), "Hello world , see docs.");
   assert.ok(excerptFrom("word ".repeat(100), 50).endsWith("…"));
+  assert.equal(excerptFrom("| A | B |\n|---|---|\n| one | two |\n\n- [x] done\n- [ ] todo"), "A B one two done todo");
   assert.equal(excerptFrom("- e-commerce tips\n- 2. more"), "e-commerce tips 2. more");
   assert.ok(isHttpsUrl("https://cdn.x/y.png"));
   assert.ok(!isHttpsUrl("http://cdn.x/y.png"));

@@ -40,6 +40,8 @@ export const isHttpsUrl = (value: string): boolean => {
 export const excerptFrom = (markdown: string, max = 200): string => {
   const text = markdown
     .replace(/```[\s\S]*?```/g, " ")
+    .replace(/^\s*\|?[\s:|-]+\|?\s*$/gm, " ")
+    .replace(/^\s*([-*+]\s+)?\[[ xX]\]\s+/gm, " ")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/^#{1,6}\s+.*$/gm, " ")
