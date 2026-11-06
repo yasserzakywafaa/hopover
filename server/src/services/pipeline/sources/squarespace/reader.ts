@@ -9,6 +9,7 @@ import { handleFromUrl, productFromHtml, productFromJsonItem } from "./products"
 import { PoliteResponse } from "../../http/politeFetch";
 import { ReadSession } from "./fetcher";
 import { detectSquarespaceFromHtml } from "./detect";
+import { MAX_PAID_PRODUCTS } from "../../../../models/types";
 
 const ABOUT_PATTERN = /(^|\/)(about|about-us|our-story|story|info|ueber-uns|uber-uns|a-propos|qui-sommes-nous|chi-siamo)(\/|$)|^\/about-[^/]+$/i;
 /** Navigation labels that name the about page whatever its URL. */
@@ -17,7 +18,7 @@ const ABOUT_LABEL = /^(about|about us|our story|über uns|ueber uns|à propos|a 
 export const PREVIEW_LIMITS = { products: 8, pages: 8, posts: 3 } as const;
 const PREVIEW_PRODUCTS = PREVIEW_LIMITS.products;
 const MAX_COLLECTION_CANDIDATES = 12;
-const MAX_PRODUCTS_FULL = 1000;
+const MAX_PRODUCTS_FULL = MAX_PAID_PRODUCTS;
 /** Internal pages linked from header/footer navigation. */
 const MAX_NAV_PAGES = { preview: PREVIEW_LIMITS.pages, full: 100 } as const;
 /** Blog posts, all blogs together. */
@@ -499,7 +500,7 @@ export const readSquarespace = async (sourceUrl: string, options: ReadOptions): 
   }
   if (signals.donations.size) flags.push({ code: "donations", detail: `Donation blocks are not moved: ${listPaths([...signals.donations])}.` });
   if (signals.subscriptions.size) flags.push({ code: "subscriptions", detail: `Subscription products need a Shopify subscriptions app${sample}: ${listPaths([...signals.subscriptions])}.` });
-  if (products.length >= MAX_PRODUCTS_FULL) flags.push({ code: "over_1000_products", detail: "More than 1,000 products: quote by a person." });
+  if (products.length >= MAX_PRODUCTS_FULL) flags.push({ code: "over_1000_products", detail: `More than ${MAX_PRODUCTS_FULL.toLocaleString("en-US")} products: fixed quote.` });
   const injected = html.headerInjection(homeResponse.body);
   if (injected || signals.codeBlocks.size) {
     const parts = [

@@ -1,7 +1,7 @@
 import { getAdminEmail, sendMail } from "../email/mailer";
 
 import CONFIG from "../../config";
-import { Move } from "../../models/types";
+import { Move, PAID_TIERS } from "../../models/types";
 import { renderEmailTemplate } from "../email/emailTemplateService";
 
 const statusUrl = (token: string) => `${CONFIG.APP_URL}/m/${token}`;
@@ -34,7 +34,8 @@ const money = (cents: number, currency: string) => `${(cents / 100).toFixed(0)} 
 
 export const sendPaymentReceivedEmail = async (move: Move, token: string) => {
   const link = statusUrl(token);
-  const planName = move.payment?.tier === "standard" ? "Standard" : "Switch";
+  const tier = move.payment?.tier;
+  const planName = tier === "switch" || tier === "standard" ? tier[0].toUpperCase() + tier.slice(1) : PAID_TIERS[tier ?? "starter"].stripeProduct;
   const amount = move.payment ? money(move.payment.amountTotal, move.payment.currency) : "";
   const data = { appUrl: CONFIG.APP_URL, storeHost: host(move.sourceUrl), statusUrl: link, planName, amount };
   return sendMail({

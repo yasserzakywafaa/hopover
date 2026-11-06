@@ -202,7 +202,9 @@ export const offerFor = (move: Move): PublicMove["offer"] => {
   const products = move.productSource?.productsInSource ?? move.summary?.found?.products;
   if (products === undefined) return undefined;
   const tier = (Object.keys(PAID_TIERS) as PaidTier[]).find((t) => products <= PAID_TIERS[t].maxProducts);
-  return tier ? { tier, priceUsd: PAID_TIERS[tier].priceUsd, products } : { quote: true, products };
+  if (!tier) return { quote: true, products };
+  const { priceUsd, originalUsd, maxProducts } = PAID_TIERS[tier];
+  return { tier, priceUsd, originalUsd, maxProducts, products };
 };
 
 /** What still blocks the full move. */

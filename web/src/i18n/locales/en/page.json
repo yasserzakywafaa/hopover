@@ -45,7 +45,7 @@
         },
         {
           "title": "Pay and we move the rest",
-          "body": "Every product, page, post and image, plus 301 redirects for every old URL. Within 24 hours."
+          "body": "Every product, page, post and image, plus 301 redirects for every old URL. Most stores within 24 hours."
         },
         {
           "title": "Hand over",
@@ -59,78 +59,51 @@
       "subtitle": "Squarespace's product export skips reviews, featured and variant images, alt text and blog posts. We read them from your live site.",
       "columns": {
         "item": "Item",
-        "switch": "Switch",
-        "standard": "Standard"
+        "included": "Every plan"
       },
       "rows": [
         {
           "item": "Your design: colours, fonts, logo, header, footer, page layouts",
-          "switch": "yes",
-          "standard": "yes"
+          "included": "yes"
         },
         {
           "item": "Products, variants, prices, sale prices",
-          "switch": "yes",
-          "standard": "yes"
+          "included": "yes"
         },
         {
           "item": "All product images, in order, with alt text",
-          "switch": "yes",
-          "standard": "yes"
+          "included": "yes"
         },
         {
           "item": "Product reviews shown on your site",
-          "switch": "yes",
-          "standard": "yes"
+          "included": "yes"
         },
         {
           "item": "Categories and tags as collections",
-          "switch": "yes",
-          "standard": "yes"
+          "included": "yes"
         },
         {
           "item": "Pages, blog posts and galleries",
-          "switch": "yes",
-          "standard": "yes"
+          "included": "yes"
         },
         {
           "item": "SEO titles, descriptions and URL slugs",
-          "switch": "yes",
-          "standard": "yes"
+          "included": "yes"
         },
         {
           "item": "301 redirects for every old URL",
-          "switch": "yes",
-          "standard": "yes"
-        },
-        {
-          "item": "Customers",
-          "switch": "optional",
-          "standard": "yes"
-        },
-        {
-          "item": "Order history",
-          "switch": "no",
-          "standard": "yes"
+          "included": "yes"
         },
         {
           "item": "Stock counts, SKUs, weights",
-          "switch": "table",
-          "standard": "yes"
-        },
-        {
-          "item": "Discount codes",
-          "switch": "no",
-          "standard": "yes"
+          "included": "source"
         }
       ],
       "legend": {
         "yes": "Included",
-        "optional": "Upload one customer CSV (1 minute)",
-        "table": "You fill a short pre-filled table",
-        "no": "Not included"
+        "source": "With a read-only API key or a product CSV export"
       },
-      "notMoved": "Not moved in any plan: digital download files, gift cards, member areas, Scheduling/Acuity, courses, subscriptions, saved payment methods and multilingual sites. We flag these before you pay."
+      "notMoved": "Not moved in any plan: customer accounts, order history, discount codes, digital download files, gift cards, member areas, Scheduling/Acuity, courses, subscriptions, saved payment methods and multilingual sites. We flag these before you pay."
     },
     "compare": {
       "label": "Compare",
@@ -175,7 +148,7 @@
         {
           "option": "Hopover",
           "price": "From $49",
-          "time": "24–48 hours",
+          "time": "24–72 hours",
           "design": "Yes",
           "preview": "Yes, free"
         }
@@ -187,11 +160,11 @@
       "items": [
         {
           "q": "Do I need to give you my Squarespace login?",
-          "a": "No. The preview and the Switch move are built only from your public site. Standard can use a read-only API key (Commerce Advanced) or three CSV exports."
+          "a": "No. The preview and the move are built from your public site. For stock, SKUs and weights you can add a read-only API key (Commerce Advanced) or a product CSV export."
         },
         {
           "q": "Will I lose my Google rankings?",
-          "a": "We build 301 redirects from your sitemap and every URL we find, then check that each old URL lands on a working page. Standard includes a 90-day SEO watch with a weekly report."
+          "a": "We build 301 redirects from your sitemap and every URL we find, then check that each old URL lands on a working page."
         },
         {
           "q": "What does the preview include?",
@@ -219,51 +192,68 @@
   },
   "pricing": {
     "pageTitle": "Squarespace to Shopify migration pricing",
-    "seoDescription": "Fixed prices for moving a Squarespace store to Shopify with its design. $49 for up to 100 products, $649 for up to 1,000 products with a person checking.",
+    "seoDescription": "Fixed prices for moving a Squarespace store to Shopify with its design, fully automated. $49 up to 1,000 products, $99 up to 5,000, $499 up to 20,000.",
     "label": "Pricing",
     "title": "Fixed price. Shown before checkout.",
-    "subtitle": "Price depends on store size. You see your finished store before you pay.",
-    "freeBanner": "Our first 10 moves are free, in exchange for a review and a before-and-after case study.",
+    "subtitle": "One payment, set by how many products your store has. Every plan is the same automated move. You see your finished store before you pay.",
     "plans": [
       {
-        "name": "Switch",
+        "name": "Starter",
         "price": "$49",
-        "limit": "Up to 100 products",
-        "time": "Within 24 hours",
-        "summary": "Shop-front move, built from your live site. Fully automated.",
+        "originalPrice": "$99",
+        "limit": "Up to 1,000 products",
+        "time": "Most stores within 24 hours",
+        "summary": "For most shops. Built from your live site, fully automated.",
         "features": [
           "Your design on every template",
-          "Products, images, alt text and reviews",
+          "Products, variants, images, alt text and reviews",
           "Pages, blog and galleries",
           "301 redirects for every old URL",
-          "Optional customer list (one CSV)"
+          "Stock, SKUs and weights (with an API key or CSV export)"
+        ],
+        "cta": "Start with a free preview",
+        "highlight": "Most stores"
+      },
+      {
+        "name": "Growth",
+        "price": "$99",
+        "originalPrice": "$199",
+        "limit": "1,001 to 5,000 products",
+        "time": "Within 48 hours",
+        "summary": "The same automated move, for larger catalogues.",
+        "features": [
+          "Your design on every template",
+          "Products, variants, images, alt text and reviews",
+          "Pages, blog and galleries",
+          "301 redirects for every old URL",
+          "Stock, SKUs and weights (with an API key or CSV export)"
         ],
         "cta": "Start with a free preview"
       },
       {
-        "name": "Standard",
-        "price": "$649",
-        "limit": "Up to 1,000 products",
-        "time": "Within 48 hours",
-        "summary": "Full move with a person checking the result.",
+        "name": "Scale",
+        "price": "$499",
+        "originalPrice": "$999",
+        "limit": "5,001 to 20,000 products",
+        "time": "Within 72 hours",
+        "summary": "The same automated move, for very large catalogues.",
         "features": [
-          "Everything in Switch",
-          "Customers and order history",
-          "Stock, SKUs, weights and discount codes",
-          "One round of design changes",
-          "90-day SEO watch with weekly report"
+          "Your design on every template",
+          "Products, variants, images, alt text and reviews",
+          "Pages, blog and galleries",
+          "301 redirects for every old URL",
+          "Stock, SKUs and weights (with an API key or CSV export)"
         ],
-        "cta": "Start with a free preview",
-        "highlight": "Most complete"
+        "cta": "Start with a free preview"
       },
       {
         "name": "Larger stores",
         "price": "Quote",
-        "limit": "Over 1,000 products",
+        "limit": "Over 20,000 products",
         "time": "We'll tell you",
         "summary": "Or anything outside the standard scope.",
         "features": [
-          "A person reviews your store",
+          "We look at your store",
           "Fixed quote before any work"
         ],
         "cta": "Contact us"
@@ -271,7 +261,10 @@
     ],
     "anchors": "For reference: data apps cost $49–299 and don't move the design. Fiverr freelancers charge around $250 for 20 products with basic design. Agencies charge $1,000–25,000 and take 1–10 weeks.",
     "breadcrumbHome": "Home",
-    "breadcrumbPricing": "Pricing"
+    "breadcrumbPricing": "Pricing",
+    "launchPrice": "Launch price",
+    "oneOff": "One payment",
+    "everyPlan": "Every plan includes"
   },
   "contact": {
     "pageTitle": "Contact the Squarespace to Shopify team",
@@ -434,7 +427,7 @@
         "multilingual": "Your site has several languages; we'll talk you through that.",
         "scheduling": "Scheduling (Acuity) is not moved.",
         "member_areas": "Member areas and courses are not moved.",
-        "over_1000_products": "Over 1,000 products: a person will prepare a quote.",
+        "over_1000_products": "Over 20,000 products: we'll prepare a fixed quote.",
         "custom_code": "Some third-party scripts will need to be added again in Shopify.",
         "no_about_page": "We didn't find an About page.",
         "low_fidelity": "Your preview doesn't match your current site closely enough yet. A person on our team is fine-tuning it, nothing for you to do.",
@@ -560,7 +553,10 @@
       "paid": "Paid · {{plan}} · {{price}}",
       "tiers": {
         "switch": "Switch",
-        "standard": "Standard"
+        "standard": "Standard",
+        "starter": "Starter",
+        "growth": "Growth",
+        "scale": "Scale"
       },
       "title": "Move to your Shopify store",
       "body": "A few minutes of setup, then we do the rest. We never replace the theme your store is using.",
@@ -812,7 +808,7 @@
         },
         {
           "q": "I only sell a few dozen items. Which plan do I need?",
-          "a": "Switch, at $49, covers up to 100 products and is done within 24 hours. You see a free preview of your shop on Shopify first."
+          "a": "Starter, at $49, covers up to 1,000 products and most shops are done within 24 hours. You see a free preview of your shop on Shopify first."
         },
         {
           "q": "Will my craft fair and wholesale pages move too?",
@@ -855,7 +851,7 @@
       "faq": [
         {
           "q": "Does Hopover move ring sizes and metal options?",
-          "a": "Yes. Options such as size, metal or stone become Shopify variants with their prices and sale prices. Stock counts per variant are included in Standard; in Switch you fill a short pre-filled table."
+          "a": "Yes. Options such as size, metal or stone become Shopify variants with their prices and sale prices. Stock counts per variant move when you add a read-only API key or a product CSV export."
         },
         {
           "q": "Will my product images lose quality?",
@@ -906,7 +902,7 @@
         },
         {
           "q": "How many products can I move?",
-          "a": "Switch ($49) moves up to 100 products within 24 hours. Standard ($649) moves up to 1,000, plus customers, order history and discount codes, with a person checking the result."
+          "a": "Up to 20,000 at a fixed price: Starter ($49) up to 1,000 products, Growth ($99) up to 5,000, Scale ($499) up to 20,000. Every plan is the same automated move."
         },
         {
           "q": "Will my size guide and returns pages move?",
@@ -953,7 +949,7 @@
         },
         {
           "q": "Do dimensions and care details move?",
-          "a": "Yes. Descriptions move as written, including dimensions, materials and care notes. Weights and SKUs are included in Standard; in Switch you fill a short pre-filled table."
+          "a": "Yes. Descriptions move as written, including dimensions, materials and care notes. Weights and SKUs move when you add a read-only API key or a product CSV export."
         },
         {
           "q": "Can I see the result before paying?",
@@ -1004,7 +1000,7 @@
         },
         {
           "q": "What if I sell large items with special shipping?",
-          "a": "Products, prices and weights move (weights in Standard, or a short table in Switch). Shipping rates are set in your new Shopify store; we flag anything that needs your input."
+          "a": "Products and prices move, and weights too when you add a read-only API key or a product CSV export. Shipping rates are set in your new Shopify store; we flag anything that needs your input."
         }
       ]
     },
@@ -1145,7 +1141,7 @@
         },
         {
           "q": "How long does the move take?",
-          "a": "The free preview is ready in about 5 minutes. The full move takes up to 24 hours on Switch and up to 48 hours on Standard."
+          "a": "The free preview is ready in about 5 minutes. The full move takes up to 24 hours for most shops, and up to 72 hours for very large ones."
         }
       ]
     }

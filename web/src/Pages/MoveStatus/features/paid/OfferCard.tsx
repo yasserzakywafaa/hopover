@@ -3,6 +3,7 @@ import { Box, Button, Link, Typography } from "@mui/material";
 import { MoveOffer, PublicMove } from "src/shared/types/move";
 import { SectionHead, mono } from "./ui";
 import { useContactPath, useUsd } from "./helpers";
+import { OriginalPrice } from "src/components/shared/Pricing/PricingPlans";
 
 import { ErrorLine } from "./ui";
 import { Link as RouterLink } from "react-router-dom";
@@ -11,15 +12,17 @@ import { moveRef, trackEvent } from "src/shared/utils/ga4";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-/** Copy shared with the pricing page (`pricing.plans`: Switch, Standard, Larger stores). */
+/** Copy shared with the pricing page (`pricing.plans`: Starter, Growth, Scale, Larger stores). */
 interface PlanCopy {
   name: string;
+  originalPrice?: string;
   limit: string;
   time: string;
   features: string[];
 }
 
-const planIndex = (offer: MoveOffer) => ("quote" in offer ? 2 : offer.tier === "switch" ? 0 : 1);
+const TIER_ORDER = ["starter", "growth", "scale"] as const;
+const planIndex = (offer: MoveOffer) => ("quote" in offer ? TIER_ORDER.length : Math.max(0, TIER_ORDER.indexOf(offer.tier)));
 
 /** Pay button, or the "Payments open soon" / quote fallbacks. */
 const OfferAction = ({ move, token }: { move: PublicMove; token: string }) => {
@@ -34,7 +37,14 @@ const OfferAction = ({ move, token }: { move: PublicMove; token: string }) => {
 
   if ("quote" in offer)
     return (
-      <Button component={RouterLink} to={contactPath} onClick={() => trackEvent("cta_click", { cta: "quote" })} color="primary" endIcon={<ArrowForward />} sx={fullWidth}>
+      <Button
+        component={RouterLink}
+        to={contactPath}
+        onClick={() => trackEvent("cta_click", { cta: "quote" })}
+        color="primary"
+        endIcon={<ArrowForward />}
+        sx={fullWidth}
+      >
         {t("move.offer.quoteCta")}
       </Button>
     );
@@ -56,12 +66,7 @@ const OfferAction = ({ move, token }: { move: PublicMove; token: string }) => {
 
   const pay = async () => {
     // GA4 recommended event: someone wants the full move and goes to pay.
-    trackEvent("begin_checkout", {
-      currency: "USD",
-      value: offer.priceUsd,
-      plan: offer.tier,
-      move_ref: moveRef(token),
-    });
+    trackEvent("begin_checkout", { currency: "USD", value: offer.priceUsd, plan: offer.tier, move_ref: moveRef(token) });
     setBusy(true);
     setError(undefined);
     const result = await manager.handleCheckout(token);
@@ -109,9 +114,17 @@ const OfferCard = ({ move, token }: { move: PublicMove; token: string }) => {
           <Typography variant="label" component="p">
             {plan?.name}
           </Typography>
-          <Typography variant="display" component="p" sx={{ mt: 1.5 }}>
-            {quote ? t("move.offer.quotePrice") : usd(offer.priceUsd)}
-          </Typography>
+          {!quote && offer.originalUsd > offer.priceUsd && (
+            <Typography variant="label" component="p" sx={{ mt: 1.5, color: "var(--red)" }}>
+              {t("pricing.launchPrice")}
+            </Typography>
+          )}
+          <Box sx={{ mt: quote || !(offer.originalUsd > offer.priceUsd) ? 1.5 : 0.5, display: "flex", alignItems: "baseline", gap: 1.25, flexWrap: "wrap" }}>
+            <Typography variant="display" component="p">
+              {quote ? t("move.offer.quotePrice") : usd(offer.priceUsd)}
+            </Typography>
+            {!quote && offer.originalUsd > offer.priceUsd && <OriginalPrice>{usd(offer.originalUsd)}</OriginalPrice>}
+          </Box>
           <Typography variant="body2" sx={{ mt: 1.5, color: "text.primary", fontWeight: 500 }}>
             {plan?.limit}
           </Typography>
@@ -120,7 +133,17 @@ const OfferCard = ({ move, token }: { move: PublicMove; token: string }) => {
             {t("move.offer.found", { count: offer.products, n: offer.products.toLocaleString() })}
           </Typography>
         </Box>
-        <Box sx={{ p: "var(--pad-cell)", borderTop: "1px solid var(--line)", borderLeft: { md: "1px solid var(--line)" }, minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
+        <Box
+          sx={{
+            p: "var(--pad-cell)",
+            borderTop: "1px solid var(--line)",
+            borderLeft: { md: "1px solid var(--line)" },
+            minWidth: 0,
+            display: "flex",
+            flexDirection: "column",
+            gap: 3,
+          }}
+        >
           <Box>
             <Typography variant="label" component="p" sx={{ mb: 1.5 }}>
               {t("move.offer.included")}

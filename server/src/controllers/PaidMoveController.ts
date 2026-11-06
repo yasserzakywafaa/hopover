@@ -143,7 +143,7 @@ export const startFullHandler = async (request: Request, response: Response, nex
 export const adminMarkPaidHandler = async (request: Request, response: Response, next: NextFunction) => {
   try {
     if (!ObjectId.isValid(String(request.params.id))) return void response.status(404).json({ error: "not_found" });
-    const tier = (request.body?.tier as PaidTier) ?? "switch";
+    const tier = (request.body?.tier as PaidTier) ?? "starter";
     if (!PAID_TIERS[tier]) return void response.status(400).json({ error: "invalid_tier" });
     await markPaid(new ObjectId(String(request.params.id)), { tier, amountTotal: 0, currency: "usd", via: "admin" });
     response.json({ ok: true });

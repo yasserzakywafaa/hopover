@@ -45,7 +45,7 @@
         },
         {
           "title": "Bezahlen, wir ziehen den Rest um",
-          "body": "Alle Produkte, Seiten, Beiträge und Bilder, dazu 301-Weiterleitungen für jede alte URL. Innerhalb von 24 Stunden."
+          "body": "Jedes Produkt, jede Seite, jeder Beitrag und jedes Bild, plus 301-Weiterleitungen für jede alte URL. Die meisten Shops in 24 Stunden."
         },
         {
           "title": "Übergabe",
@@ -58,79 +58,52 @@
       "title": "Auch das, was die Squarespace-Exporte auslassen.",
       "subtitle": "Der Produktexport von Squarespace lässt Bewertungen, Haupt- und Variantenbilder, Alt-Texte und Blogbeiträge aus. Wir lesen sie von Ihrer Live-Website.",
       "columns": {
-        "item": "Inhalt",
-        "switch": "Switch",
-        "standard": "Standard"
+        "item": "Element",
+        "included": "Jeder Plan"
       },
       "rows": [
         {
-          "item": "Ihr Design: Farben, Schriften, Logo, Header, Footer, Seitenlayouts",
-          "switch": "yes",
-          "standard": "yes"
+          "item": "Dein Design: Farben, Schriften, Logo, Header, Footer, Seitenlayouts",
+          "included": "yes"
         },
         {
-          "item": "Produkte, Varianten, Preise, Aktionspreise",
-          "switch": "yes",
-          "standard": "yes"
+          "item": "Produkte, Varianten, Preise, Sale-Preise",
+          "included": "yes"
         },
         {
           "item": "Alle Produktbilder, in Reihenfolge, mit Alt-Text",
-          "switch": "yes",
-          "standard": "yes"
+          "included": "yes"
         },
         {
-          "item": "Produktbewertungen auf Ihrer Website",
-          "switch": "yes",
-          "standard": "yes"
+          "item": "Produktbewertungen auf deiner Website",
+          "included": "yes"
         },
         {
           "item": "Kategorien und Tags als Kollektionen",
-          "switch": "yes",
-          "standard": "yes"
+          "included": "yes"
         },
         {
           "item": "Seiten, Blogbeiträge und Galerien",
-          "switch": "yes",
-          "standard": "yes"
+          "included": "yes"
         },
         {
           "item": "SEO-Titel, Beschreibungen und URL-Slugs",
-          "switch": "yes",
-          "standard": "yes"
+          "included": "yes"
         },
         {
           "item": "301-Weiterleitungen für jede alte URL",
-          "switch": "yes",
-          "standard": "yes"
-        },
-        {
-          "item": "Kunden",
-          "switch": "optional",
-          "standard": "yes"
-        },
-        {
-          "item": "Bestellhistorie",
-          "switch": "no",
-          "standard": "yes"
+          "included": "yes"
         },
         {
           "item": "Lagerbestand, SKUs, Gewichte",
-          "switch": "table",
-          "standard": "yes"
-        },
-        {
-          "item": "Rabattcodes",
-          "switch": "no",
-          "standard": "yes"
+          "included": "source"
         }
       ],
       "legend": {
-        "yes": "Inklusive",
-        "optional": "Eine Kunden-CSV hochladen (1 Minute)",
-        "table": "Sie füllen eine kurze, vorausgefüllte Tabelle aus",
-        "no": "Nicht enthalten"
+        "yes": "Enthalten",
+        "source": "Mit schreibgeschütztem API-Schlüssel oder Produkt-CSV-Export"
       },
-      "notMoved": "In keinem Plan enthalten: Download-Dateien, Geschenkkarten, Mitgliederbereiche, Scheduling/Acuity, Kurse, Abos, gespeicherte Zahlungsmittel und mehrsprachige Websites. Wir weisen vor der Zahlung darauf hin."
+      "notMoved": "In keinem Plan umgezogen: Kundenkonten, Bestellhistorie, Rabattcodes, digitale Download-Dateien, Geschenkkarten, Mitgliederbereiche, Scheduling/Acuity, Kurse, Abos, gespeicherte Zahlungsmethoden und mehrsprachige Websites. Wir weisen dich vor der Zahlung darauf hin."
     },
     "compare": {
       "label": "Vergleich",
@@ -175,7 +148,7 @@
         {
           "option": "Hopover",
           "price": "Ab $49",
-          "time": "24–48 Stunden",
+          "time": "24–72 Stunden",
           "design": "Ja",
           "preview": "Ja, gratis"
         }
@@ -187,11 +160,11 @@
       "items": [
         {
           "q": "Brauchen Sie mein Squarespace-Login?",
-          "a": "Nein. Die Vorschau und der Switch-Umzug basieren nur auf Ihrer öffentlichen Website. Standard kann einen Lese-API-Schlüssel (Commerce Advanced) oder drei CSV-Exporte nutzen."
+          "a": "Nein. Vorschau und Umzug entstehen aus deiner öffentlichen Website. Für Lagerbestand, SKUs und Gewichte kannst du einen schreibgeschützten API-Schlüssel (Commerce Advanced) oder einen Produkt-CSV-Export hinzufügen."
         },
         {
           "q": "Verliere ich mein Google-Ranking?",
-          "a": "Wir erstellen 301-Weiterleitungen aus Ihrer Sitemap und jeder gefundenen URL und prüfen, dass jede alte URL auf einer funktionierenden Seite landet. Standard enthält eine 90-tägige SEO-Überwachung mit Wochenbericht."
+          "a": "Wir erstellen 301-Weiterleitungen aus deiner Sitemap und jeder gefundenen URL und prüfen, dass jede alte URL auf einer funktionierenden Seite landet."
         },
         {
           "q": "Was enthält die Vorschau?",
@@ -219,59 +192,79 @@
   },
   "pricing": {
     "pageTitle": "Preise für den Umzug von Squarespace zu Shopify",
-    "seoDescription": "Fixpreise für den Umzug eines Squarespace-Shops zu Shopify inklusive Design. $49 bis 100 Produkte, $649 bis 1'000 Produkte mit Prüfung durch eine Person.",
+    "seoDescription": "Festpreise für den Umzug eines Squarespace-Shops zu Shopify samt Design, vollautomatisch. $49 bis 1.000 Produkte, $99 bis 5.000, $499 bis 20.000.",
     "label": "Preise",
     "title": "Fixpreis. Vor dem Checkout sichtbar.",
-    "subtitle": "Der Preis hängt von der Grösse des Shops ab. Sie sehen den fertigen Shop, bevor Sie bezahlen.",
-    "freeBanner": "Unsere ersten 10 Umzüge sind gratis, gegen eine Bewertung und eine Vorher-nachher-Fallstudie.",
+    "subtitle": "Eine Zahlung, je nach Anzahl deiner Produkte. Jeder Plan ist derselbe automatische Umzug. Du siehst deinen fertigen Shop, bevor du zahlst.",
     "plans": [
       {
-        "name": "Switch",
+        "name": "Starter",
         "price": "$49",
-        "limit": "Bis 100 Produkte",
-        "time": "Innerhalb von 24 Stunden",
-        "summary": "Shop-Umzug, gebaut aus Ihrer Live-Website. Vollautomatisch.",
+        "originalPrice": "$99",
+        "limit": "Bis 1.000 Produkte",
+        "time": "Die meisten Shops in 24 Stunden",
+        "summary": "Für die meisten Shops. Aus deiner Live-Website gebaut, vollautomatisch.",
         "features": [
-          "Ihr Design auf allen Vorlagen",
-          "Produkte, Bilder, Alt-Texte und Bewertungen",
+          "Dein Design auf jeder Vorlage",
+          "Produkte, Varianten, Bilder, Alt-Texte und Bewertungen",
           "Seiten, Blog und Galerien",
           "301-Weiterleitungen für jede alte URL",
-          "Optionale Kundenliste (eine CSV)"
+          "Lagerbestand, SKUs und Gewichte (mit API-Schlüssel oder CSV-Export)"
         ],
-        "cta": "Mit Gratis-Vorschau starten"
+        "cta": "Mit kostenloser Vorschau starten",
+        "highlight": "Die meisten Shops"
       },
       {
-        "name": "Standard",
-        "price": "$649",
-        "limit": "Bis 1'000 Produkte",
-        "time": "Innerhalb von 48 Stunden",
-        "summary": "Kompletter Umzug, von einer Person geprüft.",
+        "name": "Growth",
+        "price": "$99",
+        "originalPrice": "$199",
+        "limit": "1.001 bis 5.000 Produkte",
+        "time": "In 48 Stunden",
+        "summary": "Derselbe automatische Umzug, für größere Kataloge.",
         "features": [
-          "Alles aus Switch",
-          "Kunden und Bestellhistorie",
-          "Lager, SKUs, Gewichte und Rabattcodes",
-          "Eine Runde Designänderungen",
-          "90 Tage SEO-Überwachung mit Wochenbericht"
+          "Dein Design auf jeder Vorlage",
+          "Produkte, Varianten, Bilder, Alt-Texte und Bewertungen",
+          "Seiten, Blog und Galerien",
+          "301-Weiterleitungen für jede alte URL",
+          "Lagerbestand, SKUs und Gewichte (mit API-Schlüssel oder CSV-Export)"
         ],
-        "cta": "Mit Gratis-Vorschau starten",
-        "highlight": "Am vollständigsten"
+        "cta": "Mit kostenloser Vorschau starten"
       },
       {
-        "name": "Grössere Shops",
-        "price": "Offerte",
-        "limit": "Über 1'000 Produkte",
-        "time": "Nach Absprache",
-        "summary": "Oder alles ausserhalb des Standardumfangs.",
+        "name": "Scale",
+        "price": "$499",
+        "originalPrice": "$999",
+        "limit": "5.001 bis 20.000 Produkte",
+        "time": "In 72 Stunden",
+        "summary": "Derselbe automatische Umzug, für sehr große Kataloge.",
         "features": [
-          "Eine Person prüft Ihren Shop",
-          "Fixe Offerte vor Arbeitsbeginn"
+          "Dein Design auf jeder Vorlage",
+          "Produkte, Varianten, Bilder, Alt-Texte und Bewertungen",
+          "Seiten, Blog und Galerien",
+          "301-Weiterleitungen für jede alte URL",
+          "Lagerbestand, SKUs und Gewichte (mit API-Schlüssel oder CSV-Export)"
+        ],
+        "cta": "Mit kostenloser Vorschau starten"
+      },
+      {
+        "name": "Größere Shops",
+        "price": "Angebot",
+        "limit": "Über 20.000 Produkte",
+        "time": "Wir sagen es dir",
+        "summary": "Oder alles außerhalb des Standardumfangs.",
+        "features": [
+          "Wir sehen uns deinen Shop an",
+          "Festes Angebot vor jeder Arbeit"
         ],
         "cta": "Kontakt"
       }
     ],
     "anchors": "Zum Vergleich: Daten-Apps kosten $49–299 und übernehmen das Design nicht. Fiverr-Freelancer verlangen rund $250 für 20 Produkte mit einfachem Design. Agenturen verlangen $1'000–25'000 und brauchen 1–10 Wochen.",
     "breadcrumbHome": "Start",
-    "breadcrumbPricing": "Preise"
+    "breadcrumbPricing": "Preise",
+    "launchPrice": "Einführungspreis",
+    "oneOff": "Einmalzahlung",
+    "everyPlan": "In jedem Plan enthalten"
   },
   "contact": {
     "pageTitle": "Kontakt zum Squarespace-zu-Shopify-Team",
@@ -434,7 +427,7 @@
         "multilingual": "Deine Website ist mehrsprachig; das besprechen wir mit dir.",
         "scheduling": "Terminbuchung (Acuity) wird nicht übernommen.",
         "member_areas": "Mitgliederbereiche und Kurse werden nicht übernommen.",
-        "over_1000_products": "Über 1'000 Produkte: Eine Person erstellt ein Angebot.",
+        "over_1000_products": "Über 20.000 Produkte: Wir erstellen ein festes Angebot.",
         "custom_code": "Einige Drittanbieter-Skripte müssen in Shopify neu eingebunden werden.",
         "no_about_page": "Wir haben keine Über-uns-Seite gefunden.",
         "low_fidelity": "Deine Vorschau entspricht deiner jetzigen Website noch nicht genau genug. Jemand aus unserem Team feilt daran, du musst nichts tun.",
@@ -560,7 +553,10 @@
       "paid": "Bezahlt · {{plan}} · {{price}}",
       "tiers": {
         "switch": "Switch",
-        "standard": "Standard"
+        "standard": "Standard",
+        "starter": "Starter",
+        "growth": "Growth",
+        "scale": "Scale"
       },
       "title": "Umzug in Ihren Shopify-Shop",
       "body": "Ein paar Minuten Einrichtung, den Rest erledigen wir. Wir ersetzen nie das Theme, das Ihr Shop gerade nutzt.",
@@ -812,7 +808,7 @@
         },
         {
           "q": "Ich verkaufe nur einige Dutzend Artikel. Welcher Plan passt?",
-          "a": "Switch für $49 umfasst bis zu 100 Produkte und ist innert 24 Stunden fertig. Vorher sehen Sie eine Gratis-Vorschau Ihres Shops auf Shopify."
+          "a": "Starter für $49 deckt bis zu 1.000 Produkte ab, die meisten Shops sind in 24 Stunden fertig. Vorher siehst du eine kostenlose Vorschau deines Shops auf Shopify."
         },
         {
           "q": "Ziehen auch meine Markt- und Wiederverkäufer-Seiten mit?",
@@ -855,7 +851,7 @@
       "faq": [
         {
           "q": "Zieht Hopover Ringgrössen und Metalloptionen mit um?",
-          "a": "Ja. Optionen wie Grösse, Metall oder Stein werden Shopify-Varianten mit Preisen und Aktionspreisen. Lagerbestände pro Variante sind in Standard enthalten; in Switch füllen Sie eine kurze, vorausgefüllte Tabelle aus."
+          "a": "Ja. Optionen wie Größe, Metall oder Stein werden zu Shopify-Varianten mit ihren Preisen und Sale-Preisen. Lagerbestände pro Variante ziehen mit um, wenn du einen schreibgeschützten API-Schlüssel oder einen Produkt-CSV-Export hinzufügst."
         },
         {
           "q": "Verlieren meine Produktbilder an Qualität?",
@@ -906,7 +902,7 @@
         },
         {
           "q": "Wie viele Produkte kann ich umziehen?",
-          "a": "Switch ($49) zieht bis zu 100 Produkte innert 24 Stunden um. Standard ($649) bis zu 1000, dazu Kundschaft, Bestellhistorie und Rabattcodes, mit Prüfung durch eine Person."
+          "a": "Bis zu 20.000 zum Festpreis: Starter ($49) bis 1.000 Produkte, Growth ($99) bis 5.000, Scale ($499) bis 20.000. Jeder Plan ist derselbe automatische Umzug."
         },
         {
           "q": "Ziehen Grössentabelle und Retourenseite mit?",
@@ -953,7 +949,7 @@
         },
         {
           "q": "Ziehen Masse und Pflegehinweise mit?",
-          "a": "Ja. Beschreibungen ziehen unverändert mit, inklusive Masse, Materialien und Pflegehinweise. Gewichte und SKUs sind in Standard enthalten; in Switch füllen Sie eine kurze, vorausgefüllte Tabelle aus."
+          "a": "Ja. Beschreibungen ziehen unverändert um, inklusive Maßen, Materialien und Pflegehinweisen. Gewichte und SKUs ziehen mit um, wenn du einen schreibgeschützten API-Schlüssel oder einen Produkt-CSV-Export hinzufügst."
         },
         {
           "q": "Sehe ich das Ergebnis vor der Zahlung?",
@@ -1004,7 +1000,7 @@
         },
         {
           "q": "Was, wenn ich grosse Artikel mit Spezialversand verkaufe?",
-          "a": "Produkte, Preise und Gewichte ziehen mit (Gewichte in Standard, in Switch über eine kurze Tabelle). Versandtarife legen Sie in Ihrem neuen Shopify-Shop fest; wir zeigen, was Ihre Eingabe braucht."
+          "a": "Produkte und Preise ziehen um, Gewichte ebenfalls, wenn du einen schreibgeschützten API-Schlüssel oder einen Produkt-CSV-Export hinzufügst. Versandtarife legst du in deinem neuen Shopify-Shop fest; wir markieren alles, was deine Eingabe braucht."
         }
       ]
     },
@@ -1145,7 +1141,7 @@
         },
         {
           "q": "Wie lange dauert der Umzug?",
-          "a": "Die Gratis-Vorschau ist in etwa 5 Minuten bereit. Der ganze Umzug dauert bei Switch bis zu 24 Stunden, bei Standard bis zu 48 Stunden."
+          "a": "Die kostenlose Vorschau ist in etwa 5 Minuten fertig. Der vollständige Umzug dauert bei den meisten Shops bis zu 24 Stunden, bei sehr großen bis zu 72 Stunden."
         }
       ]
     }

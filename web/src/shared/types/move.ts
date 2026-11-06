@@ -6,16 +6,18 @@ export type MoveStatus = "running" | "preview_ready" | "needs_person" | "failed"
 
 /** "preview" runs on our dev store pool; "full" runs after payment into the merchant's own store. */
 export type MovePhase = "preview" | "full";
-export type PaidTier = "switch" | "standard";
+export type PaidTier = "starter" | "growth" | "scale";
+/** Retired tiers: old payments may still carry them. */
+export type LegacyPaidTier = "switch" | "standard";
 /** Where the full move reads products from. */
 export type ProductSource = "api" | "csv" | "public";
 export type FullMissing = "payment" | "store";
 
-export type MoveOffer = { tier: PaidTier; priceUsd: number; products: number } | { quote: true; products: number };
+export type MoveOffer = { tier: PaidTier; priceUsd: number; originalUsd: number; maxProducts: number; products: number } | { quote: true; products: number };
 
 export interface PublicMovePayment {
   status: "pending" | "paid" | "refunded";
-  tier: PaidTier;
+  tier: PaidTier | LegacyPaidTier;
   /** Minor units (cents). */
   amountTotal: number;
   currency: string;
@@ -112,7 +114,7 @@ export interface Fidelity {
 
 export interface PublicMove {
   sourceUrl: string;
-  tier: "preview" | "switch" | "standard";
+  tier: "preview" | PaidTier | LegacyPaidTier;
   status: MoveStatus;
   squarespaceVersion?: "7.0" | "7.1";
   steps: PublicMoveStep[];

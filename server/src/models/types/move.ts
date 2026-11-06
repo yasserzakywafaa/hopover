@@ -23,7 +23,9 @@ export interface MoveStep {
   progress?: StepProgress;
 }
 
-export type MoveTier = "preview" | "switch" | "standard";
+/** "switch" / "standard" are the retired tiers: old moves and payments may still carry them. */
+export type LegacyPaidTier = "switch" | "standard";
+export type MoveTier = "preview" | PaidTier | LegacyPaidTier;
 /**
  * preview_ready: the free preview is done (pay to continue).
  * moving / moved: the paid full move into the merchant's own Shopify store.
@@ -32,20 +34,38 @@ export type MoveStatus = "running" | "preview_ready" | "needs_person" | "failed"
 
 /** "preview" runs on our dev store pool; "full" runs after payment into the merchant's own store. */
 export type MovePhase = "preview" | "full";
-export type PaidTier = "switch" | "standard";
+export type PaidTier = "starter" | "growth" | "scale";
 
-/** Fixed prices (USD) and product limits, matching the pricing page. Over 1,000 products: quote. */
-export const PAID_TIERS: Record<PaidTier, { priceUsd: number; maxProducts: number }> = {
-  switch: { priceUsd: 49, maxProducts: 100 },
-  standard: { priceUsd: 649, maxProducts: 1000 },
+export interface PaidTierInfo {
+  /** What we charge (USD). Must equal the Stripe price; checkout falls back to this if Stripe disagrees. */
+  priceUsd: number;
+  /** "Launch price": the struck-through price shown beside it. */
+  originalUsd: number;
+  maxProducts: number;
+  /** Stripe product name (same in Sandbox and Live), used to find its default price. */
+  stripeProduct: string;
+}
+
+/**
+ * Fixed one-off prices by store size, matching the pricing page. Fully automated:
+ * the tiers differ only in how many products they move. Over 20,000 products: quote.
+ * Ordered small to large (offerFor picks the first that fits).
+ */
+export const PAID_TIERS: Record<PaidTier, PaidTierInfo> = {
+  starter: { priceUsd: 49, originalUsd: 99, maxProducts: 1_000, stripeProduct: "Starter" },
+  growth: { priceUsd: 99, originalUsd: 199, maxProducts: 5_000, stripeProduct: "Growth" },
+  scale: { priceUsd: 499, originalUsd: 999, maxProducts: 20_000, stripeProduct: "Scale" },
 };
+
+/** Largest store a paid move takes (the reader's cap for a full move). */
+export const MAX_PAID_PRODUCTS = PAID_TIERS.scale.maxProducts;
 
 /** Where the full move reads products from: Squarespace Commerce API key, product CSV export, or the public site. */
 export type ProductSource = "api" | "csv" | "public";
 
 export interface MovePayment {
   status: "pending" | "paid" | "refunded";
-  tier: PaidTier;
+  tier: PaidTier | LegacyPaidTier;
   /** Minor units (cents), as Stripe reports it. */
   amountTotal: number;
   currency: string;
@@ -250,8 +270,8 @@ export interface PublicMove {
   /** False until Stripe keys are set on the server. */
   paymentsEnabled: boolean;
   /** The plan this store needs (by products found); quote over 1,000 products. */
-  offer?: { tier: PaidTier; priceUsd: number; products: number } | { quote: true; products: number };
-  payment?: { status: MovePayment["status"]; tier: PaidTier; amountTotal: number; currency: string; paidAt?: Date };
+  offer?: { tier: PaidTier; priceUsd: number; originalUsd: number; maxProducts: number; products: number } | { quote: true; products: number };
+  payment?: { status: MovePayment["status"]; tier: MovePayment["tier"]; amountTotal: number; currency: string; paidAt?: Date };
   target?: { shop: string; connectedAt?: Date; themeAccess: boolean };
   productSource?: { kind: ProductSource; productsInSource?: number; hiddenProducts?: number };
   /** What is still needed before the full move can start (empty = ready). */
