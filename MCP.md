@@ -37,6 +37,19 @@ Then ask, for example: *"Write a 1,200-word post about … and publish it on the
 | `get_post` | One post with its body. |
 | `delete_post` | Deletes a post for good. |
 
+### GA4 reports (keys with the `ga` scope)
+
+Set the key as `name:<key>:blog+ga` in `MCP_KEYS` (the connector link stays `/mcp/<key>`). Read-only, aggregate numbers only:
+
+| Tool | What it does |
+|---|---|
+| `ga_traffic_summary` | Users and sessions, compared with the period before. |
+| `ga_top_pages` | Most viewed pages (`pathPrefix: "/en/blog"` for posts only). |
+| `ga_traffic_sources` | Channels and source / medium. |
+| `ga_key_events` | Per-day counts of the events in `GA4_KEY_EVENTS`. |
+
+Needs `GA4_PROPERTY_ID` (numeric), `GA4_SERVICE_ACCOUNT_JSON` (service account as JSON or base64, Viewer on the property) and optionally `GA4_KEY_EVENTS`. Details: server-core README.
+
 Titles not in Latin letters (e.g. Arabic) need a `slug` in Latin letters; the tool tells the AI so.
 
 ## Protection
