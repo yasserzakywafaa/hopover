@@ -31,8 +31,8 @@ const PrivacyPolicyPage = lazy(
   () => import("../Pages/PrivacyPolicy/PrivacyPolicy"),
 );
 const NichePage = lazy(() => import("../Pages/Niche/NichePage"));
-const BlogIndexPage = lazy(() => import("../Pages/Blog/BlogIndex"));
-const BlogPostPage = lazy(() => import("../Pages/Blog/BlogPostPage"));
+const BlogIndexPage = lazy(() => import("../Pages/Blog").then((blog) => ({ default: blog.BlogIndexPage })));
+const BlogPostPage = lazy(() => import("../Pages/Blog").then((blog) => ({ default: blog.BlogPostPage })));
 const MoveStatusPage = lazy(() => import("../Pages/MoveStatus/MoveStatus"));
 const TermsAndConditionsPage = lazy(
   () => import("../Pages/TermsAndConditions/TermsAndConditions"),

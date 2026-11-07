@@ -1147,29 +1147,12 @@
     }
   },
   "blog": {
-    "label": "Blog",
     "pageTitle": "Blog: Von Squarespace zu Shopify umziehen",
     "seoDescription": "Anleitungen und Notizen zum Umzug eines Squarespace-Shops zu Shopify: Design, Produkte, SEO und Weiterleitungen, vom Hopover-Team.",
     "title": "Notizen zum Umzug zu Shopify",
     "subtitle": "Anleitungen zum Umzug eines Squarespace-Shops zu Shopify: Design, Produkte, SEO und was Sie vor dem Wechsel prüfen sollten.",
-    "empty": "Noch keine Beiträge. Der erste ist unterwegs.",
-    "error": "Der Blog konnte nicht geladen werden. Laden Sie die Seite neu.",
-    "readMore": "Lesen",
-    "minRead": "{{count}} Min. Lesezeit",
-    "by": "Von {{author}}",
-    "published": "Veröffentlicht",
-    "updated": "Aktualisiert am {{date}}",
-    "onThisPage": "Auf dieser Seite",
-    "backToBlog": "Alle Beiträge",
-    "morePosts": "Mehr aus dem Blog",
-    "code": "Code",
-    "copy": "Code kopieren",
-    "copied": "Kopiert",
-    "notFoundTitle": "Dieser Beitrag ist nicht hier",
-    "notFoundBody": "Vielleicht wurde er verschoben oder ist in einer anderen Sprache verfasst. Sehen Sie sich die anderen Beiträge an.",
     "ctaTitle": "Sie ziehen von Squarespace um?",
     "ctaBody": "Sehen Sie Ihren Shop auf Shopify, Design inklusive, in einer kostenlosen Vorschau. Ohne Login, ohne Karte.",
-    "ctaButton": "Kostenlose Vorschau",
-    "breadcrumbHome": "Start"
+    "ctaButton": "Kostenlose Vorschau"
   }
 }
