@@ -27,9 +27,10 @@
   "dependencies": {
     "@aws-sdk/client-s3": "3.1079.0",
     "@aws-sdk/credential-provider-node": "3.972.62",
+    "@google-analytics/data": "5.2.2",
     "@modelcontextprotocol/sdk": "1.32.1",
     "@shopify/cli": "4.9.4",
-    "@yasserzakywafaa/server-core": "0.6.0",
+    "@yasserzakywafaa/server-core": "0.8.1",
     "agenda": "5.0.0",
     "axios": "^1.18.1",
     "cheerio": "1.0.0",
