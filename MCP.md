@@ -13,9 +13,9 @@ posts. The AI writes the post; the app only checks it and saves it in the
    - Optional: `MCP_DAILY_POSTS` (default 20).
 2. **Web env** (Vercel): `REACT_APP_PROD_API_URL` must point at the API; the build reads published posts from it.
 3. **Languages**: `BLOG_LANGUAGES=en,de,fr` in the server env, same as the web locales.
-4. **Look and links**: `web/src/Pages/Blog/BlogTheme.tsx` is the only project-specific blog file (theme, where the call to action goes, publisher). The copy is under `blog` in `web/src/i18n/locales/*/page.json`.
+4. **Look and links**: `web/src/Pages/Blog/index.tsx` is the only project-specific blog file (API and site URLs, page shell, routes, and optionally where the call to action goes and the publisher). The look follows the MUI theme. Text the project changes (titles, SEO, call to action) is under `blog` in `web/src/i18n/locales/*/page.json`; the rest comes from client-core.
 
-Every other MCP and blog file is shared as is between projects: copy updates over unchanged.
+Everything else (server and pages) comes from server-core and client-core: upgrade the packages to get updates.
 
 ## Connect (no code)
 
