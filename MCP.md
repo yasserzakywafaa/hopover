@@ -49,5 +49,5 @@ Titles not in Latin letters (e.g. Arabic) need a `slug` in Latin letters; the to
 ## Where the code is
 
 - **Server: `@yasserzakywafaa/server-core` ≥ 0.6.0** (`createBlogMcp`): MCP endpoint, keys, rate limit (in MongoDB), tools, storage, checks, the Vercel rebuild and the public read API. The app adds one line: `app.use(createBlogMcp({ getDb: () => database, siteUrl: CONFIG.APP_URL }))`, plus `@modelcontextprotocol/sdk` and `zod`. See the server-core README for every option.
-- `web/src/Pages/Blog/`: list and post pages, Markdown rendering (tables, code, quotes, task lists).
+- **Web: `@yasserzakywafaa/client-core` ≥ 0.10.0** (`/web/blog`, `createBlogPages`): list and post pages, Markdown rendering (tables, code, quotes, task lists). The app's only file is `web/src/Pages/Blog/index.tsx` (API and site URLs, page shell, routes); its `blog.*` keys in `page.json` replace the package's default text.
 - `web/vite.config.ts`: prerenders each post and adds it to the sitemap.
