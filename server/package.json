@@ -30,7 +30,7 @@
     "@google-analytics/data": "5.2.2",
     "@modelcontextprotocol/sdk": "1.32.1",
     "@shopify/cli": "4.9.4",
-    "@yasserzakywafaa/server-core": "0.10.0",
+    "@yasserzakywafaa/server-core": "0.11.0",
     "agenda": "5.0.0",
     "axios": "^1.18.1",
     "cheerio": "1.0.0",
