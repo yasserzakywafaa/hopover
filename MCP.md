@@ -7,7 +7,7 @@ posts. The AI writes the post; the app only checks it and saves it in the
 ## Set up a new project
 
 1. **Server env** (Railway or `.env`):
-   - `MCP_KEYS="jane-doe:<key>,john:<key>"`: one key per person, each at least 32 characters (`openssl rand -hex 24`). The name is the byline: `jane-doe` → "Jane Doe".
+   - `MCP_KEYS="yasser-zaky:<key>"`: at least 32 characters (`openssl rand -hex 32`). With the SwissLII MCP Gateway one key is enough: the gateway is the only caller, and who may use which tool is set in the dashboard. The name is the default byline (`yasser-zaky` → "Yasser Zaky"); the post author set per connection in the dashboard replaces it.
    - `MCP_SITE_NAME` and `MCP_SITE_ABOUT`: how the tools describe the site to the AI, so posts stay on topic.
    - `VERCEL_DEPLOY_HOOK_URL`: Vercel → Project → Settings → Git → Deploy Hooks (branch `master`). Rebuilds the site a few minutes after a published post changes, so the post is prerendered and in the sitemap.
    - Optional: `MCP_DAILY_POSTS` (default 20).
@@ -19,7 +19,7 @@ Everything else (server and pages) comes from server-core and client-core: upgra
 
 ## Connect (no code)
 
-Send each person their link privately: `https://<api-domain>/mcp/<their-key>`. It works like a password.
+Recommended: paste `https://<api-domain>/mcp/<key>` once in the SwissLII dashboard (Products → Hopover → Blog tools) and connect AI tools to the gateway. Connecting directly also still works; the link works like a password.
 
 - **Claude** (claude.ai or desktop): Settings → Connectors → Add custom connector → paste the link.
 - **ChatGPT**: Settings → Apps & Connectors → Advanced → Developer mode → Create → paste the link, Authentication "No authentication".
@@ -37,18 +37,9 @@ Then ask, for example: *"Write a 1,200-word post about … and publish it on the
 | `get_post` | One post with its body. |
 | `delete_post` | Deletes a post for good. |
 
-### GA4 reports (keys with the `ga` scope)
+### GA4 reports
 
-Set the key as `name:<key>:blog+ga` in `MCP_KEYS` (the connector link stays `/mcp/<key>`). Read-only, aggregate numbers only:
-
-| Tool | What it does |
-|---|---|
-| `ga_traffic_summary` | Users and sessions, compared with the period before. |
-| `ga_top_pages` | Most viewed pages (`pathPrefix: "/en/blog"` for posts only). |
-| `ga_traffic_sources` | Channels and source / medium. |
-| `ga_key_events` | Per-day counts of the events in `GA4_KEY_EVENTS`. |
-
-Needs `GA4_PROPERTY_ID` (numeric), `GA4_SERVICE_ACCOUNT_JSON` (service account as JSON or base64, Viewer on the property) and optionally `GA4_KEY_EVENTS`. Details: server-core README.
+GA4 numbers now come from the SwissLII MCP Gateway (property and Google key set in the dashboard), so this server needs no GA4 settings.
 
 Titles not in Latin letters (e.g. Arabic) need a `slug` in Latin letters; the tool tells the AI so.
 
