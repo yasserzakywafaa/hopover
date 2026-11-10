@@ -1070,10 +1070,10 @@
     "@types/node" "*"
     "@types/webidl-conversions" "*"
 
-"@yasserzakywafaa/server-core@0.10.0":
-  version "0.10.0"
-  resolved "https://npm.pkg.github.com/download/@yasserzakywafaa/server-core/0.10.0/07f1d6b03be039e9b0a12ad309375eb51aa8860b#07f1d6b03be039e9b0a12ad309375eb51aa8860b"
-  integrity sha512-xYgfSciTNUOTVfGU4REtM+otp1byM0x/GV5DsmaJkUhsAI6M/GvhwN00n7ZEJkwey+LSvabJ4Mxh2lIoQpBPLw==
+"@yasserzakywafaa/server-core@0.11.0":
+  version "0.11.0"
+  resolved "https://npm.pkg.github.com/download/@yasserzakywafaa/server-core/0.11.0/5d32b126a87e998ac974d097807131cfd5ff37e6#5d32b126a87e998ac974d097807131cfd5ff37e6"
+  integrity sha512-Mj7w7+2uU/7ZhhJNHaYQytXtAwt0IWZ33jSHdFTKq3Ee/1BF5HarOqqmGKMY+6JL5dsTGCdGqgI2BAp40UkqPg==
 
 accepts@^2.0.0:
   version "2.0.0"

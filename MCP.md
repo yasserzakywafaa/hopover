@@ -7,7 +7,7 @@ posts. The AI writes the post; the app only checks it and saves it in the
 ## Set up a new project
 
 1. **Server env** (Railway or `.env`):
-   - `MCP_KEYS="yasser-zaky:<key>"`: at least 32 characters (`openssl rand -hex 32`). With the SwissLII MCP Gateway one key is enough: the gateway is the only caller, and who may use which tool is set in the dashboard. The name is the default byline (`yasser-zaky` → "Yasser Zaky"); the post author set per connection in the dashboard replaces it.
+   - `MCP_KEYS="<key>"`: at least 32 characters (`openssl rand -hex 32`). With the SwissLII MCP Gateway one key is enough: the gateway is the only caller, and who may use which tool, and the post author, are set in the dashboard. With no author set, posts are signed with `MCP_SITE_NAME`. (`name:<key>` entries still work; the name is then the default byline.)
    - `MCP_SITE_NAME` and `MCP_SITE_ABOUT`: how the tools describe the site to the AI, so posts stay on topic.
    - `VERCEL_DEPLOY_HOOK_URL`: Vercel → Project → Settings → Git → Deploy Hooks (branch `master`). Rebuilds the site a few minutes after a published post changes, so the post is prerendered and in the sitemap.
    - Optional: `MCP_DAILY_POSTS` (default 20).
