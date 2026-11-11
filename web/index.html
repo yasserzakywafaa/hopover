@@ -63,7 +63,7 @@
     <meta name="csp-nonce" content="%NONCE_PLACEHOLDER%" />
 
     <!-- gtag stub + Google Consent Mode v2 (before any Google tag). Ads storage is always denied (no ads).
-         Analytics waits for consent in the EEA, UK and Switzerland; elsewhere it is on unless declined. -->
+         Analytics waits for consent in the EEA and UK; elsewhere (Switzerland included, revFADP) it is on unless declined. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () {
@@ -75,7 +75,7 @@
           choice = localStorage.getItem("cookieConsent");
         } catch (e) {}
         var noAds = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
-        var consentRegions = ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH"];
+        var consentRegions = ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB"];
         gtag("consent", "default", Object.assign({ analytics_storage: "denied", region: consentRegions, wait_for_update: 500 }, noAds));
         gtag("consent", "default", Object.assign({ analytics_storage: "granted" }, noAds));
         if (choice === "accepted") gtag("consent", "update", { analytics_storage: "granted" });

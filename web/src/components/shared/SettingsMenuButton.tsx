@@ -2,6 +2,7 @@ import * as React from "react";
 
 import { Box, ListItemIcon, Typography } from "@mui/material";
 import {
+  CookieOutlined,
   InstallMobileOutlined,
   RefreshOutlined,
   Settings,
@@ -15,6 +16,7 @@ import {
   useDetectBrowserType,
 } from "@yasserzakywafaa/client-core/web";
 
+import { openCookieSettings } from "./CookiePolicy/CookiePolicy";
 import { InstallAppModal } from "src/components/Modals/InstallAppModal/InstallAppModal";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
@@ -140,6 +142,17 @@ const SettingsMenuButton = (props: SettingsMenuButtonProps) => {
             <Typography variant="body1">{t("settings.install")}</Typography>
           </MenuItem>
         )}
+
+        <MenuItem
+          sx={hoverStyle}
+          onClick={() => {
+            closeAll();
+            openCookieSettings();
+          }}
+        >
+          <CookieOutlined fontSize="medium" color="secondary" sx={{ mr: 1 }} />
+          <Typography variant="body1">{t("settings.cookies")}</Typography>
+        </MenuItem>
 
         <MenuItem sx={hoverStyle} onClick={() => window.location.reload()}>
           <RefreshOutlined fontSize="medium" color="secondary" sx={{ mr: 1 }} />

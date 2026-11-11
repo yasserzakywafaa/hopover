@@ -24,7 +24,8 @@
     "themeDark": "Dunkel",
     "themeToggle": "Design-Umschalter",
     "install": "Installieren",
-    "refreshApp": "App aktualisieren"
+    "refreshApp": "App aktualisieren",
+    "cookies": "Cookie-Einstellungen"
   },
   "footer": {
     "tagline": "Hopover zieht Ihren Squarespace-Shop zu Shopify um, inklusive Design. Sie sehen den fertigen Shop, bevor Sie bezahlen.",
@@ -36,7 +37,8 @@
     "movesFor": "Umzüge für"
   },
   "cookiePolicy": {
-    "message": "Wir verwenden Analyse-Cookies, um zu sehen, welche Seiten helfen. Einverstanden? Mehr in unserer <privacyLink>Datenschutzerklärung</privacyLink>.",
+    "title": "Cookie-Einstellungen",
+    "message": "Wir verwenden Google-Analytics-Cookies, um zu sehen, welche Seiten helfen. Keine Werbung, kein Datenverkauf. Sie können das jederzeit in den Einstellungen ändern. Mehr in unserer <privacyLink>Datenschutzerklärung</privacyLink>.",
     "ok": "Akzeptieren",
     "decline": "Ablehnen"
   },

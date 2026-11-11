@@ -270,11 +270,12 @@ const PrivacyPolicyPage = () => {
             which pages help visitors and where they drop off, for example
             whether a visitor opened a page, filled in the form or started a
             preview. We do not use advertising features, and advertising
-            storage is always switched off. In the EEA, the United Kingdom and
-            Switzerland, analytics only runs after you press Accept on the
-            cookie banner; if you press Decline, no analytics cookies are set.
-            You can change your choice at any time by clearing this site's
-            data in your browser. Private preview links are reported to
+            storage is always switched off. In the EEA and the United Kingdom,
+            analytics only runs after you press Accept on the cookie banner;
+            elsewhere, including Switzerland, it runs unless you press Decline.
+            If you press Decline, no analytics cookies are set. You can change
+            your choice at any time under Settings (the gear icon) → Cookie
+            choices. Private preview links are reported to
             analytics without their secret part.
           </Typography>
 
