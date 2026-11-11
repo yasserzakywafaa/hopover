@@ -22,6 +22,8 @@ export interface PublicMovePayment {
   amountTotal: number;
   currency: string;
   paidAt?: string;
+  /** The launch offer (FREE_LAUNCH.md): a free Starter move. */
+  free?: boolean;
 }
 
 export interface PublicMoveTarget {

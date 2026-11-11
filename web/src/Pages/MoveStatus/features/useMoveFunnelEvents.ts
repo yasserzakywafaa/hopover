@@ -32,4 +32,9 @@ export const useMoveFunnelEvents = (token: string, move: PublicMove | null, paid
       plan: payment.tier,
     });
   }, [paidOnReturn, payment?.status, ref]);
+
+  const freeDone = Boolean(payment?.free) && move?.status === "moved";
+  useEffect(() => {
+    if (freeDone) trackOnce(`free_done:${ref}`, "free_move_complete", { move_ref: ref, promo: "launch" });
+  }, [freeDone, ref]);
 };

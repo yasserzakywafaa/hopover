@@ -39,5 +39,13 @@
     "message": "Wir verwenden Analyse-Cookies, um zu sehen, welche Seiten helfen. Einverstanden? Mehr in unserer <privacyLink>Datenschutzerklärung</privacyLink>.",
     "ok": "Akzeptieren",
     "decline": "Ablehnen"
+  },
+  "launchBanner": {
+    "aria": "Startangebot",
+    "text": "Startangebot: Ihr Umzug zu Shopify ist kostenlos für Shops bis {{max}} Produkte",
+    "left": "noch {{remaining}} von {{limit}} Plätzen",
+    "cta": "Kostenlose Vorschau holen",
+    "close": "Startangebot ausblenden",
+    "textShort": "Startangebot: Ihr Umzug zu Shopify ist gratis"
   }
 }

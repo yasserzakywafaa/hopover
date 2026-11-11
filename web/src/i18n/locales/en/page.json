@@ -546,7 +546,15 @@
       "secure": "Secure checkout with Stripe. One payment, no subscription.",
       "soon": "Payments open soon",
       "soonBody": "You can't pay online yet. Want to go ahead now?",
-      "contact": "Talk to us"
+      "contact": "Talk to us",
+      "freeLabel": "Launch offer · {{remaining}} of {{limit}} free spots left",
+      "freePrice": "Free",
+      "freeTitle": "Your full move is on us",
+      "freeBody": "You are early: the first {{limit}} stores of this size move for free. Same design and products, in a Shopify store you own.",
+      "freeClaim": "Claim my free move",
+      "freeAgree": "I agree to share a short testimonial about my move (a couple of sentences, after it is done).",
+      "freeHold": "Your spot is kept for 7 days: connect your Shopify store and start the move in that time.",
+      "discountLabel": "Launch offer: {{discount}} off"
     },
     "checklist": {
       "label": "Paid",
@@ -636,7 +644,8 @@
           "store": "Connect your Shopify store first."
         },
         "cta": "Start my move"
-      }
+      },
+      "free": "Free launch move · {{plan}}"
     },
     "handover": {
       "label": "Handover",
@@ -715,7 +724,12 @@
       "rate_limited": "Squarespace is busy right now. Please try again in a minute.",
       "upstream_error": "Squarespace didn't answer. Please try again in a minute.",
       "already_paid": "This move is already paid.",
-      "too_many_requests": "Too many tries. Please wait a few minutes."
+      "too_many_requests": "Too many tries. Please wait a few minutes.",
+      "sold_out": "The last free spot was just taken. You can still move your store at the launch price.",
+      "already_claimed": "This store or email already has a free move. One free move per store.",
+      "too_big": "The free move covers stores up to 1,000 products. Your store gets the launch discount instead.",
+      "testimonial_required": "Please tick the box to agree to a short testimonial.",
+      "offer_closed": "The launch offer has ended. You can still move your store at the launch price."
     },
     "live": {
       "label": "Live",

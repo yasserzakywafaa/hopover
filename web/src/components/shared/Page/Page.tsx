@@ -7,6 +7,7 @@ import APP_CONSTANTS from "src/application/shared/app_constants";
 import ApplicationBar from "../ApplicationBar/ApplicationBar";
 import { Box } from "@mui/material";
 import Footer from "../Footer/Footer";
+import LaunchBanner from "../LaunchBanner/LaunchBanner";
 import LoaderSpinner from "../Loader/LoaderSpinner";
 import { Notification } from "../Notification/Notification";
 import ScrollToTopButton from "../ScrollToTopButton";
@@ -72,6 +73,7 @@ const Page = (params: PageProps) => {
   return (
     <>
       <Notification />
+      <LaunchBanner />
       <ApplicationBar />
 
       <Box

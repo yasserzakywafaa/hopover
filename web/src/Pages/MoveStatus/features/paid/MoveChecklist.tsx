@@ -60,7 +60,9 @@ const MoveChecklist = ({ move, token }: { move: PublicMove; token: string }) => 
   const connected = Boolean(move.target?.connectedAt);
   const sourced = move.productSource?.kind === "api" || move.productSource?.kind === "csv";
   const payment = move.payment;
-  const paidLabel = payment
+  const paidLabel = payment?.free
+    ? t("move.checklist.free", { plan: t(`move.checklist.tiers.${payment.tier}`) })
+    : payment
     ? t("move.checklist.paid", { plan: t(`move.checklist.tiers.${payment.tier}`), price: usd(Math.round(payment.amountTotal / 100)) })
     : t("move.checklist.label");
 

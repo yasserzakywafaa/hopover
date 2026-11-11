@@ -11,6 +11,8 @@ export interface MoveStatusManager {
   handleFetchMove: (token: string) => Promise<boolean>;
   /** Stripe Checkout: on success the browser leaves the page. */
   handleCheckout: (token: string) => Promise<ActionResult>;
+  /** Launch offer: take a free spot (the move comes back paid at $0). */
+  handleClaimFree: (token: string) => Promise<ActionResult>;
   handleSaveApiKey: (token: string, apiKey: string) => Promise<ActionResult>;
   handleUploadCsv: (token: string, file: File) => Promise<ActionResult>;
   handleSaveThemeAccess: (token: string, password: string) => Promise<ActionResult>;
@@ -77,6 +79,8 @@ export const useMoveStatusManager = (store: MoveStatusStore): MoveStatusManager 
     return run(token, () => axios.post(END_POINTS.MOVES.SOURCE_CSV(token), form));
   };
 
+  const handleClaimFree = (token: string) => run(token, () => axios.post(END_POINTS.MOVES.CLAIM_FREE(token), { testimonialOk: true }));
+
   const handleSaveThemeAccess = (token: string, password: string) =>
     run(token, () => axios.post(END_POINTS.MOVES.THEME_ACCESS(token), { password }));
 
@@ -84,5 +88,5 @@ export const useMoveStatusManager = (store: MoveStatusStore): MoveStatusManager 
 
   const handleRebuildPreview = (token: string) => run(token, () => axios.post(END_POINTS.MOVES.REBUILD_PREVIEW(token)));
 
-  return { handleFetchMove, handleCheckout, handleSaveApiKey, handleUploadCsv, handleSaveThemeAccess, handleStartFullMove, handleRebuildPreview };
+  return { handleFetchMove, handleCheckout, handleClaimFree, handleSaveApiKey, handleUploadCsv, handleSaveThemeAccess, handleStartFullMove, handleRebuildPreview };
 };

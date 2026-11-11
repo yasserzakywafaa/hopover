@@ -17,6 +17,9 @@ const END_POINTS = {
   CONTACT: {
     SUPPORT: `${publicApiUrl}/api/v1/contact-support`,
   },
+  PROMO: {
+    LAUNCH: `${publicApiUrl}/api/v1/promo/launch`,
+  },
   PAYMENTS: {
     CONFIG: `${publicApiUrl}/api/v1/payments/config`,
   },
@@ -31,6 +34,7 @@ const END_POINTS = {
     SOURCE_CSV: (token: string) => `${publicApiUrl}/api/v1/moves/${encodeURIComponent(token)}/source/csv`,
     THEME_ACCESS: (token: string) => `${publicApiUrl}/api/v1/moves/${encodeURIComponent(token)}/theme-access`,
     FULL: (token: string) => `${publicApiUrl}/api/v1/moves/${encodeURIComponent(token)}/full`,
+    CLAIM_FREE: (token: string) => `${publicApiUrl}/api/v1/moves/${encodeURIComponent(token)}/claim-free`,
     REBUILD_PREVIEW: (token: string) => `${publicApiUrl}/api/v1/moves/${encodeURIComponent(token)}/preview/rebuild`,
   },
   SHOPIFY: {

@@ -18,6 +18,7 @@ export interface Ga4PageViewParams {
  *   → begin_checkout* → purchase* → full_move_start
  * Plus engagement: cta_click, pricing_plan_click, faq_open, nav_click,
  * niche_link_click, scroll_depth, contact_submit*, preview_rebuild.
+ * Launch offer: promo_banner_click, promo_banner_dismiss, free_move_claim*, free_move_complete.
  */
 export type AnalyticsEventName =
   | "nav_click"
@@ -37,7 +38,11 @@ export type AnalyticsEventName =
   | "begin_checkout"
   | "purchase"
   | "full_move_start"
-  | "contact_submit";
+  | "contact_submit"
+  | "promo_banner_click"
+  | "promo_banner_dismiss"
+  | "free_move_claim"
+  | "free_move_complete";
 
 export type AnalyticsEventParams = Record<string, string | number | boolean | undefined>;
 
