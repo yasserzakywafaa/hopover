@@ -3,6 +3,7 @@ import {
   TrackingInfo,
   getApplicationInitialState,
 } from "./state";
+import { User } from "src/shared/types/user";
 import { ink, paper } from "../shared/themes";
 
 import APP_CONSTANTS from "../shared/app_constants";
@@ -34,6 +35,7 @@ export interface ApplicationStore {
   setPreviousUrl: (previousUrl: string) => void;
   setTrackingInfo: (trackingInfo: TrackingInfo) => void;
   setThemePreference: (themePreference: ThemePreference) => void;
+  setAuth: (user: User | null) => void;
 }
 
 const useApplicationStore = (): ApplicationStore => {
@@ -66,6 +68,13 @@ const useApplicationStore = (): ApplicationStore => {
     }));
   };
 
+  const setAuth = (user: User | null) => {
+    setState((prev) => ({
+      ...prev,
+      auth: { isAuthenticated: Boolean(user), user },
+    }));
+  };
+
   const setThemePreference = (themePreference: ThemePreference) => {
     setState((prev) => ({
       ...prev,
@@ -85,6 +94,7 @@ const useApplicationStore = (): ApplicationStore => {
     setPreviousUrl,
     setTrackingInfo,
     setThemePreference,
+    setAuth,
   };
 };
 

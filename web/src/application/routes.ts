@@ -37,6 +37,21 @@ export const routes = {
     base: "/m",
     status: (token: string) => `/m/${token}`,
   },
+  /** Staff only. Not locale-prefixed, noindex. */
+  auth: {
+    login: "/login",
+    unauthorized: "/unauthorized",
+  },
+  dashboard: {
+    base: "/dashboard",
+    moves: "/dashboard/moves",
+    move: (id: string) => `/dashboard/moves/${id}`,
+    customers: "/dashboard/customers",
+    customer: (email: string) => `/dashboard/customers/${encodeURIComponent(email)}`,
+    stores: "/dashboard/preview-stores",
+    jobs: "/dashboard/jobs",
+    team: "/dashboard/team",
+  },
 };
 
 /**

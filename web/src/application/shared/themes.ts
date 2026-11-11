@@ -447,3 +447,25 @@ export function getThemedTheme(
   if (direction === "ltr") return mode === "light" ? lightTheme : darkTheme;
   return buildTheme(mode, direction);
 }
+
+/** Square hairlines for the admin tables, matching the Swissli brand. */
+export const dataGridStyle = (theme: Theme): object => {
+  const isDark = theme.palette.mode === "dark";
+  return {
+    borderRadius: 0,
+    border: "1px solid",
+    borderColor: "divider",
+    "& .MuiDataGrid-columnHeaderTitle, & .MuiDataGrid-cell": {
+      fontVariantNumeric: "tabular-nums",
+    },
+    "& .MuiDataGrid-cell[data-field='email'], & .MuiDataGrid-cell[data-field='sourceUrl'], & .MuiDataGrid-cell[data-field='_id']": {
+      fontFamily: fontMono,
+    },
+    "& .MuiDataGrid-row:nth-of-type(odd)": {
+      backgroundColor: isDark ? "rgba(255, 255, 255, 0.04)" : primaryColorOpaqueTen,
+    },
+    "& .MuiDataGrid-row:hover": {
+      backgroundColor: isDark ? "rgba(255, 255, 255, 0.08)" : alpha(red, 0.16),
+    },
+  };
+};

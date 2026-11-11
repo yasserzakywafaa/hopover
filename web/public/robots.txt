@@ -4,6 +4,10 @@
 
 User-agent: *
 Disallow: /m/
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
+Disallow: /unauthorized
 Allow: /
 
 # AI search and answer engines: same rules, named so their crawlers know they're welcome.
@@ -20,6 +24,10 @@ User-agent: Applebot-Extended
 User-agent: Bingbot
 User-agent: DuckAssistBot
 Disallow: /m/
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
+Disallow: /unauthorized
 Allow: /
 
 Sitemap: __APP_URL__/sitemap.xml

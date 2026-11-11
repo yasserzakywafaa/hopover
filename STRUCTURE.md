@@ -13,8 +13,8 @@ hopover/
 ## `web/`
 
 - `src/application/` — routes, theme (Swissli brand system), axios, global store
-- `src/Pages/` — route-level screens, each with an optional `store/` (state, store, manager, Provider)
-- `src/components/shared/` — header, footer, page shell, section, pricing
+- `src/Pages/` — route-level screens, each with an optional `store/` (state, store, manager, Provider). `Pages/Dashboard/` is the staff dashboard (moves, customers, preview stores, jobs, team)
+- `src/components/shared/` — header, footer, page shell, section, pricing, dashboard tiles
 - `src/i18n/` — locales (EN, DE, FR) and locale routing config
 - `src/shared/` — types and utilities
 
@@ -23,5 +23,6 @@ hopover/
 - `src/routes/` — Express routers (`/api/v1/...`)
 - `src/controllers/` — HTTP handlers
 - `src/services/` — domain logic: moves, pipeline steps, email, payments, S3, Agenda
-- `src/middleware/` — admin API key guard
+- `src/middleware/` — `requireAdmin` (API key or signed-in admin) and cookie auth
+- `src/services/admin/` — dashboard queries: moves, customers, jobs, team
 - `src/models/` — MongoDB access and types

@@ -21,6 +21,8 @@ cd web && cp .env.example .env && yarn install && yarn start
 
 - Health check: `GET /health` → `{ ok, db, env }`.
 - Stripe, email and S3 keys are optional: without them the API boots and those features are disabled.
+- Staff dashboard: `http://localhost:1600/dashboard` (sign in at `/login`). Google, LinkedIn and phone OTP each stay off until their env vars are set (`JWT_SECRET`, `GOOGLE_OAUTH_*`, `LINKEDIN_*`, `TWILIO_*`). After the first sign-in, `cd server && yarn admin:promote you@hopover.net` grants admin. Scripts can still call `/api/v1/admin/*` with `Authorization: Bearer $ADMIN_API_KEY`.
+- Session cookies are `SameSite=Strict`. They work on localhost and between `www.hopover.net` and `api.hopover.net`. They are not sent from a `*.vercel.app` preview to the Railway API.
 
 ## Build
 

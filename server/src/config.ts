@@ -83,8 +83,26 @@ const CONFIG = {
   STRIPE_LIVE_SECRET_KEY: process.env.STRIPE_LIVE_SECRET_KEY,
   STRIPE_LIVE_WEBHOOK_SECRET: process.env.STRIPE_LIVE_WEBHOOK_SECRET,
 
-  // Internal admin endpoints
+  // Internal admin endpoints (scripts). The dashboard uses a signed-in admin instead.
   ADMIN_API_KEY: process.env.ADMIN_API_KEY,
+
+  // Staff login (optional until the keys are set)
+  JWT_SECRET: process.env.JWT_SECRET,
+  GOOGLE_OAUTH_CLIENT_ID: process.env.GOOGLE_OAUTH_CLIENT_ID,
+  GOOGLE_OAUTH_CLIENT_SECRET: process.env.GOOGLE_OAUTH_CLIENT_SECRET,
+  LINKEDIN_CLIENT_ID: process.env.LINKEDIN_CLIENT_ID,
+  LINKEDIN_CLIENT_SECRET: process.env.LINKEDIN_CLIENT_SECRET,
+  OAUTH_CALLBACK_URL: (baseURL: string, userId: string, provider: string) =>
+    `${baseURL}/login?authStatus=success&provider=${provider}&userId=${userId}`,
+  TWILIO_ACCOUNT_SID: process.env.TWILIO_ACCOUNT_SID,
+  TWILIO_AUTH_TOKEN: process.env.TWILIO_AUTH_TOKEN,
+  TWILIO_VERIFY_SERVICE_SID: process.env.TWILIO_VERIFY_SERVICE_SID,
+  PHONE_OTP_EXPIRY_SECONDS: Number(process.env.PHONE_OTP_EXPIRY_SECONDS) || 300,
+  PHONE_OTP_MAX_ATTEMPTS: Number(process.env.PHONE_OTP_MAX_ATTEMPTS) || 5,
+  // Optional static login code for a short list of admin numbers (see
+  // services/otpBypass.ts). Off unless both are set.
+  OTP_BYPASS_PHONES: process.env.OTP_BYPASS_PHONES,
+  OTP_BYPASS_CODE: process.env.OTP_BYPASS_CODE,
 
   // AI Token Limits (1 token ≈ 0.75 words, 1 word ≈ 1.33 tokens)
   AI_MAX_TOKENS: {

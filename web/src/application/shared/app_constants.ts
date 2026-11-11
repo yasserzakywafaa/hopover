@@ -22,6 +22,9 @@ const APP_CONSTANTS = {
     COOKIE_CONSENT: "cookieConsent",
     SW_RELOAD_ONCE: "SW_RELOAD_ONCE",
     LANGUAGE: "appLanguage",
+    AUTHENTICATED: "authenticated",
+    USER: "user",
+    TOKEN: "token",
   },
   APP_THEME_CLASS: {
     DARK: "dark",
