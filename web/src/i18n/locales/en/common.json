@@ -25,7 +25,9 @@
     "themeToggle": "Theme toggle button",
     "install": "Install",
     "refreshApp": "Refresh App",
-    "cookies": "Cookie choices"
+    "cookies": "Cookie choices",
+    "profile": "Profile",
+    "logout": "Logout"
   },
   "footer": {
     "tagline": "Hopover moves your Squarespace store to Shopify, design included. You see the finished store before you pay.",

@@ -2,6 +2,7 @@
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-11 | Staff login is back (Google, LinkedIn, phone OTP) for the admin dashboard only. Merchants still open a move by its private token. Admin routes accept either `role=admin` or the existing `ADMIN_API_KEY`. The first admin is `yarn admin:promote <email or phone>` after they have signed in once. | The dashboard needs a person we can recognise. The no-login rule still holds for merchants. |
 | 2026-10-31 | Stripe, OAuth and Twilio keys are optional at boot; payment routes return 503 when Stripe is not configured. | Railway crashed on `new Stripe("")`. Payments land in week 3. |
 | 2026-10-31 | API listens before connecting to MongoDB/Agenda; `GET /health` reports `db: up/down`. | Railway healthchecks pass while a dependency is down, and the logs say why. |
 | 2026-10-31 | Removed all login code (Google/LinkedIn OAuth, phone OTP, JWT, dashboard, users). Admin endpoints use a single `ADMIN_API_KEY`. | Brief: no login in v1; every move has a private link. |

@@ -3,13 +3,15 @@ import {
   getInitialThemePreference,
   type ThemePreference,
 } from "@yasserzakywafaa/client-core";
+import { User } from "src/shared/types/user";
 
-/** No login in v1: the app state only holds UI concerns. */
+/** Marketing pages ignore auth. The dashboard and login pages fill it in. */
 export interface ApplicationInitialState {
   isFetching: boolean;
   themePreference: ThemePreference;
   previousUrl: string;
   trackingInfo: TrackingInfo;
+  auth: { isAuthenticated: boolean; user: User | null };
 }
 
 export interface TrackingInfo {
@@ -37,4 +39,5 @@ export const getApplicationInitialState = (): ApplicationInitialState => ({
   themePreference: getInitialTheme(),
   previousUrl: "",
   trackingInfo: { clientId: "" },
+  auth: { isAuthenticated: false, user: null },
 });

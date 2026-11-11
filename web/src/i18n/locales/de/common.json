@@ -25,7 +25,9 @@
     "themeToggle": "Design-Umschalter",
     "install": "Installieren",
     "refreshApp": "App aktualisieren",
-    "cookies": "Cookie-Einstellungen"
+    "cookies": "Cookie-Einstellungen",
+    "profile": "Profil",
+    "logout": "Abmelden"
   },
   "footer": {
     "tagline": "Hopover zieht Ihren Squarespace-Shop zu Shopify um, inklusive Design. Sie sehen den fertigen Shop, bevor Sie bezahlen.",

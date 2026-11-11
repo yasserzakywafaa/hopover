@@ -43,12 +43,18 @@
       "continue": true
     },
     {
+      "src": "^/(login|register|unauthorized|dashboard)(/.*)?$",
+      "headers": { "X-Robots-Tag": "noindex, nofollow" },
+      "continue": true
+    },
+    {
       "src": "/llms.txt",
       "headers": { "Content-Type": "text/plain; charset=utf-8" },
       "continue": true
     },
     { "handle": "filesystem" },
     { "src": "/assets/(.*)", "status": 404 },
+    { "src": "^/(login|register|unauthorized|dashboard)(/.*)?$", "dest": "/index.html" },
     { "src": "^/m/[^/]+$", "dest": "/index.html" },
     { "src": "^/(en|de|fr)/blog/[a-z0-9-]+$", "dest": "/index.html" },
     { "src": "/(.*)", "dest": "/index.html", "status": 404, "headers": { "X-Robots-Tag": "noindex" } }

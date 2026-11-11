@@ -1,0 +1,20 @@
+{
+  "sidebar": { "moves": "Umzüge", "customers": "Kunden", "stores": "Vorschau-Shops", "jobs": "Jobs", "team": "Team" },
+  "breadcrumbs": { "dashboard": "Dashboard", "moves": "Umzüge", "customers": "Kunden", "stores": "Vorschau-Shops", "jobs": "Jobs", "team": "Team", "record": "Eintrag" },
+  "status": { "running": "Läuft", "preview_ready": "Vorschau bereit", "needs_person": "Braucht jemanden", "failed": "Fehlgeschlagen", "moving": "Wird umgezogen", "moved": "Umgezogen" },
+  "phase": { "preview": "Vorschau", "full": "Voller Umzug" },
+  "steps": { "reader": "Reader", "designer": "Designer", "mover": "Mover", "checker": "Checker" },
+  "moves": {
+    "created": "Erstellt", "email": "E-Mail", "source": "Quelle", "phase": "Phase", "tier": "Tarif", "status": "Status", "step": "Schritt", "payment": "Zahlung", "modelCost": "Modellkosten",
+    "search": "E-Mail oder URL suchen", "any": "Alle", "paidOnly": "Nur bezahlt", "from": "Von", "to": "Bis",
+    "openStatus": "Statusseite öffnen", "rebuild": "Vorschau neu bauen", "retry": "Schritt wiederholen", "attempts": "Versuche",
+    "shopify": "Vorschau-Shop", "target": "Ziel-Shop", "productSource": "Produktquelle", "found": "Gefunden",
+    "fidelity": "Treue", "unpaid": "Nicht bezahlt", "danger": "Zahlung und Shop überschreiben", "markPaid": "Als bezahlt markieren", "devStore": "Dev-Shop-Domain", "connectDevStore": "Dev-Shop verbinden",
+    "humanMinutes": "Menschenminuten", "loading": "Lädt…", "notFound": "Umzug nicht gefunden", "noLive": "Noch keine Live-Ereignisse", "actionFailed": "Die Aktion ist fehlgeschlagen",
+    "tabs": { "overview": "Überblick", "steps": "Schritte", "live": "Live", "design": "Design", "payment": "Zahlung", "metrics": "Kennzahlen", "raw": "Rohdaten" }
+  },
+  "customers": { "email": "E-Mail", "moves": "Umzüge", "previews": "Vorschauen", "full": "Volle Umzüge", "paid": "Bezahlt", "revenue": "Umsatz", "lastStatus": "Letzter Status", "lastMove": "Letzter Umzug", "notFound": "Keine Umzüge für diese E-Mail" },
+  "stores": { "shop": "Shop", "ready": "Bereit", "app": "App", "themeAccess": "Theme Access", "password": "Storefront-Passwort", "move": "Umzug", "busy": "Beschäftigt", "leased": "Vergeben", "yes": "Ja", "no": "Nein" },
+  "jobs": { "name": "Job", "move": "Umzug", "state": "Zustand", "next": "Nächster Lauf", "last": "Zuletzt fertig", "fails": "Fehler", "reason": "Fehlergrund", "locked": "Gesperrt", "states": { "running": "Läuft", "failed": "Fehlgeschlagen", "scheduled": "Geplant", "completed": "Fertig" } },
+  "team": { "person": "Person", "email": "E-Mail oder Telefon", "role": "Rolle", "status": "Status", "lastLogin": "Letzte Anmeldung", "actions": "Aktionen", "admin": "Admin", "member": "Mitglied", "block": "Sperren", "unblock": "Freigeben", "delete": "Löschen", "confirmDelete": "Dieses Konto löschen?" }
+}

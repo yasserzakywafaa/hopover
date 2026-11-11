@@ -8,7 +8,9 @@ import CONFIG from "./config";
 import { agendaInit, stopAgenda } from "./services/agenda/agendaService";
 import { requeueRunningJobs } from "./services/pipeline/orchestrator";
 import compression from "compression";
+import adminRoutes from "./routes/adminRoutes";
 import assetsRoutes from "./routes/assetsRoutes";
+import authRoutes from "./routes/authRoutes";
 import contactRoutes from "./routes/contactRoutes";
 import cookieParser from "cookie-parser";
 import handleCorsConfig from "./cors-config";
@@ -17,6 +19,7 @@ import movesRoutes from "./routes/movesRoutes";
 import paymentsRoutes from "./routes/paymentsRoutes";
 import END_POINTS from "./models/endpoints";
 import { stripeWebhookHandler } from "./controllers/PaidMoveController";
+import { initializePassport } from "./services/passportService";
 import rateLimit from "express-rate-limit";
 
 const expressApp = express();
@@ -45,7 +48,7 @@ expressApp.use(
     contentSecurityPolicy: {
       directives: {
         ...helmet.contentSecurityPolicy.getDefaultDirectives(),
-        "img-src": ["'self'", CONFIG.APP_URL],
+        "img-src": ["'self'", CONFIG.APP_URL, "https://*.googleusercontent.com", "https://media.licdn.com"],
       },
     },
   }),
@@ -102,9 +105,11 @@ expressApp.get("/health", (_req: Request, res: Response) => {
 
 // Mount API routes
 expressApp.use(assetsRoutes);
+expressApp.use(authRoutes);
 expressApp.use(contactRoutes);
 expressApp.use(paymentsRoutes);
 expressApp.use(movesRoutes);
+expressApp.use(adminRoutes);
 // Blog: MCP connector for AI tools (Claude, ChatGPT…) + public read API, from server-core.
 // Settings from env: MCP_KEYS, MCP_SITE_NAME, MCP_SITE_ABOUT, BLOG_LANGUAGES, VERCEL_DEPLOY_HOOK_URL (see MCP.md).
 expressApp.use(createBlogMcp({ getDb: () => database, siteUrl: CONFIG.APP_URL }));
@@ -127,6 +132,7 @@ expressApp.use(
 
 const startServer = async () => {
   try {
+    initializePassport();
     // Listen first so /health answers even when a dependency is down.
     const server = expressApp.listen(PORT, (): void => {
       console.log("🎯 Server running on:>>>", {

@@ -1,0 +1,20 @@
+{
+  "sidebar": { "moves": "Moves", "customers": "Customers", "stores": "Preview stores", "jobs": "Jobs", "team": "Team" },
+  "breadcrumbs": { "dashboard": "Dashboard", "moves": "Moves", "customers": "Customers", "stores": "Preview stores", "jobs": "Jobs", "team": "Team", "record": "Record" },
+  "status": { "running": "Running", "preview_ready": "Preview ready", "needs_person": "Needs a person", "failed": "Failed", "moving": "Moving", "moved": "Moved" },
+  "phase": { "preview": "Preview", "full": "Full move" },
+  "steps": { "reader": "Reader", "designer": "Designer", "mover": "Mover", "checker": "Checker" },
+  "moves": {
+    "created": "Created", "email": "Email", "source": "Source", "phase": "Phase", "tier": "Tier", "status": "Status", "step": "Step", "payment": "Payment", "modelCost": "Model cost",
+    "search": "Search email or URL", "any": "Any", "paidOnly": "Paid only", "from": "From", "to": "To",
+    "openStatus": "Open status page", "rebuild": "Rebuild preview", "retry": "Retry step", "attempts": "Attempts",
+    "shopify": "Preview store", "target": "Target store", "productSource": "Product source", "found": "Found",
+    "fidelity": "Fidelity", "unpaid": "Not paid", "danger": "Payment and store overrides", "markPaid": "Mark paid", "devStore": "Dev store domain", "connectDevStore": "Connect dev store",
+    "humanMinutes": "Human minutes", "loading": "Loading…", "notFound": "Move not found", "noLive": "No live events yet", "actionFailed": "That action failed",
+    "tabs": { "overview": "Overview", "steps": "Steps", "live": "Live", "design": "Design", "payment": "Payment", "metrics": "Metrics", "raw": "Raw" }
+  },
+  "customers": { "email": "Email", "moves": "Moves", "previews": "Previews", "full": "Full moves", "paid": "Paid", "revenue": "Revenue", "lastStatus": "Last status", "lastMove": "Last move", "notFound": "No moves for this email" },
+  "stores": { "shop": "Shop", "ready": "Ready", "app": "App", "themeAccess": "Theme Access", "password": "Storefront password", "move": "Move", "busy": "Busy", "leased": "Leased", "yes": "Yes", "no": "No" },
+  "jobs": { "name": "Job", "move": "Move", "state": "State", "next": "Next run", "last": "Last finished", "fails": "Fails", "reason": "Fail reason", "locked": "Locked", "states": { "running": "Running", "failed": "Failed", "scheduled": "Scheduled", "completed": "Completed" } },
+  "team": { "person": "Person", "email": "Email or phone", "role": "Role", "status": "Status", "lastLogin": "Last login", "actions": "Actions", "admin": "Admin", "member": "Member", "block": "Block", "unblock": "Unblock", "delete": "Delete", "confirmDelete": "Delete this account?" }
+}

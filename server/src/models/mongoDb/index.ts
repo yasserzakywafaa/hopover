@@ -31,6 +31,8 @@ export enum DBCollectionsEnum {
   previewStores = "previewStores",
   promotions = "promotions",
   freeClaims = "freeClaims",
+  users = "users",
+  agendaJobs = "agenda_jobs",
 }
 
 const { IS_DEV, MONGODB_URI_DEV, IS_PROD, MONGODB_URI_PROD, MONGODB_URI } =
@@ -77,6 +79,17 @@ const createIndexes = async (db: Db): Promise<void> => {
       { personalDataExpiresAt: 1 },
       { expireAfterSeconds: 0 },
     );
+    await moves.createIndex({ status: 1 });
+    await moves.createIndex({ phase: 1 });
+    await moves.createIndex({ "payment.status": 1 });
+    await moves.createIndex({ updatedAt: -1 });
+    await moves.createIndex({ email: 1, createdAt: -1 });
+
+    const users = db.collection(DBCollectionsEnum.users);
+    await users.createIndex({ userId: 1 }, { unique: true });
+    await users.createIndex({ email: 1 });
+    await users.createIndex({ phoneNumber: 1 });
+
     // Launch offer counter and claims (imported late: the service imports this module).
     const { ensurePromoIndexes } = await import("../../services/promo/freeLaunch");
     await ensurePromoIndexes();

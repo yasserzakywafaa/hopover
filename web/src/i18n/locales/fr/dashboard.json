@@ -1,0 +1,20 @@
+{
+  "sidebar": { "moves": "Migrations", "customers": "Clients", "stores": "Boutiques d'aperçu", "jobs": "Tâches", "team": "Équipe" },
+  "breadcrumbs": { "dashboard": "Tableau de bord", "moves": "Migrations", "customers": "Clients", "stores": "Boutiques d'aperçu", "jobs": "Tâches", "team": "Équipe", "record": "Fiche" },
+  "status": { "running": "En cours", "preview_ready": "Aperçu prêt", "needs_person": "Besoin d'une personne", "failed": "Échec", "moving": "Migration", "moved": "Migré" },
+  "phase": { "preview": "Aperçu", "full": "Migration complète" },
+  "steps": { "reader": "Reader", "designer": "Designer", "mover": "Mover", "checker": "Checker" },
+  "moves": {
+    "created": "Créé", "email": "E-mail", "source": "Source", "phase": "Phase", "tier": "Offre", "status": "Statut", "step": "Étape", "payment": "Paiement", "modelCost": "Coût modèle",
+    "search": "Chercher un e-mail ou une URL", "any": "Tous", "paidOnly": "Payés seulement", "from": "Du", "to": "Au",
+    "openStatus": "Ouvrir la page de statut", "rebuild": "Reconstruire l'aperçu", "retry": "Relancer l'étape", "attempts": "Essais",
+    "shopify": "Boutique d'aperçu", "target": "Boutique cible", "productSource": "Source produits", "found": "Trouvé",
+    "fidelity": "Fidélité", "unpaid": "Non payé", "danger": "Forcer paiement et boutique", "markPaid": "Marquer payé", "devStore": "Domaine boutique dev", "connectDevStore": "Connecter la boutique dev",
+    "humanMinutes": "Minutes humaines", "loading": "Chargement…", "notFound": "Migration introuvable", "noLive": "Pas encore d'événements", "actionFailed": "L'action a échoué",
+    "tabs": { "overview": "Aperçu", "steps": "Étapes", "live": "Direct", "design": "Design", "payment": "Paiement", "metrics": "Mesures", "raw": "Brut" }
+  },
+  "customers": { "email": "E-mail", "moves": "Migrations", "previews": "Aperçus", "full": "Complètes", "paid": "Payées", "revenue": "Revenu", "lastStatus": "Dernier statut", "lastMove": "Dernière migration", "notFound": "Aucune migration pour cet e-mail" },
+  "stores": { "shop": "Boutique", "ready": "Prête", "app": "App", "themeAccess": "Theme Access", "password": "Mot de passe vitrine", "move": "Migration", "busy": "Occupée", "leased": "Attribuée", "yes": "Oui", "no": "Non" },
+  "jobs": { "name": "Tâche", "move": "Migration", "state": "État", "next": "Prochain passage", "last": "Dernière fin", "fails": "Échecs", "reason": "Raison", "locked": "Verrou", "states": { "running": "En cours", "failed": "Échec", "scheduled": "Planifiée", "completed": "Terminée" } },
+  "team": { "person": "Personne", "email": "E-mail ou téléphone", "role": "Rôle", "status": "Statut", "lastLogin": "Dernière connexion", "actions": "Actions", "admin": "Admin", "member": "Membre", "block": "Bloquer", "unblock": "Débloquer", "delete": "Supprimer", "confirmDelete": "Supprimer ce compte ?" }
+}
