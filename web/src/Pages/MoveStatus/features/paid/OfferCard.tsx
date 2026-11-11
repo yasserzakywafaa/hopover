@@ -1,5 +1,6 @@
 import { ArrowForward, LockOutlined } from "@mui/icons-material";
-import { Box, Button, Link, Typography } from "@mui/material";
+import { Box, Button, Checkbox, FormControlLabel, Link, Typography } from "@mui/material";
+import { LaunchOffer, useLaunchOffer } from "src/shared/hooks/useLaunchOffer";
 import { MoveOffer, PublicMove } from "src/shared/types/move";
 import { SectionHead, mono } from "./ui";
 import { useContactPath, useUsd } from "./helpers";
@@ -24,8 +25,44 @@ interface PlanCopy {
 const TIER_ORDER = ["starter", "growth", "scale"] as const;
 const planIndex = (offer: MoveOffer) => ("quote" in offer ? TIER_ORDER.length : Math.max(0, TIER_ORDER.indexOf(offer.tier)));
 
+/** Launch offer: agree to a short testimonial, then take a free spot (the page then shows the checklist). */
+const FreeClaimAction = ({ token, onGone }: { token: string; onGone: () => void }) => {
+  const { t } = useTranslation("page");
+  const { manager } = useMoveStatusContext();
+  const [agree, setAgree] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string>();
+  const claim = async () => {
+    if (!agree) return setError("testimonial_required");
+    setBusy(true);
+    setError(undefined);
+    const result = await manager.handleClaimFree(token);
+    setBusy(false);
+    if (result.ok) return trackEvent("free_move_claim", { promo: "launch", plan: "starter", move_ref: moveRef(token) });
+    setError(result.error);
+    // No spots left (or the offer ended): the card falls back to the paid offer.
+    if (result.error === "sold_out" || result.error === "offer_closed") onGone();
+  };
+  return (
+    <Box>
+      <FormControlLabel
+        control={<Checkbox checked={agree} onChange={(e) => setAgree(e.target.checked)} size="small" />}
+        label={<Typography variant="body2">{t("move.offer.freeAgree")}</Typography>}
+        sx={{ alignItems: "flex-start", mb: 2, ml: 0, "& .MuiCheckbox-root": { p: 0.25, mr: 1.25 } }}
+      />
+      <Button color="primary" loading={busy} loadingPosition="end" endIcon={<ArrowForward />} onClick={claim} sx={{ width: "100%", justifyContent: "space-between" }}>
+        {t("move.offer.freeClaim")}
+      </Button>
+      <ErrorLine code={error} />
+      <Typography variant="body2" sx={{ mt: 1.5, fontSize: 13 }}>
+        {t("move.offer.freeHold")}
+      </Typography>
+    </Box>
+  );
+};
+
 /** Pay button, or the "Payments open soon" / quote fallbacks. */
-const OfferAction = ({ move, token }: { move: PublicMove; token: string }) => {
+const OfferAction = ({ move, token, priceUsd }: { move: PublicMove; token: string; priceUsd?: number }) => {
   const { t } = useTranslation("page");
   const usd = useUsd();
   const contactPath = useContactPath();
@@ -66,7 +103,7 @@ const OfferAction = ({ move, token }: { move: PublicMove; token: string }) => {
 
   const pay = async () => {
     // GA4 recommended event: someone wants the full move and goes to pay.
-    trackEvent("begin_checkout", { currency: "USD", value: offer.priceUsd, plan: offer.tier, move_ref: moveRef(token) });
+    trackEvent("begin_checkout", { currency: "USD", value: priceUsd ?? offer.priceUsd, plan: offer.tier, move_ref: moveRef(token) });
     setBusy(true);
     setError(undefined);
     const result = await manager.handleCheckout(token);
@@ -80,7 +117,7 @@ const OfferAction = ({ move, token }: { move: PublicMove; token: string }) => {
   return (
     <Box>
       <Button color="primary" loading={busy} loadingPosition="end" endIcon={<ArrowForward />} onClick={pay} sx={fullWidth}>
-        {t("move.offer.pay", { price: usd(offer.priceUsd) })}
+        {t("move.offer.pay", { price: usd(priceUsd ?? offer.priceUsd) })}
       </Button>
       <ErrorLine code={error} />
       <Typography variant="body2" sx={{ mt: 1.5, fontSize: 13, display: "flex", gap: 1, alignItems: "flex-start" }}>
@@ -91,39 +128,57 @@ const OfferAction = ({ move, token }: { move: PublicMove; token: string }) => {
   );
 };
 
-/** After the preview: the plan this store needs, and the way to pay for the full move. */
+/** Launch offer for this store: free (Starter size), a discount (bigger plans), or nothing. Mirrors the server (FREE_LAUNCH.md). */
+export const launchDeal = (offer: MoveOffer, launch: LaunchOffer | null): { free: boolean; discountUsd: number } => {
+  if (!launch?.active || "quote" in offer) return { free: false, discountUsd: 0 };
+  if (offer.tier === "starter") return { free: true, discountUsd: 0 };
+  return { free: false, discountUsd: launch.discountUsd };
+};
+
+/** After the preview: the plan this store needs, and the way to pay (or claim a free spot) for the full move. */
 const OfferCard = ({ move, token }: { move: PublicMove; token: string }) => {
   const { t } = useTranslation("page");
   const usd = useUsd();
+  const { offer: launch, refresh } = useLaunchOffer();
   const offer = move.offer;
   if (!offer) return null;
   const plans = t("pricing.plans", { returnObjects: true }) as PlanCopy[];
   const plan = plans[planIndex(offer)];
   const quote = "quote" in offer;
+  const deal = launchDeal(offer, launch);
+  // What the reader pays, and the struck-through price beside it.
+  const price = quote ? 0 : deal.free ? 0 : offer.priceUsd - deal.discountUsd;
+  const was = quote ? 0 : deal.free || deal.discountUsd ? offer.priceUsd : offer.originalUsd;
+  const struck = !quote && was > price;
+  const dealLabel = deal.free && launch
+    ? t("move.offer.freeLabel", { remaining: launch.remaining, limit: launch.limit })
+    : deal.discountUsd
+      ? t("move.offer.discountLabel", { discount: usd(deal.discountUsd) })
+      : t("pricing.launchPrice");
 
   return (
     <Box component="section" sx={{ borderBottom: "1px solid var(--line)" }}>
       <SectionHead
         accent
         label={t("move.offer.label")}
-        title={quote ? t("move.offer.quoteTitle") : t("move.offer.title")}
-        body={quote ? t("move.offer.quoteBody") : t("move.offer.body")}
+        title={quote ? t("move.offer.quoteTitle") : deal.free ? t("move.offer.freeTitle") : t("move.offer.title")}
+        body={quote ? t("move.offer.quoteBody") : deal.free && launch ? t("move.offer.freeBody", { limit: launch.limit }) : t("move.offer.body")}
       />
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "minmax(0, 5fr) minmax(0, 7fr)" } }}>
         <Box sx={{ p: "var(--pad-cell)", borderTop: "1px solid var(--line)", boxShadow: "inset 0 3px 0 var(--red)", minWidth: 0 }}>
           <Typography variant="label" component="p">
             {plan?.name}
           </Typography>
-          {!quote && offer.originalUsd > offer.priceUsd && (
-            <Typography variant="label" component="p" sx={{ mt: 1.5, color: "var(--red)" }}>
-              {t("pricing.launchPrice")}
+          {struck && (
+            <Typography variant="label" component="p" sx={{ mt: 1.5, color: "var(--red)" }} data-testid="offer-deal-label">
+              {dealLabel}
             </Typography>
           )}
-          <Box sx={{ mt: quote || !(offer.originalUsd > offer.priceUsd) ? 1.5 : 0.5, display: "flex", alignItems: "baseline", gap: 1.25, flexWrap: "wrap" }}>
+          <Box sx={{ mt: struck ? 0.5 : 1.5, display: "flex", alignItems: "baseline", gap: 1.25, flexWrap: "wrap" }}>
             <Typography variant="display" component="p">
-              {quote ? t("move.offer.quotePrice") : usd(offer.priceUsd)}
+              {quote ? t("move.offer.quotePrice") : deal.free ? t("move.offer.freePrice") : usd(price)}
             </Typography>
-            {!quote && offer.originalUsd > offer.priceUsd && <OriginalPrice>{usd(offer.originalUsd)}</OriginalPrice>}
+            {struck && <OriginalPrice>{usd(was)}</OriginalPrice>}
           </Box>
           <Typography variant="body2" sx={{ mt: 1.5, color: "text.primary", fontWeight: 500 }}>
             {plan?.limit}
@@ -160,7 +215,7 @@ const OfferCard = ({ move, token }: { move: PublicMove; token: string }) => {
             </Box>
           </Box>
           <Box sx={{ mt: "auto" }}>
-            <OfferAction move={move} token={token} />
+            {deal.free ? <FreeClaimAction token={token} onGone={refresh} /> : <OfferAction move={move} token={token} priceUsd={quote ? undefined : price} />}
           </Box>
         </Box>
       </Box>

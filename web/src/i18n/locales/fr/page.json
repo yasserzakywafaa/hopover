@@ -546,7 +546,15 @@
       "secure": "Paiement sécurisé avec Stripe. Un seul paiement, sans abonnement.",
       "soon": "Paiements bientôt ouverts",
       "soonBody": "Le paiement en ligne n'est pas encore ouvert. Vous voulez avancer dès maintenant ?",
-      "contact": "Écrivez-nous"
+      "contact": "Écrivez-nous",
+      "freeLabel": "Offre de lancement · encore {{remaining}} places gratuites sur {{limit}}",
+      "freePrice": "Gratuit",
+      "freeTitle": "Votre migration complète est offerte",
+      "freeBody": "Vous êtes en avance : les {{limit}} premières boutiques de cette taille migrent gratuitement. Même design, mêmes produits, dans une boutique Shopify qui vous appartient.",
+      "freeClaim": "Réserver ma migration gratuite",
+      "freeAgree": "J’accepte de partager un court témoignage sur ma migration (quelques phrases, une fois terminée).",
+      "freeHold": "Votre place est réservée 7 jours : connectez votre boutique Shopify et lancez la migration pendant ce délai.",
+      "discountLabel": "Offre de lancement : {{discount}} de remise"
     },
     "checklist": {
       "label": "Payé",
@@ -636,7 +644,8 @@
           "store": "Connectez d'abord votre boutique Shopify."
         },
         "cta": "Lancer ma migration"
-      }
+      },
+      "free": "Migration gratuite (lancement) · {{plan}}"
     },
     "handover": {
       "label": "Remise",
@@ -715,7 +724,12 @@
       "rate_limited": "Squarespace est occupé. Réessayez dans une minute.",
       "upstream_error": "Squarespace n'a pas répondu. Réessayez dans une minute.",
       "already_paid": "Ce transfert est déjà payé.",
-      "too_many_requests": "Trop de tentatives. Patientez quelques minutes."
+      "too_many_requests": "Trop de tentatives. Patientez quelques minutes.",
+      "sold_out": "La dernière place gratuite vient d’être prise. Vous pouvez toujours migrer votre boutique au prix de lancement.",
+      "already_claimed": "Cette boutique ou cet e-mail a déjà une migration gratuite. Une seule par boutique.",
+      "too_big": "La migration gratuite couvre les boutiques jusqu’à 1 000 produits. Votre boutique bénéficie plutôt de la remise de lancement.",
+      "testimonial_required": "Cochez la case pour accepter un court témoignage.",
+      "offer_closed": "L’offre de lancement est terminée. Vous pouvez toujours migrer votre boutique au prix de lancement."
     },
     "live": {
       "label": "En direct",

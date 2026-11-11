@@ -39,5 +39,13 @@
     "message": "Nous utilisons des cookies d'analyse pour voir quelles pages sont utiles. D'accord ? Voir notre <privacyLink>politique de confidentialité</privacyLink>.",
     "ok": "Accepter",
     "decline": "Refuser"
+  },
+  "launchBanner": {
+    "aria": "Offre de lancement",
+    "text": "Offre de lancement : votre migration vers Shopify est gratuite pour les boutiques jusqu’à {{max}} produits",
+    "left": "encore {{remaining}} places sur {{limit}}",
+    "cta": "Obtenir mon aperçu gratuit",
+    "close": "Masquer l’offre de lancement",
+    "textShort": "Offre de lancement : votre migration est gratuite"
   }
 }

@@ -39,5 +39,13 @@
     "message": "We use analytics cookies to see which pages help people. Is that OK? See our <privacyLink>privacy policy</privacyLink>.",
     "ok": "Accept",
     "decline": "Decline"
+  },
+  "launchBanner": {
+    "aria": "Launch offer",
+    "text": "Launch offer: your move to Shopify is free for stores up to {{max}} products",
+    "left": "{{remaining}} of {{limit}} spots left",
+    "cta": "Get your free preview",
+    "close": "Hide the launch offer",
+    "textShort": "Launch offer: your move to Shopify is free"
   }
 }

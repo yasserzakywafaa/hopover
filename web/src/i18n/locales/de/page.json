@@ -546,7 +546,15 @@
       "secure": "Sichere Zahlung über Stripe. Einmalig, kein Abo.",
       "soon": "Zahlungen bald möglich",
       "soonBody": "Online-Zahlung ist noch nicht freigeschaltet. Möchten Sie jetzt loslegen?",
-      "contact": "Schreiben Sie uns"
+      "contact": "Schreiben Sie uns",
+      "freeLabel": "Startangebot · noch {{remaining}} von {{limit}} Gratis-Plätzen",
+      "freePrice": "Gratis",
+      "freeTitle": "Ihr kompletter Umzug geht auf uns",
+      "freeBody": "Sie sind früh dran: Die ersten {{limit}} Shops dieser Größe ziehen kostenlos um. Gleiches Design, gleiche Produkte, in einem Shopify-Shop, der Ihnen gehört.",
+      "freeClaim": "Gratis-Umzug sichern",
+      "freeAgree": "Ich bin einverstanden, ein kurzes Feedback zu meinem Umzug zu teilen (ein paar Sätze, wenn er fertig ist).",
+      "freeHold": "Ihr Platz ist 7 Tage reserviert: Verbinden Sie in dieser Zeit Ihren Shopify-Shop und starten Sie den Umzug.",
+      "discountLabel": "Startangebot: {{discount}} Rabatt"
     },
     "checklist": {
       "label": "Bezahlt",
@@ -636,7 +644,8 @@
           "store": "Verbinden Sie zuerst Ihren Shopify-Shop."
         },
         "cta": "Umzug starten"
-      }
+      },
+      "free": "Gratis-Umzug (Startangebot) · {{plan}}"
     },
     "handover": {
       "label": "Übergabe",
@@ -715,7 +724,12 @@
       "rate_limited": "Squarespace ist gerade ausgelastet. Bitte versuche es in einer Minute erneut.",
       "upstream_error": "Squarespace hat nicht geantwortet. Bitte versuche es in einer Minute erneut.",
       "already_paid": "Dieser Umzug ist bereits bezahlt.",
-      "too_many_requests": "Zu viele Versuche. Bitte warte ein paar Minuten."
+      "too_many_requests": "Zu viele Versuche. Bitte warte ein paar Minuten.",
+      "sold_out": "Der letzte Gratis-Platz wurde gerade vergeben. Sie können Ihren Shop weiterhin zum Startpreis umziehen.",
+      "already_claimed": "Dieser Shop oder diese E-Mail hat bereits einen Gratis-Umzug. Ein Gratis-Umzug pro Shop.",
+      "too_big": "Der Gratis-Umzug gilt für Shops bis 1’000 Produkte. Ihr Shop erhält stattdessen den Startrabatt.",
+      "testimonial_required": "Bitte bestätigen Sie das Kästchen für ein kurzes Feedback.",
+      "offer_closed": "Das Startangebot ist beendet. Sie können Ihren Shop weiterhin zum Startpreis umziehen."
     },
     "live": {
       "label": "Live",
