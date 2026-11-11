@@ -5,6 +5,7 @@ import CONFIG from "../../config";
 import { ObjectId } from "mongodb";
 import Stripe from "stripe";
 import { offerFor } from "../moves/moveService";
+import { FREE_MOVE_TIER, getOfferStatus } from "../promo/freeLaunch";
 import { stripePriceFor } from "./tierPrices";
 
 export class PaymentError extends Error {
@@ -31,14 +32,17 @@ export const createCheckout = async (
   if (!offer || "quote" in offer) throw new PaymentError("quote_needed", 409);
 
   const tier = PAID_TIERS[offer.tier];
-  const amountTotal = tier.priceUsd * 100;
-  const stripePrice = await stripePriceFor(offer.tier);
+  // Launch offer: while free spots remain, bigger stores save the Starter price (inline price, not the Stripe one).
+  const launch = offer.tier === FREE_MOVE_TIER ? undefined : await getOfferStatus().catch(() => undefined);
+  const discountUsd = launch?.active ? launch.discountUsd : 0;
+  const amountTotal = (tier.priceUsd - discountUsd) * 100;
+  const stripePrice = discountUsd ? undefined : await stripePriceFor(offer.tier);
   const label = `Hopover ${tier.stripeProduct}: move ${host(move.sourceUrl)} to Shopify`;
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
     customer_email: move.email,
     client_reference_id: move._id.toHexString(),
-    metadata: { moveId: move._id.toHexString(), tier: offer.tier, store: host(move.sourceUrl), products: String(offer.products) },
+    metadata: { moveId: move._id.toHexString(), tier: offer.tier, store: host(move.sourceUrl), products: String(offer.products), ...(discountUsd ? { launchDiscountUsd: String(discountUsd) } : {}) },
     payment_intent_data: { metadata: { moveId: move._id.toHexString(), tier: offer.tier }, description: label },
     line_items: [
       stripePrice
@@ -48,7 +52,10 @@ export const createCheckout = async (
             price_data: {
               currency: "usd",
               unit_amount: amountTotal,
-              product_data: { name: label, description: `Up to ${tier.maxProducts.toLocaleString("en-US")} products, design included.` },
+              product_data: {
+                name: label,
+                description: `Up to ${tier.maxProducts.toLocaleString("en-US")} products, design included.${discountUsd ? ` Launch offer: $${discountUsd} off.` : ""}`,
+              },
             },
           },
     ],

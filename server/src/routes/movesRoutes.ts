@@ -30,6 +30,8 @@ movesRouter.post(END_POINTS.MOVES.SOURCE, paidLimiter, PaidMove.sourceHandler);
 movesRouter.post(END_POINTS.MOVES.SOURCE_CSV, paidLimiter, ...PaidMove.sourceCsvHandler);
 movesRouter.post(END_POINTS.MOVES.THEME_ACCESS, paidLimiter, PaidMove.themeAccessHandler);
 movesRouter.post(END_POINTS.MOVES.FULL, paidLimiter, PaidMove.startFullHandler);
+movesRouter.post(END_POINTS.MOVES.CLAIM_FREE, paidLimiter, PaidMove.claimFreeHandler);
+movesRouter.get(END_POINTS.PROMO.LAUNCH, PaidMove.launchOfferHandler);
 movesRouter.get(END_POINTS.SHOPIFY.INSTALL, paidLimiter, PaidMove.shopifyInstallHandler);
 movesRouter.get(END_POINTS.SHOPIFY.CALLBACK, PaidMove.shopifyCallbackHandler);
 movesRouter.post(END_POINTS.ADMIN.MARK_PAID, adminAuthMiddleware, PaidMove.adminMarkPaidHandler);

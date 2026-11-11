@@ -22,8 +22,15 @@ const agendaInit = async (): Promise<void> => {
     // Imported here to avoid a require cycle (orchestrator uses getAgenda()).
     const { registerPipelineJobs } = await import("../pipeline/orchestrator");
     registerPipelineJobs();
+    // Launch offer: keep started free moves, give back spots held 7 days without a start.
+    const { sweepFreeClaims } = await import("../promo/freeLaunch");
+    agenda.define("free-launch-sweep", async () => {
+      const { started, released } = await sweepFreeClaims();
+      if (started || released) console.log(`🎁 Free launch sweep: ${started} started, ${released} released`);
+    });
     if (process.env.RUN_JOBS !== "false") {
       await agenda.start();
+      await agenda.every("1 hour", "free-launch-sweep");
     }
     console.log("✅  Agenda has been initialized!");
   } catch (error) {

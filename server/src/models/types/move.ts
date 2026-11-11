@@ -69,7 +69,8 @@ export interface MovePayment {
   /** Minor units (cents), as Stripe reports it. */
   amountTotal: number;
   currency: string;
-  via: "stripe" | "admin";
+  /** free_launch: the launch offer (services/promo/freeLaunch.ts), amountTotal 0. */
+  via: "stripe" | "admin" | "free_launch";
   sessionId?: string;
   paymentIntentId?: string;
   paidAt?: Date;
@@ -271,7 +272,7 @@ export interface PublicMove {
   paymentsEnabled: boolean;
   /** The plan this store needs (by products found); quote over 1,000 products. */
   offer?: { tier: PaidTier; priceUsd: number; originalUsd: number; maxProducts: number; products: number } | { quote: true; products: number };
-  payment?: { status: MovePayment["status"]; tier: MovePayment["tier"]; amountTotal: number; currency: string; paidAt?: Date };
+  payment?: { status: MovePayment["status"]; tier: MovePayment["tier"]; amountTotal: number; currency: string; paidAt?: Date; free?: boolean };
   target?: { shop: string; connectedAt?: Date; themeAccess: boolean };
   productSource?: { kind: ProductSource; productsInSource?: number; hiddenProducts?: number };
   /** What is still needed before the full move can start (empty = ready). */

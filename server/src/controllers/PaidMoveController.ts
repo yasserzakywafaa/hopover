@@ -12,6 +12,7 @@ import { getMoveById, getMoveByToken, toPublicMove, updateMove } from "../servic
 import { decryptSecret, encryptSecret, signPayload, verifyPayload } from "../services/security/secretBox";
 
 import CONFIG from "../config";
+import { FreeLaunchError, LaunchOfferStatus, claimFreeMove, getOfferStatus } from "../services/promo/freeLaunch";
 import { ObjectId } from "mongodb";
 import { enqueueMoveStep } from "../services/pipeline/orchestrator";
 import { isWellFormedToken } from "../services/moves/moveToken";
@@ -236,3 +237,28 @@ export const sourceCsvHandler = [
     }
   },
 ];
+
+/** GET /api/v1/promo/launch → spots left in the launch offer (cached 60 s). */
+let offerCache: { at: number; body: LaunchOfferStatus } | undefined;
+export const launchOfferHandler = async (_request: Request, response: Response, next: NextFunction) => {
+  try {
+    if (!offerCache || Date.now() - offerCache.at > 60_000) offerCache = { at: Date.now(), body: await getOfferStatus() };
+    response.set("Cache-Control", "public, max-age=60").json(offerCache.body);
+  } catch (error) {
+    next(error);
+  }
+};
+
+/** POST /api/v1/moves/:token/claim-free { testimonialOk: true } → the move, paid at $0. */
+export const claimFreeHandler = async (request: Request, response: Response, next: NextFunction) => {
+  try {
+    const found = await moveFromToken(request, response);
+    if (!found) return;
+    const claim = await claimFreeMove(found.move, request.body?.testimonialOk === true);
+    offerCache = undefined;
+    response.status(201).json({ ...toPublicMove((await getMoveById(found.move._id))!), freeClaim: { holdUntil: claim.holdUntil } });
+  } catch (error) {
+    if (error instanceof FreeLaunchError) return void response.status(error.status).json({ error: error.code });
+    next(error);
+  }
+};

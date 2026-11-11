@@ -29,6 +29,8 @@ export enum DBNamesEnum {
 export enum DBCollectionsEnum {
   moves = "moves",
   previewStores = "previewStores",
+  promotions = "promotions",
+  freeClaims = "freeClaims",
 }
 
 const { IS_DEV, MONGODB_URI_DEV, IS_PROD, MONGODB_URI_PROD, MONGODB_URI } =
@@ -75,6 +77,9 @@ const createIndexes = async (db: Db): Promise<void> => {
       { personalDataExpiresAt: 1 },
       { expireAfterSeconds: 0 },
     );
+    // Launch offer counter and claims (imported late: the service imports this module).
+    const { ensurePromoIndexes } = await import("../../services/promo/freeLaunch");
+    await ensurePromoIndexes();
   } catch (error) {
     console.error("❌ Error creating index:", error);
   }

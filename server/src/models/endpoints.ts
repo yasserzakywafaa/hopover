@@ -13,12 +13,16 @@ const END_POINTS = {
     THEME_ACCESS: "/api/v1/moves/:token/theme-access",
     FULL: "/api/v1/moves/:token/full",
     REBUILD_PREVIEW: "/api/v1/moves/:token/preview/rebuild",
+    CLAIM_FREE: "/api/v1/moves/:token/claim-free",
   },
   ADMIN: {
     MOVES: "/api/v1/admin/moves",
     PREVIEW_STORES: "/api/v1/admin/preview-stores",
     MARK_PAID: "/api/v1/admin/moves/:id/mark-paid",
     CONNECT_DEV_STORE: "/api/v1/admin/moves/:id/connect-dev-store",
+  },
+  PROMO: {
+    LAUNCH: "/api/v1/promo/launch",
   },
   PAYMENTS: {
     CONFIG: `/api/v1/payments/config`,
