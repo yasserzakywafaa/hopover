@@ -40,7 +40,6 @@ export const routes = {
   /** Staff only. Not locale-prefixed, noindex. */
   auth: {
     login: "/login",
-    register: "/register",
     unauthorized: "/unauthorized",
   },
   dashboard: {

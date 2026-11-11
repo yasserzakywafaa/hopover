@@ -40,7 +40,6 @@ const TermsAndConditionsPage = lazy(
   () => import("../Pages/TermsAndConditions/TermsAndConditions"),
 );
 const LoginPage = lazy(() => import("../Pages/Auth/Login"));
-const RegisterPage = lazy(() => import("../Pages/Auth/Register"));
 const UnauthorizedPage = lazy(() => import("../Pages/Auth/Unauthorized"));
 const DashboardLayout = lazy(() => import("./layouts/DashboardLayout/DashboardLayout"));
 const DashboardMovesPage = lazy(() => import("../Pages/Dashboard/DashboardMoves/DashboardMoves"));
@@ -111,7 +110,6 @@ const AppContent = () => {
             <Route path={routes.move.status(":token")} element={<MoveStatusPage />} />
 
             <Route path={routes.auth.login} element={<LoginPage />} />
-            <Route path={routes.auth.register} element={<RegisterPage />} />
             <Route path={routes.auth.unauthorized} element={<UnauthorizedPage />} />
             <Route
               path={routes.dashboard.base}

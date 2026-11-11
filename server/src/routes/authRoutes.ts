@@ -36,8 +36,6 @@ authRouter.get(END_POINTS.AUTH.GOOGLE_CALLBACK, requireGoogle, AuthController.oa
 authRouter.get(END_POINTS.AUTH.LINKEDIN, requireLinkedIn, AuthController.oauth2LinkedIn);
 authRouter.get(END_POINTS.AUTH.LINKEDIN_CALLBACK, requireLinkedIn, AuthController.oauth2LinkedInCallback);
 
-authRouter.post(END_POINTS.AUTH.PHONE_REGISTER_SEND_OTP, otpLimiter, AuthController.sendPhoneRegisterOtp);
-authRouter.post(END_POINTS.AUTH.PHONE_REGISTER_VERIFY_OTP, otpLimiter, AuthController.verifyPhoneRegisterOtp);
 authRouter.post(END_POINTS.AUTH.PHONE_LOGIN_SEND_OTP, otpLimiter, AuthController.sendPhoneLoginOtp);
 authRouter.post(END_POINTS.AUTH.PHONE_LOGIN_VERIFY_OTP, otpLimiter, AuthController.verifyPhoneLoginOtp);
 
