@@ -44,6 +44,11 @@ export const applyStripeEvent = async (event: Stripe.Event): Promise<string> => 
       sessionId: session.id,
       paymentIntentId: typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id,
     });
+    if (!changed) {
+      const move = await getMoveById(moveId);
+      // Someone paid in Stripe after taking a free launch spot: refund them by hand.
+      if (move?.payment?.via === "free_launch") console.warn(`⚠️ Stripe payment ${session.id} for a free launch move ${moveId}: refund it in Stripe`);
+    }
     return changed ? "paid" : "already paid";
   }
   if (event.type === "charge.refunded") {

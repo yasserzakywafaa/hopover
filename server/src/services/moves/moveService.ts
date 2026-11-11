@@ -254,6 +254,7 @@ export const toPublicMove = (move: Move): PublicMove => {
       amountTotal: move.payment.amountTotal,
       currency: move.payment.currency,
       paidAt: move.payment.paidAt,
+      free: move.payment.via === "free_launch" || undefined,
     },
     target: move.target && { shop: move.target.shop, connectedAt: move.target.connectedAt, themeAccess: Boolean(move.target.themeAccessPasswordEnc) },
     productSource: move.productSource && {
