@@ -24,7 +24,8 @@
     "themeDark": "Sombre",
     "themeToggle": "Bouton de changement de thème",
     "install": "Installer",
-    "refreshApp": "Actualiser l'application"
+    "refreshApp": "Actualiser l'application",
+    "cookies": "Choix des cookies"
   },
   "footer": {
     "tagline": "Hopover migre votre boutique Squarespace vers Shopify, design compris. Vous voyez la boutique terminée avant de payer.",
@@ -36,7 +37,8 @@
     "movesFor": "Migrations pour"
   },
   "cookiePolicy": {
-    "message": "Nous utilisons des cookies d'analyse pour voir quelles pages sont utiles. D'accord ? Voir notre <privacyLink>politique de confidentialité</privacyLink>.",
+    "title": "Choix des cookies",
+    "message": "Nous utilisons des cookies Google Analytics pour voir quelles pages sont utiles. Pas de publicité, aucune revente de données. Modifiable à tout moment dans les Réglages. Voir notre <privacyLink>politique de confidentialité</privacyLink>.",
     "ok": "Accepter",
     "decline": "Refuser"
   },

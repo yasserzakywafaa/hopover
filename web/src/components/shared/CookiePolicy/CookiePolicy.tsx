@@ -6,9 +6,13 @@ import APP_CONSTANTS from "src/application/shared/app_constants";
 import { routes } from "src/application/routes";
 import { useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
 import { Link as RouterLink } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const CONSENT_KEY = APP_CONSTANTS.LOCAL_STORAGE.COOKIE_CONSENT;
+
+/** Settings → "Cookie choices" fires this to show the banner again. */
+export const COOKIE_SETTINGS_EVENT = "hopover:cookie-settings";
+export const openCookieSettings = () => window.dispatchEvent(new Event(COOKIE_SETTINGS_EVENT));
 
 const CookiePolicy = () => {
   const { t } = useTranslation("common");
@@ -20,6 +24,12 @@ const CookiePolicy = () => {
       return true;
     }
   });
+
+  useEffect(() => {
+    const open = () => setVisible(true);
+    window.addEventListener(COOKIE_SETTINGS_EVENT, open);
+    return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, open);
+  }, []);
 
   // Google Consent Mode v2: the defaults are set in index.html; this records the choice.
   const choose = (choice: "accepted" | "declined") => () => {
@@ -41,11 +51,14 @@ const CookiePolicy = () => {
       sx={{ maxWidth: { xs: "100%", sm: 420 }, left: { xs: 0 }, right: { xs: 0, sm: "auto" }, bottom: { xs: 0, sm: 16 } }}
     >
       <Paper
+        role="dialog"
+        aria-label={t("cookiePolicy.title")}
+        data-testid="cookie-banner"
         sx={{
           p: 2,
           display: "flex",
-          alignItems: "center",
-          gap: 2,
+          flexDirection: "column",
+          gap: 1.5,
           width: "100%",
           bgcolor: "background.default",
           border: "1px solid",
@@ -73,12 +86,13 @@ const CookiePolicy = () => {
           />
         </Typography>
 
-        <Box sx={{ flexShrink: 0, display: "flex", flexDirection: "column", gap: 1 }}>
-          <Button variant="contained" color="primary" size="small" onClick={choose("accepted")}>
-            {t("cookiePolicy.ok")}
-          </Button>
-          <Button variant="text" size="small" onClick={choose("declined")} sx={{ color: "text.secondary" }}>
+        {/* Same size and weight: declining is as easy as accepting. */}
+        <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1 }}>
+          <Button variant="outlined" color="inherit" size="small" onClick={choose("declined")} sx={{ justifyContent: "center" }}>
             {t("cookiePolicy.decline")}
+          </Button>
+          <Button variant="outlined" color="inherit" size="small" onClick={choose("accepted")} sx={{ justifyContent: "center" }}>
+            {t("cookiePolicy.ok")}
           </Button>
         </Box>
       </Paper>
