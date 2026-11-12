@@ -5,6 +5,7 @@ import {
 } from "src/shared/utils/schemaOrg";
 import { useLocaleContext, useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
 
+import FreeOfferNotice from "src/components/shared/FreeOfferNotice/FreeOfferNotice";
 import Page from "src/components/shared/Page/Page";
 import PricingPlans from "src/components/shared/Pricing/PricingPlans";
 import Section from "src/components/shared/Section/Section";
@@ -42,6 +43,7 @@ const PricingPage = () => {
         flush
         isPageTitle
       >
+        <FreeOfferNotice placement="pricing" />
         <PricingPlans />
       </Section>
     </Page>

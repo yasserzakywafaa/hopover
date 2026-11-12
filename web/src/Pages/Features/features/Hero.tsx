@@ -6,10 +6,12 @@ import StartMoveForm from "./StartMoveForm";
 /** i18n key holding { label, title, subtitle, points }: the home page, or a niche page (`niches.<slug>`). */
 interface HeroProps {
   copyKey?: string;
+  /** Shown under the subtitle (the free-migration page's live spot counter). */
+  extra?: React.ReactNode;
 }
 
 /** Positioning on the left, the URL box on a raised panel on the right. */
-const Hero = ({ copyKey = "features" }: HeroProps) => {
+const Hero = ({ copyKey = "features", extra }: HeroProps) => {
   const { t } = useTranslation("page");
   const key = `${copyKey}.hero`;
   const points = t(`${key}.points`, { returnObjects: true }) as string[];
@@ -45,6 +47,7 @@ const Hero = ({ copyKey = "features" }: HeroProps) => {
           <Typography variant="lede" sx={{ mt: 3, maxWidth: 560, color: "text.secondary", fontWeight: 400 }}>
             {t(`${key}.subtitle`)}
           </Typography>
+          {extra}
         </Box>
 
         <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gap: 1.25 }}>

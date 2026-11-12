@@ -1168,5 +1168,139 @@
     "ctaTitle": "Vous quittez Squarespace ?",
     "ctaBody": "Voyez votre boutique sur Shopify, design compris, dans un aperçu gratuit. Sans identifiant, sans carte.",
     "ctaButton": "Aperçu gratuit"
+  },
+  "freeMigration": {
+    "pageTitle": "Migration gratuite de Squarespace vers Shopify",
+    "seoDescription": "Migrez votre boutique Squarespace vers Shopify gratuitement, design compris. 100 premières boutiques jusqu’à 1 000 produits. Aperçu gratuit en 5 minutes.",
+    "breadcrumb": "Migration gratuite",
+    "hero": {
+      "label": "Offre de lancement · 100 premières boutiques",
+      "title": "Votre boutique Squarespace sur Shopify, <accent>gratuitement</accent>",
+      "subtitle": "Design, produits, pages et redirections 301, gratuits pour les 100 premières boutiques jusqu’à 1 000 produits.",
+      "points": [
+        "Aucune carte pour la migration gratuite",
+        "La même migration complète que notre formule Starter à 49 $",
+        "Une boutique Shopify qui vous appartient"
+      ]
+    },
+    "ended": {
+      "hero": {
+        "label": "Squarespace → Shopify",
+        "title": "L’offre de lancement gratuite est terminée. <accent>Commencez par un aperçu gratuit.</accent>",
+        "subtitle": "Les 100 premières boutiques ont migré gratuitement. L’aperçu reste gratuit : voyez votre boutique sur Shopify en 5 minutes environ, puis migrez-la à nos prix de lancement.",
+        "points": [
+          "Aperçu gratuit, sans carte",
+          "Prix fixe, affiché avant le paiement",
+          "Une boutique Shopify qui vous appartient"
+        ]
+      }
+    },
+    "counter": {
+      "left": "encore {{remaining}} places gratuites sur {{limit}}",
+      "ended": "L’offre de lancement gratuite est terminée",
+      "fallback": "Limité aux 100 premières boutiques"
+    },
+    "included": {
+      "label": "Ce qui est inclus",
+      "title": "La migration Starter complète, pas seulement un aperçu",
+      "subtitle": "La même migration que nos clients payants reçoivent avec la formule Starter (normalement 49 $), vers une boutique Shopify qui vous appartient.",
+      "items": [
+        "Votre design sur Shopify : couleurs, polices, logo, en-tête, pied de page et mises en page",
+        "Produits, variantes, images, textes alternatifs et avis",
+        "Pages, articles de blog et galeries",
+        "Redirections 301 pour chaque ancienne URL, pour garder votre référencement Google et vos liens",
+        "Stock, SKU et poids, si vous ajoutez une clé API Squarespace ou un export CSV des produits"
+      ]
+    },
+    "qualify": {
+      "label": "Qui peut en profiter",
+      "title": "Quatre conditions simples",
+      "items": [
+        "Votre boutique est sur Squarespace (7.0 ou 7.1)",
+        "Elle compte jusqu’à 1 000 produits",
+        "Le site vous appartient, ou vous avez l’accord de son propriétaire",
+        "Une migration gratuite par boutique et par e-mail"
+      ],
+      "bigger": "Boutique plus grande ? Tant qu’il reste des places gratuites, les migrations Growth et Scale bénéficient de 49 $ de réduction."
+    },
+    "claim": {
+      "label": "Comment en profiter",
+      "title": "Quatre étapes vers votre migration gratuite",
+      "steps": [
+        {
+          "title": "Obtenez un aperçu gratuit",
+          "body": "Collez l’URL de votre boutique. En 5 minutes environ, vous recevez un lien privé vers un aperçu Shopify de votre boutique."
+        },
+        {
+          "title": "Vérifiez le résultat",
+          "body": "Comparez avant et après, page par page."
+        },
+        {
+          "title": "Réservez votre migration gratuite",
+          "body": "Sur votre page de migration privée, cochez la case et cliquez sur « Réserver ma migration gratuite »."
+        },
+        {
+          "title": "Connectez Shopify sous 7 jours",
+          "body": "Votre place est réservée 7 jours. Connectez votre boutique Shopify et lancez la migration pendant ce délai, sinon la place passe à la boutique suivante."
+        }
+      ]
+    },
+    "ask": {
+      "label": "Notre demande",
+      "title": "Un témoignage court et honnête",
+      "body": "Une fois la migration terminée, quelques phrases honnêtes sur son déroulement, en bien ou en mal. Cela aide le prochain commerçant à décider, et nous indique quoi corriger."
+    },
+    "notMoved": {
+      "label": "Non transféré",
+      "title": "Ce qu’aucune formule ne transfère",
+      "subtitle": "Certaines choses ne peuvent pas être lues sur un site Squarespace ou n’existent pas de la même façon sur Shopify. Nous les signalons sur votre aperçu avant que vous réserviez ou payiez.",
+      "items": [
+        "Comptes clients et historique des commandes",
+        "Codes de réduction et cartes cadeaux",
+        "Fichiers téléchargeables",
+        "Espaces membres, Scheduling/Acuity et cours",
+        "Abonnements et moyens de paiement enregistrés",
+        "Sites multilingues"
+      ]
+    },
+    "more": "Tous les prix sont sur notre <pricing>page tarifs</pricing>. Voyez aussi <compare>comment Hopover se compare aux autres options</compare> et <seo>comment les redirections 301 protègent votre référencement Google</seo> (en anglais).",
+    "faq": {
+      "items": [
+        {
+          "q": "Y a-t-il un piège ? Faut-il une carte ?",
+          "a": "Aucune carte n’est nécessaire pour la migration gratuite. Vous payez à Shopify votre propre forfait Shopify, comme pour toute boutique Shopify."
+        },
+        {
+          "q": "Et si ma boutique a plus de 1 000 produits ?",
+          "a": "Vous bénéficiez de 49 $ de réduction sur la formule Growth ou Scale tant qu’il reste des places gratuites. Au-delà de 20 000 produits, nous envoyons un devis fixe."
+        },
+        {
+          "q": "Que devient mon site Squarespace ?",
+          "a": "Rien. Hopover ne le modifie jamais : l’aperçu lit vos pages publiques, et la migration complète ne lit que ce que vous choisissez de nous donner (une clé API ou un export produits). Vous changez votre domaine quand vous êtes prêt."
+        },
+        {
+          "q": "Et si les places partent pendant que je réfléchis ?",
+          "a": "Votre aperçu reste gratuit, et vous pouvez toujours migrer au prix de lancement."
+        },
+        {
+          "q": "Combien de temps cela prend-il ?",
+          "a": "L’aperçu gratuit prend environ 5 minutes. La plupart des boutiques de taille Starter sont migrées dans les 24 heures après le lancement de la migration complète."
+        },
+        {
+          "q": "Faut-il un forfait Shopify payant ?",
+          "a": "Pour vendre sur Shopify, oui : vous payez votre propre forfait à Shopify, comme pour toute boutique Shopify. Shopify propose un essai gratuit, pour vérifier le résultat avant de payer qui que ce soit."
+        }
+      ]
+    },
+    "final": {
+      "label": "Commencer",
+      "title": "Collez l’URL de votre boutique et réservez une place gratuite",
+      "titleEnded": "Collez l’URL de votre boutique pour un aperçu gratuit"
+    },
+    "notice": {
+      "title": "Gratuit pour les 100 premières boutiques",
+      "body": "Pour notre lancement, les boutiques Squarespace jusqu’à 1 000 produits migrent gratuitement vers Shopify, design compris. Les plus grandes bénéficient de 49 $ de réduction.",
+      "cta": "Voir l’offre de migration gratuite"
+    }
   }
 }

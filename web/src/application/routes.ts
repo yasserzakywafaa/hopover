@@ -12,6 +12,8 @@ import { getPrerenderPaths } from "../i18n/localeConfig";
 const publicPages = {
   features: "",
   pricing: "pricing",
+  /** Launch offer landing page; keeps its URL after the offer ends (copy switches). */
+  freeMigration: "free-migration",
   contact: "contact",
   blog: "blog",
   privacyPolicy: "privacy-policy",
@@ -68,6 +70,7 @@ export const ALL_PUBLIC_SEGMENTS: PublicPageSegment[] = [
 export const INDEXABLE_SEGMENTS: PublicPageSegment[] = [
   routes.features,
   routes.pricing,
+  routes.freeMigration,
   routes.contact,
   routes.blog,
   ...nicheSegments,

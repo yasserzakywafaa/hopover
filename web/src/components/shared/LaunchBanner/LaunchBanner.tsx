@@ -2,7 +2,6 @@ import { Box, IconButton, Link, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
 
 import { Close } from "@mui/icons-material";
-import { PREVIEW_SECTION_ID } from "../ApplicationBar/ApplicationBar";
 import { Link as RouterLink } from "react-router-dom";
 import { localizedPath } from "src/i18n/localeConfig";
 import { routes } from "src/application/routes";
@@ -33,7 +32,7 @@ const LaunchBanner = () => {
   const [dismissed, setDismissed] = useState(true);
   useEffect(() => setDismissed(readDismissed()), []);
 
-  if (!offer || dismissed || pathname.startsWith("/m/")) return null;
+  if (!offer || dismissed || pathname.startsWith("/m/") || pathname.endsWith(`/${routes.freeMigration}`)) return null;
 
   const close = () => {
     setDismissed(true);
@@ -77,7 +76,7 @@ const LaunchBanner = () => {
         <br className="launch-banner-break" />
         <Link
           component={RouterLink}
-          to={`${localizedPath(routes.features, i18n.resolvedLanguage)}#${PREVIEW_SECTION_ID}`}
+          to={localizedPath(routes.freeMigration, i18n.resolvedLanguage)}
           onClick={() => trackEvent("promo_banner_click", { promo: "launch", remaining: offer.remaining })}
           underline="always"
           sx={{ color: "inherit", fontWeight: 600, whiteSpace: "nowrap" }}

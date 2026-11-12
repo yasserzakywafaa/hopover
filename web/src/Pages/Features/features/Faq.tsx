@@ -10,10 +10,10 @@ export interface FaqItem {
   a: string;
 }
 
-/** Niche pages pass their own questions first; the general ones follow. */
-const Faq = ({ items: extra = [] }: { items?: FaqItem[] }) => {
+/** Niche pages pass their own questions first; the general ones follow (unless `only`). */
+const Faq = ({ items: extra = [], only = false }: { items?: FaqItem[]; only?: boolean }) => {
   const { t } = useTranslation("page");
-  const items = [...extra, ...(t("features.faq.items", { returnObjects: true }) as FaqItem[])];
+  const items = only ? extra : [...extra, ...(t("features.faq.items", { returnObjects: true }) as FaqItem[])];
 
   return (
     <Section id="faq" label={t("features.faq.label")} title={t("features.faq.title")} flush>

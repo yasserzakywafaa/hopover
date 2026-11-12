@@ -32,14 +32,26 @@ const load = (fresh = false): Promise<LaunchOffer | null> => {
  */
 export const useLaunchOffer = () => {
   const [offer, setOffer] = useState<LaunchOffer | null>(null);
+  const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     if (isPrerendering()) return;
     let alive = true;
-    load().then((data) => alive && setOffer(data));
+    load().then((data) => {
+      if (!alive) return;
+      setOffer(data);
+      setLoaded(true);
+    });
     return () => {
       alive = false;
     };
   }, []);
   const refresh = () => load(true).then((data) => setOffer(data));
-  return { offer: offer?.active ? offer : null, refresh };
+  return {
+    /** The offer while it has spots left, else null. */
+    offer: offer?.active ? offer : null,
+    /** True only once the API said the offer is over (sold out or switched off). Unknown stays false. */
+    ended: loaded && offer !== null && !offer.active,
+    loaded,
+    refresh,
+  };
 };

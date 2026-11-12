@@ -1168,5 +1168,139 @@
     "ctaTitle": "Sie ziehen von Squarespace um?",
     "ctaBody": "Sehen Sie Ihren Shop auf Shopify, Design inklusive, in einer kostenlosen Vorschau. Ohne Login, ohne Karte.",
     "ctaButton": "Kostenlose Vorschau"
+  },
+  "freeMigration": {
+    "pageTitle": "Kostenlose Migration von Squarespace zu Shopify",
+    "seoDescription": "Ihr Squarespace-Shop kostenlos zu Shopify, inklusive Design. Für die ersten 100 Shops bis 1.000 Produkte. Kostenlose Vorschau in etwa 5 Minuten.",
+    "breadcrumb": "Kostenlose Migration",
+    "hero": {
+      "label": "Startangebot · Die ersten 100 Shops",
+      "title": "Ihr Squarespace-Shop zu Shopify, <accent>kostenlos</accent>",
+      "subtitle": "Design, Produkte, Seiten und 301-Weiterleitungen, kostenlos für die ersten 100 Shops mit bis zu 1.000 Produkten.",
+      "points": [
+        "Keine Karte für den kostenlosen Umzug",
+        "Derselbe vollständige Umzug wie im Starter-Plan für 49 $",
+        "Ein Shopify-Shop, der Ihnen gehört"
+      ]
+    },
+    "ended": {
+      "hero": {
+        "label": "Squarespace → Shopify",
+        "title": "Das kostenlose Startangebot ist beendet. <accent>Starten Sie mit einer kostenlosen Vorschau.</accent>",
+        "subtitle": "Die ersten 100 Shops sind kostenlos umgezogen. Die Vorschau bleibt kostenlos: Sehen Sie Ihren Shop in etwa 5 Minuten auf Shopify und ziehen Sie dann zu unseren Startpreisen um.",
+        "points": [
+          "Kostenlose Vorschau, keine Karte",
+          "Fester Preis, vor der Zahlung angezeigt",
+          "Ein Shopify-Shop, der Ihnen gehört"
+        ]
+      }
+    },
+    "counter": {
+      "left": "noch {{remaining}} von {{limit}} kostenlosen Plätzen",
+      "ended": "Das kostenlose Startangebot ist beendet",
+      "fallback": "Begrenzt auf die ersten 100 Shops"
+    },
+    "included": {
+      "label": "Inklusive",
+      "title": "Der vollständige Starter-Umzug, nicht nur eine Vorschau",
+      "subtitle": "Derselbe Umzug, den zahlende Kunden im Starter-Plan erhalten (normalerweise 49 $), in einen Shopify-Shop, der Ihnen gehört.",
+      "items": [
+        "Ihr Design auf Shopify: Farben, Schriften, Logo, Header, Footer und Layouts",
+        "Produkte, Varianten, Bilder, Alt-Texte und Bewertungen",
+        "Seiten, Blogbeiträge und Galerien",
+        "301-Weiterleitungen für jede alte URL, damit Google-Rankings und Links weiter funktionieren",
+        "Lagerbestand, SKUs und Gewichte, wenn Sie einen Squarespace-API-Schlüssel oder einen Produkt-CSV-Export hinzufügen"
+      ]
+    },
+    "qualify": {
+      "label": "Wer teilnehmen kann",
+      "title": "Vier einfache Bedingungen",
+      "items": [
+        "Ihr Shop läuft auf Squarespace (7.0 oder 7.1)",
+        "Er hat bis zu 1.000 Produkte",
+        "Die Website gehört Ihnen, oder Sie haben die Erlaubnis des Inhabers",
+        "Ein kostenloser Umzug pro Shop und pro E-Mail-Adresse"
+      ],
+      "bigger": "Größerer Shop? Solange es kostenlose Plätze gibt, erhalten Growth- und Scale-Umzüge stattdessen 49 $ Rabatt."
+    },
+    "claim": {
+      "label": "So geht's",
+      "title": "In vier Schritten zum kostenlosen Umzug",
+      "steps": [
+        {
+          "title": "Kostenlose Vorschau holen",
+          "body": "Fügen Sie die URL Ihres Shops ein. In etwa 5 Minuten erhalten Sie einen privaten Link zu einer Shopify-Vorschau Ihres Shops."
+        },
+        {
+          "title": "Ergebnis prüfen",
+          "body": "Vergleichen Sie vorher und nachher, Seite für Seite."
+        },
+        {
+          "title": "Kostenlosen Umzug sichern",
+          "body": "Setzen Sie auf Ihrer privaten Umzugsseite das Häkchen und klicken Sie auf „Gratis-Umzug sichern“."
+        },
+        {
+          "title": "Shopify innerhalb von 7 Tagen verbinden",
+          "body": "Ihr Platz wird 7 Tage reserviert. Verbinden Sie in dieser Zeit Ihren Shopify-Shop und starten Sie den Umzug, sonst geht der Platz an den nächsten Shop."
+        }
+      ]
+    },
+    "ask": {
+      "label": "Unsere Bitte",
+      "title": "Ein kurzes, ehrliches Testimonial",
+      "body": "Nach dem Umzug ein paar ehrliche Sätze dazu, wie es gelaufen ist, gut oder schlecht. Das hilft dem nächsten Shop-Inhaber bei der Entscheidung und zeigt uns, was wir verbessern müssen."
+    },
+    "notMoved": {
+      "label": "Nicht umgezogen",
+      "title": "Was kein Plan umzieht",
+      "subtitle": "Manches lässt sich nicht von einer Squarespace-Website lesen oder existiert auf Shopify nicht in gleicher Form. Wir weisen in Ihrer Vorschau darauf hin, bevor Sie Ihren Platz sichern oder zahlen.",
+      "items": [
+        "Kundenkonten und Bestellhistorie",
+        "Rabattcodes und Geschenkkarten",
+        "Digitale Download-Dateien",
+        "Mitgliederbereiche, Scheduling/Acuity und Kurse",
+        "Abos und gespeicherte Zahlungsmethoden",
+        "Mehrsprachige Websites"
+      ]
+    },
+    "more": "Alle Preise finden Sie auf unserer <pricing>Preisseite</pricing>. Sehen Sie auch, <compare>wie Hopover im Vergleich abschneidet</compare> und <seo>wie 301-Weiterleitungen Ihre Google-Rankings schützen</seo> (auf Englisch).",
+    "faq": {
+      "items": [
+        {
+          "q": "Gibt es einen Haken? Brauche ich eine Karte?",
+          "a": "Für den kostenlosen Umzug ist keine Karte nötig. Ihren eigenen Shopify-Plan zahlen Sie an Shopify, wie bei jedem Shopify-Shop."
+        },
+        {
+          "q": "Was, wenn mein Shop mehr als 1.000 Produkte hat?",
+          "a": "Solange es kostenlose Plätze gibt, erhalten Sie 49 $ Rabatt auf den Growth- oder Scale-Plan. Ab 20.000 Produkten senden wir ein Festpreisangebot."
+        },
+        {
+          "q": "Was passiert mit meiner Squarespace-Website?",
+          "a": "Nichts. Hopover ändert sie nie: Die Vorschau liest Ihre öffentlichen Seiten, und der vollständige Umzug liest nur, was Sie uns geben (einen API-Schlüssel oder einen Produktexport). Ihre Domain stellen Sie um, wenn Sie bereit sind."
+        },
+        {
+          "q": "Was, wenn die Plätze vergeben sind, während ich überlege?",
+          "a": "Ihre Vorschau bleibt kostenlos, und Sie können weiterhin zum Startpreis umziehen."
+        },
+        {
+          "q": "Wie lange dauert es?",
+          "a": "Die kostenlose Vorschau dauert etwa 5 Minuten. Die meisten Shops in Starter-Größe sind innerhalb von 24 Stunden nach dem Start des vollständigen Umzugs umgezogen."
+        },
+        {
+          "q": "Brauche ich einen kostenpflichtigen Shopify-Plan?",
+          "a": "Um auf Shopify zu verkaufen, ja: Ihren eigenen Plan zahlen Sie an Shopify, wie bei jedem Shopify-Shop. Shopify bietet eine kostenlose Testphase, sodass Sie das Ergebnis prüfen können, bevor Sie jemanden bezahlen."
+        }
+      ]
+    },
+    "final": {
+      "label": "Hier starten",
+      "title": "URL einfügen und kostenlosen Platz sichern",
+      "titleEnded": "URL einfügen für eine kostenlose Vorschau"
+    },
+    "notice": {
+      "title": "Kostenlos für die ersten 100 Shops",
+      "body": "Zum Start ziehen Squarespace-Shops mit bis zu 1.000 Produkten kostenlos zu Shopify um, inklusive Design. Größere Shops erhalten 49 $ Rabatt.",
+      "cta": "Zum kostenlosen Migrationsangebot"
+    }
   }
 }

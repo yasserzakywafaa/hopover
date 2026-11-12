@@ -18,7 +18,8 @@ export interface Ga4PageViewParams {
  *   → begin_checkout* → purchase* → full_move_start
  * Plus engagement: cta_click, pricing_plan_click, faq_open, nav_click,
  * niche_link_click, scroll_depth, contact_submit*, preview_rebuild.
- * Launch offer: promo_banner_click, promo_banner_dismiss, free_move_claim*, free_move_complete.
+ * Launch offer: free_offer_view, promo_banner_click, promo_banner_dismiss, free_move_claim*, free_move_complete.
+ * Every event carries page_type, so preview_start from /free-migration is page_type "free_migration".
  */
 export type AnalyticsEventName =
   | "nav_click"
@@ -39,6 +40,7 @@ export type AnalyticsEventName =
   | "purchase"
   | "full_move_start"
   | "contact_submit"
+  | "free_offer_view"
   | "promo_banner_click"
   | "promo_banner_dismiss"
   | "free_move_claim"
@@ -46,7 +48,7 @@ export type AnalyticsEventName =
 
 export type AnalyticsEventParams = Record<string, string | number | boolean | undefined>;
 
-export type PageType = "home" | "niche" | "pricing" | "contact" | "legal" | "move_status" | "other";
+export type PageType = "home" | "niche" | "pricing" | "contact" | "legal" | "move_status" | "free_migration" | "blog" | "other";
 
 /** GA4 measurement IDs look like G-ABC123XYZ; placeholders (G-REPLACE_ME, empty) don't. */
 export const isMeasurementId = (value?: string): value is string => /^G-[A-Z0-9]{6,}$/.test(value ?? "");
@@ -65,6 +67,8 @@ export const describePath = (pathname: string): { page_type: PageType; niche?: s
   if (first === NICHE_BASE && second) return { page_type: "niche", niche: second, locale };
   if (first === "pricing") return { page_type: "pricing", locale };
   if (first === "contact") return { page_type: "contact", locale };
+  if (first === "free-migration") return { page_type: "free_migration", locale };
+  if (first === "blog") return { page_type: "blog", locale };
   if (first === "privacy-policy" || first === "terms-and-conditions") return { page_type: "legal", locale };
   return { page_type: "other", locale };
 };
