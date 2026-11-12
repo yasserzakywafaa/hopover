@@ -1168,5 +1168,139 @@
     "ctaTitle": "Moving from Squarespace?",
     "ctaBody": "See your store on Shopify, design included, in a free preview. No login, no card.",
     "ctaButton": "Get a free preview"
+  },
+  "freeMigration": {
+    "pageTitle": "Free Squarespace to Shopify Migration",
+    "seoDescription": "Move your Squarespace store to Shopify for free, design included. First 100 stores up to 1,000 products. Free preview in about 5 minutes.",
+    "breadcrumb": "Free migration",
+    "hero": {
+      "label": "Launch offer · First 100 stores",
+      "title": "Move your Squarespace store to Shopify <accent>for free</accent>",
+      "subtitle": "Design, products, pages and 301 redirects, free for the first 100 stores with up to 1,000 products.",
+      "points": [
+        "No card needed for the free move",
+        "The same full move as our $49 Starter plan",
+        "A Shopify store you own"
+      ]
+    },
+    "ended": {
+      "hero": {
+        "label": "Squarespace → Shopify",
+        "title": "The free launch offer has ended. <accent>Start with a free preview.</accent>",
+        "subtitle": "The first 100 stores moved for free. The preview is still free: see your store on Shopify in about 5 minutes, then move it at our launch prices.",
+        "points": [
+          "Free preview, no card",
+          "Fixed price, shown before checkout",
+          "A Shopify store you own"
+        ]
+      }
+    },
+    "counter": {
+      "left": "{{remaining}} of {{limit}} free spots left",
+      "ended": "The free launch offer has ended",
+      "fallback": "Limited to the first 100 stores"
+    },
+    "included": {
+      "label": "What's included",
+      "title": "The full Starter move, not just a preview",
+      "subtitle": "The same move our paying customers get on the Starter plan (normally $49), into a Shopify store you own.",
+      "items": [
+        "Your design on Shopify: colours, fonts, logo, header, footer and layouts",
+        "Products, variants, images, alt text and reviews",
+        "Pages, blog posts and galleries",
+        "301 redirects for every old URL, so your Google rankings and links keep working",
+        "Stock, SKUs and weights, when you add a Squarespace API key or a product CSV export"
+      ]
+    },
+    "qualify": {
+      "label": "Who qualifies",
+      "title": "Four simple conditions",
+      "items": [
+        "Your store is on Squarespace (7.0 or 7.1)",
+        "It has up to 1,000 products",
+        "You own the site, or have the owner's permission",
+        "One free move per store and per email"
+      ],
+      "bigger": "Bigger store? While free spots remain, Growth and Scale moves get $49 off instead."
+    },
+    "claim": {
+      "label": "How to claim",
+      "title": "Four steps to your free move",
+      "steps": [
+        {
+          "title": "Get a free preview",
+          "body": "Paste your store URL. In about 5 minutes you get a private link to a Shopify preview of your store."
+        },
+        {
+          "title": "Check the result",
+          "body": "Compare before and after, page by page."
+        },
+        {
+          "title": "Claim your free move",
+          "body": "On your private move page, tick the box and press \"Claim my free move\"."
+        },
+        {
+          "title": "Connect Shopify within 7 days",
+          "body": "Your spot is kept for 7 days. Connect your Shopify store and start the move in that time, or the spot goes to the next store."
+        }
+      ]
+    },
+    "ask": {
+      "label": "What we ask",
+      "title": "One short, honest testimonial",
+      "body": "Once your move is done, a couple of honest sentences about how it went, good or bad. It helps the next store owner decide, and it tells us what to fix."
+    },
+    "notMoved": {
+      "label": "Not moved",
+      "title": "What no plan moves",
+      "subtitle": "Some things can't be read from a Squarespace site or don't exist on Shopify the same way. We flag them on your preview before you claim or pay.",
+      "items": [
+        "Customer accounts and order history",
+        "Discount codes and gift cards",
+        "Digital download files",
+        "Member areas, Scheduling/Acuity and courses",
+        "Subscriptions and saved payment methods",
+        "Multilingual sites"
+      ]
+    },
+    "more": "See all prices on our <pricing>pricing page</pricing>, how Hopover <compare>compares to other options</compare>, and <seo>how 301 redirects protect your Google rankings</seo>.",
+    "faq": {
+      "items": [
+        {
+          "q": "Is there a catch? Do I need a card?",
+          "a": "No card is needed for the free move. You pay Shopify for your own Shopify plan, as with any Shopify store."
+        },
+        {
+          "q": "What if my store has more than 1,000 products?",
+          "a": "You get $49 off the Growth or Scale plan while free spots remain. Over 20,000 products, we send a fixed quote."
+        },
+        {
+          "q": "What happens to my Squarespace site?",
+          "a": "Nothing. Hopover never changes it: the preview reads your public pages, and the full move only reads what you choose to give us (an API key or a product export). You switch your domain when you're ready."
+        },
+        {
+          "q": "What if the spots run out while I'm deciding?",
+          "a": "Your preview stays free, and you can still move at the launch price."
+        },
+        {
+          "q": "How long does it take?",
+          "a": "The free preview takes about 5 minutes. Most Starter-size stores are moved within 24 hours of starting the full move."
+        },
+        {
+          "q": "Do I need a paid Shopify plan?",
+          "a": "To sell on Shopify, yes: you pay Shopify for your own plan, as with any Shopify store. Shopify has a free trial, so you can check the result before paying anyone."
+        }
+      ]
+    },
+    "final": {
+      "label": "Start here",
+      "title": "Paste your store URL and claim a free spot",
+      "titleEnded": "Paste your store URL for a free preview"
+    },
+    "notice": {
+      "title": "Free for the first 100 stores",
+      "body": "For our launch, Squarespace stores with up to 1,000 products move to Shopify for free, design included. Bigger stores get $49 off.",
+      "cta": "See the free migration offer"
+    }
   }
 }

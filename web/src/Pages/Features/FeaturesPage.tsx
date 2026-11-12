@@ -10,6 +10,7 @@ import { useLocaleContext, useLocalizedPath } from "@yasserzakywafaa/client-core
 import ClosingCta from "./features/ClosingCta";
 import Compare from "./features/Compare";
 import Faq, { FaqItem } from "./features/Faq";
+import FreeOfferNotice from "src/components/shared/FreeOfferNotice/FreeOfferNotice";
 import { FeaturesContextProvider } from "./store/Provider";
 import Hero from "./features/Hero";
 import NicheLinks from "../Niche/NicheLinks";
@@ -63,6 +64,7 @@ const FeaturesPage = () => {
         <HowItWorks />
         <WhatMoves />
         <Compare />
+        <FreeOfferNotice placement="home" />
         <Section
           id="pricing-plans"
           label={t("pricing.label")}

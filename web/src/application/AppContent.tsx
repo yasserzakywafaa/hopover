@@ -28,6 +28,7 @@ import { NICHE_BASE } from "../Pages/Niche/niches";
 
 const FeaturesPage = lazy(() => import("../Pages/Features/FeaturesPage"));
 const PricingPage = lazy(() => import("../Pages/Pricing/Pricing"));
+const FreeMigrationPage = lazy(() => import("../Pages/FreeMigration/FreeMigration"));
 const ContactPage = lazy(() => import("../Pages/Contact/Contact"));
 const PrivacyPolicyPage = lazy(
   () => import("../Pages/PrivacyPolicy/PrivacyPolicy"),
@@ -91,6 +92,7 @@ const AppContent = () => {
             >
               <Route index element={<FeaturesPage />} />
               <Route path={routes.pricing} element={<PricingPage />} />
+              <Route path={routes.freeMigration} element={<FreeMigrationPage />} />
               <Route path={routes.contact} element={<ContactPage />} />
               <Route path={routes.blog} element={<BlogIndexPage />} />
               <Route path={`${routes.blog}/:slug`} element={<BlogPostPage />} />

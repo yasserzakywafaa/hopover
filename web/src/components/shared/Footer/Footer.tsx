@@ -28,6 +28,7 @@ const Footer = () => {
       links: [
         { label: t("nav.howItWorks"), href: `${localizedPath(routes.features)}#how-it-works`, segment: null },
         { label: t("nav.pricing"), href: localizedPath(routes.pricing), segment: routes.pricing },
+        { label: t("footer.freeMigration"), href: localizedPath(routes.freeMigration), segment: routes.freeMigration },
         { label: t("nav.compare"), href: `${localizedPath(routes.features)}#compare`, segment: null },
       ],
     },
