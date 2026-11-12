@@ -93,7 +93,7 @@ const Steps = ({ items }: { items: Step[] }) => (
           gap: 1.5,
         }}
       >
-        <Typography variant="label" component="span" sx={{ color: "primary.main" }}>
+        <Typography variant="label" component="span" sx={{ color: "var(--red-text)" }}>
           {String(index + 1).padStart(2, "0")}
         </Typography>
         <Typography variant="h4" component="h3">
