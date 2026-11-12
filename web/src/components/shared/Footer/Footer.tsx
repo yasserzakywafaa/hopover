@@ -121,7 +121,7 @@ const Footer = () => {
           </Typography>
           <Typography variant="label">
             {t("footer.productOf")}{" "}
-            <Link href={SWISSLI_URL} target="_blank" rel="noopener" sx={{ color: "text.primary" }}>
+            <Link href={SWISSLI_URL} target="_blank" rel="noopener" underline="always" sx={{ color: "text.primary" }}>
               Swissli
             </Link>
           </Typography>

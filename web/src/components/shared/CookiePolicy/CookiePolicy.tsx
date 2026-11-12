@@ -78,8 +78,8 @@ const CookiePolicy = () => {
                 <MuiLink
                   component={RouterLink}
                   to={localizedPath(routes.privacyPolicy)}
-                  underline="hover"
-                  sx={{ color: "primary.main" }}
+                  underline="always"
+                  sx={{ color: "var(--red-text)" }}
                 />
               ),
             }}

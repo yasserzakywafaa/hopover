@@ -39,7 +39,7 @@ const HowItWorks = () => {
               gap: 1.5,
             }}
           >
-            <Typography variant="label" sx={{ color: "primary.main" }}>
+            <Typography variant="label" sx={{ color: "var(--red-text)" }}>
               {String(index + 1).padStart(2, "0")}
             </Typography>
             <Typography variant="h4" component="h3">

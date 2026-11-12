@@ -10,6 +10,8 @@ export const white = "#FFFFFF";
 export const black = "#000000";
 
 export const red = "#E3141B";
+/** Red for small text: brand red fails WCAG AA on Ink, so dark mode lifts it. */
+const redTextDark = "#FF4D52";
 export const ink = "#121212";
 export const paper = "#FAFAF8";
 export const stone = "#6A6A66";
@@ -67,6 +69,7 @@ const buildGlobalStyles = (mode: "light" | "dark") => {
   --pad-cell: 32px;
   --header-h: 64px;
   --red: ${red};
+  --red-text: ${isDark ? redTextDark : red};
   --line: ${isDark ? line : paperLine};
   --surface: ${surface};
   --surface-panel: ${isDark ? inkPanel : paperSunken};
