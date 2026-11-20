@@ -12,11 +12,12 @@ import { useTranslation } from "react-i18next";
 
 export interface ContactManager {
   handleUpdateContactForm: (key: string, value: string) => void;
-  handleSubmitContactForm: (state: ContactFormState) => void;
+  handleSubmitContactForm: (state: ContactFormState) => Promise<void>;
 }
 
 export const useContactManager = (store: ContactStore): ContactManager => {
   const { t } = useTranslation("common");
+  const { t: tPage } = useTranslation("page");
   const handleUpdateContactForm = (key: string, value: string): void => {
     store.updateContactForm(key, value);
   };
@@ -29,6 +30,7 @@ export const useContactManager = (store: ContactStore): ContactManager => {
         END_POINTS.CONTACT.SUPPORT,
         {
           ...formState,
+          ...store.state.security,
         },
         {
           headers: {
@@ -51,13 +53,22 @@ export const useContactManager = (store: ContactStore): ContactManager => {
       if (axios.isAxiosError(error)) {
         console.error("Contact form failed", error.response?.status, data);
       }
+      const status = axios.isAxiosError(error) ? error.response?.status : undefined;
       Notify({
-        content: t("emailSentError"),
+        content:
+          status === 429
+            ? tPage("contact.rateLimited")
+            : status === 403
+              ? tPage("contact.verificationFailed")
+              : t("emailSentError"),
         type: ToastTypes.Error,
       });
       throw new Error(`❌  Failed to send email!  ${error}`);
     } finally {
       store.handleIsFetching(false);
+      // Turnstile tokens are single-use: get a fresh one for the next send.
+      store.updateSecurity({ turnstileToken: "" });
+      store.turnstileRef.current?.reset();
     }
   };
 

@@ -23,7 +23,8 @@
     "read-store": "ts-node scripts/read-store.ts",
     "admin:promote": "ts-node scripts/promoteAdmin.ts",
     "test": "node --require ts-node/register/transpile-only --test test/*.test.ts",
-    "design-store": "ts-node scripts/design-store.ts"
+    "design-store": "ts-node scripts/design-store.ts",
+    "test:contact": "vitest run src/middleware"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "3.1079.0",
@@ -31,7 +32,7 @@
     "@google-analytics/data": "5.2.2",
     "@modelcontextprotocol/sdk": "1.32.1",
     "@shopify/cli": "4.9.4",
-    "@yasserzakywafaa/server-core": "0.11.0",
+    "@yasserzakywafaa/server-core": "0.16.0",
     "agenda": "5.0.0",
     "axios": "^1.18.1",
     "cheerio": "1.0.0",
@@ -76,7 +77,8 @@
     "@types/passport-google-oauth20": "^2.0.17",
     "@types/passport-linkedin-oauth2": "^1.5.6",
     "ts-node": "10.9.2",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vitest": "3.2.4"
   },
   "resolutions": {
     "@types/express": "4.17.21",
