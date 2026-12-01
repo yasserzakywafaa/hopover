@@ -5,7 +5,7 @@ import {
 } from "../email/utils/plainTextGenerator";
 
 import CONFIG from "../../config";
-import { createOAuth2Transporter } from "../email/utils/sendEmail";
+import { deliverMail, getAdminEmail } from "../email/mailer";
 import { renderEmailTemplate } from "../email/emailTemplateService";
 
 export interface ContactFormState {
@@ -20,7 +20,6 @@ type ContactSupportParams = ContactFormState;
 export const handleContactSupport = async (props: ContactSupportParams) => {
   const { name, email, subject, message } = props;
 
-  const transporter = await createOAuth2Transporter();
 
   // Prepare admin email data
   const adminEmailData: ContactAdminEmailData = {
@@ -40,18 +39,10 @@ export const handleContactSupport = async (props: ContactSupportParams) => {
   };
 
   // Check admin recipient is configured
-  const adminEmail =
-    CONFIG.GMAIL_FORWARD_TO ?? CONFIG.GMAIL_SENDER ?? CONFIG.EMAIL;
+  const adminEmail = getAdminEmail();
   if (!adminEmail) {
-    console.error("GMAIL_FORWARD_TO (or GMAIL_SENDER/EMAIL) is not set");
-    throw new Error(
-      "Email configuration error: GMAIL_FORWARD_TO is not configured",
-    );
-  }
-  const sender = CONFIG.GMAIL_SENDER ?? CONFIG.EMAIL;
-  if (!sender) {
-    console.error("GMAIL_SENDER (or EMAIL) is not set");
-    throw new Error("Email configuration error: sender is not configured");
+    console.error("EMAIL is not set");
+    throw new Error("Email configuration error: EMAIL is not configured");
   }
 
   // Generate HTML content using Handlebars templates
@@ -69,7 +60,6 @@ export const handleContactSupport = async (props: ContactSupportParams) => {
   const userTextContent = generateContactUserPlainText(userEmailData);
 
   const mailOptionsAdmin = {
-    from: `"Hopover" <${sender}>`,
     to: adminEmail,
     subject: `New Contact Form Submission: ${subject}`,
     text: adminTextContent,
@@ -78,7 +68,6 @@ export const handleContactSupport = async (props: ContactSupportParams) => {
   };
 
   const mailOptionsUser = {
-    from: `"Hopover" <${sender}>`,
     to: email,
     subject: "Thank you for contacting us!",
     text: userTextContent,
@@ -89,9 +78,9 @@ export const handleContactSupport = async (props: ContactSupportParams) => {
     // Send two emails in parallel
     await Promise.all([
       // Email 1: Notification to admin
-      transporter.sendMail(mailOptionsAdmin),
+      deliverMail(mailOptionsAdmin),
       // Email 2: Confirmation to user
-      transporter.sendMail(mailOptionsUser),
+      deliverMail(mailOptionsUser),
     ]);
   } catch (error: any) {
     throw error;

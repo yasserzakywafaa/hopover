@@ -55,22 +55,16 @@ const CONFIG = {
   HOST_AWS_SECRET_KEY: process.env.HOST_AWS_SECRET_KEY,
   HOST_AWS_REGION: process.env.HOST_AWS_REGION,
 
-  // --- Email Service ---
+  // --- Email Service (SMTP, e.g. Zoho: smtppro.zoho.eu:465; EMAIL sends and receives admin notices) ---
   SMTP: process.env.SMTP,
   SMTP_PORT: process.env.SMTP_PORT,
   EMAIL: process.env.EMAIL,
+  EMAIL_PASSWORD: process.env.EMAIL_PASSWORD,
 
   // Contact form anti-spam (Cloudflare Turnstile secret; the site key is REACT_APP_TURNSTILE_SITE_KEY on the web app)
   TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY ?? "",
   CONTACT_RATE_LIMIT_MAX: Number(process.env.CONTACT_RATE_LIMIT_MAX) || 5,
   CONTACT_RATE_LIMIT_WINDOW_MS: Number(process.env.CONTACT_RATE_LIMIT_WINDOW_MS) || 10 * 60_000,
-  EMAIL_PASSWORD: process.env.EMAIL_PASSWORD,
-  // Gmail OAuth2 for Google
-  GMAIL_SENDER: process.env.GMAIL_SENDER,
-  GMAIL_FORWARD_TO: process.env.GMAIL_FORWARD_TO,
-  GMAIL_CLIENT_ID: process.env.GMAIL_CLIENT_ID,
-  GMAIL_CLIENT_SECRET: process.env.GMAIL_CLIENT_SECRET,
-  GMAIL_REFRESH_TOKEN: process.env.GMAIL_REFRESH_TOKEN,
 
   // Analytics
   GOOGLE_ANALYTICS_MEASUREMENT_ID: process.env.GOOGLE_ANALYTICS_MEASUREMENT_ID,

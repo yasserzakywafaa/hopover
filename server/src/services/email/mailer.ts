@@ -1,5 +1,5 @@
 import CONFIG from "../../config";
-import { createOAuth2Transporter, createSmtpTransporter } from "./utils/sendEmail";
+import { createSmtpTransporter } from "./utils/sendEmail";
 
 export interface MailMessage {
   to: string;
@@ -9,19 +9,22 @@ export interface MailMessage {
   replyTo?: string;
 }
 
-const hasGmail = () =>
-  Boolean(CONFIG.GMAIL_CLIENT_ID && CONFIG.GMAIL_CLIENT_SECRET && CONFIG.GMAIL_REFRESH_TOKEN && CONFIG.GMAIL_SENDER);
-const hasSmtp = () => Boolean(CONFIG.SMTP && CONFIG.EMAIL && CONFIG.EMAIL_PASSWORD);
+export const isEmailConfigured = (): boolean => Boolean(CONFIG.SMTP && CONFIG.EMAIL && CONFIG.EMAIL_PASSWORD);
 
-export const isEmailConfigured = (): boolean => hasGmail() || hasSmtp();
+/** Admin inbox for "a person should look at this" notices (the SMTP mailbox itself). */
+export const getAdminEmail = (): string | undefined => CONFIG.EMAIL;
 
-/** Admin inbox for "a person should look at this" notices. */
-export const getAdminEmail = (): string | undefined =>
-  CONFIG.GMAIL_FORWARD_TO ?? CONFIG.GMAIL_SENDER ?? CONFIG.EMAIL;
+/** Sends one email over SMTP and throws on failure (or when email is not configured). */
+export const deliverMail = async (message: MailMessage): Promise<void> => {
+  if (!isEmailConfigured()) {
+    throw new Error("Email configuration error: SMTP, EMAIL and EMAIL_PASSWORD must be set");
+  }
+  await createSmtpTransporter().sendMail({ from: `"Hopover" <${CONFIG.EMAIL}>`, ...message });
+};
 
 /**
- * Sends one email via Gmail OAuth2 (preferred) or SMTP. Email is optional:
- * without credentials the message is logged and skipped, never thrown.
+ * Sends one email over SMTP. Email is optional here: without credentials the message is
+ * logged and skipped, and failures are logged, never thrown.
  */
 export const sendMail = async (message: MailMessage): Promise<boolean> => {
   if (!isEmailConfigured()) {
@@ -29,9 +32,7 @@ export const sendMail = async (message: MailMessage): Promise<boolean> => {
     return false;
   }
   try {
-    const transporter = hasGmail() ? await createOAuth2Transporter() : createSmtpTransporter();
-    const sender = hasGmail() ? CONFIG.GMAIL_SENDER : CONFIG.EMAIL;
-    await transporter.sendMail({ from: `"Hopover" <${sender}>`, ...message });
+    await deliverMail(message);
     return true;
   } catch (error) {
     console.error(`❌ Failed to send email "${message.subject}"`, error);
