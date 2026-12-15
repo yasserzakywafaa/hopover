@@ -30,6 +30,12 @@ const siteVerificationToken = (value?: string): string | undefined => {
   return token && /^[A-Za-z0-9_-]{20,}$/.test(token) ? token : undefined;
 };
 
+/** The site's host with and without www, e.g. ["www.hopover.net", "hopover.net"]. */
+const productionHosts = (origin: string): string[] => {
+  const host = new URL(origin).hostname.replace(/^www\./, "");
+  return [`www.${host}`, host];
+};
+
 /**
  * Head tags that depend on Vercel env vars, added only when the value is real
  * (a placeholder leaves the page clean instead of loading a broken tag):
@@ -60,8 +66,29 @@ function seoTagsPlugin(env: Record<string, string>, siteUrl: string): Plugin {
       tag: "script",
       attrs: { nonce: "%NONCE_PLACEHOLDER%" },
       injectTo: "head",
+      // Real visitors only: production host, no crawlers or automated browsers (Lighthouse,
+      // PageSpeed, Playwright, uptime monitors), no team devices. Open any page once with
+      // ?internal=1 to stop counting that browser; ?internal=0 undoes it.
       children: `(function () {
   if (window.__PRERENDER_INJECTED || document.querySelector("script[data-ga4]")) return;
+  var hosts = ${JSON.stringify(productionHosts(origin))};
+  var params = new URLSearchParams(location.search);
+  var flag = params.get("internal");
+  var internal = flag === "1";
+  try {
+    if (flag === "1") localStorage.setItem("swisslii_internal", "1");
+    else if (flag === "0") localStorage.removeItem("swisslii_internal");
+    else internal = localStorage.getItem("swisslii_internal") === "1";
+  } catch (e) {}
+  // Drop the flag from the address bar, so a shared link never opts its recipient out.
+  if (flag !== null) {
+    params.delete("internal");
+    var query = params.toString();
+    history.replaceState(history.state, "", location.pathname + (query ? "?" + query : "") + location.hash);
+  }
+  var bot = navigator.webdriver === true ||
+    /googlebot|bingbot|adsbot|applebot|twitterbot|linkedinbot|duckduckbot|yandex(bot|images)|baiduspider|slackbot|discordbot|telegrambot|petalbot|semrushbot|ahrefsbot|mj12bot|dotbot|bytespider|gptbot|claudebot|perplexitybot|compatible;[^)]*bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|playwright|puppeteer|phantomjs|prerender|externalhit/i.test(navigator.userAgent || "");
+  if (hosts.indexOf(location.hostname) === -1 || bot || internal) return;
   var s = document.createElement("script");
   s.async = true;
   s.src = "https://www.googletagmanager.com/gtag/js?id=${gaId}";

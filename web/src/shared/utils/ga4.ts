@@ -88,7 +88,26 @@ export const redactLocation = (href: string): string => {
 
 export const trackGa4PageView = (params: Ga4PageViewParams) => ga4Tracker.trackGa4PageView({ ...params });
 
-export const trackGa4Event = ga4Tracker.trackGa4Event;
+/**
+ * GA4 reads event parameters named source, medium or campaign as the session's
+ * traffic source, so an event like { source: "contact_form" } showed up in GA as a
+ * referrer. Send them under event_* names instead.
+ */
+const RESERVED_PARAMS: Record<string, string> = {
+  source: "event_source",
+  medium: "event_medium",
+  campaign: "event_campaign",
+};
+
+const withoutReservedParams = (params: AnalyticsEventParams): AnalyticsEventParams =>
+  Object.fromEntries(
+    Object.entries(params).map(([key, value]) => [RESERVED_PARAMS[key] ?? key, value]),
+  );
+
+export const trackGa4Event = (
+  eventName: string,
+  params: AnalyticsEventParams = {},
+): void => ga4Tracker.trackGa4Event(eventName, withoutReservedParams(params));
 
 export const trackEvent = (event: AnalyticsEventName, params: AnalyticsEventParams = {}): void => {
   const where = typeof window === "undefined" ? { page_type: "other" as PageType } : describePath(window.location.pathname);
