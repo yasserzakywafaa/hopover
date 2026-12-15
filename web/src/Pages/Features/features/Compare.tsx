@@ -50,7 +50,8 @@ const Compare = () => {
 
   return (
     <Section id="compare" label={t("features.compare.label")} title={t("features.compare.title")} flush>
-      <TableContainer sx={{ borderTop: "1px solid var(--line)" }}>
+      {/* Focusable so keyboard users can scroll the table sideways on small screens. */}
+      <TableContainer tabIndex={0} role="region" aria-label={t("features.compare.title")} sx={{ borderTop: "1px solid var(--line)" }}>
         <Table sx={{ minWidth: 760, borderCollapse: "separate", borderSpacing: 0 }}>
           <TableHead>
             <TableRow>
