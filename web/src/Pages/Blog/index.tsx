@@ -20,6 +20,8 @@ export const { BlogIndexPage, BlogPostPage } = createBlogPages({
   blogPath: routes.blog,
   // The call to action under each post opens the free-preview form.
   ctaPath: (localizedPath) => `${localizedPath(routes.features)}#${PREVIEW_SECTION_ID}`,
+  // …and the same button under each post's header, for readers who leave early.
+  ctaTop: true,
   // The publisher in the posts' JSON-LD: Hopover's Organization node.
   publisher: () => ({ "@id": ORGANIZATION_ID }),
   fontMono,
