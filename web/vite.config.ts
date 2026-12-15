@@ -72,15 +72,22 @@ function seoTagsPlugin(env: Record<string, string>, siteUrl: string): Plugin {
       children: `(function () {
   if (window.__PRERENDER_INJECTED || document.querySelector("script[data-ga4]")) return;
   var hosts = ${JSON.stringify(productionHosts(origin))};
-  var internal = false;
+  var params = new URLSearchParams(location.search);
+  var flag = params.get("internal");
+  var internal = flag === "1";
   try {
-    var flag = new URLSearchParams(location.search).get("internal");
     if (flag === "1") localStorage.setItem("swisslii_internal", "1");
-    if (flag === "0") localStorage.removeItem("swisslii_internal");
-    internal = localStorage.getItem("swisslii_internal") === "1";
+    else if (flag === "0") localStorage.removeItem("swisslii_internal");
+    else internal = localStorage.getItem("swisslii_internal") === "1";
   } catch (e) {}
+  // Drop the flag from the address bar, so a shared link never opts its recipient out.
+  if (flag !== null) {
+    params.delete("internal");
+    var query = params.toString();
+    history.replaceState(history.state, "", location.pathname + (query ? "?" + query : "") + location.hash);
+  }
   var bot = navigator.webdriver === true ||
-    /bot[\\/;_)-]|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|playwright|puppeteer|phantomjs|prerender|externalhit/i.test(navigator.userAgent || "");
+    /googlebot|bingbot|adsbot|applebot|twitterbot|linkedinbot|duckduckbot|yandex(bot|images)|baiduspider|slackbot|discordbot|telegrambot|petalbot|semrushbot|ahrefsbot|mj12bot|dotbot|bytespider|gptbot|claudebot|perplexitybot|compatible;[^)]*bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|playwright|puppeteer|phantomjs|prerender|externalhit/i.test(navigator.userAgent || "");
   if (hosts.indexOf(location.hostname) === -1 || bot || internal) return;
   var s = document.createElement("script");
   s.async = true;
