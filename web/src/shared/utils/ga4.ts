@@ -1,4 +1,5 @@
 import { createGa4Tracker, isPrerendering } from "@yasserzakywafaa/client-core/web";
+import type { LoadGa4Options } from "@yasserzakywafaa/client-core/web/analytics";
 import APP_CONSTANTS from "src/application/shared/app_constants";
 import { NICHE_BASE } from "src/Pages/Niche/niches";
 
@@ -57,6 +58,34 @@ const ga4Tracker = createGa4Tracker({ isEnabled: () => isGa4Enabled() });
 
 export const isGa4Enabled = (): boolean =>
   APP_CONSTANTS.IS_PROD && isMeasurementId(APP_CONSTANTS.GOOGLE_ANALYTICS_ID) && !isPrerendering();
+
+/** The production host, with and without www (GA never loads on previews or localhost). */
+const productionHosts = (): string[] => {
+  try {
+    const host = new URL(APP_CONSTANTS.APP_URL).hostname.replace(/^www\./, "");
+    return [`www.${host}`, host];
+  } catch {
+    return [];
+  }
+};
+
+const cspNonce = (): string | undefined =>
+  typeof document === "undefined"
+    ? undefined
+    : document.querySelector('meta[name="csp-nonce"]')?.getAttribute("content") ?? undefined;
+
+/**
+ * Options for <Analytics> (client-core): real visitors only (no bots, headless or
+ * automated browsers, previews or team devices opted out with ?internal=1).
+ * Page views are sent by Ga4PageView (send_page_view: false) so /m/ tokens are redacted.
+ */
+export const getGa4Options = (): LoadGa4Options => ({
+  measurementId: APP_CONSTANTS.GOOGLE_ANALYTICS_ID ?? "",
+  enabled: isGa4Enabled(),
+  allowedHosts: productionHosts(),
+  config: { send_page_view: false },
+  nonce: cspNonce(),
+});
 
 /** Where an event happened, from the URL: "/de/squarespace-to-shopify/jewelry" → niche page, jewelry. */
 export const describePath = (pathname: string): { page_type: PageType; niche?: string; locale?: string } => {

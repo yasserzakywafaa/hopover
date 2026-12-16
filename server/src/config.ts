@@ -47,13 +47,6 @@ const CONFIG = {
   MONGODB_URI_DEV: process.env.MONGODB_URI_DEV,
   MONGODB_URI_PROD: process.env.MONGODB_URI_PROD,
 
-  // Hosting
-  HOST_AWS_S3_BUCKET_NAME: process.env.HOST_AWS_S3_BUCKET_NAME,
-  HOST_AWS_S3_KEY_PREFIX_DEV: process.env.HOST_AWS_S3_KEY_PREFIX_DEV,
-  HOST_AWS_S3_KEY_PREFIX_PROD: process.env.HOST_AWS_S3_KEY_PREFIX_PROD,
-  HOST_AWS_ACCESS_KEY: process.env.HOST_AWS_ACCESS_KEY,
-  HOST_AWS_SECRET_KEY: process.env.HOST_AWS_SECRET_KEY,
-  HOST_AWS_REGION: process.env.HOST_AWS_REGION,
 
   // --- Email Service (SMTP, e.g. Zoho: smtppro.zoho.eu:465; EMAIL sends and receives admin notices) ---
   SMTP: process.env.SMTP,
