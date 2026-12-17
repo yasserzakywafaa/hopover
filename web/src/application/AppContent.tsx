@@ -9,12 +9,14 @@ import {
   useAppDirection,
 } from "@yasserzakywafaa/client-core/web/i18n";
 
+import { Analytics } from "@yasserzakywafaa/client-core/web/analytics";
 import CookiePolicy from "src/components/shared/CookiePolicy/CookiePolicy";
 import { CssBaseline } from "@mui/material";
 import Ga4PageView from "src/components/analytics/Ga4PageView";
 import Ga4ScrollDepth from "src/components/analytics/Ga4ScrollDepth";
 import NotFoundPage from "../Pages/NotFound/NotFound";
 import { ThemeProvider } from "@mui/material/styles";
+import { getGa4Options } from "src/shared/utils/ga4";
 import { applyThemeToDOM } from "./store/store";
 import { getThemedTheme } from "./shared/themes";
 import i18n from "src/i18n/init";
@@ -71,6 +73,7 @@ const AppContent = () => {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
+      <Analytics {...getGa4Options()} />
 
       <BrowserRouter>
         <LocaleProvider
