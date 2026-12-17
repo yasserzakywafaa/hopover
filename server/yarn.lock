@@ -1468,10 +1468,10 @@
     loupe "^3.1.4"
     tinyrainbow "^2.0.0"
 
-"@yasserzakywafaa/server-core@0.16.0":
-  version "0.16.0"
-  resolved "https://npm.pkg.github.com/download/@yasserzakywafaa/server-core/0.16.0/6b6b2b545d3c90652ba25715e319393f4cb9712e#6b6b2b545d3c90652ba25715e319393f4cb9712e"
-  integrity sha512-RO8jbQTEScqdsYigWTwq5LYCpDGPmB+cXRf8A61fg7ReOxLI2Ma49Ceiz3nXxTWkIfSfNciJnRgCuRCesieo8g==
+"@yasserzakywafaa/server-core@0.18.0":
+  version "0.18.0"
+  resolved "https://npm.pkg.github.com/download/@yasserzakywafaa/server-core/0.18.0/8ecfe06fab2a982badb444debcacb1ae64b28a1e#8ecfe06fab2a982badb444debcacb1ae64b28a1e"
+  integrity sha512-pCL+lltx2WBywpLjn68lOl8uGYNcNdFqI/2xlKOiWVgA9HNaXny36L9U4QxRylneb6sDxPbwLRbaP4Pv3LSjaw==
 
 accepts@^2.0.0:
   version "2.0.0"

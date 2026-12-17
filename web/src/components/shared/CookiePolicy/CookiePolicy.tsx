@@ -5,6 +5,7 @@ import { Trans, useTranslation } from "react-i18next";
 import APP_CONSTANTS from "src/application/shared/app_constants";
 import { routes } from "src/application/routes";
 import { useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
+import { setGa4Consent, type Ga4ConsentChoice } from "@yasserzakywafaa/client-core/web/analytics";
 import { Link as RouterLink } from "react-router-dom";
 import { useEffect, useState } from "react";
 
@@ -31,16 +32,9 @@ const CookiePolicy = () => {
     return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, open);
   }, []);
 
-  // Google Consent Mode v2: the defaults are set in index.html; this records the choice.
-  const choose = (choice: "accepted" | "declined") => () => {
-    try {
-      localStorage.setItem(CONSENT_KEY, choice);
-    } catch {
-      // Storage blocked: the choice still applies to this visit.
-    }
-    // client-core types gtag for js/config/event only; consent uses the same function.
-    const gtag = window.gtag as unknown as ((...args: unknown[]) => void) | undefined;
-    gtag?.("consent", "update", { analytics_storage: choice === "accepted" ? "granted" : "denied" });
+  // Google Consent Mode v2 (client-core): stores the choice and updates analytics_storage at once.
+  const choose = (choice: Ga4ConsentChoice) => () => {
+    setGa4Consent(choice, CONSENT_KEY);
     setVisible(false);
   };
 
