@@ -51,3 +51,9 @@ yarn-error.log*
 # Local video renders
 brag-output/
 brag-output-tech/
+
+# React Router generated types
+**/.react-router/
+
+# Vercel preset build result
+**/.vercel/

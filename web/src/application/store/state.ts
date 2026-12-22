@@ -18,11 +18,14 @@ export interface TrackingInfo {
   clientId: string;
 }
 
+/** Dark (Ink) by default, like the Swissli site. */
+export const DEFAULT_THEME_PREFERENCE = "dark";
+
 const themePreferenceConfig = {
   storageKey: APP_CONSTANTS.DESIGN.LOCAL_STORAGE_APP_THEME,
 };
 
-/** Dark (Ink) by default, like the Swissli site; a saved choice wins. */
+/** The saved choice, else dark. Not rendered: ColorSchemeSync hands it to MUI after mount. */
 const getInitialTheme = (): ThemePreference => {
   try {
     if (localStorage.getItem(themePreferenceConfig.storageKey)) {
@@ -31,7 +34,7 @@ const getInitialTheme = (): ThemePreference => {
   } catch {
     // Storage blocked: fall through to the default.
   }
-  return "dark";
+  return DEFAULT_THEME_PREFERENCE;
 };
 
 export const getApplicationInitialState = (): ApplicationInitialState => ({

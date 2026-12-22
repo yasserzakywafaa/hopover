@@ -26,10 +26,6 @@ const APP_CONSTANTS = {
     USER: "user",
     TOKEN: "token",
   },
-  APP_THEME_CLASS: {
-    DARK: "dark",
-    LIGHT: "light",
-  },
   // Swissli main website (parent brand). Swap the default when swissli gets its domain.
   SWISSLI_URL: import.meta.env.REACT_APP_SWISSLI_URL || "https://swissli.vercel.app",
 

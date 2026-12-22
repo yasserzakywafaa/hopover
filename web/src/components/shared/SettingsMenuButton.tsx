@@ -16,8 +16,8 @@ import {
   SettingsPanel,
   SettingsPanelRow,
   ThemeSwitcher,
-  useDetectBrowserType,
 } from "@yasserzakywafaa/client-core/web";
+import { useDetectBrowserType } from "src/shared/hooks/useDetectBrowserType";
 
 import { openCookieSettings } from "./CookiePolicy/CookiePolicy";
 import { InstallAppModal } from "src/components/Modals/InstallAppModal/InstallAppModal";

@@ -1,11 +1,10 @@
 import "./App.scss";
 
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import { lazy, useEffect } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { lazy, useEffect, useMemo } from "react";
 import {
   LocaleLayout,
   LocaleProvider,
-  LocaleRedirect,
   useAppDirection,
 } from "@yasserzakywafaa/client-core/web/i18n";
 
@@ -17,14 +16,16 @@ import Ga4ScrollDepth from "src/components/analytics/Ga4ScrollDepth";
 import NotFoundPage from "../Pages/NotFound/NotFound";
 import { ThemeProvider } from "@mui/material/styles";
 import { getGa4Options } from "src/shared/utils/ga4";
-import { applyThemeToDOM } from "./store/store";
-import { getThemedTheme } from "./shared/themes";
+import { createAppTheme } from "./shared/themes";
 import i18n from "src/i18n/init";
 import { localeConfig } from "src/i18n/localeConfig";
 import { ALL_PUBLIC_SEGMENTS, routes } from "./routes";
 import ProtectedRoute from "./ProtectedRoute";
 import { hasAdminRights } from "src/shared/utils/getUserRoles";
-import { useAppResolvedThemeMode } from "./hooks/useAppResolvedThemeMode";
+import { ColorSchemeSync } from "./ColorSchemeSync";
+import APP_CONSTANTS from "./shared/app_constants";
+import { DEFAULT_THEME_PREFERENCE } from "./store/state";
+import { ErrorBoundary } from "src/components/shared/ErrorBoundary";
 import { useApplicationContext } from "./store/Provider";
 import { NICHE_BASE } from "../Pages/Niche/niches";
 
@@ -59,36 +60,34 @@ const AppContent = () => {
     manager: { handleInitialTracking },
   } = useApplicationContext();
   const direction = useAppDirection();
-  const resolvedThemeMode = useAppResolvedThemeMode();
-  const theme = getThemedTheme(resolvedThemeMode, direction);
+  const theme = useMemo(() => createAppTheme(direction), [direction]);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     handleInitialTracking();
   }, []);
 
-  useEffect(() => {
-    applyThemeToDOM(resolvedThemeMode);
-  }, [resolvedThemeMode]);
-
   return (
-    <ThemeProvider theme={theme}>
+    <ThemeProvider
+      theme={theme}
+      defaultMode={DEFAULT_THEME_PREFERENCE}
+      modeStorageKey={APP_CONSTANTS.DESIGN.LOCAL_STORAGE_APP_THEME}
+    >
+      <ColorSchemeSync preference={state.themePreference} />
       <CssBaseline />
       <Analytics {...getGa4Options()} />
 
-      <BrowserRouter>
-        <LocaleProvider
-          publicSegments={ALL_PUBLIC_SEGMENTS}
-          i18n={i18n}
-          localeConfig={localeConfig}
-        >
-          <Ga4PageView />
-          <Ga4ScrollDepth />
+      <LocaleProvider
+        publicSegments={ALL_PUBLIC_SEGMENTS}
+        i18n={i18n}
+        localeConfig={localeConfig}
+      >
+        <Ga4PageView />
+        <Ga4ScrollDepth />
+        {/* A page that fails as a whole (not just its content) still
+            leaves the app running: the next link resets it. */}
+        <ErrorBoundary resetKey={pathname}>
           <Routes>
-            <Route
-              path={routes.root}
-              element={<LocaleRedirect localeConfig={localeConfig} />}
-            />
-
             <Route
               path="/:locale"
               element={<LocaleLayout i18n={i18n} localeConfig={localeConfig} />}
@@ -136,9 +135,9 @@ const AppContent = () => {
 
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
-          <CookiePolicy />
-        </LocaleProvider>
-      </BrowserRouter>
+        </ErrorBoundary>
+        <CookiePolicy />
+      </LocaleProvider>
     </ThemeProvider>
   );
 };

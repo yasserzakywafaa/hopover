@@ -18,15 +18,15 @@ export const openCookieSettings = () => window.dispatchEvent(new Event(COOKIE_SE
 const CookiePolicy = () => {
   const { t } = useTranslation("common");
   const localizedPath = useLocalizedPath();
-  const [visible, setVisible] = useState(() => {
-    try {
-      return !localStorage.getItem(CONSENT_KEY);
-    } catch {
-      return true;
-    }
-  });
+  // Hidden in the built HTML; shown after hydration when no choice is stored.
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    try {
+      setVisible(!localStorage.getItem(CONSENT_KEY));
+    } catch {
+      setVisible(true);
+    }
     const open = () => setVisible(true);
     window.addEventListener(COOKIE_SETTINGS_EVENT, open);
     return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, open);

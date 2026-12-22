@@ -1,62 +1,61 @@
 {
-  "outputDirectory": "dist",
-  "routes": [
+  "framework": "react-router",
+  "trailingSlash": false,
+  "headers": [
     {
-      "src": "/(.*)",
-      "headers": {
-        "X-Content-Type-Options": "nosniff",
-        "Referrer-Policy": "strict-origin-when-cross-origin",
-        "X-Frame-Options": "DENY",
-        "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(self \"https://js.stripe.com\")"
-      },
-      "continue": true
-    },
-    { "src": "^/(?:(.*)/)?index\\.html$", "status": 308, "headers": { "Location": "/$1" } },
-    { "src": "^/(.+)/$", "status": 308, "headers": { "Location": "/$1" } },
-    {
-      "src": "^/$",
-      "has": [{ "type": "header", "key": "accept-language", "value": { "pre": "de" } }],
-      "status": 307,
-      "headers": { "Location": "/de", "Vary": "Accept-Language" }
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(self \"https://js.stripe.com\")"
+        }
+      ]
     },
     {
-      "src": "^/$",
-      "has": [{ "type": "header", "key": "accept-language", "value": { "pre": "fr" } }],
-      "status": 307,
-      "headers": { "Location": "/fr", "Vary": "Accept-Language" }
-    },
-    { "src": "^/$", "status": 307, "headers": { "Location": "/en", "Vary": "Accept-Language" } },
-    {
-      "src": "/(pricing|contact|blog|privacy-policy|terms-and-conditions)",
-      "status": 308,
-      "headers": { "Location": "/en/$1" }
-    },
-    { "src": "/how-it-works", "status": 308, "headers": { "Location": "/en" } },
-    {
-      "src": "/assets/(.*)",
-      "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
-      "continue": true
+      "source": "/",
+      "headers": [{ "key": "Vary", "value": "Accept-Language" }]
     },
     {
-      "src": "/m/(.*)",
-      "headers": { "X-Robots-Tag": "noindex, nofollow" },
-      "continue": true
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
-      "src": "^/(login|unauthorized|dashboard)(/.*)?$",
-      "headers": { "X-Robots-Tag": "noindex, nofollow" },
-      "continue": true
+      "source": "/m/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
-      "src": "/llms.txt",
-      "headers": { "Content-Type": "text/plain; charset=utf-8" },
-      "continue": true
+      "source": "/:page(login|unauthorized|dashboard)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
-    { "handle": "filesystem" },
-    { "src": "/assets/(.*)", "status": 404 },
-    { "src": "^/(login|unauthorized|dashboard)(/.*)?$", "dest": "/index.html" },
-    { "src": "^/m/[^/]+$", "dest": "/index.html" },
-    { "src": "^/(en|de|fr)/blog/[a-z0-9-]+$", "dest": "/index.html" },
-    { "src": "/(.*)", "dest": "/index.html", "status": 404, "headers": { "X-Robots-Tag": "noindex" } }
+    {
+      "source": "/dashboard/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
+  ],
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/:path*/index.html", "destination": "/:path*", "permanent": true },
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "accept-language", "value": "de.*" }],
+      "destination": "/de",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "accept-language", "value": "fr.*" }],
+      "destination": "/fr",
+      "permanent": false
+    },
+    { "source": "/", "destination": "/en", "permanent": false },
+    {
+      "source": "/:page(pricing|contact|blog|privacy-policy|terms-and-conditions)",
+      "destination": "/en/:page",
+      "permanent": true
+    },
+    { "source": "/how-it-works", "destination": "/en", "permanent": true }
   ]
 }

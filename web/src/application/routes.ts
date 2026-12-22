@@ -1,5 +1,5 @@
 import { NICHES, nicheSegment } from "../Pages/Niche/niches";
-import { getPrerenderPaths } from "../i18n/localeConfig";
+import { getPrerenderPaths, parseLocalizedPathname } from "../i18n/localeConfig";
 
 /**
  * Single source of truth for application routes.
@@ -81,3 +81,13 @@ export const prerenderPaths: string[] = getPrerenderPaths(ALL_PUBLIC_SEGMENTS);
 
 /** URLs written to the sitemap (locales × indexable public pages). */
 export const sitemapPaths: string[] = getPrerenderPaths(INDEXABLE_SEGMENTS);
+
+/**
+ * Paths with prerendered or server-rendered HTML: "/" and every locale page
+ * (incl. blog posts). Everything else (move links, login, dashboard) is the
+ * app shell.
+ */
+export const isPrerenderedPath = (pathname: string): boolean => {
+  const path = pathname.replace(/\/+$/, "") || routes.root;
+  return path === routes.root || parseLocalizedPathname(path).locale !== null;
+};
