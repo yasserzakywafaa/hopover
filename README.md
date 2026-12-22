@@ -27,7 +27,7 @@ cd web && cp .env.example .env && yarn install && yarn start
 ## Build
 
 ```bash
-cd web && yarn build      # dist/ with pre-rendered HTML for every locale × public page
+cd web && yarn build      # build/: React Router framework mode, public pages prerendered; blog, sitemap.xml and llms.txt rendered on request
 cd server && yarn build   # build/
 ```
 

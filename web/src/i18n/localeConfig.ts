@@ -11,4 +11,4 @@ export const localeConfig = createSupportedLocalesConfig({
 });
 
 export const localeRouting = createLocaleRouting(localeConfig);
-export const { localizedPath, getPrerenderPaths } = localeRouting;
+export const { localizedPath, getPrerenderPaths, parseLocalizedPathname } = localeRouting;

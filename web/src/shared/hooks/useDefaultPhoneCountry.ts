@@ -34,17 +34,17 @@ export type DefaultPhoneCountry = { country: CountryCode | null; ready: boolean 
  * A live result replaces the cache unless the person has already typed a number.
  */
 export const useDefaultPhoneCountry = (appLocale: string, phoneNumber: string): DefaultPhoneCountry => {
-  const [state, setState] = useState<DefaultPhoneCountry>(() => {
-    const cached = readCachedCountry();
-    return cached ? { country: cached, ready: true } : { country: null, ready: false };
-  });
+  // The cache is read after mount: the built HTML has no country yet.
+  const [state, setState] = useState<DefaultPhoneCountry>({ country: null, ready: false });
   const phoneNumberRef = useRef(phoneNumber);
   phoneNumberRef.current = phoneNumber;
 
   useEffect(() => {
     let cancelled = false;
     let timeoutId = 0;
-    const hadCountryOnStart = state.ready;
+    const cached = readCachedCountry();
+    if (cached) setState({ country: cached, ready: true });
+    const hadCountryOnStart = Boolean(cached);
 
     const apply = (country: CountryCode) => {
       if (cancelled) return;

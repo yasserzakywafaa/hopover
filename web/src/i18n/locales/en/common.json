@@ -52,5 +52,14 @@
     "cta": "Get your free preview",
     "close": "Hide the launch offer",
     "textShort": "Launch offer: your move to Shopify is free"
+  },
+  "errorFallback": {
+    "kicker": "Page error",
+    "title": "Oops, something went wrong",
+    "body": "This part of the page couldn't load. Reload to try again, or go back to the home page.",
+    "reload": "Reload",
+    "home": "Home",
+    "section": "This section couldn't load.",
+    "retry": "Try again"
   }
 }

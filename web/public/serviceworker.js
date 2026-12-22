@@ -37,8 +37,11 @@ const onFetch = (event) => {
     return;
   }
 
-  // Private move links (/m/:token) are never cached: they hold a merchant's preview.
-  if (new URL(url).pathname.startsWith("/m/")) {
+  // Private move links (/m/:token) are never cached: they hold a merchant's
+  // preview. Neither is React Router's route manifest, whose query names the
+  // path being opened (/__manifest?p=/m/<token>).
+  const { pathname } = new URL(url);
+  if (pathname.startsWith("/m/") || pathname === "/__manifest") {
     return;
   }
 

@@ -1,0 +1,33 @@
+<!-- Static <head> tags for every page, written by app/entry.server.tsx (__APP_URL__ is the site origin). -->
+<meta name="theme-color" content="#121212" />
+<meta name="msapplication-TileColor" content="#121212" />
+<meta name="author" content="Swissli" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-title" content="Hopover" />
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/icons/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple_touch_icon.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon_32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon_16x16.png" />
+<link rel="manifest" href="/app.webmanifest.json" />
+
+<script src="/sw-register.js" async></script>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "__APP_URL__/#website",
+    "name": "Hopover",
+    "inLanguage": ["en", "de", "fr"],
+    "url": "__APP_URL__",
+    "description": "Move your Squarespace store to Shopify, design included. See the new store before you pay.",
+    "publisher": {
+      "@type": "Organization",
+      "@id": "__APP_URL__/#organization",
+      "name": "Hopover",
+      "logo": "__APP_URL__/icons/icon_512x512.png",
+      "parentOrganization": { "@type": "Organization", "name": "Swissli (Swiss Lab of Intelligence)" }
+    }
+  }
+</script>

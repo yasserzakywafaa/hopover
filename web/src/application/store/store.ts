@@ -4,29 +4,10 @@ import {
   getApplicationInitialState,
 } from "./state";
 import { User } from "src/shared/types/user";
-import { ink, paper } from "../shared/themes";
 
 import APP_CONSTANTS from "../shared/app_constants";
 import type { ThemePreference } from "@yasserzakywafaa/client-core";
 import { useState } from "react";
-
-export const applyThemeToDOM = (theme: "light" | "dark") => {
-  const themeColorMetaTag = document.getElementById("theme-color");
-
-  switch (theme) {
-    case "light":
-      themeColorMetaTag && themeColorMetaTag.setAttribute("content", paper);
-      document.body.classList.remove(APP_CONSTANTS.APP_THEME_CLASS.DARK);
-      document.body.classList.add(APP_CONSTANTS.APP_THEME_CLASS.LIGHT);
-      break;
-
-    case "dark":
-      themeColorMetaTag && themeColorMetaTag.setAttribute("content", ink);
-      document.body.classList.remove(APP_CONSTANTS.APP_THEME_CLASS.LIGHT);
-      document.body.classList.add(APP_CONSTANTS.APP_THEME_CLASS.DARK);
-      break;
-  }
-};
 
 export interface ApplicationStore {
   state: ApplicationInitialState;

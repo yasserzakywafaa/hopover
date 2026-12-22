@@ -6,12 +6,14 @@ import { NICHES, nicheSegment } from "src/Pages/Niche/niches";
 import { routes } from "src/application/routes";
 import { useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
 import { useNavigate } from "react-router-dom";
+import { useNow } from "src/shared/hooks/useNow";
 import { useTranslation } from "react-i18next";
 
 const { SWISSLI_URL } = APP_CONSTANTS;
 
 /** Swissli-style footer: hairline rows, mono labels, product-of-Swissli line. */
 const Footer = () => {
+  const year = useNow().getFullYear();
   const { t } = useTranslation("common");
   const { t: tPage } = useTranslation("page");
   const navigate = useNavigate();
@@ -117,7 +119,7 @@ const Footer = () => {
           }}
         >
           <Typography variant="label">
-            © {new Date().getFullYear()} Hopover
+            © {year} Hopover
           </Typography>
           <Typography variant="label">
             {t("footer.productOf")}{" "}

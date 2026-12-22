@@ -10,6 +10,8 @@ declare module "@mui/material/styles" {
     ink: Palette["primary"];
     paper: Palette["primary"];
     stone: Palette["primary"];
+    /** Paper in the dark scheme, Ink in the light one (default button colour). */
+    foreground: Palette["primary"];
     line: string;
     muted: string;
   }
@@ -17,6 +19,7 @@ declare module "@mui/material/styles" {
     ink?: PaletteOptions["primary"];
     paper?: PaletteOptions["primary"];
     stone?: PaletteOptions["primary"];
+    foreground?: PaletteOptions["primary"];
     line?: string;
     muted?: string;
   }
@@ -47,5 +50,6 @@ declare module "@mui/material/Button" {
   interface ButtonPropsColorOverrides {
     ink: true;
     paper: true;
+    foreground: true;
   }
 }
