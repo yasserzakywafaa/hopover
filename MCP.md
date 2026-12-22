@@ -9,9 +9,9 @@ posts. The AI writes the post; the app only checks it and saves it in the
 1. **Server env** (Railway or `.env`):
    - `MCP_KEYS="<key>"`: at least 32 characters (`openssl rand -hex 32`). With the SwissLII MCP Gateway one key is enough: the gateway is the only caller, and who may use which tool, and the post author, are set in the dashboard. With no author set, posts are signed with `MCP_SITE_NAME`. (`name:<key>` entries still work; the name is then the default byline.)
    - `MCP_SITE_NAME` and `MCP_SITE_ABOUT`: how the tools describe the site to the AI, so posts stay on topic.
-   - `VERCEL_DEPLOY_HOOK_URL`: Vercel → Project → Settings → Git → Deploy Hooks (branch `master`). Rebuilds the site a few minutes after a published post changes, so the post is prerendered and in the sitemap.
+   - No rebuild is needed: the blog and `/sitemap.xml` are rendered on request and cached for a few minutes, so a published post is live and in the sitemap within minutes.
    - Optional: `MCP_DAILY_POSTS` (default 20).
-2. **Web env** (Vercel): `REACT_APP_PROD_API_URL` must point at the API; the build reads published posts from it.
+2. **Web env** (Vercel): `REACT_APP_PROD_API_URL` must point at the API; the blog and sitemap read published posts from it on request.
 3. **Languages**: `BLOG_LANGUAGES=en,de,fr` in the server env, same as the web locales.
 4. **Look and links**: `web/src/Pages/Blog/index.tsx` is the only project-specific blog file (API and site URLs, page shell, routes, and optionally where the call to action goes and the publisher). The look follows the MUI theme. Text the project changes (titles, SEO, call to action) is under `blog` in `web/src/i18n/locales/*/page.json`; the rest comes from client-core.
 
@@ -52,6 +52,6 @@ Titles not in Latin letters (e.g. Arabic) need a `slug` in Latin letters; the to
 
 ## Where the code is
 
-- **Server: `@yasserzakywafaa/server-core` ≥ 0.6.0** (`createBlogMcp`): MCP endpoint, keys, rate limit (in MongoDB), tools, storage, checks, the Vercel rebuild and the public read API. The app adds one line: `app.use(createBlogMcp({ getDb: () => database, siteUrl: CONFIG.APP_URL }))`, plus `@modelcontextprotocol/sdk` and `zod`. See the server-core README for every option.
+- **Server: `@yasserzakywafaa/server-core` ≥ 0.6.0** (`createBlogMcp`): MCP endpoint, keys, rate limit (in MongoDB), tools, storage, checks and the public read API. The app adds one line: `app.use(createBlogMcp({ getDb: () => database, siteUrl: CONFIG.APP_URL }))`, plus `@modelcontextprotocol/sdk` and `zod`. See the server-core README for every option.
 - **Web: `@yasserzakywafaa/client-core` ≥ 0.10.0** (`/web/blog`, `createBlogPages`): list and post pages, Markdown rendering (tables, code, quotes, task lists). The app's only file is `web/src/Pages/Blog/index.tsx` (API and site URLs, page shell, routes); its `blog.*` keys in `page.json` replace the package's default text.
-- `web/vite.config.ts`: prerenders each post and adds it to the sitemap.
+- `web/react-router.config.ts` and `web/app/routes/sitemap.xml.ts`: the public pages are prerendered; the blog and sitemap render on request.

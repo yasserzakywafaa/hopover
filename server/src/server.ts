@@ -111,7 +111,7 @@ expressApp.use(paymentsRoutes);
 expressApp.use(movesRoutes);
 expressApp.use(adminRoutes);
 // Blog: MCP connector for AI tools (Claude, ChatGPT…) + public read API, from server-core.
-// Settings from env: MCP_KEYS, MCP_SITE_NAME, MCP_SITE_ABOUT, BLOG_LANGUAGES, VERCEL_DEPLOY_HOOK_URL (see MCP.md).
+// Settings from env: MCP_KEYS, MCP_SITE_NAME, MCP_SITE_ABOUT, BLOG_LANGUAGES (see MCP.md).
 expressApp.use(createBlogMcp({ getDb: () => database, siteUrl: CONFIG.APP_URL }));
 
 // 404 Handler
