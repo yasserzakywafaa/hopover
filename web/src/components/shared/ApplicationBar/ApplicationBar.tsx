@@ -3,7 +3,6 @@ import { useMatch, useNavigate } from "react-router-dom";
 
 import ApplicationBarDesktopView from "./features/ApplicationBarDesktopView";
 import ApplicationBarMobileView from "./features/ApplicationBarMobileView";
-import { alpha } from "@mui/material/styles";
 import { routes } from "src/application/routes";
 import { scrollToSection } from "@yasserzakywafaa/client-core/web";
 import { trackEvent } from "src/shared/utils/ga4";
@@ -72,7 +71,8 @@ const ApplicationBar = () => {
       position="sticky"
       sx={{
         top: 0,
-        backgroundColor: (theme) => alpha(theme.palette.background.default, 0.72),
+        // The page background of the active scheme (--surface), 72% opaque.
+        backgroundColor: "color-mix(in srgb, var(--surface) 72%, transparent)",
         backdropFilter: "blur(12px)",
         WebkitBackdropFilter: "blur(12px)",
         borderBottom: "1px solid",
