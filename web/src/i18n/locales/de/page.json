@@ -285,6 +285,7 @@
   "notFound": {
     "pageTitle": "Seite nicht gefunden",
     "title": "Diese Seite hat den Sprung nicht geschafft.",
+    "body": "Diese Seite existiert nicht oder wurde verschoben. Prüfen Sie die Adresse oder gehen Sie zur Startseite.",
     "goToMain": "Zur Startseite"
   },
   "legal": {
