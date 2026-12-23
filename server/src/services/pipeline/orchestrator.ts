@@ -47,9 +47,10 @@ const runningJobs = new Set<Job<StepJobData>>();
 export const requeueRunningJobs = async (): Promise<number> => {
   const jobs = [...runningJobs];
   for (const job of jobs) {
-    job.attrs.lockedAt = null as never;
+    job.attrs.lockedAt = undefined;
     job.attrs.nextRunAt = new Date();
-    await job.save();
+    // Not job.save(): it leaves lockedAt as it is, so the job would wait for its lock to expire.
+    await getAgenda().db.saveJobState(job.attrs, undefined);
   }
   return jobs.length;
 };
@@ -144,6 +145,6 @@ export const registerPipelineJobs = (): void => {
   for (const step of MOVE_STEPS) {
     // A crashed or killed container's job is retried once its lock expires.
     // Steps touch the lock on every progress report, so 5 minutes is enough.
-    agenda.define(jobName(step), { concurrency: 2, lockLifetime: 5 * 60 * 1000 }, runStep(step));
+    agenda.define(jobName(step), runStep(step), { concurrency: 2, lockLifetime: 5 * 60 * 1000 });
   }
 };
