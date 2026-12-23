@@ -27,13 +27,14 @@
     "test:contact": "vitest run src/middleware src/services/email"
   },
   "dependencies": {
+    "@agendajs/mongo-backend": "4.0.6",
     "@aws-sdk/client-s3": "3.1079.0",
     "@aws-sdk/credential-provider-node": "3.972.62",
     "@google-analytics/data": "5.2.2",
     "@modelcontextprotocol/sdk": "1.32.1",
     "@shopify/cli": "4.9.4",
     "@yasserzakywafaa/server-core": "0.21.0",
-    "agenda": "5.0.0",
+    "agenda": "6.2.9",
     "axios": "^1.23.0",
     "cheerio": "1.0.0",
     "compression": "^1.8.2",

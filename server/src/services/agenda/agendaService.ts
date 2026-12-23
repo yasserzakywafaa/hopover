@@ -1,4 +1,6 @@
-import Agenda from "agenda";
+import { Agenda, InMemoryNotificationChannel } from "agenda";
+import { MongoBackend } from "@agendajs/mongo-backend";
+import { MongoClient } from "mongodb";
 import { getMongoDbUri } from "../../models/mongoDb";
 
 /**
@@ -14,11 +16,19 @@ const agendaInit = async (): Promise<void> => {
     return;
   }
   try {
+    // A connection of our own: Agenda would close one it opened itself when it stops, and a
+    // failed one would crash the server instead of landing in the catch below.
+    const client = await MongoClient.connect(getMongoDbUri());
+    const backend = new MongoBackend({ mongo: client.db(), collection: "agenda_jobs" });
+    await backend.connect();
     agenda = new Agenda({
-      db: { address: getMongoDbUri(), collection: "agenda_jobs" },
+      backend,
+      // Runs a job saved here right away instead of at the next check.
+      notificationChannel: new InMemoryNotificationChannel(),
       processEvery: "5 seconds",
       maxConcurrency: 4,
     });
+    agenda.on("error", (error) => console.error("❌  Agenda error:", error));
     // Imported here to avoid a require cycle (orchestrator uses getAgenda()).
     const { registerPipelineJobs } = await import("../pipeline/orchestrator");
     registerPipelineJobs();
