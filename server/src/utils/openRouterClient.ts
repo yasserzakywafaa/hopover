@@ -1,7 +1,6 @@
 import CONFIG from "../config";
 import {
   createOpenRouterClient as createCoreOpenRouterClient,
-  OpenRouterHttpOptions,
   OpenRouterRequestOptions,
 } from "@yasserzakywafaa/server-core";
 import { ChatCompletionMessageParam } from "openai/resources/chat/completions";
@@ -17,22 +16,8 @@ const openRouter = createCoreOpenRouterClient({
   },
 });
 
-export const createOpenRouterClient = (externalApiKey?: string) =>
-  openRouter.createClient(externalApiKey);
-
-export const normalizeModelName = (
-  modelName: string,
-  isDirectOpenAI: boolean,
-): string => openRouter.normalizeModelName(modelName, isDirectOpenAI);
-
 export const handleOpenRouterAIRequest = async (
   modelName: string,
   messages: ChatCompletionMessageParam[],
   options: OpenRouterRequestOptions = {},
 ) => openRouter.handleOpenRouterAIRequest(modelName, messages, options);
-
-export const handleOpenRouterHttpRequest = async (
-  modelName: string,
-  messages: ChatCompletionMessageParam[],
-  options: OpenRouterHttpOptions = {},
-) => openRouter.handleOpenRouterHttpRequest(modelName, messages, options);
