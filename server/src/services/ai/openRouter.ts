@@ -1,7 +1,9 @@
 import { DBCollectionsEnum, getCollection } from "../../models/mongoDb";
 
+import { ChatCompletionMessageParam } from "openai/resources/chat/completions";
 import CONFIG from "../../config";
 import { Move } from "../../models/types";
+import { handleOpenRouterAIRequest } from "../../utils/openRouterClient";
 
 /** Approved by Yasser: $20 per rolling 7 days across all moves (DECISIONS.md). */
 export const WEEKLY_BUDGET_USD = Number(process.env.OPENROUTER_WEEKLY_BUDGET_USD ?? 20);
@@ -44,29 +46,16 @@ export const chat = async (
   const spent = await getWeeklySpendUsd();
   if (spent >= WEEKLY_BUDGET_USD) throw new BudgetExceededError(spent);
 
-  const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${CONFIG.OPENROUTER_API_KEY}`,
-      "Content-Type": "application/json",
-      "HTTP-Referer": CONFIG.APP_URL,
-      "X-Title": "Hopover",
-    },
-    body: JSON.stringify({
-      model,
-      messages,
-      max_tokens: maxTokens,
-      temperature: 0.1,
-      usage: { include: true },
-      ...(json && { response_format: { type: "json_object" } }),
-    }),
+  const data = await handleOpenRouterAIRequest(model, messages as ChatCompletionMessageParam[], {
+    max_tokens: maxTokens,
+    temperature: 0.1,
+    usage: { include: true },
+    ...(json && { response_format: { type: "json_object" } }),
     signal: AbortSignal.timeout(120_000),
   });
-  if (!response.ok) throw new Error(`OpenRouter ${response.status}: ${(await response.text()).slice(0, 300)}`);
-  const data = (await response.json()) as any;
   return {
     content: data.choices?.[0]?.message?.content ?? "",
-    costUsd: Number(data.usage?.cost ?? 0),
+    costUsd: Number((data.usage as { cost?: number } | undefined)?.cost ?? 0),
     model: data.model ?? model,
   };
 };
