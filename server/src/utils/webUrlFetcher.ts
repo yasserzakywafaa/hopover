@@ -1,8 +1,4 @@
-import {
-  createOpenRouterClient,
-  handleOpenRouterAIRequest,
-  normalizeModelName,
-} from "./openRouterClient";
+import { handleOpenRouterAIRequest } from "./openRouterClient";
 
 import CONFIG from "../config";
 
@@ -18,7 +14,6 @@ export interface UrlFetchResult {
 }
 
 export interface FetchUrlDataOptions {
-  externalOpenAiApiKey?: string;
   model?: string;
   timeout?: {
     regular?: number;
@@ -54,7 +49,7 @@ export const handleFetchUrlData = async (
 
   const results = await Promise.all(
     hyperlinks.map((url) =>
-      handleFetchSingleUrl(url, model, timeout, options.externalOpenAiApiKey),
+      handleFetchSingleUrl(url, model, timeout),
     ),
   );
 
@@ -68,12 +63,10 @@ const handleFetchSingleUrl = async (
   url: string,
   model: string,
   timeout: number,
-  externalOpenAiApiKey?: string,
 ): Promise<UrlFetchResult> => {
   const fetchPromise = handleWebAnalysisRequest(
     url,
     model,
-    externalOpenAiApiKey,
   );
   const timeoutPromise = new Promise<UrlFetchResult>((resolve) => {
     setTimeout(() => {
@@ -90,7 +83,6 @@ const handleFetchSingleUrl = async (
 const handleWebAnalysisRequest = async (
   url: string,
   model: string,
-  externalOpenAiApiKey?: string,
 ): Promise<UrlFetchResult> => {
   try {
     console.log(`📡 Fetching data from: ${url}`, { model });
@@ -108,7 +100,6 @@ Please provide a comprehensive summary of the website's content, focusing on inf
         { role: "system" as const, content: WEB_ANALYZER_SYSTEM_MESSAGE },
         { role: "user" as const, content: prompt },
       ],
-      externalOpenAiApiKey,
     );
 
     const fetchedData = response.choices[0]?.message?.content || "";
@@ -128,17 +119,7 @@ Please provide a comprehensive summary of the website's content, focusing on inf
 const handleWebRequest = async (
   model: string,
   messages: Array<{ role: "system" | "user"; content: string }>,
-  externalOpenAiApiKey?: string,
 ): Promise<any> => {
-  if (externalOpenAiApiKey) {
-    const openai = createOpenRouterClient(externalOpenAiApiKey);
-    return await openai.chat.completions.create({
-      model: normalizeModelName(model, true),
-      messages,
-      max_tokens: CONFIG.AI_MAX_TOKENS.URL_FETCH,
-    });
-  }
-
   return await handleOpenRouterAIRequest(model, messages, {
     max_tokens: CONFIG.AI_MAX_TOKENS.URL_FETCH,
   });

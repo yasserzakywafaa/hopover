@@ -285,6 +285,7 @@
   "notFound": {
     "pageTitle": "Page introuvable",
     "title": "Cette page n'a pas fait le saut.",
+    "body": "Cette page n’existe pas ou a été déplacée. Vérifiez l’adresse, ou revenez à l’accueil.",
     "goToMain": "Retour à l'accueil"
   },
   "legal": {
