@@ -6,7 +6,6 @@ import { useTranslation } from "react-i18next";
 
 import APP_CONSTANTS from "src/application/shared/app_constants";
 import AuthDataDisclaimer from "./AuthDataDisclaimer";
-import { Notification } from "src/components/shared/Notification/Notification";
 import PhoneAuthForm from "./PhoneAuthForm";
 import { primaryColor } from "src/application/shared/themes";
 import { routes } from "src/application/routes";
@@ -33,7 +32,6 @@ const LoginPage = () => {
 
   return (
     <Box sx={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <Notification />
       <Container
         sx={{
           display: "flex",

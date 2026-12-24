@@ -9,7 +9,6 @@ import { Box } from "@mui/material";
 import Footer from "../Footer/Footer";
 import LaunchBanner from "../LaunchBanner/LaunchBanner";
 import LoaderSpinner from "../Loader/LoaderSpinner";
-import { Notification } from "../Notification/Notification";
 import ScrollToTopButton from "../ScrollToTopButton";
 import classNames from "classnames";
 import { scrollToTop } from "@yasserzakywafaa/client-core/web";
@@ -81,7 +80,6 @@ const Page = (params: PageProps) => {
 
   return (
     <>
-      <Notification />
       <LaunchBanner />
       <ApplicationBar />
 

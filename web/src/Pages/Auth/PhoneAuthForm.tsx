@@ -1,5 +1,6 @@
+import { ActionButton } from "@yasserzakywafaa/client-core/web/motion";
 import { Box, Button, TextField, Typography } from "@mui/material";
-import { FormEvent, useState } from "react";
+import { MouseEvent, useState } from "react";
 import { MuiTelInput } from "mui-tel-input";
 import { parsePhoneNumber } from "libphonenumber-js";
 import { useTranslation } from "react-i18next";
@@ -48,15 +49,15 @@ const PhoneAuthForm = ({ mode, onAuthenticated }: PhoneAuthFormProps) => {
     const normalized = validatePhoneNumber(phoneNumber);
     if (!normalized) {
       Notify({ content: t("validationPhoneRequired"), type: ToastTypes.Error });
-      return;
+      return false;
     }
     if (isRegister && !firstName.trim()) {
       Notify({ content: t("validationFirstNameRequired"), type: ToastTypes.Error });
-      return;
+      return false;
     }
     if (isRegister && !lastName.trim()) {
       Notify({ content: t("validationLastNameRequired"), type: ToastTypes.Error });
-      return;
+      return false;
     }
 
     setBusy(true);
@@ -68,8 +69,10 @@ const PhoneAuthForm = ({ mode, onAuthenticated }: PhoneAuthFormProps) => {
       setSent(true);
       setOtpCode("");
       Notify({ content: response.data.message || t("otpSentSuccess"), type: ToastTypes.Success });
+      return true;
     } catch (error) {
       getAxiosError(error);
+      return false;
     } finally {
       setBusy(false);
     }
@@ -78,7 +81,7 @@ const PhoneAuthForm = ({ mode, onAuthenticated }: PhoneAuthFormProps) => {
   const verify = async () => {
     if (!OTP_CODE_REGEX.test(otpCode.trim())) {
       Notify({ content: t("validationOtpRequired"), type: ToastTypes.Error });
-      return;
+      return false;
     }
     setBusy(true);
     try {
@@ -92,21 +95,25 @@ const PhoneAuthForm = ({ mode, onAuthenticated }: PhoneAuthFormProps) => {
       localStorage.setItem(APP_CONSTANTS.LOCAL_STORAGE.USER, JSON.stringify(data.user));
       Notify({ content: data.message || (isRegister ? t("phoneVerifiedCreated") : t("loggedInSuccess")), type: ToastTypes.Success });
       onAuthenticated(data.user);
+      return true;
     } catch (error) {
       getAxiosError(error);
+      return false;
     } finally {
       setBusy(false);
     }
   };
 
-  const handleSubmit = (event: FormEvent) => {
+  /** Runs on the submit button's click, which Enter in a field also fires. */
+  const handleSubmit = async (event: MouseEvent<HTMLButtonElement>) => {
+    // Missing fields: the browser says which ones.
+    if (!event.currentTarget.form?.checkValidity()) return false;
     event.preventDefault();
-    if (sent) void verify();
-    else void send();
+    return sent ? verify() : send();
   };
 
   return (
-    <Box component="form" onSubmit={handleSubmit} sx={{ display: "flex", flexDirection: "column", gap: 2, width: "100%" }}>
+    <Box component="form" sx={{ display: "flex", flexDirection: "column", gap: 2, width: "100%" }}>
       {isRegister && (
         <>
           <TextField required fullWidth label={t("firstName")} value={firstName} onChange={(event) => setFirstName(event.target.value)} disabled={sent} autoComplete="given-name" />
@@ -150,9 +157,9 @@ const PhoneAuthForm = ({ mode, onAuthenticated }: PhoneAuthFormProps) => {
         </>
       )}
       {!sent ? (
-        <Button type="submit" fullWidth variant="contained" disabled={busy}>
-          {busy ? t("sendingOtp") : t("sendOtp")}
-        </Button>
+        <ActionButton type="submit" fullWidth variant="contained" onClick={handleSubmit}>
+          {t("sendOtp")}
+        </ActionButton>
       ) : (
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.5 }}>
           <Button
@@ -168,9 +175,9 @@ const PhoneAuthForm = ({ mode, onAuthenticated }: PhoneAuthFormProps) => {
           >
             {t("changeNumber")}
           </Button>
-          <Button type="submit" fullWidth variant="contained" disabled={busy}>
-            {busy ? t("verifying") : isRegister ? t("verifyAndRegister") : t("verifyAndLogin")}
-          </Button>
+          <ActionButton type="submit" fullWidth variant="contained" onClick={handleSubmit}>
+            {isRegister ? t("verifyAndRegister") : t("verifyAndLogin")}
+          </ActionButton>
         </Box>
       )}
     </Box>

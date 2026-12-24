@@ -1,11 +1,10 @@
+import { AnimatedNumber } from "@yasserzakywafaa/client-core/web/motion";
 import { Box, Skeleton, Typography } from "@mui/material";
 
 import { MoveSummary } from "src/shared/types/move";
-import { useCountUp } from "./useCountUp";
 import { useTranslation } from "react-i18next";
 
 const Tile = ({ value, label, index }: { value: number; label: string; index: number }) => {
-  const shown = useCountUp(value);
   return (
     <Box
       sx={{
@@ -15,7 +14,7 @@ const Tile = ({ value, label, index }: { value: number; label: string; index: nu
       }}
     >
       <Typography sx={{ fontSize: { xs: 34, md: 44 }, lineHeight: 1, fontWeight: 700, letterSpacing: "-1.5px", color: "text.primary" }}>
-        {shown.toLocaleString()}
+        <AnimatedNumber value={value} format={(n) => n.toLocaleString()} animateOnMount />
       </Typography>
       <Typography variant="label" component="p" sx={{ mt: 1.25 }}>
         {label}

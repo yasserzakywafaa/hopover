@@ -1,18 +1,17 @@
+import { AnimatedNumber } from "@yasserzakywafaa/client-core/web/motion";
 import { ArrowOutward, Close } from "@mui/icons-material";
 import { Box, Button, Typography } from "@mui/material";
 import { CheckBadge, SectionHead, StepMarker } from "./ui";
 import { FullMoveReport, MoveSummary } from "src/shared/types/move";
 
 import { SHOPIFY_DOMAINS_HELP_URL } from "./helpers";
-import { useCountUp } from "../useCountUp";
 import { useTranslation } from "react-i18next";
 
 const Count = ({ value, of, label, wide }: { value: number; of?: number; label: string; wide?: boolean }) => {
-  const shown = useCountUp(value);
   return (
     <Box sx={{ p: "var(--pad-cell)", bgcolor: "var(--surface)", gridColumn: wide ? "span 2" : undefined, minWidth: 0 }}>
       <Typography sx={{ fontSize: { xs: 34, md: 44 }, lineHeight: 1, fontWeight: 700, letterSpacing: "-1.5px", color: "text.primary" }}>
-        {shown.toLocaleString()}
+        <AnimatedNumber value={value} format={(n) => n.toLocaleString()} animateOnMount />
         {of !== undefined && (
           <Box component="span" sx={{ fontSize: "0.5em", color: "text.secondary", letterSpacing: "-0.5px", ml: 0.75 }}>
             / {of.toLocaleString()}

@@ -1,7 +1,9 @@
 import { Box, Button, Chip, MenuItem, Stack, Tab, Tabs, TextField, Typography } from "@mui/material";
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { useLocation, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { ActionButton, DecodeText, ScoreGauge, useMorph } from "@yasserzakywafaa/client-core/web/motion";
+import type { MorphLinkState } from "@yasserzakywafaa/client-core/web/motion/grid";
 
 import { AdminMove } from "src/shared/types/admin";
 import DangerZoneCard from "../shared/DangerZoneCard";
@@ -9,6 +11,7 @@ import END_POINTS from "src/application/shared/endpoints";
 import PanelCard from "src/components/shared/PanelCard/PanelCard";
 import axios, { withAuth } from "src/application/shared/axiosConfig";
 import { money, phaseOf, when } from "../shared/format";
+import { routes } from "src/application/routes";
 import { useDashboardSelection } from "src/application/layouts/DashboardLayout/DashboardSelection";
 
 const STEPS = ["reader", "designer", "mover", "checker"] as const;
@@ -33,8 +36,9 @@ const Screen = ({ id, role, device, after }: { id: string; role: string; device:
   return <Box component="img" src={src} alt={`${role} ${device}`} sx={{ width: "100%", border: "1px solid", borderColor: "divider" }} />;
 };
 
-const MoveContent = () => {
-  const { moveId = "" } = useParams();
+const MoveContent = ({ moveId }: { moveId: string }) => {
+  const morph = useMorph(routes.dashboard.move(moveId));
+  const linkState = useLocation().state as MorphLinkState | null;
   const { t } = useTranslation("dashboard");
   const { setLabel } = useDashboardSelection();
   const [tab, setTab] = useState(0);
@@ -44,39 +48,63 @@ const MoveContent = () => {
   const [tier, setTier] = useState("switch");
   const [error, setError] = useState("");
 
+  /** False once the page is left: a late answer must not name the next page. */
+  const isOpen = useRef(false);
+
   const load = async () => {
     const { data } = await axios.get<{ move: AdminMove; statusUrl?: string }>(END_POINTS.ADMIN.MOVE(moveId), withAuth);
+    if (!isOpen.current) return;
     setMove(data.move);
     setStatusUrl(data.statusUrl);
     setLabel(data.move.sourceUrl);
   };
 
   useEffect(() => {
+    isOpen.current = true;
     load().catch(() => setError(t("moves.notFound")));
-    return () => setLabel(undefined);
+    return () => {
+      isOpen.current = false;
+      setLabel(undefined);
+    };
   }, [moveId]);
 
+  /** Resolves with false when it failed, so the button shows no check mark. */
   const act = async (request: Promise<unknown>) => {
     setError("");
     try {
       await request;
       await load();
+      return true;
     } catch (err) {
       setError(axios.isAxiosError(err) ? (err.response?.data?.error ?? t("moves.actionFailed")) : t("moves.actionFailed"));
+      return false;
     }
   };
 
-  if (!move) return <Typography>{error || t("moves.loading")}</Typography>;
+  /** Until the move is loaded: the name the list passed along. */
+  const renderTitle = (sourceUrl?: string) => (
+    <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+      <Typography variant="h5" sx={{ width: "fit-content", overflowWrap: "anywhere" }} style={morph("title")}>{sourceUrl}</Typography>
+    </Box>
+  );
+
+  if (!move)
+    return (
+      <Stack spacing={2} style={morph("card")}>
+        {linkState?.name && renderTitle(linkState.name)}
+        <Typography>{error || t("moves.loading")}</Typography>
+      </Stack>
+    );
   const screens = move.summary?.design?.screens ?? [];
 
   return (
-    <Stack spacing={2}>
+    <Stack spacing={2} style={morph("card")}>
       <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap" }}>
-        <Typography variant="h5" sx={{ flexGrow: 1 }}>{move.sourceUrl}</Typography>
-        <Chip label={t(`status.${move.status}`)} />
+        {renderTitle(move.sourceUrl)}
+        <Chip label={<DecodeText text={t(`status.${move.status}`)} />} />
         <Chip label={t(`phase.${phaseOf(move.phase)}`)} variant="outlined" />
         {statusUrl && <Button href={statusUrl} target="_blank" rel="noreferrer">{t("moves.openStatus")}</Button>}
-        <Button variant="outlined" onClick={() => act(axios.post(END_POINTS.ADMIN.REBUILD(move._id), {}, withAuth))}>{t("moves.rebuild")}</Button>
+        <ActionButton variant="outlined" onClick={() => act(axios.post(END_POINTS.ADMIN.REBUILD(move._id), {}, withAuth))}>{t("moves.rebuild")}</ActionButton>
       </Stack>
       {error && <Typography color="error">{error}</Typography>}
       <Tabs value={tab} onChange={(_event, value) => setTab(value)}>
@@ -107,7 +135,7 @@ const MoveContent = () => {
                   <span>{t("moves.attempts")}: {info?.attempts ?? 0}</span>
                   {info?.progress && <span>{info.progress.done}/{info.progress.total} {info.progress.label}</span>}
                   {(info?.status === "failed" || info?.status === "blocked") && (
-                    <Button size="small" onClick={() => act(axios.post(END_POINTS.ADMIN.RETRY_STEP(move._id, step), {}, withAuth))}>{t("moves.retry")}</Button>
+                    <ActionButton size="small" onClick={() => act(axios.post(END_POINTS.ADMIN.RETRY_STEP(move._id, step), {}, withAuth))}>{t("moves.retry")}</ActionButton>
                   )}
                 </Stack>
                 {info?.error && <Typography color="error" variant="body2">{info.error}</Typography>}
@@ -128,7 +156,11 @@ const MoveContent = () => {
       {tab === 3 && (
         <Stack spacing={2}>
           <PanelCard title={t("moves.fidelity")}>
-            <Typography variant="h4">{move.summary?.fidelity?.score ?? "—"}</Typography>
+            {move.summary?.fidelity ? (
+              <ScoreGauge value={move.summary.fidelity.score} label={t("moves.fidelity")} sx={{ mb: 2 }} />
+            ) : (
+              <Typography variant="h4">—</Typography>
+            )}
             {move.summary?.fidelity?.checks?.map((check) => <div key={check.key}>{check.ok ? "✓" : "✗"} {check.key}: {check.detail}</div>)}
           </PanelCard>
           {screens.map((role) => (
@@ -152,9 +184,9 @@ const MoveContent = () => {
               <MenuItem value="switch">switch</MenuItem>
               <MenuItem value="standard">standard</MenuItem>
             </TextField>
-            <Button color="error" variant="outlined" onClick={() => act(axios.post(END_POINTS.ADMIN.MARK_PAID(move._id), { tier }, withAuth))}>{t("moves.markPaid")}</Button>
+            <ActionButton color="error" variant="outlined" onClick={() => act(axios.post(END_POINTS.ADMIN.MARK_PAID(move._id), { tier }, withAuth))}>{t("moves.markPaid")}</ActionButton>
             <TextField size="small" label={t("moves.devStore")} value={shop} onChange={(event) => setShop(event.target.value)} />
-            <Button color="error" variant="outlined" onClick={() => act(axios.post(END_POINTS.ADMIN.CONNECT_DEV_STORE(move._id), { shop }, withAuth))}>{t("moves.connectDevStore")}</Button>
+            <ActionButton color="error" variant="outlined" onClick={() => act(axios.post(END_POINTS.ADMIN.CONNECT_DEV_STORE(move._id), { shop }, withAuth))}>{t("moves.connectDevStore")}</ActionButton>
           </DangerZoneCard>
         </Stack>
       )}
@@ -172,6 +204,10 @@ const MoveContent = () => {
   );
 };
 
-const DashboardMovePage = () => <MoveContent />;
+/** Keyed: another move starts from an empty page, never from the last one's data. */
+const DashboardMovePage = () => {
+  const { moveId = "" } = useParams();
+  return <MoveContent key={moveId} moveId={moveId} />;
+};
 
 export default DashboardMovePage;

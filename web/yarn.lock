@@ -1818,10 +1818,10 @@
     oxc-parser "0.121.0"
     ts-morph "12.0.0"
 
-"@yasserzakywafaa/client-core@1.5.0":
-  version "1.5.0"
-  resolved "https://npm.pkg.github.com/download/@yasserzakywafaa/client-core/1.5.0/426d73ea52bf58cbf9a712f161585ef8bf4cd23a#426d73ea52bf58cbf9a712f161585ef8bf4cd23a"
-  integrity sha512-r2c50SLL1o94ISHpfb5R1J81g9o3cNCrRIeZq5ygg7Hjr4Dpxf8/nr9Lh+hz1hEi0oFag22ELBqg8VnEtA7cXA==
+"@yasserzakywafaa/client-core@1.9.0":
+  version "1.9.0"
+  resolved "https://npm.pkg.github.com/download/@yasserzakywafaa/client-core/1.9.0/d9b4a50b70da690600a938288a58d52d62fa554b#d9b4a50b70da690600a938288a58d52d62fa554b"
+  integrity sha512-AX7yv92dxbR8o1hrsY/5EFnrpMen+maYMVfQW9FOgmwuWDJPdPbAZ+U8QJ/akmD5TRiAFDNFRATz4yxkQpziqQ==
 
 abs-svg-path@^0.1.1:
   version "0.1.1"
@@ -3893,13 +3893,6 @@ react-syntax-highlighter@16.1.1:
     prismjs "^1.30.0"
     refractor "^5.0.0"
 
-react-toastify@11.1.0:
-  version "11.1.0"
-  resolved "https://registry.npmjs.org/react-toastify/-/react-toastify-11.1.0.tgz"
-  integrity sha512-e9h23x3phN0wbFeB6yovmWp7lobzV4CaCH0LO8nVP6H7Y+3GbcLpIzMm9dJhcp1RXbpyfvjgpfXqO80QAmn7sg==
-  dependencies:
-    clsx "^2.1.1"
-
 react-transition-group@^4.4.5:
   version "4.4.5"
   resolved "https://registry.npmjs.org/react-transition-group/-/react-transition-group-4.4.5.tgz"
@@ -4160,6 +4153,11 @@ set-cookie-parser@^2.6.0:
   version "2.7.2"
   resolved "https://registry.npmjs.org/set-cookie-parser/-/set-cookie-parser-2.7.2.tgz"
   integrity sha512-oeM1lpU/UvhTxw+g3cIfxXHyJRc/uidd3yK1P242gzHds0udQBYzs3y8j4gCCW+ZJ7ad0yctld8RYO+bdurlvw==
+
+sonner@2.0.8:
+  version "2.0.8"
+  resolved "https://registry.yarnpkg.com/sonner/-/sonner-2.0.8.tgz#dbfa02bb4eb0924616800a4594e9a455a9a195ac"
+  integrity sha512-UM/ByIoFra8yzV75n1o0Puu0bw5U/9UNnDacrJNspekBewIfsQ3D6ez1nvlWpt7aTsO6rujQtifBpycwIivqlg==
 
 "source-map-js@>=0.6.2 <2.0.0", source-map-js@^1.2.1:
   version "1.2.1"

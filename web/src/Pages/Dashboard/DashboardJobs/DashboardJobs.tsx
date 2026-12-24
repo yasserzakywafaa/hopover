@@ -1,9 +1,9 @@
 import { Chip, MenuItem, Stack, TextField } from "@mui/material";
 import { DataGrid, GridColDef, GridPaginationModel } from "@mui/x-data-grid";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { useTheme } from "@mui/material/styles";
 import { useTranslation } from "react-i18next";
+import { useMorphNavigate } from "@yasserzakywafaa/client-core/web/motion/grid";
 
 import { AdminJob } from "src/shared/types/admin";
 import { LIVE_LIST_INTERVAL_MS } from "src/shared/live/intervals";
@@ -20,7 +20,7 @@ const STATES = ["running", "failed", "scheduled", "completed"] as const;
 const DashboardJobsPage = () => {
   const { t } = useTranslation("dashboard");
   const theme = useTheme();
-  const navigate = useNavigate();
+  const navigate = useMorphNavigate();
   const [state, setState] = useState("");
   const [name, setName] = useState("");
   const [rows, setRows] = useState<AdminJob[]>([]);
@@ -72,7 +72,7 @@ const DashboardJobsPage = () => {
         paginationModel={{ page: (paging.pageNumber ?? 1) - 1, pageSize: paging.pageSize ?? 20 }}
         onPaginationModelChange={onPagination}
         pageSizeOptions={[10, 20, 50, 100]}
-        onRowClick={(params) => { if (params.row.moveId) navigate(routes.dashboard.move(params.row.moveId)); }}
+        onRowClick={(params) => { if (params.row.moveId) navigate(routes.dashboard.move(params.row.moveId), { name: params.row.sourceUrl }); }}
         sx={dataGridStyle(theme)}
         autoHeight
         disableRowSelectionOnClick
