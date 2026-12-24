@@ -1,4 +1,5 @@
-import { Box, Button, Grid, TextField } from "@mui/material";
+import { ActionButton } from "@yasserzakywafaa/client-core/web/motion";
+import { Box, Grid, TextField } from "@mui/material";
 
 import ContactSecurity, { useContactVerified } from "./ContactSecurity";
 import { SendOutlined } from "@mui/icons-material";
@@ -18,15 +19,16 @@ const ContactForm = () => {
     handleUpdateContactForm(name, value);
   };
 
-  const handleSubmit = (event: React.FormEvent) => {
+  /** Runs on the submit button's click, which Enter in a field also fires. */
+  const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement>) => {
+    // Missing fields: the browser says which ones.
+    if (!event.currentTarget.form?.checkValidity()) return false;
     event.preventDefault();
-    // Enter key or requestSubmit(): same rule as the disabled button.
-    if (!verified || state.isFetching) return;
-    handleSubmitContactForm(state.contactForm);
+    return handleSubmitContactForm(state.contactForm);
   };
 
   return (
-    <Box component="form" onSubmit={handleSubmit} sx={{ mt: 3 }}>
+    <Box component="form" sx={{ mt: 3 }}>
       <Grid container spacing={2}>
         <Grid size={{ xs: 12 }}>
           <TextField
@@ -79,14 +81,15 @@ const ContactForm = () => {
           <ContactSecurity />
         </Grid>
         <Grid size={{ xs: 12 }}>
-          <Button
+          <ActionButton
             type="submit"
             color="primary"
-            endIcon={<SendOutlined />}
-            disabled={!verified || state.isFetching}
+            startIcon={<SendOutlined />}
+            onClick={handleSubmit}
+            disabled={!verified}
           >
             {verified ? t("contact.sendMessage") : t("contact.verifying")}
-          </Button>
+          </ActionButton>
         </Grid>
       </Grid>
     </Box>

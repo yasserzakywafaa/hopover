@@ -1,6 +1,7 @@
 import { Box, Typography } from "@mui/material";
-import { Check, ErrorOutlined } from "@mui/icons-material";
+import { ErrorOutlined } from "@mui/icons-material";
 
+import DrawnTick from "../DrawnTick";
 import { useTranslation } from "react-i18next";
 
 export const mono = { fontFamily: "'Geist Mono', monospace", letterSpacing: "1.2px", textTransform: "uppercase" } as const;
@@ -30,7 +31,7 @@ export const StepMarker = ({ state, index }: { state: StepState; index: number }
   if (state === "done")
     return (
       <Box aria-hidden sx={{ ...base, bgcolor: "var(--red)", color: "#FAFAF8" }}>
-        <Check sx={{ fontSize: 18 }} />
+        <DrawnTick />
       </Box>
     );
   return (
@@ -62,10 +63,9 @@ export const CheckBadge = () => (
       placeItems: "center",
       bgcolor: "text.primary",
       color: "background.default",
-      "& svg": { fontSize: 16 },
     }}
   >
-    <Check />
+    <DrawnTick />
   </Box>
 );
 

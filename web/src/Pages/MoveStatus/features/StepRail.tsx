@@ -1,7 +1,9 @@
 import { Box, Typography } from "@mui/material";
-import { Check, HourglassEmpty } from "@mui/icons-material";
+import { AnimatedNumber } from "@yasserzakywafaa/client-core/web/motion";
+import { HourglassEmpty } from "@mui/icons-material";
 import { PublicMove, PublicMoveStep } from "src/shared/types/move";
 
+import DrawnTick from "./DrawnTick";
 import { useTranslation } from "react-i18next";
 
 const duration = (step: PublicMoveStep): string | undefined => {
@@ -16,7 +18,7 @@ const Marker = ({ step, index }: { step: PublicMoveStep; index: number }) => {
   if (step.status === "done" || step.status === "skipped")
     return (
       <Box sx={{ ...base, bgcolor: "var(--red)", color: "#FAFAF8" }}>
-        <Check sx={{ fontSize: 18 }} />
+        <DrawnTick />
       </Box>
     );
   if (step.status === "blocked" || step.status === "failed")
@@ -102,7 +104,7 @@ const StepRail = ({ move }: { move: PublicMove }) => {
             <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1 }}>
               <Marker step={step} index={index} />
               <Typography variant="label" sx={{ color: step.status === "running" ? "var(--red)" : undefined }}>
-                {step.status === "running" ? `${step.percent}%` : t(`move.status.${step.status}`)}
+                {step.status === "running" ? <AnimatedNumber value={step.percent} format={(n) => `${n}%`} /> : t(`move.status.${step.status}`)}
               </Typography>
             </Box>
             <Box>

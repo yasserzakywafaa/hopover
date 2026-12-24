@@ -1,5 +1,6 @@
+import { ActionButton } from "@yasserzakywafaa/client-core/web/motion";
 import { Box, Button, ButtonBase, TextField, Typography } from "@mui/material";
-import { ChangeEvent, FormEvent, useState } from "react";
+import { ChangeEvent, MouseEvent, useState } from "react";
 import { CheckBadge, ErrorLine, HowTo, StepState, mono } from "./ui";
 import { ProductSource, PublicMove } from "src/shared/types/move";
 
@@ -58,22 +59,20 @@ const ApiKeyForm = ({ token }: { token: string }) => {
   const { t } = useTranslation("page");
   const { manager } = useMoveStatusContext();
   const [apiKey, setApiKey] = useState("");
-  const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
 
-  const submit = async (event: FormEvent) => {
+  /** Runs on the submit button's click, which Enter in the field also fires. */
+  const submit = async (event: MouseEvent) => {
     event.preventDefault();
-    if (!apiKey.trim()) return;
-    setBusy(true);
     setError(undefined);
     const result = await manager.handleSaveApiKey(token, apiKey.trim());
-    setBusy(false);
     if (result.ok) setApiKey("");
     else setError(result.error);
+    return result.ok;
   };
 
   return (
-    <Box component="form" onSubmit={submit} noValidate sx={{ display: "grid", gap: 2.5 }}>
+    <Box component="form" noValidate sx={{ display: "grid", gap: 2.5 }}>
       <HowTo steps={t("move.checklist.source.api.steps", { returnObjects: true }) as string[]} />
       <Typography sx={{ ...mono, fontSize: 11, color: "text.secondary" }}>{t("move.checklist.source.api.plan")}</Typography>
       <Box sx={{ display: "flex", flexDirection: { xs: "column", sm: "row" }, alignItems: { xs: "stretch", sm: "flex-end" }, gap: 2 }}>
@@ -85,9 +84,9 @@ const ApiKeyForm = ({ token }: { token: string }) => {
           autoComplete="off"
           sx={{ maxWidth: { sm: 380 } }}
         />
-        <Button type="submit" loading={busy} disabled={!apiKey.trim()} sx={{ flexShrink: 0 }}>
+        <ActionButton type="submit" onClick={submit} disabled={!apiKey.trim()} sx={{ flexShrink: 0 }}>
           {t("move.checklist.source.api.cta")}
-        </Button>
+        </ActionButton>
       </Box>
       <ErrorLine code={error} />
     </Box>

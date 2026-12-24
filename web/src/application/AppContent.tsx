@@ -14,6 +14,7 @@ import { CssBaseline } from "@mui/material";
 import Ga4PageView from "src/components/analytics/Ga4PageView";
 import Ga4ScrollDepth from "src/components/analytics/Ga4ScrollDepth";
 import NotFoundPage from "../Pages/NotFound/NotFound";
+import { Notification } from "src/components/shared/Notification/Notification";
 import { ThemeProvider } from "@mui/material/styles";
 import { getGa4Options } from "src/shared/utils/ga4";
 import { createAppTheme } from "./shared/themes";
@@ -76,6 +77,7 @@ const AppContent = () => {
       <ColorSchemeSync preference={state.themePreference} />
       <CssBaseline />
       <Analytics {...getGa4Options()} />
+      <Notification />
 
       <LocaleProvider
         publicSegments={ALL_PUBLIC_SEGMENTS}

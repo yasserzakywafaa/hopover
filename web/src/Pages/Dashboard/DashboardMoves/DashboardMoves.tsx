@@ -1,15 +1,17 @@
 import { Box, Chip, MenuItem, Stack, TextField } from "@mui/material";
 import { DataGrid, GridColDef, GridPaginationModel } from "@mui/x-data-grid";
 import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import { useTheme } from "@mui/material/styles";
 import { useTranslation } from "react-i18next";
+import { AnimatedNumber } from "@yasserzakywafaa/client-core/web/motion";
+import { createMorphRow, useMorphNavigate } from "@yasserzakywafaa/client-core/web/motion/grid";
 
 import { AdminMove } from "src/shared/types/admin";
 import { LIVE_LIST_INTERVAL_MS } from "src/shared/live/intervals";
 import StatCard from "src/components/shared/StatCard/StatCard";
 import { dataGridStyle } from "src/application/shared/themes";
 import { money, phaseOf, when } from "../shared/format";
+import NameLink from "../shared/NameLink";
 import { routes } from "src/application/routes";
 import { useLiveRefresh } from "src/shared/live/useLiveRefresh";
 import { MovesProvider, useMovesContext } from "./store/Provider";
@@ -20,10 +22,13 @@ const currentStep = (move: AdminMove) =>
   Object.entries(move.steps ?? {}).find(([, step]) => step.status === "running" || step.status === "blocked" || step.status === "failed")?.[0]
   ?? "—";
 
+/** The grid's row: it grows into the move's page. */
+const MoveRow = createMorphRow(routes.dashboard.move);
+
 const MovesContent = () => {
   const { t } = useTranslation("dashboard");
   const theme = useTheme();
-  const navigate = useNavigate();
+  const navigate = useMorphNavigate();
   const { store: { state, setFilters, setPage }, manager: { load } } = useMovesContext();
 
   useEffect(() => { load().catch(() => undefined); }, [state.filters, state.paging.pageNumber, state.paging.pageSize]);
@@ -32,7 +37,7 @@ const MovesContent = () => {
   const columns: GridColDef<AdminMove>[] = [
     { field: "createdAt", headerName: t("moves.created"), width: 170, valueFormatter: (value) => when(String(value ?? "")) },
     { field: "email", headerName: t("moves.email"), flex: 1, minWidth: 180 },
-    { field: "sourceUrl", headerName: t("moves.source"), flex: 1, minWidth: 180 },
+    { field: "sourceUrl", headerName: t("moves.source"), flex: 1, minWidth: 180, renderCell: ({ row, tabIndex }) => <NameLink to={routes.dashboard.move(row._id)} name={row.sourceUrl} tabIndex={tabIndex} /> },
     { field: "phase", headerName: t("moves.phase"), width: 110, valueGetter: (_value, row) => t(`phase.${phaseOf(row.phase)}`) },
     { field: "tier", headerName: t("moves.tier"), width: 110 },
     { field: "status", headerName: t("moves.status"), width: 150, renderCell: ({ value }) => <Chip size="small" label={t(`status.${value}`)} /> },
@@ -47,7 +52,7 @@ const MovesContent = () => {
     <Stack spacing={2}>
       <Box sx={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 1.5 }}>
         {STATUSES.map((status) => (
-          <StatCard key={status} label={t(`status.${status}`)} value={state.counts[status]} onClick={() => setFilters({ status })} />
+          <StatCard key={status} label={t(`status.${status}`)} value={<AnimatedNumber value={state.counts[status]} animateOnMount />} onClick={() => setFilters({ status })} />
         ))}
       </Box>
       <Stack direction={{ xs: "column", md: "row" }} spacing={1}>
@@ -82,7 +87,8 @@ const MovesContent = () => {
         paginationModel={{ page: (state.paging.pageNumber ?? 1) - 1, pageSize: state.paging.pageSize ?? 20 }}
         onPaginationModelChange={onPagination}
         pageSizeOptions={[10, 20, 50, 100]}
-        onRowClick={(params) => navigate(routes.dashboard.move(String(params.id)))}
+        onRowClick={(params) => navigate(routes.dashboard.move(params.row._id), { name: params.row.sourceUrl })}
+        slots={{ row: MoveRow }}
         sx={dataGridStyle(theme)}
         autoHeight
         disableRowSelectionOnClick

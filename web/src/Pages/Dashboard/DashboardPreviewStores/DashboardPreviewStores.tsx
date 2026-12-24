@@ -1,9 +1,10 @@
-import { Chip } from "@mui/material";
+import { Box, Chip, Stack } from "@mui/material";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTheme } from "@mui/material/styles";
 import { useTranslation } from "react-i18next";
+import { AnimatedNumber } from "@yasserzakywafaa/client-core/web/motion";
 
 import { PreviewStoreRow } from "src/shared/types/admin";
 import { LIVE_LIST_INTERVAL_MS } from "src/shared/live/intervals";
@@ -46,8 +47,9 @@ const DashboardPreviewStoresPage = () => {
   ];
 
   return (
-    <>
-      <StatCard label={t("stores.ready")} value={`${ready}/${total}`} />
+    <Stack spacing={2}>
+      {/* The card fills its parent: its own box keeps it from filling the page. */}
+      <Box><StatCard label={t("stores.ready")} value={<><AnimatedNumber value={ready} animateOnMount />/<AnimatedNumber value={total} animateOnMount /></>} /></Box>
       <PanelCard title={t("sidebar.stores")}>
         <DataGrid
           rows={stores}
@@ -60,7 +62,7 @@ const DashboardPreviewStoresPage = () => {
           sx={dataGridStyle(theme)}
         />
       </PanelCard>
-    </>
+    </Stack>
   );
 };
 

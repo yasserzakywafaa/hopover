@@ -1,6 +1,7 @@
 import { Breadcrumbs, Link as MuiLink, Typography } from "@mui/material";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import type { MorphLinkState } from "@yasserzakywafaa/client-core/web/motion/grid";
 
 import { routes } from "src/application/routes";
 import { useDashboardSelection } from "../../DashboardSelection";
@@ -16,8 +17,10 @@ const LABELS: Record<string, string> = {
 
 const DashboardBreadcrumbs = () => {
   const { t } = useTranslation("dashboard");
-  const { pathname } = useLocation();
-  const { label } = useDashboardSelection();
+  const { pathname, state } = useLocation();
+  const selection = useDashboardSelection();
+  // Until the record is loaded: the name the list passed along.
+  const label = selection.label ?? (state as MorphLinkState | null)?.name;
   const parts = pathname.split("/").filter(Boolean);
 
   return (

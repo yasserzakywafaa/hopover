@@ -1,4 +1,5 @@
 import { ArrowOutward, Check, ContentCopy, InfoOutlined, LockOutlined, PaymentsOutlined, ScheduleOutlined, VisibilityOffOutlined } from "@mui/icons-material";
+import { ActionButton } from "@yasserzakywafaa/client-core/web/motion";
 import { Box, Button, Typography } from "@mui/material";
 import { MoveSummary, PublicMove } from "src/shared/types/move";
 
@@ -133,16 +134,14 @@ export const PreviewReplacedPanel = ({ token }: { token: string }) => {
   const {
     manager: { handleRebuildPreview },
   } = useMoveStatusContext();
-  const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
   const rebuild = async () => {
-    setBusy(true);
     setFailed(false);
     trackEvent("preview_rebuild", { move_ref: moveRef(token) });
     const result = await handleRebuildPreview(token);
-    setBusy(false);
     if (!result.ok) setFailed(true);
+    return result.ok;
   };
 
   return (
@@ -164,9 +163,9 @@ export const PreviewReplacedPanel = ({ token }: { token: string }) => {
             </Typography>
           )}
         </Box>
-        <Button color="primary" onClick={rebuild} disabled={busy}>
+        <ActionButton color="primary" onClick={rebuild}>
           {t("move.previewReplaced.button")}
-        </Button>
+        </ActionButton>
       </Box>
     </Box>
   );

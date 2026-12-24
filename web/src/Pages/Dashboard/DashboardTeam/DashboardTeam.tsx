@@ -3,12 +3,14 @@ import { DataGrid, GridColDef, GridPaginationModel } from "@mui/x-data-grid";
 import { useEffect, useState } from "react";
 import { useTheme } from "@mui/material/styles";
 import { useTranslation } from "react-i18next";
+import { collapseGridRow } from "@yasserzakywafaa/client-core/web/motion";
 
 import { User, UserRole, UserStatus } from "src/shared/types/user";
 import { PagingInfo } from "src/shared/types/types";
 import END_POINTS from "src/application/shared/endpoints";
 import ProfileAvatar from "src/components/shared/ProfileAvatar";
 import axios, { withAuth } from "src/application/shared/axiosConfig";
+import { getAxiosError } from "src/shared/utils/getAxiosError";
 import { dataGridStyle } from "src/application/shared/themes";
 import { when } from "../shared/format";
 import { useApplicationContext } from "src/application/store/Provider";
@@ -32,16 +34,26 @@ const DashboardTeamPage = () => {
 
   useEffect(() => { load().catch(() => undefined); }, [search, paging.pageNumber, paging.pageSize]);
 
-  const change = async (id: string, request: Promise<unknown>) => {
-    await request;
-    await load();
+  const change = async (request: Promise<unknown>, reload: () => Promise<void> = load) => {
+    try {
+      await request;
+      await reload();
+    } catch (error) {
+      getAxiosError(error);
+    }
+  };
+
+  /** Once the server has deleted the account, its row closes. */
+  const handleDelete = (id: string) => {
+    if (!window.confirm(t("team.confirmDelete"))) return;
+    change(axios.delete(END_POINTS.ADMIN.USER_DELETE(id), withAuth), () => collapseGridRow(id, load));
   };
 
   const columns: GridColDef<User>[] = [
     { field: "name", headerName: t("team.person"), flex: 1, minWidth: 200, renderCell: ({ row }) => <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}><ProfileAvatar user={row} /><span>{row.name?.givenName} {row.name?.familyName}</span></Stack> },
     { field: "email", headerName: t("team.email"), flex: 1, minWidth: 180, valueGetter: (_value, row) => row.email || row.phoneNumber || "—" },
     { field: "role", headerName: t("team.role"), width: 160, renderCell: ({ row }) => (
-      <TextField select size="small" value={row.role} disabled={row._id === app.auth.user?._id} onChange={(event) => change(row._id!, axios.put(END_POINTS.ADMIN.USER_ROLE(row._id!), { role: event.target.value }, withAuth))}>
+      <TextField select size="small" value={row.role} disabled={row._id === app.auth.user?._id} onChange={(event) => change(axios.put(END_POINTS.ADMIN.USER_ROLE(row._id!), { role: event.target.value }, withAuth))}>
         <MenuItem value={UserRole.admin}>{t("team.admin")}</MenuItem>
         <MenuItem value={UserRole.user}>{t("team.member")}</MenuItem>
       </TextField>
@@ -53,11 +65,11 @@ const DashboardTeamPage = () => {
       return (
         <Stack direction="row" spacing={1}>
           {row.status === UserStatus.blocked ? (
-            <Button size="small" disabled={self} onClick={() => change(row._id!, axios.post(END_POINTS.ADMIN.USER_UNBLOCK(row._id!), {}, withAuth))}>{t("team.unblock")}</Button>
+            <Button size="small" disabled={self} onClick={() => change(axios.post(END_POINTS.ADMIN.USER_UNBLOCK(row._id!), {}, withAuth))}>{t("team.unblock")}</Button>
           ) : (
-            <Button size="small" disabled={self} onClick={() => change(row._id!, axios.post(END_POINTS.ADMIN.USER_BLOCK(row._id!), {}, withAuth))}>{t("team.block")}</Button>
+            <Button size="small" disabled={self} onClick={() => change(axios.post(END_POINTS.ADMIN.USER_BLOCK(row._id!), {}, withAuth))}>{t("team.block")}</Button>
           )}
-          <Button size="small" color="error" disabled={self} onClick={() => { if (window.confirm(t("team.confirmDelete"))) change(row._id!, axios.delete(END_POINTS.ADMIN.USER_DELETE(row._id!), withAuth)); }}>{t("team.delete")}</Button>
+          <Button size="small" color="error" disabled={self} onClick={() => handleDelete(row._id!)}>{t("team.delete")}</Button>
         </Stack>
       );
     } },

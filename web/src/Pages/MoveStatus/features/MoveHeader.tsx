@@ -1,3 +1,4 @@
+import { AnimatedNumber, DecodeText } from "@yasserzakywafaa/client-core/web/motion";
 import { Box, Typography } from "@mui/material";
 
 import { PublicMove } from "src/shared/types/move";
@@ -178,8 +179,8 @@ const MoveHeader = ({ move, aside }: { move: PublicMove; aside?: ReactNode }) =>
 
           <Box sx={{ mt: 3 }}>
             <Box sx={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 2, mb: 1 }}>
-              <Typography sx={{ fontSize: { xs: 32, md: 40 }, lineHeight: 1, fontWeight: 700, letterSpacing: "-1.5px", color: "text.primary" }}>
-                {move.percent}
+              <Typography sx={{ whiteSpace: "nowrap", fontSize: { xs: 32, md: 40 }, lineHeight: 1, fontWeight: 700, letterSpacing: "-1.5px", color: "text.primary" }}>
+                <AnimatedNumber value={move.percent} />
                 <Box component="span" sx={{ fontSize: "0.5em", color: "text.secondary", ml: 0.5 }}>
                   %
                 </Box>
@@ -207,7 +208,7 @@ const MoveHeader = ({ move, aside }: { move: PublicMove; aside?: ReactNode }) =>
                   }}
                 />
               )}
-              {activity}
+              <DecodeText text={activity} />
             </Typography>
           </Box>
         </Box>

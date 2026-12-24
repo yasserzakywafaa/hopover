@@ -1,7 +1,7 @@
 import { Box, Button, Stack, Typography } from "@mui/material";
 
 export interface PanelCardProps {
-  title: string;
+  title: React.ReactNode;
   helper?: string;
   icon?: React.ReactNode;
   /** Rendered in the header, typically a "view all" link. */
