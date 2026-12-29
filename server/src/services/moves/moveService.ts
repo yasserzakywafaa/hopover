@@ -28,6 +28,7 @@ export const emptySteps = (): Record<MoveStepName, MoveStep> =>
 
 /** Previews that are never paid for are deleted after 14 days (brief §5, dev store pool). */
 const PREVIEW_TTL_DAYS = 14;
+export const previewExpiresAt = (createdAt: Date) => new Date(createdAt.getTime() + PREVIEW_TTL_DAYS * 864e5);
 
 export interface CreateMoveInput {
   email: string;
@@ -57,7 +58,7 @@ export const createMove = async (
     requestIp: input.requestIp,
     createdAt: now,
     updatedAt: now,
-    personalDataExpiresAt: new Date(now.getTime() + PREVIEW_TTL_DAYS * 864e5),
+    personalDataExpiresAt: previewExpiresAt(now),
   };
   const { insertedId } = await moves().insertOne(move);
   return { move: { ...move, _id: insertedId }, token };

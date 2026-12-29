@@ -1,8 +1,9 @@
 import { DBCollectionsEnum, getCollection } from "../../models/mongoDb";
 import { Move, PAID_TIERS } from "../../models/types";
-import { getMoveById, offerFor, updateMove } from "../moves/moveService";
+import { getMoveById, keepMoveData, moveToken, offerFor, previewExpiresAt, updateMove } from "../moves/moveService";
 
 import { ObjectId } from "mongodb";
+import { sendFreeMoveClaimedEmail } from "../moves/moveEmails";
 
 /**
  * Launch offer (FREE_LAUNCH.md): the first N full moves of stores on the Starter
@@ -153,6 +154,9 @@ export const claimFreeMove = async (move: Move & { _id: ObjectId }, testimonialO
   await updateMove(move._id, {
     payment: { status: "paid", tier: FREE_MOVE_TIER, amountTotal: 0, currency: "usd", via: "free_launch", paidAt: now },
   });
+  await keepMoveData(move._id);
+  const token = moveToken(latest);
+  if (token) await sendFreeMoveClaimedEmail(latest, token).catch(() => undefined);
   console.log(`🎁 Free launch move claimed for ${claim.sourceHost} (${taken.claimed + 1}/${limit})`);
   return claim;
 };
@@ -173,7 +177,8 @@ export const activeClaimFor = (moveId: ObjectId) => claims().findOne({ moveId, s
 
 /**
  * Hourly: a held spot whose full move started is kept for good; one that passed
- * its 7 days without starting goes back, and the move is unpaid again.
+ * its 7 days without starting goes back, and the move is an unpaid preview again
+ * (with a preview's expiry, so it is not kept forever).
  */
 export const sweepFreeClaims = async (now = new Date()): Promise<{ started: number; released: number }> => {
   let started = 0;
@@ -187,7 +192,7 @@ export const sweepFreeClaims = async (now = new Date()): Promise<{ started: numb
     }
     if (move && claim.holdUntil > now) continue;
     if (move?.payment?.via === "free_launch" && move.payment.status === "paid") {
-      await getCollection<Move>(DBCollectionsEnum.moves).updateOne({ _id: move._id }, { $unset: { payment: "" }, $set: { updatedAt: now } });
+      await getCollection<Move>(DBCollectionsEnum.moves).updateOne({ _id: move._id }, { $unset: { payment: "" }, $set: { updatedAt: now, personalDataExpiresAt: previewExpiresAt(move.createdAt) } });
     }
     await releaseClaim(claim, move ? "not started within 7 days" : "move removed");
     released++;

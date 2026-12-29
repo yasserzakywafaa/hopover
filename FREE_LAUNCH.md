@@ -6,9 +6,9 @@ While spots remain, bigger stores (Growth, Scale) get **$49 off** (the Starter p
 ## Rules
 - **The count is in Mongo, not GA4.** `promotions` holds one counter (`_id: "launch"`); a claim bumps it with a conditional `$inc` (`claimed < limit`), so the limit can never be passed, even by simultaneous claims.
 - **One free move per store and per email.** `freeClaims` has unique partial indexes on `sourceHost` (no `www.`) and `email` for active claims (`held`, `started`).
-- **A spot is held 7 days.** An hourly Agenda job (`free-launch-sweep`) keeps claims whose full move started (`started`, for good) and releases the rest after 7 days: the move is unpaid again and the spot goes back.
+- **A spot is held 7 days.** An hourly Agenda job (`free-launch-sweep`) keeps claims whose full move started (`started`, for good) and releases the rest after 7 days: the move is unpaid again (and expires 14 days after it was created, like any preview) and the spot goes back.
 - **The claimer agrees to a short testimonial** (`testimonialOk: true` is required).
-- A free move is `payment: { status: "paid", via: "free_launch", amountTotal: 0, tier: "starter" }`; the rest of the full move is unchanged (connect Shopify, start).
+- A free move is `payment: { status: "paid", via: "free_launch", amountTotal: 0, tier: "starter" }`; the rest of the full move is unchanged (connect Shopify, start). Like a paid move it is kept (no 14-day expiry), and the claimer gets a confirmation email.
 
 ## API
 - `GET /api/v1/promo/launch` → `{ active, limit, claimed, remaining, freeMaxProducts, discountUsd }` (cached 60 s, public).

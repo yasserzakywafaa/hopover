@@ -25,6 +25,7 @@ const fakeMove = (i: number, products = 30): Move & { _id: ObjectId } =>
     metrics: { minutesPerStep: {}, humanMinutes: 0, modelCostUsd: 0 },
     createdAt: new Date(),
     updatedAt: new Date(),
+    personalDataExpiresAt: new Date(Date.now() + 14 * 864e5),
   }) as never;
 
 const code = async (p: Promise<unknown>) => {
@@ -55,6 +56,7 @@ const main = async () => {
   const paid = await getMoveById(winner._id);
   assert.equal(paid?.payment?.via, "free_launch");
   assert.equal(paid?.payment?.amountTotal, 0);
+  assert.equal(paid?.personalDataExpiresAt, undefined);
   console.log("✓ race: 3 of 10 won, 7 sold out");
 
   // Expired hold without a start: spot back, move unpaid.
@@ -63,7 +65,10 @@ const main = async () => {
   const starter = batch[results.lastIndexOf("ok")];
   await moves.updateOne({ _id: starter._id }, { $set: { fullStartedAt: new Date() } });
   assert.deepEqual(await sweepFreeClaims(), { started: 1, released: 1 });
-  assert.equal((await getMoveById(winner._id))?.payment, undefined);
+  const released = await getMoveById(winner._id);
+  assert.equal(released?.payment, undefined);
+  assert.equal(released?.personalDataExpiresAt?.getTime(), winner.createdAt.getTime() + 14 * 864e5);
+  assert.equal((await getMoveById(starter._id))?.personalDataExpiresAt, undefined);
   assert.equal((await getOfferStatus()).remaining, 1);
   console.log("✓ sweep: started kept, expired released");
 

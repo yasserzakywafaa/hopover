@@ -7,9 +7,9 @@ The free preview runs on our dev store pool. After payment, the **full move** ru
 `productSource`, `fullMissing`).
 
 ## Merchant flow (all on `/m/:token`)
-1. **Preview ready** → offer card: plan picked by products found (`offer`). Switch $49 ≤ 100
-   products, Standard $649 ≤ 1,000, over 1,000 = quote (contact form). Hidden when
-   `paymentsEnabled` is false (shows "Payments open soon").
+1. **Preview ready** → offer card: plan picked by products found (`offer`). Starter $49 up to
+   1,000 products, Growth $99 up to 5,000, Scale $499 up to 20,000, above that = quote
+   (contact form). Hidden when `paymentsEnabled` is false (shows "Payments open soon").
 2. **Pay** → `POST /api/v1/moves/:token/checkout` → `{ url }` (Stripe Checkout). Back on
    `/m/:token?paid=1`; the webhook sets `payment.status = "paid"`.
 3. **Connect your Shopify store** → `GET /api/v1/shopify/install?token=…&shop=<name>.myshopify.com`
@@ -45,7 +45,7 @@ The free preview runs on our dev store pool. After payment, the **full move** ru
 | POST | /api/v1/admin/moves/:id/connect-dev-store | `Authorization: Bearer <ADMIN_API_KEY>` (tests: a pool dev store stands in for the merchant store) |
 
 Errors are `{ error: "<code>" }`: `payments_not_configured` (503), `not_ready` (409, preview not done),
-`quote_needed` (409, > 1,000 products), `not_paid` (409), `store_not_connected` (409),
+`quote_needed` (409, > 20,000 products), `not_paid` (409), `store_not_connected` (409),
 `invalid_shop` (400), `already_running` (409).
 
 ## What you need to set up (owner)

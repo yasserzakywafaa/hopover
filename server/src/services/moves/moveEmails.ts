@@ -46,6 +46,18 @@ export const sendPaymentReceivedEmail = async (move: Move, token: string) => {
   });
 };
 
+/** The launch offer's version of payment received: no amount, nothing was charged. */
+export const sendFreeMoveClaimedEmail = async (move: Move, token: string) => {
+  const link = statusUrl(token);
+  const data = { appUrl: CONFIG.APP_URL, storeHost: host(move.sourceUrl), statusUrl: link };
+  return sendMail({
+    to: move.email,
+    subject: `Your free move is confirmed: next, connect your Shopify store`,
+    html: renderEmailTemplate("freeMoveClaimed", data),
+    text: `Your move for ${data.storeHost} is free under our launch offer. There is nothing to pay.\n\nWe hold your free spot for 7 days. Connect your Shopify store and press Start on your private page before then:\n\n${link}\n\nThe Hopover team (by Swissli)`,
+  });
+};
+
 export const sendFullMoveStartedEmail = async (move: Move, token: string) => {
   const link = statusUrl(token);
   const shop = move.target?.shop ?? "your Shopify store";

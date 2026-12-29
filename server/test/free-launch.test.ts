@@ -1,8 +1,16 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { TestContext, test } from "node:test";
+
+import { ObjectId } from "mongodb";
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
-const { freeMoveBlocker, freeMovesLimit, sourceHostOf, toOfferStatus, FREE_MAX_PRODUCTS, LAUNCH_DISCOUNT_USD } = require("../src/services/promo/freeLaunch");
+const { claimFreeMove, freeMoveBlocker, freeMovesLimit, sourceHostOf, sweepFreeClaims, toOfferStatus, CLAIM_HOLD_MS, FREE_MAX_PRODUCTS, LAUNCH_DISCOUNT_USD } = require("../src/services/promo/freeLaunch");
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const { encryptSecret } = require("../src/services/security/secretBox");
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const mongoDb = require("../src/models/mongoDb");
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const mailer = require("../src/services/email/mailer");
 
 const move = (products: number, extra: Record<string, unknown> = {}) =>
   ({ status: "preview_ready", summary: { found: { products } }, ...extra }) as never;
@@ -49,4 +57,79 @@ test("one free move per store, www or not", () => {
   assert.equal(sourceHostOf("https://www.JarsOfDust.com"), "jarsofdust.com");
   assert.equal(sourceHostOf("https://jarsofdust.com/shop"), "jarsofdust.com");
   assert.equal(sourceHostOf("https://shop.jarsofdust.com"), "shop.jarsofdust.com");
+});
+
+/** The claim against a small in-memory database, with the outgoing email captured. */
+const claimSetup = (t: TestContext) => {
+  const moveId = new ObjectId();
+  const createdAt = new Date("2026-12-01T10:00:00Z");
+  const doc: Record<string, unknown> = {
+    _id: moveId,
+    tokenEnc: encryptSecret("private-token"),
+    email: "merchant@example.com",
+    sourceUrl: "https://www.jarsofdust.com",
+    status: "preview_ready",
+    summary: { found: { products: 33 } },
+    createdAt,
+    personalDataExpiresAt: new Date(createdAt.getTime() + 14 * 864e5),
+  };
+  const update = (target: Record<string, unknown>, change: { $set?: object; $unset?: object }) => {
+    Object.assign(target, change.$set);
+    Object.keys(change.$unset ?? {}).forEach((key) => delete target[key]);
+    return { modifiedCount: 1 };
+  };
+  const claims: Record<string, unknown>[] = [];
+  const collections: Record<string, unknown> = {
+    moves: { findOne: async () => ({ ...doc }), updateOne: async (_: unknown, change: object) => update(doc, change) },
+    promotions: { findOneAndUpdate: async () => ({ claimed: 0 }), updateOne: async () => ({ modifiedCount: 1 }) },
+    freeClaims: {
+      insertOne: async (claim: Record<string, unknown>) => ({ insertedId: claims.push({ ...claim, _id: new ObjectId() }) }),
+      updateOne: async (_: unknown, change: object) => update(claims[0], change),
+      find: () => claims.filter((claim) => claim.status === "held"),
+    },
+  };
+  const mails: { to: string; subject: string; html: string; text: string }[] = [];
+  t.mock.method(mongoDb, "getCollection", (name: string) => collections[name]);
+  t.mock.method(mailer, "sendMail", async (mail: (typeof mails)[number]) => Boolean(mails.push(mail)));
+
+  const before = process.env.FREE_MOVES_LIMIT;
+  process.env.FREE_MOVES_LIMIT = "100";
+  t.after(() => {
+    if (before === undefined) delete process.env.FREE_MOVES_LIMIT;
+    else process.env.FREE_MOVES_LIMIT = before;
+  });
+  return { doc, mails, createdAt };
+};
+
+test("a free claim is kept like a paid move and confirmed by email", async (t) => {
+  const { doc, mails } = claimSetup(t);
+  await claimFreeMove({ ...doc }, true);
+
+  assert.equal((doc.payment as { status: string }).status, "paid");
+  assert.equal("personalDataExpiresAt" in doc, false);
+  assert.equal(mails.length, 1);
+  assert.equal(mails[0].to, "merchant@example.com");
+  for (const body of [mails[0].html, mails[0].text]) {
+    assert.match(body, /free under our launch offer/);
+    assert.match(body, /\/m\/private-token/);
+    assert.doesNotMatch(body, /USD|\$\d/);
+  }
+});
+
+test("a failing email does not undo a free claim", async (t) => {
+  const { doc } = claimSetup(t);
+  t.mock.method(mailer, "sendMail", async () => {
+    throw new Error("smtp down");
+  });
+  await claimFreeMove({ ...doc }, true);
+  assert.equal((doc.payment as { status: string }).status, "paid");
+  assert.equal("personalDataExpiresAt" in doc, false);
+});
+
+test("a free spot that is never used goes back, and the preview expires again", async (t) => {
+  const { doc, createdAt } = claimSetup(t);
+  await claimFreeMove({ ...doc }, true);
+  assert.deepEqual(await sweepFreeClaims(new Date(Date.now() + CLAIM_HOLD_MS + 1000)), { started: 0, released: 1 });
+  assert.equal(doc.payment, undefined);
+  assert.deepEqual(doc.personalDataExpiresAt, new Date(createdAt.getTime() + 14 * 864e5));
 });
