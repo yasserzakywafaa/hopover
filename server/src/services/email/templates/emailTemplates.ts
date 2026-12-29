@@ -114,6 +114,22 @@ export const paymentReceived = emailLayout({
   `,
 });
 
+export const freeMoveClaimed = emailLayout({
+  title: "Your free move for {{storeHost}} is confirmed — Hopover",
+  preheader: "Nothing to pay. Next: connect your Shopify store.",
+  kicker: "Free move confirmed",
+  rows: `
+    ${intro("Your move", "Your free move<br />is confirmed.", "Your move for {{storeHost}} is free under our launch offer. There is nothing to pay. We hold your free spot for 7 days, so start your move before then.")}
+    ${steps("What to do now", [
+      "Open your private page.",
+      "Connect your Shopify store (or start a free Shopify trial).",
+      "Optional: add your Squarespace API key or product CSV so hidden products come too.",
+      "Press Start. We email you when your store is moved.",
+    ])}
+    ${row(`${button("{{statusUrl}}", "Connect your Shopify store")}${signoff}`)}
+  `,
+});
+
 export const fullMoveStarted = emailLayout({
   title: "We're moving {{storeHost}} into {{shop}} — Hopover",
   preheader: "Your full move has started.",
@@ -162,6 +178,7 @@ export const EMAIL_TEMPLATES = {
   moveStarted,
   previewReady,
   paymentReceived,
+  freeMoveClaimed,
   fullMoveStarted,
   storeMoved,
   moveFailedAdmin,
