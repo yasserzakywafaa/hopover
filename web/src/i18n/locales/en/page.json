@@ -344,6 +344,7 @@
       "queued": "Waiting to start…",
       "ready": "Done. Your preview is ready.",
       "waiting": "Paused: a person on our team takes it from here.",
+      "reconnect": "Paused: reconnect your Shopify store to continue.",
       "failed": "Paused: a person on our team takes it from here.",
       "home": "Opening your home page",
       "sitemap": "Listing every page in your sitemap",
@@ -442,10 +443,17 @@
         "code_injection": "Embedded code (widgets, scripts) is not moved and needs to be added again in Shopify."
       }
     },
+    "reconnect": {
+      "label": "We need you for a moment",
+      "title": "Reconnect your Shopify store",
+      "body": "Shopify no longer gives us access to {{shop}}, so your move is paused. Connect the store again and it continues where it stopped.",
+      "cta": "Reconnect store"
+    },
     "waiting": {
       "label": "Nothing for you to do",
       "title": "A person on our team takes it from here",
-      "body": "The automatic part is done. The next step needs one of us, and we'll email you as soon as your preview is ready. You can close this page."
+      "body": "The automatic part is done. The next step needs one of us, and we'll email you as soon as your preview is ready. You can close this page.",
+      "bodyFull": "Your move is paused and one of us is looking at it. We'll email you as soon as your store is ready. You can close this page."
     },
     "trust": {
       "readOnly": {

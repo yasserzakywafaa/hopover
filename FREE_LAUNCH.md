@@ -9,6 +9,7 @@ While spots remain, bigger stores (Growth, Scale) get **$49 off** (the Starter p
 - **A spot is held 7 days.** An hourly Agenda job (`free-launch-sweep`) keeps claims whose full move started (`started`, for good) and releases the rest after 7 days: the move is unpaid again (and expires 14 days after it was created, like any preview) and the spot goes back.
 - **The claimer agrees to a short testimonial** (`testimonialOk: true` is required).
 - A free move is `payment: { status: "paid", via: "free_launch", amountTotal: 0, tier: "starter" }`; the rest of the full move is unchanged (connect Shopify, start). Like a paid move it is kept (no 14-day expiry), and the claimer gets a confirmation email.
+- **Shopify's `shop/redact` deletes the claim** (it holds the email and the site). A spot whose move never started goes back to the offer; a started one stays counted. That store and email could then claim again.
 
 ## API
 - `GET /api/v1/promo/launch` → `{ active, limit, claimed, remaining, freeMaxProducts, discountUsd }` (cached 60 s, public).

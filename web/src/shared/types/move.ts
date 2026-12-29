@@ -139,6 +139,8 @@ export interface PublicMove {
   productSource?: PublicProductSource;
   /** What is still needed before the full move can start (empty = ready). */
   fullMissing?: FullMissing[];
+  /** The full move stopped because we lost access to the store: the merchant connects it again. */
+  reconnectStore?: boolean;
   createdAt: string;
   updatedAt: string;
 }

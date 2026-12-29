@@ -20,6 +20,12 @@ redirect_urls = ["https://api.hopover.net/api/v1/shopify/callback"]
 [webhooks]
 api_version = "2026-10"
 
+# Privacy webhooks every App Store app must answer (services/shopify/privacy.ts).
+# The full URL: a relative one would go to application_url, the website.
+[[webhooks.subscriptions]]
+compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+uri = "https://api.hopover.net/api/v1/shopify/webhooks"
+
 # Required because of write_themes. What a store loads from outside Shopify after a move:
 # - Theme files: nothing. Images go to Shopify Files, hopover.css has no URLs, no scripts are added.
 # - Pages, blog posts and product texts: their images still point at Squarespace's image server.

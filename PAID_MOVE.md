@@ -37,6 +37,7 @@ The free preview runs on our dev store pool. After payment, the **full move** ru
 | POST | /api/v1/payments/webhook | Stripe signature (raw body) |
 | GET | /api/v1/shopify/install | token in query, signed `state` |
 | GET | /api/v1/shopify/callback | Shopify HMAC + signed `state` |
+| POST | /api/v1/shopify/webhooks | Shopify HMAC over the raw body (see "Shopify privacy webhooks") |
 | POST | /api/v1/moves/:token/source | token |
 | POST | /api/v1/moves/:token/source/csv | token (multipart, ≤ 20 MB) |
 | POST | /api/v1/moves/:token/theme-access | token |
@@ -65,13 +66,42 @@ Errors are `{ error: "<code>" }`: `payments_not_configured` (503), `not_ready` (
 ## Shopify tokens
 - **Merchant stores:** the install returns an access token for 1 hour and a refresh token for 90 days.
   `services/shopify/merchantTokens.ts` keeps one encrypted pair per store in `shopifyTokens`, renews it a minute
-  before it expires (or once when Shopify answers 401), and saves the new pair before using it. If Shopify no longer
-  takes the refresh token, the move stops with "the merchant should connect the store again".
+  before it expires (or once when Shopify answers 401 or 403), and saves the new pair before using it. If Shopify no longer
+  takes the refresh token, the running step (Mover or Checker) is `blocked` with `code: "store_disconnected"`: the dashboard
+  shows "Store needs reconnecting", the team gets an email, and the merchant's page shows a "Reconnect store" button.
+  Connecting the same store again continues the move at that step.
 - **Old non-expiring tokens** (`moves.target.accessTokenEnc`) are swapped at every start; the log says
   `🔑 Shopify tokens: … old non-expiring tokens replaced`. Turn on "Admin API token expiry" after that line shows none failed.
 - **Preview stores:** client credentials, 24 hours, no refresh token. Nothing changed there.
 - **IP allowlist:** once enforced, every Admin API call must come from a listed address, previews too.
   Running the server on your own computer against the same app needs your address in the list as well.
+
+## Shopify privacy webhooks
+`POST https://api.hopover.net/api/v1/shopify/webhooks` takes all three topics (`services/shopify/privacy.ts`,
+subscribed in `server/shopify.app.toml`). Bad signature: 401. Wrong topic or body: 400. Our fault: 500, Shopify sends it again.
+
+- `customers/data_request`, `customers/redact`: logged, nothing to do. We have no customer or order scope and store
+  nothing from Shopify about shoppers. (Copied product reviews and blog posts can name their authors. They come from the
+  merchant's public Squarespace site, carry no Shopify customer ID, and go with `shop/redact`.)
+- `shop/redact` (48 h after uninstall): an Agenda job (`shopify-redact`, retried for about 25 days) deletes the store's
+  tokens, every file under `moves/<id>/`, free launch claims and unpaid moves, and wipes a preview store that still shows
+  the merchant's content. Nothing is deleted if the merchant connected the store again after uninstalling.
+
+**What we keep** of a paid, refunded or free-claimed move (`ArchivedMove`; the privacy policy must list the same):
+
+| Field | What |
+|---|---|
+| `target.shop` | Shop domain |
+| `tier`, `payment.tier` | Plan |
+| `payment.amountTotal`, `payment.currency` | Amount and currency |
+| `payment.status`, `payment.via` | Paid or refunded; Stripe, free launch or marked by staff |
+| `payment.sessionId`, `payment.paymentIntentId` | Stripe IDs |
+| `payment.paidAt`, `createdAt`, `fullStartedAt`, `fullFinishedAt`, `updatedAt` | Dates |
+| `status` | Move status |
+| `archivedAt`, `archiveReason: "shop_redact"` | When and why it was archived |
+| `_id`, `tokenHash` | Our move ID (also in Stripe's metadata) and a random value; the private link stops working |
+
+No email, website address, IP address or content. The dashboard hides archived moves; Moves > Show > Archived lists them.
 
 ## Return codes on `/m/:token?shop_error=<code>`
 `not_configured`, `not_paid`, `invalid_shop`, `invalid_request` (HMAC or state check failed), `denied` (install cancelled).

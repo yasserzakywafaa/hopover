@@ -10,6 +10,7 @@ import {
   LiveItem,
   PublicMove,
   StepProgress,
+  StepStopCode,
 } from "../../models/types";
 import { decryptSecret, encryptSecret } from "../security/secretBox";
 import { isStripeConfigured } from "../payments/stripeClient";
@@ -144,6 +145,7 @@ export const setStepStatus = async (
   step: MoveStepName,
   status: MoveStepStatus,
   error?: string,
+  code?: StepStopCode,
 ): Promise<void> => {
   const now = new Date();
   const set: Record<string, unknown> = { [`steps.${step}.status`]: status, updatedAt: now };
@@ -152,6 +154,7 @@ export const setStepStatus = async (
   if (status === "running") {
     set[`steps.${step}.startedAt`] = now;
     set[`steps.${step}.error`] = null;
+    set[`steps.${step}.code`] = null;
     inc[`steps.${step}.attempts`] = 1;
   } else if (status === "done" || status === "failed" || status === "skipped" || status === "blocked") {
     set[`steps.${step}.endedAt`] = now;
@@ -163,6 +166,7 @@ export const setStepStatus = async (
     }
   }
   if (error) set[`steps.${step}.error`] = error.slice(0, 2000);
+  if (code) set[`steps.${step}.code`] = code;
 
   await moves().updateOne(
     { _id: moveId },
@@ -207,6 +211,12 @@ export const offerFor = (move: Move): PublicMove["offer"] => {
   const { priceUsd, originalUsd, maxProducts } = PAID_TIERS[tier];
   return { tier, priceUsd, originalUsd, maxProducts, products };
 };
+
+/** The step that waits for the merchant to connect their store again, if any. */
+export const disconnectedStep = (move: Move): MoveStepName | undefined =>
+  move.status === "needs_person"
+    ? MOVE_STEPS.find((name) => move.steps[name].status === "blocked" && move.steps[name].code === "store_disconnected")
+    : undefined;
 
 /** What still blocks the full move. */
 export const fullMissing = (move: Move): ("payment" | "store")[] => [
@@ -264,6 +274,7 @@ export const toPublicMove = (move: Move): PublicMove => {
       hiddenProducts: move.productSource.hiddenProducts,
     },
     fullMissing: phase === "preview" && move.status === "preview_ready" ? fullMissing(move) : undefined,
+    reconnectStore: Boolean(disconnectedStep(move)) || undefined,
     squarespaceVersion: move.squarespaceVersion,
     steps,
     percent: move.status === "preview_ready" || move.status === "moved" ? 100 : Math.round((weighted / totalWeight) * 100),

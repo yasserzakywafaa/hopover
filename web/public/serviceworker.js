@@ -1,5 +1,5 @@
 const _this = this;
-const version = "20261104-163015"; // Increment this on every deploy
+const version = "20261229-193015"; // Increment this on every deploy
 const host = _this.location.origin;
 const CACHE_NAME = `hopover-v${version}`;
 // "/" and /index.html redirect to a locale (vercel.json), so precache the English home.

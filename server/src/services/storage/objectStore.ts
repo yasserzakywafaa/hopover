@@ -1,5 +1,5 @@
 import { getS3Storage, isS3Configured as hasS3Config, readS3EnvConfig } from "@yasserzakywafaa/server-core";
-import { mkdir, readFile, writeFile } from "fs/promises";
+import { mkdir, readFile, rm, writeFile } from "fs/promises";
 
 import CONFIG from "../../config";
 import path from "path";
@@ -26,6 +26,20 @@ export const putObject = async (key: string, body: Buffer | string, contentType:
 export const getObject = async (key: string): Promise<Buffer> => {
   if (isS3Configured()) return (await getS3Storage().getObjectBuffer(key)).body;
   return readFile(path.join(LOCAL_DIR, key));
+};
+
+/** Deletes everything in a folder, e.g. "moves/<id>/". Returns how many objects S3 held. */
+export const deleteFolder = async (folder: string): Promise<number> => {
+  // "moves/1" would also match "moves/12/…", and "" the whole environment.
+  if (!/^[^/]+(\/[^/]+)*\/$/.test(folder)) throw new Error(`Not a folder: "${folder}"`);
+  if (!isS3Configured()) {
+    await rm(path.join(LOCAL_DIR, folder), { recursive: true, force: true });
+    return 0;
+  }
+  const storage = getS3Storage();
+  const keys = await storage.listKeys(folder);
+  for (let i = 0; i < keys.length; i += 20) await Promise.all(keys.slice(i, i + 20).map((key) => storage.deleteObject(key)));
+  return keys.length;
 };
 
 export const putJson = (key: string, value: unknown) =>

@@ -9,12 +9,12 @@ import {
 } from "../../models/types";
 import { DBCollectionsEnum, getCollection, getPaginatedDocuments } from "../../models/mongoDb";
 import CONFIG from "../../config";
-import { enqueueMoveStep } from "../pipeline/orchestrator";
-import { getMoveById, moveToken, rebuildPreview, setStepStatus, uncountAttempt } from "../moves/moveService";
+import { enqueueMoveStep, resumeStep } from "../pipeline/orchestrator";
+import { getMoveById, moveToken, rebuildPreview } from "../moves/moveService";
 import { getObject } from "../storage/objectStore";
 
 export const MOVE_STATUSES: MoveStatus[] = ["running", "preview_ready", "needs_person", "failed", "moving", "moved"];
-export const MOVE_TIERS: MoveTier[] = ["preview", "switch", "standard"];
+export const MOVE_TIERS: MoveTier[] = ["preview", "starter", "growth", "scale", "switch", "standard"];
 
 export const escapeRegex = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -26,10 +26,12 @@ export interface MovesListFilters {
   from?: string;
   to?: string;
   search?: string;
+  /** "true" lists the archived billing records instead of the moves. */
+  archived?: string;
 }
 
 export const buildMovesQuery = (filters: MovesListFilters): Filter<Move> => {
-  const query: Filter<Move> = {};
+  const query: Filter<Move> = { archivedAt: { $exists: filters.archived === "true" } };
   if (filters.status && MOVE_STATUSES.includes(filters.status as MoveStatus)) {
     query.status = filters.status as MoveStatus;
   }
@@ -46,7 +48,7 @@ export const buildMovesQuery = (filters: MovesListFilters): Filter<Move> => {
   const search = filters.search?.trim();
   if (search) {
     const pattern = new RegExp(`^${escapeRegex(search)}`, "i");
-    query.$or = [{ email: pattern }, { sourceUrl: pattern }];
+    query.$or = [{ email: pattern }, { sourceUrl: pattern }, { "target.shop": pattern }];
   }
   return query;
 };
@@ -130,11 +132,10 @@ export const retryMoveStep = async (id: string, step: string) => {
   if (!ObjectId.isValid(id) || !(MOVE_STEPS as readonly string[]).includes(step)) return { error: "invalid_step" as const };
   const move = await getMoveById(id);
   if (!move?._id) return { error: "not_found" as const };
+  if (move.archivedAt) return { error: "not_retryable" as const };
   const current = move.steps[step as MoveStepName];
   if (!current || (current.status !== "failed" && current.status !== "blocked")) return { error: "not_retryable" as const };
-  await setStepStatus(move._id, step as MoveStepName, "queued");
-  await uncountAttempt(move._id, step as MoveStepName);
-  await enqueueMoveStep(move._id, step as MoveStepName);
+  await resumeStep(move, step as MoveStepName);
   return { ok: true as const };
 };
 

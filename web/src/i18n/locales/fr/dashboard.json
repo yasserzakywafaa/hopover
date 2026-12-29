@@ -1,10 +1,16 @@
 {
   "sidebar": { "moves": "Migrations", "customers": "Clients", "stores": "Boutiques d'aperçu", "jobs": "Tâches", "team": "Équipe" },
   "breadcrumbs": { "dashboard": "Tableau de bord", "moves": "Migrations", "customers": "Clients", "stores": "Boutiques d'aperçu", "jobs": "Tâches", "team": "Équipe", "record": "Fiche" },
-  "status": { "running": "En cours", "preview_ready": "Aperçu prêt", "needs_person": "Besoin d'une personne", "failed": "Échec", "moving": "Migration", "moved": "Migré" },
+  "status": { "running": "En cours", "preview_ready": "Aperçu prêt", "needs_person": "À vérifier", "failed": "Échec", "moving": "Migration", "moved": "Migré", "store_disconnected": "Boutique à reconnecter", "archived": "Archivée" },
+  "stepStatus": { "queued": "En attente", "running": "En cours", "done": "Terminée", "failed": "Échouée", "skipped": "Ignorée", "blocked": "Arrêtée" },
+  "payment": { "pending": "Paiement commencé", "paid": "Payé", "refunded": "Remboursé" },
+  "paidVia": { "stripe": "Stripe", "free_launch": "Offre de lancement gratuite", "admin": "Marqué par l'équipe" },
   "phase": { "preview": "Aperçu", "full": "Migration complète" },
   "steps": { "reader": "Reader", "designer": "Designer", "mover": "Mover", "checker": "Checker" },
   "moves": {
+    "show": "Afficher", "activeOnly": "Migrations actives",
+    "reconnectHelp": "Shopify n'accepte plus notre accès à {{shop}}. Demandez au marchand d'ouvrir sa page de migration privée et de cliquer sur « Reconnecter la boutique ». La migration reprend ensuite toute seule.",
+    "archivedHelp": "Archivée le {{date}} : après la désinstallation de l'app, Shopify nous a demandé de supprimer les données de cette boutique. Seule la trace du paiement est conservée.",
     "created": "Créé", "email": "E-mail", "source": "Source", "phase": "Phase", "tier": "Offre", "status": "Statut", "step": "Étape", "payment": "Paiement", "modelCost": "Coût modèle",
     "search": "Chercher un e-mail ou une URL", "any": "Tous", "paidOnly": "Payés seulement", "from": "Du", "to": "Au",
     "openStatus": "Ouvrir la page de statut", "rebuild": "Reconstruire l'aperçu", "retry": "Relancer l'étape", "attempts": "Essais",

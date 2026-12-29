@@ -1,11 +1,11 @@
 import { MOVE_STEPS, Move, MovePayment, MoveProductSource, PaidTier } from "../../models/types";
-import { emptySteps, fullMissing, getMoveById, getMoveByPaymentIntent, keepMoveData, moveToken, updateMove } from "./moveService";
+import { disconnectedStep, emptySteps, fullMissing, getMoveById, getMoveByPaymentIntent, keepMoveData, moveToken, updateMove } from "./moveService";
 import { sendFullMoveStartedEmail, sendPaymentReceivedEmail } from "./moveEmails";
 
 import { ObjectId } from "mongodb";
 import Stripe from "stripe";
 import { encryptSecret } from "../security/secretBox";
-import { enqueueMoveStep } from "../pipeline/orchestrator";
+import { enqueueMoveStep, resumeStep } from "../pipeline/orchestrator";
 
 /**
  * The paid full move (PAID_MOVE.md): payment → the merchant's own Shopify
@@ -21,7 +21,7 @@ export class FullMoveError extends Error {
 
 export const markPaid = async (moveId: ObjectId, payment: Omit<MovePayment, "status" | "paidAt">) => {
   const move = await getMoveById(moveId);
-  if (!move || move.payment?.status === "paid") return false;
+  if (!move || move.archivedAt || move.payment?.status === "paid") return false;
   await updateMove(moveId, { payment: { ...payment, status: "paid", paidAt: new Date() } });
   await keepMoveData(moveId);
   const token = moveToken(move);
@@ -67,8 +67,15 @@ export const applyStripeEvent = async (event: Stripe.Event): Promise<string> => 
 };
 
 /** The store's token itself is kept per store (services/shopify/merchantTokens.ts). */
-export const connectStore = (moveId: ObjectId, shop: string, scopes: string[]) =>
-  updateMove(moveId, { target: { shop, via: "oauth", scopes, connectedAt: new Date() } });
+export const connectStore = async (moveId: ObjectId, shop: string, scopes: string[]) => {
+  const move = await getMoveById(moveId);
+  // Connected again: the theme and its password are still the store's.
+  const same = move?.target?.via === "oauth" && move.target.shop === shop ? move.target : undefined;
+  await updateMove(moveId, { target: { ...same, shop, via: "oauth", scopes, connectedAt: new Date() } });
+  // The move stopped because we had lost this store: go on where it stopped.
+  const step = move && same && disconnectedStep(move);
+  if (step) await resumeStep(move, step);
+};
 
 /** Tests and concierge: use a pool dev store (client credentials) as the merchant's store. */
 export const connectDevStore = (moveId: ObjectId, shop: string) =>

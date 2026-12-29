@@ -1,29 +1,37 @@
-import { ArrowOutward, Check, ContentCopy, InfoOutlined, LockOutlined, PaymentsOutlined, ScheduleOutlined, VisibilityOffOutlined } from "@mui/icons-material";
+import { ArrowForward, ArrowOutward, Check, ContentCopy, InfoOutlined, LockOutlined, PaymentsOutlined, ScheduleOutlined, VisibilityOffOutlined } from "@mui/icons-material";
 import { ActionButton } from "@yasserzakywafaa/client-core/web/motion";
 import { Box, Button, Typography } from "@mui/material";
 import { MoveSummary, PublicMove } from "src/shared/types/move";
 
+import END_POINTS from "src/application/shared/endpoints";
 import { moveRef, trackEvent } from "src/shared/utils/ga4";
 import { useMoveStatusContext } from "../store/Provider";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 /** Calm panel when a step waits for a person: not an error the merchant caused. */
-export const NeedsPersonPanel = () => {
+export const NeedsPersonPanel = ({ move, token }: { move: PublicMove; token: string }) => {
   const { t } = useTranslation("page");
+  const shop = move.reconnectStore ? move.target?.shop : undefined;
+  const text = shop ? "move.reconnect" : "move.waiting";
   return (
     <Box component="section" sx={{ p: "var(--pad)", borderBottom: "1px solid var(--line)", bgcolor: "var(--surface-panel)", display: "flex", gap: 2.5 }}>
       <Box sx={{ width: 4, alignSelf: "stretch", bgcolor: "var(--red)", flexShrink: 0 }} />
       <Box>
         <Typography variant="label" component="p" sx={{ mb: 1 }}>
-          {t("move.waiting.label")}
+          {t(`${text}.label`)}
         </Typography>
         <Typography variant="h4" component="h2">
-          {t("move.waiting.title")}
+          {t(`${text}.title`)}
         </Typography>
         <Typography variant="body2" sx={{ mt: 1, maxWidth: 620 }}>
-          {t("move.waiting.body")}
+          {shop ? t("move.reconnect.body", { shop }) : t(move.phase === "full" ? "move.waiting.bodyFull" : "move.waiting.body")}
         </Typography>
+        {shop && (
+          <Button href={END_POINTS.SHOPIFY.INSTALL(token, shop)} endIcon={<ArrowForward />} sx={{ mt: 2.5 }}>
+            {t("move.reconnect.cta")}
+          </Button>
+        )}
       </Box>
     </Box>
   );

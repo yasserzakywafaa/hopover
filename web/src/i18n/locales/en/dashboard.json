@@ -1,10 +1,16 @@
 {
   "sidebar": { "moves": "Moves", "customers": "Customers", "stores": "Preview stores", "jobs": "Jobs", "team": "Team" },
   "breadcrumbs": { "dashboard": "Dashboard", "moves": "Moves", "customers": "Customers", "stores": "Preview stores", "jobs": "Jobs", "team": "Team", "record": "Record" },
-  "status": { "running": "Running", "preview_ready": "Preview ready", "needs_person": "Needs a person", "failed": "Failed", "moving": "Moving", "moved": "Moved" },
+  "status": { "running": "Running", "preview_ready": "Preview ready", "needs_person": "Needs attention", "failed": "Failed", "moving": "Moving", "moved": "Moved", "store_disconnected": "Store needs reconnecting", "archived": "Archived" },
+  "stepStatus": { "queued": "Queued", "running": "Running", "done": "Done", "failed": "Failed", "skipped": "Skipped", "blocked": "Stopped" },
+  "payment": { "pending": "Checkout started", "paid": "Paid", "refunded": "Refunded" },
+  "paidVia": { "stripe": "Stripe", "free_launch": "Free launch offer", "admin": "Marked by staff" },
   "phase": { "preview": "Preview", "full": "Full move" },
   "steps": { "reader": "Reader", "designer": "Designer", "mover": "Mover", "checker": "Checker" },
   "moves": {
+    "show": "Show", "activeOnly": "Active moves",
+    "reconnectHelp": "Shopify no longer accepts our access to {{shop}}. Ask the merchant to open their private move page and press Reconnect store. The move then continues by itself.",
+    "archivedHelp": "Archived on {{date}}: Shopify asked us to delete this store's data after the app was uninstalled. Only the billing record is left.",
     "created": "Created", "email": "Email", "source": "Source", "phase": "Phase", "tier": "Tier", "status": "Status", "step": "Step", "payment": "Payment", "modelCost": "Model cost",
     "search": "Search email or URL", "any": "Any", "paidOnly": "Paid only", "from": "From", "to": "To",
     "openStatus": "Open status page", "rebuild": "Rebuild preview", "retry": "Retry step", "attempts": "Attempts",

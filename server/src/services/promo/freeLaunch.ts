@@ -172,6 +172,14 @@ const releaseClaim = async (claim: FreeClaim, why: string) => {
   }
 };
 
+/** Deletes a move's claims (store host, email). A spot whose full move never started goes back to the offer. */
+export const forgetFreeClaims = async (move: Move & { _id: ObjectId }): Promise<void> => {
+  if (!move.fullStartedAt) {
+    for await (const claim of claims().find({ moveId: move._id, status: "held" })) await releaseClaim(claim, "store data deleted");
+  }
+  await claims().deleteMany({ moveId: move._id });
+};
+
 /** The free claim of a move, if it holds one (for the status page). */
 export const activeClaimFor = (moveId: ObjectId) => claims().findOne({ moveId, status: { $in: ["held", "started"] } });
 

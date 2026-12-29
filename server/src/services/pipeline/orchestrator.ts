@@ -1,5 +1,5 @@
-import { MOVE_STEPS, MoveStepName } from "../../models/types";
-import { PipelineStep, StepError } from "./types";
+import { MOVE_STEPS, Move, MoveStepName } from "../../models/types";
+import { PipelineStep, StepError, StepResult } from "./types";
 import { getMoveById, setStepProgress, setStepStatus, uncountAttempt, updateMove } from "../moves/moveService";
 
 import { Job } from "agenda";
@@ -9,6 +9,7 @@ import { designerStep } from "./steps/designer";
 import { getAgenda } from "../agenda/agendaService";
 import { moverStep } from "./steps/mover";
 import { readerStep } from "./steps/reader";
+import { StoreDisconnectedError } from "../shopify/merchantTokens";
 import { releasePreviewStoresOf } from "../shopify/previewPool";
 import { sendMoveFailedAdminEmail } from "../moves/moveEmails";
 
@@ -34,6 +35,17 @@ export const enqueueMoveStep = async (moveId: ObjectId, step: MoveStepName): Pro
     .schedule(new Date())
     .save();
 };
+
+/** Runs a stopped step again: the move leaves "failed" / "needs a person", or the job would skip it. */
+export const resumeStep = async (move: Move & { _id: ObjectId }, step: MoveStepName): Promise<void> => {
+  await setStepStatus(move._id, step, "queued");
+  await uncountAttempt(move._id, step);
+  await updateMove(move._id, { status: move.phase === "full" ? "moving" : "running" });
+  await enqueueMoveStep(move._id, step);
+};
+
+/** Shopify's shop/redact: nothing may write to the move any more. */
+export const cancelMoveJobs = (moveId: ObjectId) => getAgenda().cancel({ names: MOVE_STEPS.map(jobName), data: { moveId: moveId.toHexString() } });
 
 /** Jobs this container is running right now (re-queued on shutdown). */
 const runningJobs = new Set<Job<StepJobData>>();
@@ -67,10 +79,16 @@ const runStep = (step: MoveStepName) => async (job: Job<StepJobData>) => {
   }
 };
 
-const runStepJob = async (step: MoveStepName, job: Job<StepJobData>) => {
+/** Any step can find out that the store is disconnected: always the same stop, not a failure to retry. */
+const stopWhenDisconnected = (error: unknown): StepResult => {
+  if (error instanceof StoreDisconnectedError) return { outcome: "blocked", reason: error.message, code: "store_disconnected" };
+  throw error;
+};
+
+export const runStepJob = async (step: MoveStepName, job: Job<StepJobData>) => {
   const moveId = new ObjectId(job.attrs.data.moveId);
   const move = await getMoveById(moveId);
-  if (!move || move.status === "failed" || move.status === "needs_person") return;
+  if (!move || move.archivedAt || move.status === "failed" || move.status === "needs_person") return;
   if (move.steps[step].status === "done" || move.steps[step].status === "skipped") return;
 
   const log = (message: string, extra?: Record<string, unknown>) =>
@@ -89,13 +107,13 @@ const runStepJob = async (step: MoveStepName, job: Job<StepJobData>) => {
         // Progress is cosmetic: never fail a step because of it.
       }
     };
-    const result = await STEPS[step].run({ move, log, progress });
+    const result = await STEPS[step].run({ move, log, progress }).catch(stopWhenDisconnected);
 
     if (result.outcome === "blocked") {
-      await setStepStatus(moveId, step, "blocked", result.reason);
+      await setStepStatus(moveId, step, "blocked", result.reason, result.code);
       await updateMove(moveId, { status: "needs_person" });
       await releasePreviewStoresOf(moveId).catch(() => undefined);
-      await sendMoveFailedAdminEmail(move, step, result.reason);
+      await sendMoveFailedAdminEmail(move, step, result.reason, result.code);
       log("blocked", { reason: result.reason });
       return;
     }

@@ -20,11 +20,14 @@ export const customersGroupStage = {
 };
 
 export const buildCustomersPipeline = (search?: string): Document[] => {
-  const stages: Document[] = [{ $sort: { createdAt: -1 } }];
   const term = search?.trim();
-  if (term) stages.unshift({ $match: { email: { $regex: `^${escapeRegex(term)}`, $options: "i" } } });
-  stages.push(customersGroupStage, { $sort: { lastMoveAt: -1 } });
-  return stages;
+  return [
+    // Archived billing records have no email: they would all fall into one nameless customer.
+    { $match: { archivedAt: { $exists: false }, ...(term ? { email: { $regex: `^${escapeRegex(term)}`, $options: "i" } } : {}) } },
+    { $sort: { createdAt: -1 } },
+    customersGroupStage,
+    { $sort: { lastMoveAt: -1 } },
+  ];
 };
 
 export interface CustomerSummary {

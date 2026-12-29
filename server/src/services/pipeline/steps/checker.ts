@@ -10,7 +10,7 @@ import { moveToken, setSummary } from "../../moves/moveService";
 import { sendPreviewReadyEmail, sendStoreMovedEmail } from "../../moves/moveEmails";
 import { buildStoreReport } from "../checker/storeReport";
 import { merchantToken } from "../../shopify/merchantTokens";
-import { useTokenSource } from "../../shopify/shopifyClient";
+import { getAccessToken, useTokenSource } from "../../shopify/shopifyClient";
 import { holdPreviewStore, releasePreviewStore } from "../../shopify/previewPool";
 
 /**
@@ -91,7 +91,11 @@ export const checkerStep: PipelineStep = {
 const checkFullMove: PipelineStep["run"] = async ({ move, log, progress }) => {
   if (!move.target?.shop) return { outcome: "blocked", reason: "The merchant's Shopify store is not connected" };
   if (!move.snapshotKey) return { outcome: "blocked", reason: "No snapshot from the Reader" };
-  if (move.target.via === "oauth") useTokenSource(move.target.shop, merchantToken);
+  if (move.target.via === "oauth") {
+    useTokenSource(move.target.shop, merchantToken);
+    // As in the Mover: lost access stops the move for a reconnect (see the orchestrator), it does not fail the step.
+    await getAccessToken(move.target.shop);
+  }
   await progress(0, 1, "report");
   const snapshot = await loadSnapshot(move.snapshotKey);
   const fullReport = await buildStoreReport(move.target.shop, snapshot, move.target.themeId, move.productSource?.productsInSource, log);

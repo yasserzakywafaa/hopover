@@ -7,6 +7,7 @@ export interface MoveFilters {
   phase: string;
   tier: string;
   paid: boolean;
+  archived: boolean;
   from: string;
   to: string;
 }
@@ -27,6 +28,6 @@ export const getMovesState = (): MovesState => ({
   rows: [],
   paging: { pageNumber: 1, pageSize: 20, totalCount: 0 },
   counts: emptyCounts(),
-  filters: { search: "", status: "", phase: "", tier: "", paid: false, from: "", to: "" },
+  filters: { search: "", status: "", phase: "", tier: "", paid: false, archived: false, from: "", to: "" },
   isLoading: true,
 });

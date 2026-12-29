@@ -21,6 +21,7 @@ export const useMovesManager = (store: Store) => {
         phase: filters.phase || undefined,
         tier: filters.tier || undefined,
         paid: filters.paid ? "true" : undefined,
+        archived: filters.archived ? "true" : undefined,
         from: filters.from || undefined,
         to: filters.to || undefined,
       },
