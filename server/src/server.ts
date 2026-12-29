@@ -1,4 +1,5 @@
 import { logPoolReadiness } from "./services/shopify/poolHealth";
+import { migrateLegacyTokens } from "./services/shopify/merchantTokens";
 import { closeDatabase, database, databaseInit } from "./models/mongoDb";
 import { createBlogMcp } from "@yasserzakywafaa/server-core";
 import { checkStripeTierPrices } from "./services/payments/tierPrices";
@@ -172,6 +173,7 @@ const startServer = async () => {
       isDatabaseUp = true;
       await agendaInit();
       // Not awaited: a slow Shopify answer must not hold up the start.
+      void migrateLegacyTokens().catch((error) => console.error("🔑 Token migration failed:", (error as Error).message));
       void logPoolReadiness();
     } catch (error) {
       console.error("❌ Database/Agenda init failed:", error);

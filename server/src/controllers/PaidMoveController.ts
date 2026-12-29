@@ -6,7 +6,8 @@ import multer from "multer";
 import { NextFunction, Request, Response } from "express";
 import { PAID_TIERS, PaidTier } from "../models/types";
 import { PaymentError, createCheckout, parseWebhook } from "../services/payments/checkout";
-import { authorizeUrl, exchangeCode, normaliseShop, verifyShopifyHmac } from "../services/shopify/oauth";
+import { exchangeCode, saveMerchantToken } from "../services/shopify/merchantTokens";
+import { authorizeUrl, normaliseShop, verifyShopifyHmac } from "../services/shopify/oauth";
 import { devStores, isShopifyConfigured } from "../services/shopify/shopifyClient";
 import { getMoveById, getMoveByToken, toPublicMove, updateMove } from "../services/moves/moveService";
 import { decryptSecret, encryptSecret, signPayload, verifyPayload } from "../services/security/secretBox";
@@ -101,8 +102,9 @@ export const shopifyCallbackHandler = async (request: Request, response: Respons
     const shop = normaliseShop(String(query.shop ?? ""));
     if (!shop || shop !== state.shop || !verifyShopifyHmac(query)) return back("shop_error=invalid_request");
     if (!query.code) return back("shop_error=denied");
-    const { token, scopes } = await exchangeCode(shop, String(query.code));
-    await connectStore(new ObjectId(state.moveId), shop, token, scopes);
+    const grant = await exchangeCode(shop, String(query.code));
+    await saveMerchantToken(shop, grant);
+    await connectStore(new ObjectId(state.moveId), shop, grant.scopes);
     back("connected=1");
   } catch (error) {
     next(error);

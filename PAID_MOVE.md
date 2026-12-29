@@ -13,7 +13,7 @@ The free preview runs on our dev store pool. After payment, the **full move** ru
 2. **Pay** → `POST /api/v1/moves/:token/checkout` → `{ url }` (Stripe Checkout). Back on
    `/m/:token?paid=1`; the webhook sets `payment.status = "paid"`.
 3. **Connect your Shopify store** → `GET /api/v1/shopify/install?token=…&shop=<name>.myshopify.com`
-   (browser redirect to Shopify's install screen) → callback stores the token →
+   (browser redirect to Shopify's install screen) → callback stores the token pair (see "Shopify tokens") →
    back on `/m/:token?connected=1`. Link for merchants without a store: Shopify free trial.
 4. **Products source (optional, recommended):**
    - `POST /api/v1/moves/:token/source` JSON `{ "kind": "api", "apiKey": "…" }`: Squarespace
@@ -53,10 +53,25 @@ Errors are `{ error: "<code>" }`: `payments_not_configured` (503), `not_ready` (
   `LIVE` ones for production) in Railway. Webhook endpoint:
   `https://api.hopover.net/api/v1/payments/webhook`, event
   `checkout.session.completed` (+ `charge.refunded`).
-- **Shopify app:** in the Dev Dashboard, add the redirect URL
-  `https://api.hopover.net/api/v1/shopify/callback`, set distribution so
-  merchants can install it (public, unlisted), and request the theme-write exemption (or merchants
-  paste a Theme Access password).
+- **Shopify app:** the configuration is `server/shopify.app.toml`. Release it from your own computer:
+  1. Paste the app's Client ID (Dev Dashboard > Settings; public, not a secret) into `client_id`. While it is
+     empty the CLI starts `app config link`, which can overwrite the file with the dashboard's values.
+  2. Compare the app URL, redirect URL, "embedded" and scopes with the dashboard: a deploy replaces them.
+  3. `cd server && npx shopify app deploy --no-release`, check the version in the Dev Dashboard, then release it there.
+
+  Merchants can install the app only after a distribution method is chosen (it cannot be changed later).
+  The theme needs Shopify's theme-write exemption, or merchants paste a Theme Access password.
+
+## Shopify tokens
+- **Merchant stores:** the install returns an access token for 1 hour and a refresh token for 90 days.
+  `services/shopify/merchantTokens.ts` keeps one encrypted pair per store in `shopifyTokens`, renews it a minute
+  before it expires (or once when Shopify answers 401), and saves the new pair before using it. If Shopify no longer
+  takes the refresh token, the move stops with "the merchant should connect the store again".
+- **Old non-expiring tokens** (`moves.target.accessTokenEnc`) are swapped at every start; the log says
+  `🔑 Shopify tokens: … old non-expiring tokens replaced`. Turn on "Admin API token expiry" after that line shows none failed.
+- **Preview stores:** client credentials, 24 hours, no refresh token. Nothing changed there.
+- **IP allowlist:** once enforced, every Admin API call must come from a listed address, previews too.
+  Running the server on your own computer against the same app needs your address in the list as well.
 
 ## Return codes on `/m/:token?shop_error=<code>`
 `not_configured`, `not_paid`, `invalid_shop`, `invalid_request` (HMAC or state check failed), `denied` (install cancelled).

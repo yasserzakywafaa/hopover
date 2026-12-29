@@ -80,6 +80,7 @@ export interface MovePayment {
 export interface MoveTarget {
   shop: string;
   via: "oauth" | "dev-pool";
+  /** Old non-expiring token; moved to `shopifyTokens` at startup (ShopifyStoreToken). */
   accessTokenEnc?: string;
   scopes?: string[];
   connectedAt?: Date;
@@ -87,6 +88,20 @@ export interface MoveTarget {
   themeAccessPasswordEnc?: string;
   /** The theme the full move installed (unpublished). */
   themeId?: string;
+}
+
+/** Collection `shopifyTokens`: one expiring token pair per merchant store. Both tokens are encrypted like the secrets above. */
+export interface ShopifyStoreToken {
+  /** The store's myshopify.com domain. */
+  _id: string;
+  accessTokenEnc: string;
+  refreshTokenEnc: string;
+  scopes: string[];
+  /** The access token works for 1 hour. */
+  expiresAt: Date;
+  /** After 90 days without a renewal the pair is useless; the document is removed then. */
+  refreshExpiresAt: Date;
+  updatedAt: Date;
 }
 
 export interface MoveProductSource {
