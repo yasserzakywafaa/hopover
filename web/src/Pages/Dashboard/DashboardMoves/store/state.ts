@@ -16,6 +16,8 @@ export interface MovesState {
   rows: AdminMove[];
   paging: PagingInfo;
   counts: MoveCounts;
+  /** Every archived billing record, whatever the filters. */
+  archivedCount: number;
   filters: MoveFilters;
   isLoading: boolean;
 }
@@ -28,6 +30,7 @@ export const getMovesState = (): MovesState => ({
   rows: [],
   paging: { pageNumber: 1, pageSize: 20, totalCount: 0 },
   counts: emptyCounts(),
+  archivedCount: 0,
   filters: { search: "", status: "", phase: "", tier: "", paid: false, archived: false, from: "", to: "" },
   isLoading: true,
 });

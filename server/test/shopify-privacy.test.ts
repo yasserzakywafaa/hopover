@@ -47,6 +47,9 @@ wipe.wipePreviewStore = async (shop: string) => {
   wiped.push(shop);
 };
 const privacy = require("../src/services/shopify/privacy");
+const CONFIG = require("../src/config").default;
+const { billingRecordExpiresAt } = require("../src/services/moves/moveService");
+const { applyStripeEvent } = require("../src/services/moves/fullMove");
 const { buildMovesQuery } = require("../src/services/admin/adminMovesService");
 const { buildCustomersPipeline } = require("../src/services/admin/adminCustomersService");
 const shopifyWebhookRoutes = require("../src/routes/shopifyWebhookRoutes").default;
@@ -211,6 +214,7 @@ test("a paid move keeps exactly the billing record", async () => {
     fullStartedAt: paid.fullStartedAt,
     fullFinishedAt: paid.fullFinishedAt,
     archiveReason: "shop_redact",
+    personalDataExpiresAt: billingRecordExpiresAt(paid.payment.paidAt),
   });
 });
 
@@ -258,10 +262,40 @@ test("a second shop/redact changes nothing", async () => {
   assert.equal(JSON.stringify(col("moves").docs), once);
 });
 
-test("the dashboard lists hide archived moves unless asked", () => {
+test("a billing record is kept 10 years from the end of the year it was booked in", async () => {
+  assert.equal(CONFIG.BILLING_RECORD_RETENTION_YEARS, 10);
+  const until = (iso: string) => billingRecordExpiresAt(new Date(iso)).toISOString();
+  assert.equal(until("2026-01-01T09:00:00Z"), "2037-01-01T00:00:00.000Z");
+  assert.equal(until("2026-12-31T22:59:59Z"), "2037-01-01T00:00:00.000Z");
+  // Already 2027 in Switzerland.
+  assert.equal(until("2026-12-31T23:30:00Z"), "2038-01-01T00:00:00.000Z");
+
+  const paidAt = new Date("2026-03-05T10:00:00Z");
+  const payment = { ...paid.payment, paidAt };
+  const bought = addMove(SHOP, { payment });
+  const refunded = addMove(SHOP, { payment: { ...payment, status: "refunded" }, updatedAt: new Date("2027-02-01T10:00:00Z") });
+  await redact();
+  assert.equal(stored(bought._id).personalDataExpiresAt.toISOString(), "2037-01-01T00:00:00.000Z");
+  assert.equal(stored(refunded._id).personalDataExpiresAt.toISOString(), "2038-01-01T00:00:00.000Z");
+});
+
+test("a refund after archiving is recorded and keeps the record for its own 10 years", async () => {
+  const { _id } = addMove(SHOP, { payment: { ...paid.payment, paidAt: new Date("2020-03-05T10:00:00Z") } });
+  await redact();
+  assert.equal(stored(_id).personalDataExpiresAt.toISOString(), "2031-01-01T00:00:00.000Z");
+  await applyStripeEvent({ type: "charge.refunded", data: { object: { refunded: true, metadata: { moveId: String(_id) } } } });
+  assert.equal(stored(_id).payment.status, "refunded");
+  assert.deepEqual(stored(_id).personalDataExpiresAt, billingRecordExpiresAt(new Date()));
+});
+
+test("the moves list leaves archived records out until they are asked for, then shows both", () => {
   assert.deepEqual(buildMovesQuery({}).archivedAt, { $exists: false });
   assert.deepEqual(buildMovesQuery({ status: "moved" }).archivedAt, { $exists: false });
-  assert.deepEqual(buildMovesQuery({ archived: "true" }).archivedAt, { $exists: true });
+  assert.deepEqual(buildMovesQuery({ archived: "true" }), {});
+  assert.deepEqual(buildMovesQuery({ archived: "true", status: "moved" }), { status: "moved" });
+  // No phase on a billing record: "Preview" must not list it.
+  assert.deepEqual(buildMovesQuery({ archived: "true", phase: "preview" }).archivedAt, { $exists: false });
+  // No email either, so there is no customer to list it under.
   assert.deepEqual(buildCustomersPipeline()[0].$match, { archivedAt: { $exists: false } });
   assert.deepEqual(buildCustomersPipeline("ada@")[0].$match.archivedAt, { $exists: false });
 });

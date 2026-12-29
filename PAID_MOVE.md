@@ -100,8 +100,16 @@ subscribed in `server/shopify.app.toml`). Bad signature: 401. Wrong topic or bod
 | `status` | Move status |
 | `archivedAt`, `archiveReason: "shop_redact"` | When and why it was archived |
 | `_id`, `tokenHash` | Our move ID (also in Stripe's metadata) and a random value; the private link stops working |
+| `personalDataExpiresAt` | When the record is deleted |
 
-No email, website address, IP address or content. The dashboard hides archived moves; Moves > Show > Archived lists them.
+No email, website address, IP address or content.
+
+**For how long:** 10 years from the end of the calendar year of the payment or refund (Swiss Code of Obligations,
+art. 958f; `BILLING_RECORD_RETENTION_YEARS` in `config.ts`). MongoDB then deletes the record by itself (the expiry index on
+`personalDataExpiresAt`). Changing the constant applies to records archived from then on.
+
+**In the dashboard:** Moves hides archived records until "Show archived" is switched on; they carry an "Archived" badge.
+They have no email, so they cannot be listed under a customer.
 
 ## Return codes on `/m/:token?shop_error=<code>`
 `not_configured`, `not_paid`, `invalid_shop`, `invalid_request` (HMAC or state check failed), `denied` (install cancelled).

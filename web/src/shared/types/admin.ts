@@ -40,6 +40,8 @@ export interface AdminMove {
   requestIp?: string;
   archivedAt?: string;
   archiveReason?: string;
+  /** Archived records: deleted on this date. */
+  personalDataExpiresAt?: string;
 }
 
 export interface MoveCounts {

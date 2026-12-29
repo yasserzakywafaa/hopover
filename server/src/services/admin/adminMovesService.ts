@@ -26,16 +26,20 @@ export interface MovesListFilters {
   from?: string;
   to?: string;
   search?: string;
-  /** "true" lists the archived billing records instead of the moves. */
+  /** "true" lists the archived billing records together with the moves. */
   archived?: string;
 }
 
 export const buildMovesQuery = (filters: MovesListFilters): Filter<Move> => {
-  const query: Filter<Move> = { archivedAt: { $exists: filters.archived === "true" } };
+  const query: Filter<Move> = filters.archived === "true" ? {} : { archivedAt: { $exists: false } };
   if (filters.status && MOVE_STATUSES.includes(filters.status as MoveStatus)) {
     query.status = filters.status as MoveStatus;
   }
-  if (filters.phase === "preview") query.phase = { $ne: "full" } as Filter<MovePhase>;
+  if (filters.phase === "preview") {
+    query.phase = { $ne: "full" } as Filter<MovePhase>;
+    // A billing record has no phase: it must not pass for a preview.
+    query.archivedAt = { $exists: false };
+  }
   else if (filters.phase === "full") query.phase = "full";
   if (filters.tier && MOVE_TIERS.includes(filters.tier as MoveTier)) query.tier = filters.tier as MoveTier;
   if (filters.paid === "true" || filters.paid === "1") query["payment.status"] = "paid";
@@ -105,6 +109,7 @@ export const listAdminMoves = async (filters: MovesListFilters, pageNumber: numb
       totalPagesCount: result.paging?.totalPagesCount ?? Math.ceil(totalCount / pageSize),
     },
     counts: await countMovesByStatus(filters),
+    archivedCount: await moves().countDocuments({ archivedAt: { $exists: true } }),
   };
 };
 

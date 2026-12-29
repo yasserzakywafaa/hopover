@@ -17,6 +17,7 @@ import { isStripeConfigured } from "../payments/stripeClient";
 import { DBCollectionsEnum, getCollection } from "../../models/mongoDb";
 import { createMoveToken, hashMoveToken } from "./moveToken";
 
+import CONFIG from "../../config";
 import { ObjectId } from "mongodb";
 
 const moves = () => getCollection<Move>(DBCollectionsEnum.moves);
@@ -30,6 +31,12 @@ export const emptySteps = (): Record<MoveStepName, MoveStep> =>
 /** Previews that are never paid for are deleted after 14 days (brief §5, dev store pool). */
 const PREVIEW_TTL_DAYS = 14;
 export const previewExpiresAt = (createdAt: Date) => new Date(createdAt.getTime() + PREVIEW_TTL_DAYS * 864e5);
+
+/** End of the business year (the calendar year, Swiss time) of a payment or refund, plus the legal retention. */
+export const billingRecordExpiresAt = (bookedAt: Date) => {
+  const businessYear = new Date(bookedAt.getTime() + 36e5).getUTCFullYear();
+  return new Date(Date.UTC(businessYear + CONFIG.BILLING_RECORD_RETENTION_YEARS + 1, 0, 1));
+};
 
 export interface CreateMoveInput {
   email: string;

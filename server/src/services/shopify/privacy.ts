@@ -1,6 +1,7 @@
 import { ArchivedMove, Move } from "../../models/types";
 import { DBCollectionsEnum, getCollection } from "../../models/mongoDb";
 import { createHmac, timingSafeEqual } from "crypto";
+import { billingRecordExpiresAt } from "../moves/moveService";
 import { createMoveToken, hashMoveToken } from "../moves/moveToken";
 import { reclaimPreviewStores, wipeReclaimedStores } from "./previewPool";
 
@@ -79,6 +80,8 @@ export const toArchivedMove = (move: Move & { _id: ObjectId }, now = new Date())
     ...(move.fullFinishedAt ? { fullFinishedAt: move.fullFinishedAt } : {}),
     archivedAt: now,
     archiveReason: "shop_redact",
+    // A refunded move was last changed by the refund, which is a booking of its own.
+    personalDataExpiresAt: billingRecordExpiresAt(payment.status === "refunded" ? move.updatedAt : (payment.paidAt ?? move.createdAt)),
   };
 };
 

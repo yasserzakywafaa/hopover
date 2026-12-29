@@ -214,6 +214,8 @@ export interface ArchivedMove {
   fullFinishedAt?: Date;
   archivedAt: Date;
   archiveReason: "shop_redact";
+  /** MongoDB deletes the record on this date (BILLING_RECORD_RETENTION_YEARS). */
+  personalDataExpiresAt: Date;
 }
 
 export interface LiveItem {

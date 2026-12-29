@@ -8,9 +8,9 @@
   "phase": { "preview": "Vorschau", "full": "Voller Umzug" },
   "steps": { "reader": "Reader", "designer": "Designer", "mover": "Mover", "checker": "Checker" },
   "moves": {
-    "show": "Anzeigen", "activeOnly": "Aktive Umzüge",
+    "showArchived": "Archivierte anzeigen ({{count}})",
     "reconnectHelp": "Shopify akzeptiert unseren Zugriff auf {{shop}} nicht mehr. Bitte den Händler, seine private Umzugsseite zu öffnen und auf «Shop neu verbinden» zu klicken. Der Umzug läuft dann von selbst weiter.",
-    "archivedHelp": "Archiviert am {{date}}: Shopify hat uns nach der Deinstallation der App gebeten, die Daten dieses Shops zu löschen. Nur der Zahlungsnachweis bleibt.",
+    "archivedHelp": "Archiviert am {{date}}: Shopify hat uns nach der Deinstallation der App gebeten, die Daten dieses Shops zu löschen. Nur der Zahlungsnachweis bleibt. Wir müssen ihn gesetzlich bis {{until}} aufbewahren, danach wird er gelöscht.",
     "created": "Erstellt", "email": "E-Mail", "source": "Quelle", "phase": "Phase", "tier": "Tarif", "status": "Status", "step": "Schritt", "payment": "Zahlung", "modelCost": "Modellkosten",
     "search": "E-Mail oder URL suchen", "any": "Alle", "paidOnly": "Nur bezahlt", "from": "Von", "to": "Bis",
     "openStatus": "Statusseite öffnen", "rebuild": "Vorschau neu bauen", "retry": "Schritt wiederholen", "attempts": "Versuche",

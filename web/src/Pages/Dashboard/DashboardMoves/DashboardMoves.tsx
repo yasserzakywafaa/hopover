@@ -1,4 +1,4 @@
-import { Box, Chip, MenuItem, Stack, TextField } from "@mui/material";
+import { Box, Chip, FormControlLabel, MenuItem, Stack, Switch, TextField, Typography } from "@mui/material";
 import { DataGrid, GridColDef, GridPaginationModel } from "@mui/x-data-grid";
 import { useEffect } from "react";
 import { useTheme } from "@mui/material/styles";
@@ -40,7 +40,12 @@ const MovesContent = () => {
     { field: "sourceUrl", headerName: t("moves.source"), flex: 1, minWidth: 180, renderCell: ({ row, tabIndex }) => <NameLink to={routes.dashboard.move(row._id)} name={moveName(row)} tabIndex={tabIndex} /> },
     { field: "phase", headerName: t("moves.phase"), width: 110, valueGetter: (_value, row) => (row.archivedAt ? "—" : t(`phase.${phaseOf(row.phase)}`)) },
     { field: "tier", headerName: t("moves.tier"), width: 110 },
-    { field: "status", headerName: t("moves.status"), width: 210, renderCell: ({ row }) => <Chip size="small" color={statusKey(row) === "store_disconnected" ? "warning" : "default"} label={t(`status.${statusKey(row)}`)} /> },
+    { field: "status", headerName: t("moves.status"), width: 250, renderCell: ({ row }) => (
+      <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", height: "100%" }}>
+        <Chip size="small" color={statusKey(row) === "store_disconnected" ? "warning" : "default"} label={t(`status.${statusKey(row)}`)} />
+        {row.archivedAt && <Chip size="small" variant="outlined" label={t("status.archived")} />}
+      </Stack>
+    ) },
     { field: "step", headerName: t("moves.step"), width: 120, valueGetter: (_value, row) => currentStep(row) },
     { field: "payment", headerName: t("moves.payment"), width: 140, valueGetter: (_value, row) => row.payment ? `${money(row.payment.amountTotal, row.payment.currency)} ${t(`payment.${row.payment.status}`)}` : "—" },
     { field: "cost", headerName: t("moves.modelCost"), width: 110, valueGetter: (_value, row) => row.metrics?.modelCostUsd?.toFixed(3) ?? "—" },
@@ -74,13 +79,16 @@ const MovesContent = () => {
           <MenuItem value="">{t("moves.any")}</MenuItem>
           <MenuItem value="yes">{t("moves.paidOnly")}</MenuItem>
         </TextField>
-        <TextField size="small" select label={t("moves.show")} value={state.filters.archived ? "archived" : ""} onChange={(event) => setFilters({ archived: event.target.value === "archived" })} sx={{ minWidth: 130 }}>
-          <MenuItem value="">{t("moves.activeOnly")}</MenuItem>
-          <MenuItem value="archived">{t("status.archived")}</MenuItem>
-        </TextField>
         <TextField size="small" type="date" label={t("moves.from")} value={state.filters.from} onChange={(event) => setFilters({ from: event.target.value })} slotProps={{ inputLabel: { shrink: true } }} />
         <TextField size="small" type="date" label={t("moves.to")} value={state.filters.to} onChange={(event) => setFilters({ to: event.target.value })} slotProps={{ inputLabel: { shrink: true } }} />
       </Stack>
+      {state.archivedCount > 0 && (
+        <FormControlLabel
+          sx={{ ml: 0, alignSelf: "flex-start" }}
+          control={<Switch checked={state.filters.archived} onChange={(event) => setFilters({ archived: event.target.checked })} />}
+          label={<Typography variant="body2">{t("moves.showArchived", { count: state.archivedCount })}</Typography>}
+        />
+      )}
       <DataGrid
         rows={state.rows}
         columns={columns}

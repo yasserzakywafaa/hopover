@@ -8,9 +8,9 @@
   "phase": { "preview": "Preview", "full": "Full move" },
   "steps": { "reader": "Reader", "designer": "Designer", "mover": "Mover", "checker": "Checker" },
   "moves": {
-    "show": "Show", "activeOnly": "Active moves",
+    "showArchived": "Show archived ({{count}})",
     "reconnectHelp": "Shopify no longer accepts our access to {{shop}}. Ask the merchant to open their private move page and press Reconnect store. The move then continues by itself.",
-    "archivedHelp": "Archived on {{date}}: Shopify asked us to delete this store's data after the app was uninstalled. Only the billing record is left.",
+    "archivedHelp": "Archived on {{date}}: Shopify asked us to delete this store's data after the app was uninstalled. Only the billing record is left. The law requires us to keep it until {{until}}, then it is deleted.",
     "created": "Created", "email": "Email", "source": "Source", "phase": "Phase", "tier": "Tier", "status": "Status", "step": "Step", "payment": "Payment", "modelCost": "Model cost",
     "search": "Search email or URL", "any": "Any", "paidOnly": "Paid only", "from": "From", "to": "To",
     "openStatus": "Open status page", "rebuild": "Rebuild preview", "retry": "Retry step", "attempts": "Attempts",

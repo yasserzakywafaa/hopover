@@ -10,7 +10,7 @@ import DangerZoneCard from "../shared/DangerZoneCard";
 import END_POINTS from "src/application/shared/endpoints";
 import PanelCard from "src/components/shared/PanelCard/PanelCard";
 import axios, { withAuth } from "src/application/shared/axiosConfig";
-import { disconnectedStep, moveName, money, phaseOf, statusKey, when } from "../shared/format";
+import { day, disconnectedStep, moveName, money, phaseOf, statusKey, when } from "../shared/format";
 import { routes } from "src/application/routes";
 import { useDashboardSelection } from "src/application/layouts/DashboardLayout/DashboardSelection";
 
@@ -112,7 +112,7 @@ const MoveContent = ({ moveId }: { moveId: string }) => {
         {!archived && <ActionButton variant="outlined" onClick={() => act(axios.post(END_POINTS.ADMIN.REBUILD(move._id), {}, withAuth))}>{t("moves.rebuild")}</ActionButton>}
       </Stack>
       {reconnect && <Alert severity="warning">{t("moves.reconnectHelp", { shop: move.target?.shop })}</Alert>}
-      {archived && <Alert severity="info">{t("moves.archivedHelp", { date: when(move.archivedAt) })}</Alert>}
+      {archived && <Alert severity="info">{t("moves.archivedHelp", { date: when(move.archivedAt), until: day(move.personalDataExpiresAt) })}</Alert>}
       {error && <Typography color="error">{error}</Typography>}
       <Tabs value={tab} onChange={(_event, value) => setTab(value)}>
         {TABS.filter((key) => !archived || key === "payment" || key === "raw").map((key) => <Tab key={key} value={key} label={t(`moves.tabs.${key}`)} />)}

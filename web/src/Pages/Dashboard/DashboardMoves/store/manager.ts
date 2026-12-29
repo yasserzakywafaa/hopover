@@ -11,7 +11,7 @@ export const useMovesManager = (store: Store) => {
   const load = async (silent = false) => {
     if (!silent) store.setLoading(true);
     const { filters, paging, rows } = store.state;
-    const { data } = await axios.get<{ results: AdminMove[]; paging: PagingInfo; counts: MoveCounts }>(END_POINTS.ADMIN.MOVES, {
+    const { data } = await axios.get<{ results: AdminMove[]; paging: PagingInfo; counts: MoveCounts; archivedCount: number }>(END_POINTS.ADMIN.MOVES, {
       ...withAuth,
       params: {
         pageNumber: paging.pageNumber,
@@ -27,7 +27,7 @@ export const useMovesManager = (store: Store) => {
       },
     });
     if (silent && sameSnapshot(rows, data.results) && sameSnapshot(paging, data.paging)) return;
-    store.setRows(data.results, data.paging, data.counts);
+    store.setRows(data.results, data.paging, data.counts, data.archivedCount);
   };
 
   return { load };

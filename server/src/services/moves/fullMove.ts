@@ -1,5 +1,5 @@
 import { MOVE_STEPS, Move, MovePayment, MoveProductSource, PaidTier } from "../../models/types";
-import { disconnectedStep, emptySteps, fullMissing, getMoveById, getMoveByPaymentIntent, keepMoveData, moveToken, updateMove } from "./moveService";
+import { billingRecordExpiresAt, disconnectedStep, emptySteps, fullMissing, getMoveById, getMoveByPaymentIntent, keepMoveData, moveToken, updateMove } from "./moveService";
 import { sendFullMoveStartedEmail, sendPaymentReceivedEmail } from "./moveEmails";
 
 import { ObjectId } from "mongodb";
@@ -60,7 +60,11 @@ export const applyStripeEvent = async (event: Stripe.Event): Promise<string> => 
     // The charge may not carry our metadata: fall back to the PaymentIntent saved at checkout.
     const move = moveId && ObjectId.isValid(moveId) ? await getMoveById(moveId) : intentId ? await getMoveByPaymentIntent(intentId) : null;
     if (!move?.payment) return "ignored: no move";
-    await updateMove(move._id, { payment: { ...move.payment, status: "refunded" } });
+    await updateMove(move._id, {
+      payment: { ...move.payment, status: "refunded" },
+      // The refund is booked this year: an archived record is kept that much longer.
+      ...(move.archivedAt ? { personalDataExpiresAt: billingRecordExpiresAt(new Date()) } : {}),
+    });
     return "refunded";
   }
   return `ignored: ${event.type}`;

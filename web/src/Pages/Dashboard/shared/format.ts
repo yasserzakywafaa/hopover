@@ -5,6 +5,8 @@ export const money = (cents?: number, currency = "usd") =>
 
 export const when = (value?: string) => (value ? new Date(value).toLocaleString() : "—");
 
+export const day = (value?: string) => (value ? new Date(value).toLocaleDateString() : "—");
+
 export const phaseOf = (phase?: string) => (phase === "full" ? "full" : "preview");
 
 /** The step that waits for the merchant to connect their store again, if any. */
