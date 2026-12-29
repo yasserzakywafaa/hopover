@@ -57,6 +57,7 @@ const END_POINTS = {
   SHOPIFY: {
     INSTALL: "/api/v1/shopify/install",
     CALLBACK: "/api/v1/shopify/callback",
+    WEBHOOKS: "/api/v1/shopify/webhooks",
   },
 };
 

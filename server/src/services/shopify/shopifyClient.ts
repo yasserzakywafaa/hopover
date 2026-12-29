@@ -102,7 +102,7 @@ const clientCredentialsToken: TokenSource = async (shop) => {
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** One GraphQL call; retries throttling and 5xx with backoff, and a refused token once with a new one. Throws on top-level errors. */
+/** One GraphQL call; retries throttling and 5xx with backoff, and a refused token (401, or 403 for one that never expires) once with a new one. Throws on top-level errors. */
 export const shopifyGql = async <T = any>(shop: string, query: string, variables?: Record<string, unknown>): Promise<T> => {
   let rejected: string | undefined;
   for (let attempt = 1; ; attempt++) {
@@ -116,20 +116,22 @@ export const shopifyGql = async <T = any>(shop: string, query: string, variables
       await sleep(1000 * 2 ** attempt);
       continue;
     }
-    if (response.status === 401 && !rejected) {
+    if ((response.status === 401 || response.status === 403) && !rejected) {
       rejected = token;
       continue;
     }
-    const body = (await response.json().catch(() => ({}))) as { data?: T; errors?: any[] };
-    const throttled = body.errors?.some((e) => e?.extensions?.code === "THROTTLED");
+    const body = (await response.json().catch(() => ({}))) as { data?: T; errors?: any[] | string };
+    // Outside GraphQL's own errors (401, 403, 404…) Shopify sends one string.
+    const errors = Array.isArray(body.errors) ? body.errors : body.errors ? [{ message: body.errors }] : undefined;
+    const throttled = errors?.some((e) => e?.extensions?.code === "THROTTLED");
     if (throttled && attempt < 5) {
       await sleep(1000 * 2 ** attempt);
       continue;
     }
-    if (!response.ok || body.errors?.length) {
+    if (!response.ok || errors?.length) {
       throw new ShopifyError(
-        `Shopify GraphQL error (${response.status}): ${JSON.stringify(body.errors ?? body).slice(0, 500)}`,
-        body.errors,
+        `Shopify GraphQL error (${response.status}): ${JSON.stringify(errors ?? body).slice(0, 500)}`,
+        errors,
       );
     }
     return body.data as T;

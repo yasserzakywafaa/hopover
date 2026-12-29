@@ -9,12 +9,12 @@ import {
 } from "../../models/types";
 import { DBCollectionsEnum, getCollection, getPaginatedDocuments } from "../../models/mongoDb";
 import CONFIG from "../../config";
-import { enqueueMoveStep } from "../pipeline/orchestrator";
-import { getMoveById, moveToken, rebuildPreview, setStepStatus, uncountAttempt } from "../moves/moveService";
+import { enqueueMoveStep, resumeStep } from "../pipeline/orchestrator";
+import { getMoveById, moveToken, rebuildPreview } from "../moves/moveService";
 import { getObject } from "../storage/objectStore";
 
 export const MOVE_STATUSES: MoveStatus[] = ["running", "preview_ready", "needs_person", "failed", "moving", "moved"];
-export const MOVE_TIERS: MoveTier[] = ["preview", "switch", "standard"];
+export const MOVE_TIERS: MoveTier[] = ["preview", "starter", "growth", "scale", "switch", "standard"];
 
 export const escapeRegex = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -26,14 +26,20 @@ export interface MovesListFilters {
   from?: string;
   to?: string;
   search?: string;
+  /** "true" lists the archived billing records together with the moves. */
+  archived?: string;
 }
 
 export const buildMovesQuery = (filters: MovesListFilters): Filter<Move> => {
-  const query: Filter<Move> = {};
+  const query: Filter<Move> = filters.archived === "true" ? {} : { archivedAt: { $exists: false } };
   if (filters.status && MOVE_STATUSES.includes(filters.status as MoveStatus)) {
     query.status = filters.status as MoveStatus;
   }
-  if (filters.phase === "preview") query.phase = { $ne: "full" } as Filter<MovePhase>;
+  if (filters.phase === "preview") {
+    query.phase = { $ne: "full" } as Filter<MovePhase>;
+    // A billing record has no phase: it must not pass for a preview.
+    query.archivedAt = { $exists: false };
+  }
   else if (filters.phase === "full") query.phase = "full";
   if (filters.tier && MOVE_TIERS.includes(filters.tier as MoveTier)) query.tier = filters.tier as MoveTier;
   if (filters.paid === "true" || filters.paid === "1") query["payment.status"] = "paid";
@@ -46,7 +52,7 @@ export const buildMovesQuery = (filters: MovesListFilters): Filter<Move> => {
   const search = filters.search?.trim();
   if (search) {
     const pattern = new RegExp(`^${escapeRegex(search)}`, "i");
-    query.$or = [{ email: pattern }, { sourceUrl: pattern }];
+    query.$or = [{ email: pattern }, { sourceUrl: pattern }, { "target.shop": pattern }];
   }
   return query;
 };
@@ -103,6 +109,7 @@ export const listAdminMoves = async (filters: MovesListFilters, pageNumber: numb
       totalPagesCount: result.paging?.totalPagesCount ?? Math.ceil(totalCount / pageSize),
     },
     counts: await countMovesByStatus(filters),
+    archivedCount: await moves().countDocuments({ archivedAt: { $exists: true } }),
   };
 };
 
@@ -130,11 +137,10 @@ export const retryMoveStep = async (id: string, step: string) => {
   if (!ObjectId.isValid(id) || !(MOVE_STEPS as readonly string[]).includes(step)) return { error: "invalid_step" as const };
   const move = await getMoveById(id);
   if (!move?._id) return { error: "not_found" as const };
+  if (move.archivedAt) return { error: "not_retryable" as const };
   const current = move.steps[step as MoveStepName];
   if (!current || (current.status !== "failed" && current.status !== "blocked")) return { error: "not_retryable" as const };
-  await setStepStatus(move._id, step as MoveStepName, "queued");
-  await uncountAttempt(move._id, step as MoveStepName);
-  await enqueueMoveStep(move._id, step as MoveStepName);
+  await resumeStep(move, step as MoveStepName);
   return { ok: true as const };
 };
 

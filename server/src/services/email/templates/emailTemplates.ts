@@ -157,16 +157,16 @@ export const storeMoved = emailLayout({
 });
 
 export const moveFailedAdmin = emailLayout({
-  title: "Move failed — Hopover",
-  preheader: "Move {{moveId}} failed at {{step}}",
+  title: "{{title}} — Hopover",
+  preheader: "{{headline}}",
   kicker: "Needs a person",
   rows: `
-    ${intro("Move failed", "{{storeHost}} failed at {{step}}.", "Nothing was sent to the merchant. Look at it, then retry or reply by hand.")}
+    ${intro("{{title}}", "{{headline}}", "{{advice}}")}
     ${fields(`
       ${field("Move", "{{moveId}}")}
       ${field("Store", "{{sourceUrl}}")}
       ${field("Merchant", "{{merchantEmail}}")}
-      ${field("Error", "{{error}}", "white-space:pre-wrap;word-wrap:break-word;")}
+      ${field("Reason", "{{error}}", "white-space:pre-wrap;word-wrap:break-word;")}
     `)}
     ${row(label("Sent {{submittedAt}}"), "16px 40px")}
   `,

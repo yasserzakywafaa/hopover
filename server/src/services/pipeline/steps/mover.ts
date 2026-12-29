@@ -62,12 +62,8 @@ export const moverStep: PipelineStep = {
     if (!shop) return { outcome: "blocked", reason: "The merchant's Shopify store is not connected" };
     if (full && move.target?.via === "oauth") {
       useTokenSource(shop, merchantToken);
-      try {
-        await getAccessToken(shop);
-      } catch (error) {
-        if (error instanceof StoreDisconnectedError) return { outcome: "blocked", reason: error.message };
-        throw error;
-      }
+      // Lost access stops the move here, before any work (see the orchestrator).
+      await getAccessToken(shop);
     }
     const snapshot = await loadSnapshot(move.snapshotKey);
     const prefix = `moves/${move._id.toHexString()}`;
@@ -129,6 +125,7 @@ export const moverStep: PipelineStep = {
       try {
         await run();
       } catch (error) {
+        if (error instanceof StoreDisconnectedError) throw error;
         log(`${what} failed`, { error: (error as Error).message });
         notes.push(`${what} failed: ${(error as Error).message}`);
       }
@@ -158,6 +155,7 @@ export const moverStep: PipelineStep = {
           : {},
       );
     } catch (error) {
+      if (error instanceof StoreDisconnectedError) throw error;
       // Products are in; a theme failure (e.g. missing theme-write exemption) needs a person, but keep what worked.
       const message = (error as Error).message;
       log("theme failed", { error: message });
@@ -207,6 +205,7 @@ export const moverStep: PipelineStep = {
     try {
       await applyPageTemplates(shop, prefix, snapshot, log);
     } catch (error) {
+      if (error instanceof StoreDisconnectedError) throw error;
       const message = (error as Error).message;
       log("page templates failed", { error: message });
       return { outcome: "blocked", reason: `Store is filled, but page templates failed on ${shop}: ${message}` };

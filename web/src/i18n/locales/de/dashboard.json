@@ -1,10 +1,16 @@
 {
   "sidebar": { "moves": "Umzüge", "customers": "Kunden", "stores": "Vorschau-Shops", "jobs": "Jobs", "team": "Team" },
   "breadcrumbs": { "dashboard": "Dashboard", "moves": "Umzüge", "customers": "Kunden", "stores": "Vorschau-Shops", "jobs": "Jobs", "team": "Team", "record": "Eintrag" },
-  "status": { "running": "Läuft", "preview_ready": "Vorschau bereit", "needs_person": "Braucht jemanden", "failed": "Fehlgeschlagen", "moving": "Wird umgezogen", "moved": "Umgezogen" },
+  "status": { "running": "Läuft", "preview_ready": "Vorschau bereit", "needs_person": "Braucht Aufmerksamkeit", "failed": "Fehlgeschlagen", "moving": "Wird umgezogen", "moved": "Umgezogen", "store_disconnected": "Shop muss neu verbunden werden", "archived": "Archiviert" },
+  "stepStatus": { "queued": "Wartet", "running": "Läuft", "done": "Fertig", "failed": "Fehlgeschlagen", "skipped": "Übersprungen", "blocked": "Angehalten" },
+  "payment": { "pending": "Bezahlung begonnen", "paid": "Bezahlt", "refunded": "Erstattet" },
+  "paidVia": { "stripe": "Stripe", "free_launch": "Gratis-Startangebot", "admin": "Vom Team markiert" },
   "phase": { "preview": "Vorschau", "full": "Voller Umzug" },
   "steps": { "reader": "Reader", "designer": "Designer", "mover": "Mover", "checker": "Checker" },
   "moves": {
+    "showArchived": "Archivierte anzeigen ({{count}})",
+    "reconnectHelp": "Shopify akzeptiert unseren Zugriff auf {{shop}} nicht mehr. Bitte den Händler, seine private Umzugsseite zu öffnen und auf «Shop neu verbinden» zu klicken. Der Umzug läuft dann von selbst weiter.",
+    "archivedHelp": "Archiviert am {{date}}: Shopify hat uns nach der Deinstallation der App gebeten, die Daten dieses Shops zu löschen. Nur der Zahlungsnachweis bleibt. Wir müssen ihn gesetzlich bis {{until}} aufbewahren, danach wird er gelöscht.",
     "created": "Erstellt", "email": "E-Mail", "source": "Quelle", "phase": "Phase", "tier": "Tarif", "status": "Status", "step": "Schritt", "payment": "Zahlung", "modelCost": "Modellkosten",
     "search": "E-Mail oder URL suchen", "any": "Alle", "paidOnly": "Nur bezahlt", "from": "Von", "to": "Bis",
     "openStatus": "Statusseite öffnen", "rebuild": "Vorschau neu bauen", "retry": "Schritt wiederholen", "attempts": "Versuche",

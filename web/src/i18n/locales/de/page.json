@@ -344,6 +344,7 @@
       "queued": "Wartet auf den Start…",
       "ready": "Fertig. Deine Vorschau ist bereit.",
       "waiting": "Pausiert: Eine Person aus unserem Team übernimmt.",
+      "reconnect": "Pausiert: Verbinden Sie Ihren Shopify-Shop neu, um fortzufahren.",
       "failed": "Pausiert: Eine Person aus unserem Team übernimmt.",
       "home": "Startseite wird geöffnet",
       "sitemap": "Alle Seiten aus der Sitemap werden erfasst",
@@ -442,10 +443,17 @@
         "code_injection": "Eingebetteter Code (Widgets, Skripte) wird nicht übertragen und muss in Shopify neu eingefügt werden."
       }
     },
+    "reconnect": {
+      "label": "Wir brauchen Sie kurz",
+      "title": "Shopify-Shop neu verbinden",
+      "body": "Shopify gibt uns keinen Zugriff mehr auf {{shop}}, deshalb ist Ihr Umzug pausiert. Verbinden Sie den Shop neu, dann geht es an derselben Stelle weiter.",
+      "cta": "Shop neu verbinden"
+    },
     "waiting": {
       "label": "Du musst nichts tun",
       "title": "Eine Person aus unserem Team übernimmt",
-      "body": "Der automatische Teil ist fertig. Der nächste Schritt braucht einen von uns, und wir schreiben dir, sobald deine Vorschau bereit ist. Du kannst diese Seite schliessen."
+      "body": "Der automatische Teil ist fertig. Der nächste Schritt braucht einen von uns, und wir schreiben dir, sobald deine Vorschau bereit ist. Du kannst diese Seite schliessen.",
+      "bodyFull": "Ihr Umzug ist pausiert und jemand aus unserem Team schaut ihn sich an. Wir schreiben Ihnen, sobald Ihr Shop bereit ist. Sie können diese Seite schließen."
     },
     "trust": {
       "readOnly": {

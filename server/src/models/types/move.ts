@@ -20,8 +20,13 @@ export interface MoveStep {
   endedAt?: Date;
   attempts: number;
   error?: string;
+  /** Why it stopped, when the dashboard and the merchant's page show more than "needs a person". */
+  code?: StepStopCode | null;
   progress?: StepProgress;
 }
+
+/** store_disconnected: Shopify no longer accepts our access to the merchant's store; they must connect it again. */
+export type StepStopCode = "store_disconnected";
 
 /** "switch" / "standard" are the retired tiers: old moves and payments may still carry them. */
 export type LegacyPaidTier = "switch" | "standard";
@@ -185,6 +190,32 @@ export interface Move {
   updatedAt: Date;
   transferredAt?: Date;
   personalDataExpiresAt?: Date;
+  /** Set on what is left of a move after shop/redact (ArchivedMove). */
+  archivedAt?: Date;
+  archiveReason?: ArchivedMove["archiveReason"];
+}
+
+/**
+ * The billing record that replaces a paid or free-claimed move when Shopify asks
+ * us to delete a store's data. PAID_MOVE.md lists these fields for the privacy
+ * policy: change them together.
+ */
+export interface ArchivedMove {
+  _id: ObjectId;
+  /** Random, only for the unique index: the merchant's private link stops working. */
+  tokenHash: string;
+  target: { shop: string };
+  tier: MoveTier;
+  payment: MovePayment;
+  status: MoveStatus;
+  createdAt: Date;
+  updatedAt: Date;
+  fullStartedAt?: Date;
+  fullFinishedAt?: Date;
+  archivedAt: Date;
+  archiveReason: "shop_redact";
+  /** MongoDB deletes the record on this date (BILLING_RECORD_RETENTION_YEARS). */
+  personalDataExpiresAt: Date;
 }
 
 export interface LiveItem {
@@ -292,6 +323,8 @@ export interface PublicMove {
   productSource?: { kind: ProductSource; productsInSource?: number; hiddenProducts?: number };
   /** What is still needed before the full move can start (empty = ready). */
   fullMissing?: ("payment" | "store")[];
+  /** The full move stopped because we lost access to the store: the merchant connects it again. */
+  reconnectStore?: boolean;
   createdAt: Date;
   updatedAt: Date;
 }

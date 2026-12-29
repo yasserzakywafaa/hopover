@@ -1,4 +1,4 @@
-import { Box, Button, Chip, MenuItem, Stack, Tab, Tabs, TextField, Typography } from "@mui/material";
+import { Alert, Box, Button, Chip, MenuItem, Stack, Tab, Tabs, TextField, Typography } from "@mui/material";
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -10,11 +10,13 @@ import DangerZoneCard from "../shared/DangerZoneCard";
 import END_POINTS from "src/application/shared/endpoints";
 import PanelCard from "src/components/shared/PanelCard/PanelCard";
 import axios, { withAuth } from "src/application/shared/axiosConfig";
-import { money, phaseOf, when } from "../shared/format";
+import { day, disconnectedStep, moveName, money, phaseOf, statusKey, when } from "../shared/format";
 import { routes } from "src/application/routes";
 import { useDashboardSelection } from "src/application/layouts/DashboardLayout/DashboardSelection";
 
 const STEPS = ["reader", "designer", "mover", "checker"] as const;
+const TABS = ["overview", "steps", "live", "design", "payment", "metrics", "raw"] as const;
+const PLANS = ["starter", "growth", "scale"] as const;
 
 const Screen = ({ id, role, device, after }: { id: string; role: string; device: "desktop" | "mobile"; after?: boolean }) => {
   const [src, setSrc] = useState<string>();
@@ -41,11 +43,11 @@ const MoveContent = ({ moveId }: { moveId: string }) => {
   const linkState = useLocation().state as MorphLinkState | null;
   const { t } = useTranslation("dashboard");
   const { setLabel } = useDashboardSelection();
-  const [tab, setTab] = useState(0);
+  const [tab, setTab] = useState<(typeof TABS)[number]>("overview");
   const [move, setMove] = useState<AdminMove | null>(null);
   const [statusUrl, setStatusUrl] = useState<string>();
   const [shop, setShop] = useState("");
-  const [tier, setTier] = useState("switch");
+  const [tier, setTier] = useState<string>(PLANS[0]);
   const [error, setError] = useState("");
 
   /** False once the page is left: a late answer must not name the next page. */
@@ -56,7 +58,8 @@ const MoveContent = ({ moveId }: { moveId: string }) => {
     if (!isOpen.current) return;
     setMove(data.move);
     setStatusUrl(data.statusUrl);
-    setLabel(data.move.sourceUrl);
+    setLabel(moveName(data.move));
+    if (data.move.archivedAt) setTab("payment");
   };
 
   useEffect(() => {
@@ -96,22 +99,26 @@ const MoveContent = ({ moveId }: { moveId: string }) => {
       </Stack>
     );
   const screens = move.summary?.design?.screens ?? [];
+  const archived = Boolean(move.archivedAt);
+  const reconnect = disconnectedStep(move);
 
   return (
     <Stack spacing={2} style={morph("card")}>
       <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap" }}>
-        {renderTitle(move.sourceUrl)}
-        <Chip label={<DecodeText text={t(`status.${move.status}`)} />} />
-        <Chip label={t(`phase.${phaseOf(move.phase)}`)} variant="outlined" />
+        {renderTitle(moveName(move))}
+        <Chip label={<DecodeText text={t(`status.${statusKey(move)}`)} />} color={reconnect ? "warning" : "default"} />
+        {archived ? <Chip label={t("status.archived")} variant="outlined" /> : <Chip label={t(`phase.${phaseOf(move.phase)}`)} variant="outlined" />}
         {statusUrl && <Button href={statusUrl} target="_blank" rel="noreferrer">{t("moves.openStatus")}</Button>}
-        <ActionButton variant="outlined" onClick={() => act(axios.post(END_POINTS.ADMIN.REBUILD(move._id), {}, withAuth))}>{t("moves.rebuild")}</ActionButton>
+        {!archived && <ActionButton variant="outlined" onClick={() => act(axios.post(END_POINTS.ADMIN.REBUILD(move._id), {}, withAuth))}>{t("moves.rebuild")}</ActionButton>}
       </Stack>
+      {reconnect && <Alert severity="warning">{t("moves.reconnectHelp", { shop: move.target?.shop })}</Alert>}
+      {archived && <Alert severity="info">{t("moves.archivedHelp", { date: when(move.archivedAt), until: day(move.personalDataExpiresAt) })}</Alert>}
       {error && <Typography color="error">{error}</Typography>}
       <Tabs value={tab} onChange={(_event, value) => setTab(value)}>
-        {["overview", "steps", "live", "design", "payment", "metrics", "raw"].map((key) => <Tab key={key} label={t(`moves.tabs.${key}`)} />)}
+        {TABS.filter((key) => !archived || key === "payment" || key === "raw").map((key) => <Tab key={key} value={key} label={t(`moves.tabs.${key}`)} />)}
       </Tabs>
 
-      {tab === 0 && (
+      {tab === "overview" && (
         <PanelCard title={t("moves.tabs.overview")}>
           <Stack spacing={0.5}>
             <div>{move.email}</div>
@@ -124,14 +131,14 @@ const MoveContent = ({ moveId }: { moveId: string }) => {
         </PanelCard>
       )}
 
-      {tab === 1 && (
+      {tab === "steps" && (
         <Stack spacing={1}>
           {STEPS.map((step) => {
             const info = move.steps?.[step];
             return (
               <PanelCard key={step} title={t(`steps.${step}`)}>
                 <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                  <Chip size="small" label={info?.status ?? "—"} />
+                  <Chip size="small" color={reconnect === step ? "warning" : "default"} label={info ? t(reconnect === step ? "status.store_disconnected" : `stepStatus.${info.status}`) : "—"} />
                   <span>{t("moves.attempts")}: {info?.attempts ?? 0}</span>
                   {info?.progress && <span>{info.progress.done}/{info.progress.total} {info.progress.label}</span>}
                   {(info?.status === "failed" || info?.status === "blocked") && (
@@ -145,7 +152,7 @@ const MoveContent = ({ moveId }: { moveId: string }) => {
         </Stack>
       )}
 
-      {tab === 2 && (
+      {tab === "live" && (
         <PanelCard title={t("moves.tabs.live")} isEmpty={!move.summary?.live?.length} emptyState={{ message: t("moves.noLive") }}>
           <Stack spacing={0.5}>
             {move.summary?.live?.map((item, index) => <div key={index}>{when(item.at)} {item.label ?? item.text}</div>)}
@@ -153,7 +160,7 @@ const MoveContent = ({ moveId }: { moveId: string }) => {
         </PanelCard>
       )}
 
-      {tab === 3 && (
+      {tab === "design" && (
         <Stack spacing={2}>
           <PanelCard title={t("moves.fidelity")}>
             {move.summary?.fidelity ? (
@@ -174,24 +181,25 @@ const MoveContent = ({ moveId }: { moveId: string }) => {
         </Stack>
       )}
 
-      {tab === 4 && (
+      {tab === "payment" && (
         <Stack spacing={2}>
           <PanelCard title={t("moves.tabs.payment")}>
-            {move.payment ? `${money(move.payment.amountTotal, move.payment.currency)} · ${move.payment.status} · ${move.payment.via} · ${when(move.payment.paidAt)}` : t("moves.unpaid")}
+            {move.payment
+              ? [move.payment.tier, money(move.payment.amountTotal, move.payment.currency), t(`payment.${move.payment.status}`), t(`paidVia.${move.payment.via}`), when(move.payment.paidAt)].join(" · ")
+              : t("moves.unpaid")}
           </PanelCard>
-          <DangerZoneCard title={t("moves.danger")}>
+          {!archived && <DangerZoneCard title={t("moves.danger")}>
             <TextField select size="small" label={t("moves.tier")} value={tier} onChange={(event) => setTier(event.target.value)}>
-              <MenuItem value="switch">switch</MenuItem>
-              <MenuItem value="standard">standard</MenuItem>
+              {PLANS.map((plan) => <MenuItem key={plan} value={plan}>{plan}</MenuItem>)}
             </TextField>
             <ActionButton color="error" variant="outlined" onClick={() => act(axios.post(END_POINTS.ADMIN.MARK_PAID(move._id), { tier }, withAuth))}>{t("moves.markPaid")}</ActionButton>
             <TextField size="small" label={t("moves.devStore")} value={shop} onChange={(event) => setShop(event.target.value)} />
             <ActionButton color="error" variant="outlined" onClick={() => act(axios.post(END_POINTS.ADMIN.CONNECT_DEV_STORE(move._id), { shop }, withAuth))}>{t("moves.connectDevStore")}</ActionButton>
-          </DangerZoneCard>
+          </DangerZoneCard>}
         </Stack>
       )}
 
-      {tab === 5 && (
+      {tab === "metrics" && (
         <PanelCard title={t("moves.tabs.metrics")}>
           <div>{t("moves.modelCost")}: {move.metrics?.modelCostUsd ?? 0}</div>
           <div>{t("moves.humanMinutes")}: {move.metrics?.humanMinutes ?? 0}</div>
@@ -199,7 +207,7 @@ const MoveContent = ({ moveId }: { moveId: string }) => {
         </PanelCard>
       )}
 
-      {tab === 6 && <Box component="pre" sx={{ fontFamily: "var(--font-mono, monospace)", overflow: "auto" }}>{JSON.stringify(move, null, 2)}</Box>}
+      {tab === "raw" && <Box component="pre" sx={{ fontFamily: "var(--font-mono, monospace)", overflow: "auto" }}>{JSON.stringify(move, null, 2)}</Box>}
     </Stack>
   );
 };

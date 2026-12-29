@@ -344,6 +344,7 @@
       "queued": "En attente de démarrage…",
       "ready": "Terminé. Votre aperçu est prêt.",
       "waiting": "En pause : une personne de notre équipe prend le relais.",
+      "reconnect": "En pause : reconnectez votre boutique Shopify pour continuer.",
       "failed": "En pause : une personne de notre équipe prend le relais.",
       "home": "Ouverture de votre page d'accueil",
       "sitemap": "Liste de toutes les pages de votre sitemap",
@@ -442,10 +443,17 @@
         "code_injection": "Le code intégré (widgets, scripts) n'est pas transféré et doit être ajouté à nouveau dans Shopify."
       }
     },
+    "reconnect": {
+      "label": "Nous avons besoin de vous un instant",
+      "title": "Reconnectez votre boutique Shopify",
+      "body": "Shopify ne nous donne plus accès à {{shop}}, votre migration est donc en pause. Reconnectez la boutique et elle reprendra là où elle s'est arrêtée.",
+      "cta": "Reconnecter la boutique"
+    },
     "waiting": {
       "label": "Rien à faire de votre côté",
       "title": "Une personne de notre équipe prend le relais",
-      "body": "La partie automatique est terminée. L'étape suivante demande l'un de nous, et nous vous écrirons dès que votre aperçu sera prêt. Vous pouvez fermer cette page."
+      "body": "La partie automatique est terminée. L'étape suivante demande l'un de nous, et nous vous écrirons dès que votre aperçu sera prêt. Vous pouvez fermer cette page.",
+      "bodyFull": "Votre migration est en pause et l'un de nous s'en occupe. Nous vous écrirons dès que votre boutique sera prête. Vous pouvez fermer cette page."
     },
     "trust": {
       "readOnly": {

@@ -27,6 +27,7 @@ export const listMovesHandler = async (request: Request, response: Response, nex
           from: stringQuery(request.query.from),
           to: stringQuery(request.query.to),
           search: stringQuery(request.query.search),
+          archived: stringQuery(request.query.archived),
         },
         pageNumber,
         pageSize,

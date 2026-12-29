@@ -1,7 +1,7 @@
 import { getAdminEmail, sendMail } from "../email/mailer";
 
 import CONFIG from "../../config";
-import { Move, PAID_TIERS } from "../../models/types";
+import { Move, PAID_TIERS, StepStopCode } from "../../models/types";
 import { renderEmailTemplate } from "../email/emailTemplateService";
 
 const statusUrl = (token: string) => `${CONFIG.APP_URL}/m/${token}`;
@@ -92,18 +92,32 @@ export const sendStoreMovedEmail = async (move: Move, token: string) => {
 };
 
 /** Admin notice. Never sent to the merchant automatically (brief §4 Concierge). */
-export const sendMoveFailedAdminEmail = async (move: Move, step: string, error: string) => {
+export const sendMoveFailedAdminEmail = async (move: Move, step: string, error: string, code?: StepStopCode) => {
   const to = getAdminEmail();
   if (!to) return false;
-  const text = `Move ${move._id} (${move.sourceUrl}) failed at step "${step}".\n\nError: ${error}\n\nMerchant: ${move.email}`;
+  const site = host(move.sourceUrl);
+  const { title, headline, advice } =
+    code === "store_disconnected"
+      ? {
+          title: "Store needs reconnecting",
+          headline: `${site} stopped at ${step}: its Shopify store is disconnected.`,
+          advice: "The merchant was not told. Ask them to open their private move page and press Reconnect store. The move then continues by itself.",
+        }
+      : {
+          title: "Move stopped",
+          headline: `${site} stopped at ${step}.`,
+          advice: "The merchant was not told. Fix the cause, then press Retry step in the dashboard, or reply to the merchant.",
+        };
+  const text = `${headline}\n\n${advice}\n\nReason: ${error}\n\nMove: ${move._id} (${move.sourceUrl})\nMerchant: ${move.email}`;
   return sendMail({
     to,
-    subject: `[Hopover] Move failed at ${step}: ${host(move.sourceUrl)}`,
+    subject: `[Hopover] ${title}: ${site}`,
     html: renderEmailTemplate("moveFailedAdmin", {
       appUrl: CONFIG.APP_URL,
       moveId: String(move._id),
-      step,
-      storeHost: host(move.sourceUrl),
+      title,
+      headline,
+      advice,
       sourceUrl: move.sourceUrl,
       merchantEmail: move.email,
       error,

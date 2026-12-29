@@ -7,8 +7,8 @@ const useMovesStore = () => {
   const [state, setState] = useState<MovesState>(getMovesState());
   return {
     state,
-    setRows: (rows: AdminMove[], paging: PagingInfo, counts: MovesState["counts"]) =>
-      setState((prev) => ({ ...prev, rows, paging, counts, isLoading: false })),
+    setRows: (rows: AdminMove[], paging: PagingInfo, counts: MovesState["counts"], archivedCount: number) =>
+      setState((prev) => ({ ...prev, rows, paging, counts, archivedCount, isLoading: false })),
     setLoading: (isLoading: boolean) => setState((prev) => ({ ...prev, isLoading })),
     setFilters: (filters: Partial<MoveFilters>) =>
       setState((prev) => ({ ...prev, filters: { ...prev.filters, ...filters }, paging: { ...prev.paging, pageNumber: 1 } })),

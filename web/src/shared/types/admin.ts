@@ -4,19 +4,22 @@ export interface AdminMoveStep {
   endedAt?: string;
   attempts: number;
   error?: string;
+  /** store_disconnected: the merchant must connect their store again. */
+  code?: string | null;
   progress?: { done: number; total: number; label?: string };
 }
 
 export interface AdminMove {
   _id: string;
-  email: string;
-  sourceUrl: string;
+  /** Archived billing records have no email, source or steps. */
+  email?: string;
+  sourceUrl?: string;
   ownsSite?: boolean;
   tier: string;
   status: string;
   phase?: "preview" | "full";
   squarespaceVersion?: string;
-  steps: Record<string, AdminMoveStep>;
+  steps?: Record<string, AdminMoveStep>;
   shopify?: { storeDomain?: string; previewPassword?: string; themeId?: string };
   payment?: { status: string; tier: string; amountTotal: number; currency: string; via: string; paidAt?: string };
   target?: { shop: string; via: string; connectedAt?: string; scopes?: string[]; themeId?: string };
@@ -35,6 +38,10 @@ export interface AdminMove {
   fullStartedAt?: string;
   fullFinishedAt?: string;
   requestIp?: string;
+  archivedAt?: string;
+  archiveReason?: string;
+  /** Archived records: deleted on this date. */
+  personalDataExpiresAt?: string;
 }
 
 export interface MoveCounts {

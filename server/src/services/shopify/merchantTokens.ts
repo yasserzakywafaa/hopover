@@ -23,7 +23,7 @@ export interface TokenGrant {
 /** Only a new install by the merchant can fix this one. */
 export class StoreDisconnectedError extends ShopifyError {
   constructor(shop: string) {
-    super(`Hopover has no valid access to ${shop} any more: the merchant should connect the store again`);
+    super(`Shopify no longer accepts our access to ${shop}. The merchant needs to connect the store again on their move page; the move then continues by itself.`);
     this.name = "StoreDisconnectedError";
   }
 }
@@ -136,10 +136,50 @@ export const saveMerchantToken = async (shop: string, grant: TokenGrant) => {
   dropToken(shop);
 };
 
-const migrateLegacyToken = async (shop: string): Promise<StoreToken> => {
+/** Shopify's shop/redact: we keep no access to the store. */
+export const deleteMerchantToken = async (shop: string) => {
+  await tokens().deleteOne({ _id: shop });
+  await dropLegacyTokens(shop);
+  dropToken(shop);
+};
+
+const storedToken = async (shop: string): Promise<StoreToken | undefined> => {
+  const record = await tokens().findOne({ _id: shop });
+  return record ? toStoreToken(record) : undefined;
+};
+
+/** The startup swap and a step may ask at the same time: one swap per store. */
+const swaps = new Map<string, Promise<StoreToken>>();
+const migrateLegacyToken = (shop: string): Promise<StoreToken> => {
+  let swap = swaps.get(shop);
+  if (!swap) {
+    swap = swapLegacyToken(shop).finally(() => swaps.delete(shop));
+    swaps.set(shop, swap);
+  }
+  return swap;
+};
+
+const swapLegacyToken = async (shop: string): Promise<StoreToken> => {
   const move = await moves().findOne({ "target.shop": shop, "target.accessTokenEnc": { $exists: true } }, { sort: { "target.connectedAt": -1 } });
-  if (!move?.target?.accessTokenEnc) throw new StoreDisconnectedError(shop);
-  const grant = withScopes(await migrateGrant(shop, decryptSecret(move.target.accessTokenEnc)), move.target.scopes);
+  if (!move?.target?.accessTokenEnc) {
+    // Swapped between our two reads: the pair is saved before the old token goes.
+    const saved = await storedToken(shop);
+    if (saved) return saved;
+    throw new StoreDisconnectedError(shop);
+  }
+  let grant: TokenGrant;
+  try {
+    grant = withScopes(await migrateGrant(shop, decryptSecret(move.target.accessTokenEnc)), move.target.scopes);
+  } catch (error) {
+    if (!(error instanceof StoreDisconnectedError)) throw error;
+    // Another container (a deploy runs two for a moment) may have swapped it and still be saving the pair.
+    for (let attempt = 0; attempt < 4; attempt++) {
+      if (attempt) await sleep(500);
+      const saved = await storedToken(shop);
+      if (saved) return saved;
+    }
+    throw error;
+  }
   await saveMerchantToken(shop, grant);
   console.log(`🔑 ${shop}: stored token moved to an expiring one`);
   return { token: grant.token, scopes: grant.scopes, expiresAt: grant.expiresAt.getTime() };

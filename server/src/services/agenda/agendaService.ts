@@ -1,4 +1,4 @@
-import { Agenda, InMemoryNotificationChannel } from "agenda";
+import { Agenda, InMemoryNotificationChannel, exponential } from "agenda";
 import { MongoBackend } from "@agendajs/mongo-backend";
 import { MongoClient } from "mongodb";
 import { getDatabaseName, getMongoDbUri } from "../../models/mongoDb";
@@ -39,6 +39,14 @@ const agendaInit = async (): Promise<void> => {
     agenda.define("free-launch-sweep", async () => {
       const { started, released } = await sweepFreeClaims();
       if (started || released) console.log(`🎁 Free launch sweep: ${started} started, ${released} released`);
+    });
+    // Shopify's shop/redact. Kept trying for about 25 days (30 are allowed); a finished job leaves no shop name behind.
+    const { REDACT_JOB, redactShop } = await import("../shopify/privacy");
+    agenda.define<{ shop: string; requestedAt: Date }>(REDACT_JOB, (job) => redactShop(job.attrs.data.shop, new Date(job.attrs.data.requestedAt)), {
+      concurrency: 1,
+      lockLifetime: 45 * 60 * 1000,
+      backoff: exponential({ delay: 60_000, factor: 2, maxDelay: 6 * 3_600_000, maxRetries: 105 }),
+      removeOnComplete: true,
     });
     if (process.env.RUN_JOBS !== "false") {
       await agenda.start();

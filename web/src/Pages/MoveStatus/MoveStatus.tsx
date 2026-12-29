@@ -80,7 +80,7 @@ const MoveStatusContent = () => {
       <ReturnBanner returned={returned} paymentConfirmed={paid} />
       <MoveHeader move={move} aside={previewCard} />
       <StepRail move={move} />
-      {move.status === "needs_person" && <NeedsPersonPanel />}
+      {move.status === "needs_person" && <NeedsPersonPanel move={move} token={token} />}
       {report && <HandoverPanel report={report} shop={move.target?.shop} notes={summary?.notes} />}
       {move.previewReplaced && previewPhase && <PreviewReplacedPanel token={token} />}
       {/* Paid: the checklist is their next task, so it stays on top. */}

@@ -9,7 +9,7 @@ import { PaymentError, createCheckout, parseWebhook } from "../services/payments
 import { exchangeCode, saveMerchantToken } from "../services/shopify/merchantTokens";
 import { authorizeUrl, normaliseShop, verifyShopifyHmac } from "../services/shopify/oauth";
 import { devStores, isShopifyConfigured } from "../services/shopify/shopifyClient";
-import { getMoveById, getMoveByToken, toPublicMove, updateMove } from "../services/moves/moveService";
+import { disconnectedStep, getMoveById, getMoveByToken, toPublicMove, updateMove } from "../services/moves/moveService";
 import { decryptSecret, encryptSecret, signPayload, verifyPayload } from "../services/security/secretBox";
 
 import CONFIG from "../config";
@@ -120,7 +120,8 @@ export const themeAccessHandler = async (request: Request, response: Response, n
     if (!/^shptka_[A-Za-z0-9]{16,}$/.test(password)) return void response.status(400).json({ error: "invalid_password" });
     await setThemeAccessPassword(found.move, password);
     const { move } = found;
-    if (move.phase === "full" && move.status === "needs_person" && move.steps.mover.status === "blocked") {
+    // A disconnected store needs reconnecting first: the password alone would only stop the move again.
+    if (move.phase === "full" && move.status === "needs_person" && move.steps.mover.status === "blocked" && !disconnectedStep(move)) {
       await updateMove(move._id, { status: "moving", steps: { ...move.steps, mover: { ...move.steps.mover, status: "queued", error: undefined } } });
       await enqueueMoveStep(move._id, "mover");
     }

@@ -110,6 +110,9 @@ const CONFIG = {
     (process.env.PUBLIC_URLS_SERVER_PROD ?? "").split(",")[0].trim() ||
     (process.env.RAILWAY_PUBLIC_DOMAIN ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}` : ""),
 
+  /** Swiss Code of Obligations, art. 958f: accounting records are kept 10 years from the end of the business year. */
+  BILLING_RECORD_RETENTION_YEARS: 10,
+
   // Rate limiting (see server.ts)
   RATE_LIMIT_WINDOW_MS: Number(process.env.RATE_LIMIT_WINDOW_MS ?? 15 * 60 * 1000),
   RATE_LIMIT_MAX: Number(process.env.RATE_LIMIT_MAX ?? 500),

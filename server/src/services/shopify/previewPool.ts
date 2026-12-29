@@ -27,6 +27,8 @@ export interface PreviewStore {
   contentOf?: ObjectId | null;
   /** No longer in SHOPIFY_DEV_STORES. */
   retired?: boolean;
+  /** Holds data of a store Shopify asked us to forget: wipe it now, not at the next lease. */
+  wipe?: boolean;
 }
 
 /** How long a lease stays busy without a heartbeat (Mover/Checker extend it as they go). */
@@ -134,13 +136,36 @@ export const holdPreviewStore = async (shop: string, moveId: ObjectId, now = new
 };
 
 /** The store now holds only this move's data. */
-export const markStoreWiped = (shop: string, moveId: ObjectId) => stores().updateOne({ _id: shop, moveId }, { $set: { contentOf: moveId } });
+export const markStoreWiped = (shop: string, moveId: ObjectId) => stores().updateOne({ _id: shop, moveId }, { $set: { contentOf: moveId }, $unset: { wipe: "" } });
 
 /** Preview built and checked: the store stays this move's, but another move may take it over from now on. */
 export const releasePreviewStore = (shop: string, moveId: ObjectId) => stores().updateOne({ _id: shop, moveId }, { $set: { busyUntil: null } });
 
 /** The move stopped (failed or needs a person): free its store for others right away. */
 export const releasePreviewStoresOf = (moveId: ObjectId) => stores().updateMany({ moveId }, { $set: { busyUntil: null } });
+
+/** The move's data must go: takes its pool store back and marks it for wiping. */
+export const reclaimPreviewStores = (moveId: ObjectId) =>
+  stores().updateMany({ $or: [{ moveId }, { moveId: null, contentOf: moveId }] }, { $set: { moveId: null, busyUntil: null, wipe: true } });
+
+/** Wipes the marked stores nobody leased meanwhile (a new lease wipes the store itself). Throws when one fails, to be tried again. */
+export const wipeReclaimedStores = async (wipe: (shop: string) => Promise<unknown>) => {
+  for (;;) {
+    const now = new Date();
+    const store = await stores().findOneAndUpdate(
+      { wipe: true, moveId: null, retired: { $ne: true }, $or: [{ busyUntil: null }, { busyUntil: { $lte: now } }] },
+      { $set: { busyUntil: new Date(now.getTime() + BUSY_MS) } },
+    );
+    if (!store) return;
+    try {
+      await wipe(store._id);
+    } catch (error) {
+      await stores().updateOne({ _id: store._id, moveId: null }, { $set: { busyUntil: null } });
+      throw error;
+    }
+    await stores().updateOne({ _id: store._id, moveId: null }, { $set: { busyUntil: null, contentOf: null }, $unset: { wipe: "" } });
+  }
+};
 
 /** Does this move still hold the store? */
 export const holdsPreviewStore = async (shop: string, moveId: ObjectId) => Boolean(await stores().findOne({ _id: shop, moveId }));

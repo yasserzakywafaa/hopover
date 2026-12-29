@@ -12,7 +12,7 @@ import END_POINTS from "src/application/shared/endpoints";
 import PanelCard from "src/components/shared/PanelCard/PanelCard";
 import axios, { withAuth } from "src/application/shared/axiosConfig";
 import { dataGridStyle } from "src/application/shared/themes";
-import { money, when } from "../shared/format";
+import { moveName, money, statusKey, when } from "../shared/format";
 import NameLink from "../shared/NameLink";
 import { routes } from "src/application/routes";
 import { useDashboardSelection } from "src/application/layouts/DashboardLayout/DashboardSelection";
@@ -41,8 +41,8 @@ const CustomerContent = ({ email }: { email: string }) => {
 
   const columns: GridColDef<AdminMove>[] = [
     { field: "createdAt", headerName: t("moves.created"), width: 180, valueFormatter: (value) => when(String(value ?? "")) },
-    { field: "sourceUrl", headerName: t("moves.source"), flex: 1, minWidth: 180, renderCell: ({ row, tabIndex }) => <NameLink to={routes.dashboard.move(row._id)} name={row.sourceUrl} tabIndex={tabIndex} /> },
-    { field: "status", headerName: t("moves.status"), width: 150, valueFormatter: (value) => t(`status.${String(value)}`, { defaultValue: String(value ?? "") }) },
+    { field: "sourceUrl", headerName: t("moves.source"), flex: 1, minWidth: 180, renderCell: ({ row, tabIndex }) => <NameLink to={routes.dashboard.move(row._id)} name={moveName(row)} tabIndex={tabIndex} /> },
+    { field: "status", headerName: t("moves.status"), width: 210, valueGetter: (_value, row) => t(`status.${statusKey(row)}`) },
     { field: "tier", headerName: t("moves.tier"), width: 120 },
   ];
 
@@ -69,7 +69,7 @@ const CustomerContent = ({ email }: { email: string }) => {
         autoHeight
         hideFooter
         disableRowSelectionOnClick
-        onRowClick={(params) => navigate(routes.dashboard.move(params.row._id), { name: params.row.sourceUrl })}
+        onRowClick={(params) => navigate(routes.dashboard.move(params.row._id), { name: moveName(params.row) })}
         slots={{ row: MoveRow }}
         sx={{ ...dataGridStyle(theme), mt: 2 }}
       />
