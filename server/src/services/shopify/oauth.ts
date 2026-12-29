@@ -2,11 +2,11 @@ import { createHmac, timingSafeEqual } from "crypto";
 
 import CONFIG from "../../config";
 import { REQUIRED_SCOPES } from "../pipeline/mover/mover";
-import { ShopifyError } from "./shopifyClient";
 
 /**
  * Authorization code grant for merchant stores (paid full move): the merchant
- * installs the Hopover app on their own store; we keep an offline token.
+ * installs the Hopover app on their own store; merchantTokens.ts swaps the
+ * code for an offline token and keeps it working.
  * https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant
  */
 
@@ -42,16 +42,4 @@ export const verifyShopifyHmac = (query: Record<string, string | string[] | unde
     .join("&");
   const expected = createHmac("sha256", secret).update(message).digest("hex");
   return hmac.length === expected.length && timingSafeEqual(Buffer.from(hmac), Buffer.from(expected));
-};
-
-export const exchangeCode = async (shop: string, code: string): Promise<{ token: string; scopes: string[] }> => {
-  const response = await fetch(`https://${shop}/admin/oauth/access_token`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ client_id: process.env.SHOPIFY_CLIENT_ID, client_secret: process.env.SHOPIFY_CLIENT_SECRET, code }),
-  });
-  const text = await response.text();
-  if (!response.ok) throw new ShopifyError(`Code exchange for ${shop} failed (${response.status}): ${text.slice(0, 200)}`);
-  const data = JSON.parse(text) as { access_token: string; scope?: string };
-  return { token: data.access_token, scopes: (data.scope ?? "").split(",").map((s) => s.trim()).filter(Boolean) };
 };

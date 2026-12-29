@@ -9,8 +9,8 @@ import { scoreFidelity } from "../checker/score";
 import { moveToken, setSummary } from "../../moves/moveService";
 import { sendPreviewReadyEmail, sendStoreMovedEmail } from "../../moves/moveEmails";
 import { buildStoreReport } from "../checker/storeReport";
-import { decryptSecret } from "../../security/secretBox";
-import { useStoreToken } from "../../shopify/shopifyClient";
+import { merchantToken } from "../../shopify/merchantTokens";
+import { useTokenSource } from "../../shopify/shopifyClient";
 import { holdPreviewStore, releasePreviewStore } from "../../shopify/previewPool";
 
 /**
@@ -91,9 +91,7 @@ export const checkerStep: PipelineStep = {
 const checkFullMove: PipelineStep["run"] = async ({ move, log, progress }) => {
   if (!move.target?.shop) return { outcome: "blocked", reason: "The merchant's Shopify store is not connected" };
   if (!move.snapshotKey) return { outcome: "blocked", reason: "No snapshot from the Reader" };
-  if (move.target.via === "oauth" && move.target.accessTokenEnc) {
-    useStoreToken(move.target.shop, decryptSecret(move.target.accessTokenEnc), move.target.scopes);
-  }
+  if (move.target.via === "oauth") useTokenSource(move.target.shop, merchantToken);
   await progress(0, 1, "report");
   const snapshot = await loadSnapshot(move.snapshotKey);
   const fullReport = await buildStoreReport(move.target.shop, snapshot, move.target.themeId, move.productSource?.productsInSource, log);

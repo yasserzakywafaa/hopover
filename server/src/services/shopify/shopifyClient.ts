@@ -1,7 +1,8 @@
 /**
- * Minimal Shopify Admin GraphQL client for stores in Swissli's own
- * organisation: tokens come from the client credentials grant (24 h), cached
- * per store and refreshed a minute before they expire.
+ * Minimal Shopify Admin GraphQL client. Stores in Swissli's own organisation
+ * get their tokens from the client credentials grant (24 h), merchant stores
+ * from their install (1 h, merchantTokens.ts). Both are cached per store and
+ * renewed a minute before they expire.
  * https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/client-credentials-grant
  */
 
@@ -26,21 +27,57 @@ export const devStores = (): string[] =>
     .map((s) => s.trim().replace(/^https?:\/\//, "").replace(/\/$/, ""))
     .filter(Boolean);
 
-const tokens = new Map<string, { token: string; scopes: string[]; expiresAt: number }>();
+export interface StoreToken {
+  token: string;
+  scopes: string[];
+  /** Milliseconds since 1970. */
+  expiresAt: number;
+}
+
+/** Gives a working token; `rejected` is one Shopify just refused, so not that one again. */
+export type TokenSource = (shop: string, rejected?: string) => Promise<StoreToken>;
+
+const tokens = new Map<string, StoreToken>();
+const sources = new Map<string, TokenSource>();
+const pending = new Map<string, Promise<StoreToken>>();
+
+/** Good for at least another minute. */
+export const isFresh = (token: StoreToken) => token.expiresAt > Date.now() + 60_000;
+
+export const parseScopes = (scope?: string) => (scope ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 
 /**
- * Merchant stores (paid full move) use the offline token from the OAuth
- * install instead of client credentials. Registered per process by the step
- * that works on that store; never persisted here.
+ * Merchant stores (paid full move) use the token from their install instead
+ * of client credentials. Registered per process by the step that works on
+ * that store.
  */
-export const useStoreToken = (shop: string, token: string, scopes: string[] = []) => {
-  tokens.set(shop, { token, scopes, expiresAt: Number.MAX_SAFE_INTEGER });
+export const useTokenSource = (shop: string, source: TokenSource) => {
+  if (sources.get(shop) !== source) tokens.delete(shop);
+  sources.set(shop, source);
 };
 
-export const getAccessToken = async (shop: string): Promise<{ token: string; scopes: string[] }> => {
-  const cached = tokens.get(shop);
-  if (cached && cached.expiresAt > Date.now() + 60_000) return cached;
+export const dropToken = (shop: string) => {
+  tokens.delete(shop);
+};
 
+/** Calls that need a token at the same time share one request: a refresh token must not be used twice at once. */
+export const getAccessToken = async (shop: string, rejected?: string): Promise<StoreToken> => {
+  const cached = tokens.get(shop);
+  if (cached && isFresh(cached) && cached.token !== rejected) return cached;
+  let request = pending.get(shop);
+  if (!request) {
+    request = (sources.get(shop) ?? clientCredentialsToken)(shop, rejected)
+      .then((entry) => {
+        tokens.set(shop, entry);
+        return entry;
+      })
+      .finally(() => pending.delete(shop));
+    pending.set(shop, request);
+  }
+  return request;
+};
+
+const clientCredentialsToken: TokenSource = async (shop) => {
   const response = await fetch(`https://${shop}/admin/oauth/access_token`, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
@@ -56,21 +93,20 @@ export const getAccessToken = async (shop: string): Promise<{ token: string; sco
     throw new ShopifyError(`Token request for ${shop} failed (${response.status}): ${text.slice(0, 300)}`);
   }
   const data = JSON.parse(text) as { access_token: string; scope?: string; expires_in?: number };
-  const entry = {
+  return {
     token: data.access_token,
-    scopes: (data.scope ?? "").split(",").map((s) => s.trim()).filter(Boolean),
+    scopes: parseScopes(data.scope),
     expiresAt: Date.now() + (data.expires_in ?? 86_399) * 1000,
   };
-  tokens.set(shop, entry);
-  return entry;
 };
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** One GraphQL call; retries throttling and 5xx with backoff. Throws on top-level errors. */
+/** One GraphQL call; retries throttling and 5xx with backoff, and a refused token once with a new one. Throws on top-level errors. */
 export const shopifyGql = async <T = any>(shop: string, query: string, variables?: Record<string, unknown>): Promise<T> => {
+  let rejected: string | undefined;
   for (let attempt = 1; ; attempt++) {
-    const { token } = await getAccessToken(shop);
+    const { token } = await getAccessToken(shop, rejected);
     const response = await fetch(`https://${shop}/admin/api/${SHOPIFY_API_VERSION}/graphql.json`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-Shopify-Access-Token": token },
@@ -78,6 +114,10 @@ export const shopifyGql = async <T = any>(shop: string, query: string, variables
     });
     if ((response.status === 429 || response.status >= 500) && attempt < 5) {
       await sleep(1000 * 2 ** attempt);
+      continue;
+    }
+    if (response.status === 401 && !rejected) {
+      rejected = token;
       continue;
     }
     const body = (await response.json().catch(() => ({}))) as { data?: T; errors?: any[] };

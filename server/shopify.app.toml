@@ -1,0 +1,29 @@
+# Shopify app configuration of Hopover Mover. It takes effect only when a new
+# version is released with `shopify app deploy` (PAID_MOVE.md, "Shopify app").
+# Deploying replaces the dashboard's values with the ones below.
+
+# Public identifier from the Dev Dashboard (Settings > Client ID), not a secret.
+# The client secret stays in Railway (SHOPIFY_CLIENT_SECRET), never here.
+client_id = ""
+name = "Hopover Mover"
+application_url = "https://www.hopover.net"
+# Merchants use hopover.net; there are no pages inside the Shopify admin.
+embedded = false
+
+[access_scopes]
+# Same list as REQUIRED_SCOPES (src/services/pipeline/mover/mover.ts); a test compares them.
+scopes = "write_products,write_inventory,read_locations,write_publications,write_themes,write_files,write_content,write_online_store_navigation"
+
+[auth]
+redirect_urls = ["https://api.hopover.net/api/v1/shopify/callback"]
+
+[webhooks]
+api_version = "2026-10"
+
+# Required because of write_themes. What a store loads from outside Shopify after a move:
+# - Theme files: nothing. Images go to Shopify Files, hopover.css has no URLs, no scripts are added.
+# - Pages, blog posts and product texts: their images still point at Squarespace's image server.
+# api.hopover.net is not listed: only Shopify's servers fetch from it (logo, theme zip), never a shopper's browser.
+# https://shopify.dev/docs/apps/build/security/storefront/declare-network-access
+[network_access]
+allowed_sources = ["https://images.squarespace-cdn.com"]

@@ -6,7 +6,8 @@ const mapLinkHref = (snapshot: Parameters<typeof createLinkMapper>[0]) => {
   const map = createLinkMapper(snapshot);
   return (url: string) => map(url).href;
 };
-import { devStores, isShopifyConfigured, useStoreToken } from "../../shopify/shopifyClient";
+import { StoreDisconnectedError, merchantToken } from "../../shopify/merchantTokens";
+import { devStores, getAccessToken, isShopifyConfigured, useTokenSource } from "../../shopify/shopifyClient";
 import { storefrontPassword } from "../../shopify/storefrontPassword";
 import { isTransientShopifyError } from "../../shopify/themeCli";
 import { decryptSecret } from "../../security/secretBox";
@@ -60,8 +61,13 @@ export const moverStep: PipelineStep = {
     }
     if (!shop) return { outcome: "blocked", reason: "The merchant's Shopify store is not connected" };
     if (full && move.target?.via === "oauth") {
-      if (!move.target.accessTokenEnc) return { outcome: "blocked", reason: `No access token for ${shop}: the merchant should connect the store again` };
-      useStoreToken(shop, decryptSecret(move.target.accessTokenEnc), move.target.scopes);
+      useTokenSource(shop, merchantToken);
+      try {
+        await getAccessToken(shop);
+      } catch (error) {
+        if (error instanceof StoreDisconnectedError) return { outcome: "blocked", reason: error.message };
+        throw error;
+      }
     }
     const snapshot = await loadSnapshot(move.snapshotKey);
     const prefix = `moves/${move._id.toHexString()}`;

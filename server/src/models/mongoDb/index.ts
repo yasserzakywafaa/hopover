@@ -31,6 +31,7 @@ export enum DBCollectionsEnum {
   previewStores = "previewStores",
   promotions = "promotions",
   freeClaims = "freeClaims",
+  shopifyTokens = "shopifyTokens",
   users = "users",
   agendaJobs = "agenda_jobs",
 }
@@ -84,6 +85,9 @@ const createIndexes = async (db: Db): Promise<void> => {
     await moves.createIndex({ "payment.status": 1 });
     await moves.createIndex({ updatedAt: -1 });
     await moves.createIndex({ email: 1, createdAt: -1 });
+
+    // Expired token pairs are of no use to anyone: removed on the day their refresh token runs out.
+    await db.collection(DBCollectionsEnum.shopifyTokens).createIndex({ refreshExpiresAt: 1 }, { expireAfterSeconds: 0 });
 
     const users = db.collection(DBCollectionsEnum.users);
     await users.createIndex({ userId: 1 }, { unique: true });

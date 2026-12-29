@@ -66,8 +66,9 @@ export const applyStripeEvent = async (event: Stripe.Event): Promise<string> => 
   return `ignored: ${event.type}`;
 };
 
-export const connectStore = (moveId: ObjectId, shop: string, token: string, scopes: string[]) =>
-  updateMove(moveId, { target: { shop, via: "oauth", accessTokenEnc: encryptSecret(token), scopes, connectedAt: new Date() } });
+/** The store's token itself is kept per store (services/shopify/merchantTokens.ts). */
+export const connectStore = (moveId: ObjectId, shop: string, scopes: string[]) =>
+  updateMove(moveId, { target: { shop, via: "oauth", scopes, connectedAt: new Date() } });
 
 /** Tests and concierge: use a pool dev store (client credentials) as the merchant's store. */
 export const connectDevStore = (moveId: ObjectId, shop: string) =>
