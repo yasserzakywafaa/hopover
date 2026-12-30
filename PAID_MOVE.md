@@ -55,8 +55,8 @@ Errors are `{ error: "<code>" }`: `payments_not_configured` (503), `not_ready` (
   `https://api.hopover.net/api/v1/payments/webhook`, event
   `checkout.session.completed` (+ `charge.refunded`).
 - **Shopify app:** the configuration is `server/shopify.app.toml`. Release it from your own computer:
-  1. Paste the app's Client ID (Dev Dashboard > Settings; public, not a secret) into `client_id`. While it is
-     empty the CLI starts `app config link`, which can overwrite the file with the dashboard's values.
+  1. Start from the latest master: the file matches the live version (v0.2.0-privacy-webhooks), `client_id` included.
+     Merge every change here before you deploy it, or the next deploy from master undoes it.
   2. Compare the app URL, redirect URL, "embedded" and scopes with the dashboard: a deploy replaces them.
   3. `cd server && npx shopify app deploy --no-release`, check the version in the Dev Dashboard, then release it there.
 
