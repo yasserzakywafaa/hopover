@@ -4,7 +4,7 @@
 
 # Public identifier from the Dev Dashboard (Settings > Client ID), not a secret.
 # The client secret stays in Railway (SHOPIFY_CLIENT_SECRET), never here.
-client_id = ""
+client_id = "262f48f135099804cc5f20d76b423763"
 name = "Hopover Mover"
 application_url = "https://www.hopover.net"
 # Merchants use hopover.net; there are no pages inside the Shopify admin.
@@ -15,7 +15,11 @@ embedded = false
 scopes = "write_products,write_inventory,read_locations,write_publications,write_themes,write_files,write_content,write_online_store_navigation"
 
 [auth]
-redirect_urls = ["https://api.hopover.net/api/v1/shopify/callback"]
+# The Railway address is still in the live version.
+redirect_urls = [
+  "https://api.hopover.net/api/v1/shopify/callback",
+  "https://hopover-api-production.up.railway.app/api/v1/shopify/callback",
+]
 
 [webhooks]
 api_version = "2026-10"
